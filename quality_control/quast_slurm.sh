@@ -8,6 +8,8 @@ fofn=$1 # TSV file with columns: scientific_name, genome_source (full path)
 out_dir=${2:-$(realpath .)} # Default to the current directory for output
 container=$3 # Full path to QUAST singularity container (quast.sif)
 
+# Current Container Setup: singularity pull quast_v5.0.2.sif docker://staphb/quast/QUAST:v5.0.2
+
 # Ensure the fofn file exists
 if [ -z "$fofn" ] || [ ! -f "$fofn" ]; then
     echo "Error: Provide a valid FOFN file as the first argument."
