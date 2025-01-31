@@ -6,7 +6,9 @@
 # Variables
 fofn=$1 # TSV file with columns: scientific_name, genome_source (fullpath or accession)
 out_dir=${2:-$(realpath .)} # Set output directory or default to the current directory
-container=$3 # Full path to NCBI CLI singularity container (ncbi_cli.sif)
+container=$3 # Directory containing Singularity container
+
+# Current container setup: singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
 
 # Ensure the fofn file exists
 if [ -z "$fofn" ] || [ ! -f "$fofn" ]; then
@@ -52,13 +54,16 @@ while IFS=$'\t' read -r scientific_name genome_source; do
     else
         # Treat as an accession number and download genome
         echo "Downloading genome for \$scientific_name (\$genome_source)"
-        singularity exec --cleanenv ${container} datasets download genome accession \$genome_source --no-progressbar
+        singularity exec --cleanenv ${container}/ncbi_cli.sif datasets download genome accession \$genome_source --no-progressbar
         unzip ncbi_dataset.zip -d "${out_dir}/\${scientific_name}"
+#        asm="${out_dir}/\${scientific_name}/ncbi_dataset/data/\${genome_source}/"
         asm=\$(find "${out_dir}/\${scientific_name}/ncbi_dataset/data/\${genome_source}" -type f -name "*.fna" | head -n 1) #grabs first fna file
 
     fi
 
 # Update fofn to replace NCBI accession numbers with absolute paths if present
+#    awk -v old="\$genome_source" -v new="\$asm" 'BEGIN{FS=OFS="\t"} \$2==old {\$2=new} 1' "$fofn" > "${fofn}.updated"
+#    sed -i "s|$genome_source|$asm|g" "updated.${fofn}.tsv"
 awk -v old="\$genome_source" -v new="\$asm" 'BEGIN{FS=OFS="\t"} \$2==old {\$2=new} 1' "updated.${fofn}" > "updated.${fofn}.tmp" && mv "updated.${fofn
 }.tmp" "updated.${fofn}"
 
