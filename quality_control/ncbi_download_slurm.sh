@@ -28,8 +28,8 @@ cat <<EOF > "$slurm_script"
 #SBATCH -N 1
 #SBATCH -n 40
 #SBATCH -t 4:00:00   # 4hrs is max time allowed for MSU HPCC short partition (quicker queue)
-#SBATCH -o "${log_dir}/stdout_ncbi.%x.%j.%N"
-#SBATCH -e "${log_dir}/stderr_ncbi.%x.%j.%N"
+#SBATCH -o "${log_dir}/stdout.%x.%j.%N"
+#SBATCH -e "${log_dir}/stderr.%x.%j.%N"
 
 date
 
