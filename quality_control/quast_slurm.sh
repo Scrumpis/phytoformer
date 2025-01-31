@@ -35,7 +35,7 @@ cat <<EOF > "$slurm_script"
 date
 
 while IFS=$'\t' read -r scientific_name genome_source; do
-    # Skip invalid lines
+    # Skip lines with missing entries
     if [[ -z "\$scientific_name" || -z "\$genome_source" ]]; then
         echo "Skipping invalid line: \$scientific_name, \$genome_source"
         continue
