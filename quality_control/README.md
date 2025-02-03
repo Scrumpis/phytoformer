@@ -2,7 +2,7 @@
 
 
 ## multi_busco_slurm.sh
-Container Image Install:
+Container Image Install:  
 ```singularity pull busco_v5.8.2_cv1.sif docker://ezlabgva/busco:v5.8.2_cv1```
 
 Lineage DB Install: (had corrupt DBs from native busco download command)
