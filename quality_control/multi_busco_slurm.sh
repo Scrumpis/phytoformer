@@ -4,7 +4,7 @@
 # Usage: ./busco_slurm.sh <fofn.tsv> [out_dir] [lineage] [mode] [container]
 
 # Variables
-fofn=$1 # TSV of scientific_name, path_to_data
+fofn=$1 # TSV of scientific_name, path_to_data (Eleusine_indica /home/genome.fa)
 out_dir=${2:-$(realpath .)}
 lineage_path=$3  # Lineage database path (must exist in specified directory)
 mode=$4     # Must be genome, proteins, or transcriptome
