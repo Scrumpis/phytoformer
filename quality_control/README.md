@@ -1,5 +1,5 @@
 # Put all quality control scripts in here
-
+The fofn is recyclable for all scripts. If you start with NCBI, it will update the accession numbers in the fofn so it is pipeable directly into QUAST or BUSCO.  
 
 ## ncbi_download_slurm.sh
 Downloads genomes from NCBI if an accession number exists in column two of input TSV. Updates TSV accession numbers to full local paths in output.  
@@ -42,7 +42,7 @@ Helianthus_annuus	/mnt/gs21/scratch/john7932/whatsaweed/ncbi_downloads_script/He
 Run:  
 Usage: ./quast_slurm.sh <fofn.tsv> [out_dir] [container]  
 ```
-./quast_slurm.sh /mnt/gs21/scratch/john7932/whatsaweed/quast_script/updated.test_fofn.tsv /path/to/output_dir /mnt/ufs18/rs-028/Weed_lab/software/singularity/quast_5.0.2.sif
+./quast_slurm.sh /path/to/fofn.tsv /path/to/output_dir /path/to/quast_5.0.2.sif
 ```
 
     
