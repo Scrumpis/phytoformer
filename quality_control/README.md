@@ -1,6 +1,28 @@
 # Put all quality control scripts in here
 
 
+## ncbi_download_slurm.sh
+Downloads genomes from NCBI if an accession number exists in column two of input TSV. Updates TSV accession numbers to full local paths in output.  
+
+Container Image Install:  
+```singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1```
+
+Input TSV file of file names (fofn):
+```
+Chenopodium_album	/mnt/gs21/scratch/john7932/whatsaweed/quality_test5/data/Chenopodium_album
+Amaranthus_hypocondriacus	GCA_000753965.2
+Beta_vulgaris	GCF_026745355.1
+Helianthus_annuus	GCF_002127325.2
+```
+
+Run:
+```
+./ncbi_download_slurm.sh /mnt/gs21/scratch/john7932/whatsaweed/ncbi_downloads_script/test_fofn.tsv /mnt/gs21/scratch/john7932/whatsaweed/ncbi_downloads_script /mnt/ufs18/rs-028/Weed_lab/software/singularity/ncbi_cli.sif
+```
+
+  
+  
+  
 ## multi_busco_slurm.sh
 Container Image Install:  
 ```singularity pull busco_v5.8.2_cv1.sif docker://ezlabgva/busco:v5.8.2_cv1```
