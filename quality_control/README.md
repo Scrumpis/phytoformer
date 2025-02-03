@@ -16,8 +16,6 @@ wget https://busco-data.ezlab.org/v5/data/lineages/eudicots_odb10.2024-01-08.tar
 tar -xvzf eudicots_odb10.2024-01-08.tar.gz
 ```
 
-# Working dbs: embryophyta, poales, eudicots
-
 Input TSV file of file names (fofn):
 ```
 Chenopodium_album	/mnt/gs21/scratch/john7932/whatsaweed/quality_test5/data/Chenopodium_album/Chenopodium_album.genome_v2.fasta
