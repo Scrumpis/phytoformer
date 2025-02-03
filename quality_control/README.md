@@ -52,7 +52,7 @@ Submits a BUSCO SLURM run for each line in the input TSV.
 Container Image Install:  
 ```singularity pull busco_v5.8.2_cv1.sif docker://ezlabgva/busco:v5.8.2_cv1```
 
-Lineage DB Install: (had corrupt DBs from native busco download command)
+Lineage DB Install: (had corrupt DBs from native busco download command)  
 Got lineages from https://busco-data.ezlab.org/v5/data/lineages/
 ```
 wget https://busco-data.ezlab.org/v5/data/lineages/embryophyta_odb10.2024-01-08.tar.gz
