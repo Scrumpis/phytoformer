@@ -4,7 +4,7 @@
 # Usage: ./busco_slurm.sh <fofn.tsv> [out_dir] [lineage] [mode] [container]
 
 # Variables
-fofn=$1
+fofn=$1 # TSV of scientific_name, path_to_data
 out_dir=${2:-$(realpath .)}
 lineage_path=$3  # Lineage database path (must exist in specified directory)
 mode=$4     # Must be genome, proteins, or transcriptome
@@ -57,10 +57,10 @@ while IFS=$'\t' read -r scientific_name genome_source; do
 
     cat <<BASH_EOF > "\$busco_script"
 #!/bin/bash --login
-#SBATCH --job-name=busco_\${filename}
+#SBATCH --job-name=bus_\${filename}
 #SBATCH -n 40
-#SBATCH --mem=64G
-#SBATCH --time=4:00:00
+#SBATCH --mem=128G
+#SBATCH --time=2:00:00
 #SBATCH -o "${log_dir}/stdout.%x.%j.%N"
 #SBATCH -e "${log_dir}/stderr.%x.%j.%N"
 
