@@ -23,8 +23,7 @@ Usage: ./ncbi_download_slurm.sh <fofn.tsv> [out_dir] [container]
 
   
 ## quast_slurm.sh
-Submits a QUAST (N50, L50, etc.) SLURM run for each line in the input TSV.  
-Downloads genomes from NCBI if an accession number exists in column two of input TSV. Updates TSV accession numbers to full local paths in output.  
+Submits a QUAST (N50, L50, etc.) SLURM run for each line in the input TSV.   
 
 Container Image Install:  
 ```singularity pull quast_v5.0.2.sif docker://staphb/quast/QUAST:v5.0.2```
