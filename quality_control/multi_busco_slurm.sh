@@ -1,7 +1,5 @@
 #!/bin/bash
 
-# Unfinished but close. Target_id before the assignment.
-
 # Submits BUSCO run on SLURM to calculate genome completeness.
 # Usage: ./busco_slurm.sh <fofn.tsv> [out_dir] [lineage] [mode] [container]
 
@@ -50,23 +48,10 @@ while IFS=$'\t' read -r scientific_name genome_source; do
 
     # Extract filename without extension for dir naming
     filename="\${genome_source##*/}"      # Extract just the filename from full path
-    #name="${filename%.*}"                # Remove extension from file name
-
-
-    # Extract path and file extension
     g_path=\$(dirname "\$genome_source")
     lineage=$(basename $lineage_path)
-    # lineage_base\$(basename "\$lineage_path")
     lineages_dir=$(dirname $lineage_path)
-    #extension="${genome_source##*.}"
-
-
-    # Check if lineage path exists
-    #if [[ ! -d "\$lineage_path" ]]; then
-    #    echo "Error: Lineage directory \$lineage_path does not exist."
-    #    exit 1
-    #fi
-
+    
     # Create individual BUSCO script
     busco_script="run/run_busco_\${filename}_\${lineage}.sh"
 
@@ -93,7 +78,7 @@ singularity exec --cleanenv \\
     -m ${mode} \\
     --download_path \$TMPDIR \\
     --offline \\
-    -c \$SLURM_NPROCS
+    -c 40
 
 date
 BASH_EOF
