@@ -77,6 +77,7 @@ singularity exec --cleanenv \\
     -l /lineages/\${lineage} \\
     -m ${mode} \\
     --download_path \$TMPDIR \\
+    --metaeuk
     --offline \\
     -c 40
 
