@@ -3,3 +3,7 @@ tss_from_bed.py:
 - Extracts proxy TSSs: start (+) or end (-) of genes from GFF3 file as pseudo TSS. 
 - Will be used to compare to CAGE-Seq alignment to see how much accuracy is lost from this
 - The assumption is that a well-annotated GFF3 file like TAIR10 should have most genes boundaries starting or ending with a TSS
+
+plot_tracks.py - Untested rough draft. Saving progress before HPCC maintenance. Should update to take as input the CSV or pred object output of the prediction tensors. Ideally CSV so you don't have to run the predictions each time you want to plot.
+run_enformer_base_v2.slurm - Running quick now. Submits run_enformer_base_v2.py
+run_enformer_base_v2.py - Not sure if it works yet. Running now. Should make predictions with 196kbp windows now and save the predictions. TSS centered predictions are currently the only ones saved directly to CSV. I will use these to hopefully compare to true CAGE-Seq peaks. Want to plot these also as you would a peak
