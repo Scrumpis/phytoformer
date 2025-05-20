@@ -11,3 +11,4 @@ run_enformer_base_v2.py - Not sure if it works yet. Running now. Should make pre
 
 run_enformer_base_v4.py is untested. The update from v3 is small, output tensors will now be named with the gene name input from the bed 4th column.  
 extract_chr4_cage_bigwig.py is a small script for extraxctng CAGE data from a bigwig for a single chr, in this case chr4, from a larger CAGE dataset
+compare_pred_true_all_v2.py - Calculates correlation between CAGE data and each track in each tensor
