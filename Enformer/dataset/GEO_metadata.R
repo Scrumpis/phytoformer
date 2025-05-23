@@ -1,4 +1,10 @@
 # Downloads metadata (growth conditions, genotype, etc.) using GEO Sample IDs (GSM) from the Entrez SRA metadata, then appends the GSM metadata back to the input SRA metadata as a new CSV
+# Download GEO Sample (GSM) Metadata
+
+#if (!require("BiocManager", quietly = TRUE))
+#  install.packages("BiocManager")
+#
+#BiocManager::install("GEOquery")
 
 library(GEOquery)
 library(dplyr)
@@ -52,3 +58,4 @@ merged_data <- left_join(sra_data, gsm_df, by = "GSM")
 
 # ---- Step 6: Write output ----
 write_csv(merged_data, "arabidopsis_epigenomics_with_geo.csv")
+
