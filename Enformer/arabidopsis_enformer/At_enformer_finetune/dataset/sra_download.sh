@@ -15,16 +15,19 @@ usage() {
   exit 1
 }
 
-# Parse arguments
-while getopts ":i:l:t:o:c:" opt; do
+# Default: don't clean .sra files
+CLEAN_SRA=false
+
+# Parse flags
+while getopts ":c:i:l:t:o:x" opt; do
   case $opt in
-    i) SINGLE=$OPTARG ;;
-    l) LIST=$OPTARG ;;
-    t) THREADS=$OPTARG ;;
-    o) OUTDIR=$OPTARG ;;
-    c) CONTAINER=$OPTARG ;;
-    \?) echo "Invalid option: -$OPTARG" >&2; usage ;;
-    :) echo "Option -$OPTARG requires an argument." >&2; usage ;;
+    c) CONTAINER="$OPTARG" ;;
+    i) SINGLE_ID="$OPTARG" ;;
+    l) ID_LIST="$OPTARG" ;;
+    t) THREADS="$OPTARG" ;;
+    o) OUTDIR="$OPTARG" ;;
+    x) CLEAN_SRA=true ;;  # delete SRA files after extracting data
+    \?) echo "Invalid option -$OPTARG" >&2; exit 1 ;;
   esac
 done
 
@@ -51,26 +54,51 @@ process_sra() {
   SRA_ID=$1
   echo "==> Processing $SRA_ID"
 
-  singularity exec \
-    --bind "$OUTDIR:/data","$HOME:/home" \
-    "$CONTAINER" \
-    prefetch "$SRA_ID" --output-directory /data
+  SRA_DIR="$OUTDIR/$SRA_ID"
+  mkdir -p "$SRA_DIR"
 
-  if [ $? -ne 0 ]; then
-    echo "  ❌ Failed to prefetch $SRA_ID"
-    return 1
+  # If FASTQ files exist, skip everything
+  if compgen -G "$SRA_DIR/${SRA_ID}_*.fastq" > /dev/null; then
+    echo "  ✅ FASTQ files already exist for $SRA_ID, skipping."
+    return 0
   fi
 
-singularity exec \
-  --bind "$OUTDIR:/data","$HOME:/home","/tmp:/tmp" \
-  "$CONTAINER" \
-  fasterq-dump "$SRA_ID" -O /data --threads "$THREADS" --temp /tmp
+  # If SRA exists, skip prefetch
+  if [ -f "$SRA_DIR/$SRA_ID.sra" ]; then
+    echo "  🗃  Found existing .sra for $SRA_ID, skipping prefetch."
+  else
+    singularity exec \
+      --bind "$OUTDIR:/data","$HOME:/home" \
+      "$CONTAINER" \
+      prefetch "$SRA_ID"
+
+    if [ $? -ne 0 ]; then
+      echo "  ❌ Failed to prefetch $SRA_ID"
+      return 1
+    fi
+  fi
+
+  # Run fasterq-dump
+  singularity exec \
+    --bind "$OUTDIR:/data","$HOME:/home","/tmp:/tmp" \
+    "$CONTAINER" \
+    fasterq-dump "$SRA_ID" -O "/data/$SRA_ID" --threads "$THREADS" --temp /tmp
 
   if [ $? -ne 0 ]; then
     echo "  ❌ Failed to convert $SRA_ID to FASTQ"
     return 1
   fi
+
+  # Optionally delete .sra files
+  if $CLEAN_SRA; then
+    SRA_PATH="$SRA_DIR/$SRA_ID.sra"
+    if [ -f "$SRA_PATH" ]; then
+      echo "  🧹 Cleaning up $SRA_PATH"
+      rm -f "$SRA_PATH"
+    fi
+  fi
 }
+
 
 # Process SRA IDs
 if [[ -n "$SINGLE" ]]; then
