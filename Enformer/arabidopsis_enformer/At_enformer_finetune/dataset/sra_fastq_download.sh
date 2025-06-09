@@ -22,8 +22,8 @@ CLEAN_SRA=false
 while getopts ":c:i:l:t:o:x" opt; do
   case $opt in
     c) CONTAINER="$OPTARG" ;;
-    i) SINGLE_ID="$OPTARG" ;;
-    l) ID_LIST="$OPTARG" ;;
+    i) SINGLE="$OPTARG" ;;
+    l) LIST="$OPTARG" ;;
     t) THREADS="$OPTARG" ;;
     o) OUTDIR="$OPTARG" ;;
     x) CLEAN_SRA=true ;;  # delete SRA files after extracting data
@@ -57,20 +57,29 @@ process_sra() {
   SRA_DIR="$OUTDIR/$SRA_ID"
   mkdir -p "$SRA_DIR"
 
-  # If FASTQ files exist, skip everything
-  if compgen -G "$SRA_DIR/${SRA_ID}_*.fastq" > /dev/null; then
-    echo "  ✅ FASTQ files already exist for $SRA_ID, skipping."
+  SRA_PATH="$SRA_DIR/$SRA_ID.sra"
+
+  # Check if FASTQ files already exist
+  if ls "$SRA_DIR/${SRA_ID}_*.fastq" &> /dev/null; then
+    echo "  ✅ FASTQ files already exist for $SRA_ID, skipping fasterq-dump and prefetch."
+
+    # Optionally delete .sra if it still exists
+    if $CLEAN_SRA && [[ -f "$SRA_PATH" ]]; then
+      echo "  🧹 Cleaning up $SRA_PATH"
+      rm -f "$SRA_PATH"
+    fi
     return 0
   fi
 
-  # If SRA exists, skip prefetch
-  if [ -f "$SRA_DIR/$SRA_ID.sra" ]; then
-    echo "  🗃  Found existing .sra for $SRA_ID, skipping prefetch."
+  # Check if we need to prefetch
+  if [[ -f "$SRA_PATH" ]]; then
+    echo "  🗃 Found existing .sra for $SRA_ID, skipping prefetch."
   else
+    echo "  ⬇️  Fetching .sra file for $SRA_ID"
     singularity exec \
       --bind "$OUTDIR:/data","$HOME:/home" \
       "$CONTAINER" \
-      prefetch "$SRA_ID"
+      prefetch "$SRA_ID" --output-directory /data
 
     if [ $? -ne 0 ]; then
       echo "  ❌ Failed to prefetch $SRA_ID"
@@ -79,6 +88,7 @@ process_sra() {
   fi
 
   # Run fasterq-dump
+  echo "  🚀 Running fasterq-dump for $SRA_ID"
   singularity exec \
     --bind "$OUTDIR:/data","$HOME:/home","/tmp:/tmp" \
     "$CONTAINER" \
@@ -89,16 +99,12 @@ process_sra() {
     return 1
   fi
 
-  # Optionally delete .sra files
-  if $CLEAN_SRA; then
-    SRA_PATH="$SRA_DIR/$SRA_ID.sra"
-    if [ -f "$SRA_PATH" ]; then
-      echo "  🧹 Cleaning up $SRA_PATH"
-      rm -f "$SRA_PATH"
-    fi
+  # Optionally delete .sra file
+  if $CLEAN_SRA && [[ -f "$SRA_PATH" ]]; then
+    echo "  🧹 Cleaning up $SRA_PATH"
+    rm -f "$SRA_PATH"
   fi
 }
-
 
 # Process SRA IDs
 if [[ -n "$SINGLE" ]]; then
