@@ -61,7 +61,7 @@ process_sra() {
 
   # Check if FASTQ files already exist
   echo "  🔍 Looking for fastqs matching: $SRA_DIR/${SRA_ID}*.fastq"
-  if compgen -G "$SRA_DIR/${SRA_ID}*.fastq" > /dev/null; then
+  if compgen -G "$SRA_DIR/${SRA_ID}*.fastq.gz" > /dev/null; then
     echo "  ✅ FASTQ files already exist for $SRA_ID, skipping fasterq-dump and prefetch."
 
     # Optionally delete .sra if it still exists
@@ -99,6 +99,9 @@ process_sra() {
     echo "  ❌ Failed to convert $SRA_ID to FASTQ"
     return 1
   fi
+
+  # Gzip the fastq files to save space (slow)
+  gzip "$SRA_DIR/${SRA_ID}"*.fastq
 
   # Optionally delete .sra file
   if $CLEAN_SRA && [[ -f "$SRA_PATH" ]]; then
