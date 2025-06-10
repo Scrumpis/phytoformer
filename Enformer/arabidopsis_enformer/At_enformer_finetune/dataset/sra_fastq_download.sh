@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# From either a single (-i) or row separated text file list (-l), download SRA files, download associated fastq files and gzip them, and remove used .sra (-x).
+
 # Default values
 THREADS=4
 OUTDIR="."
