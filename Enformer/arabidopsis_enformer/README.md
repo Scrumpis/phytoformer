@@ -67,3 +67,41 @@ write_csv(merged_data, "arabidopsis_epigenomics_with_geo.csv")
 
 
 ```
+
+
+### Dockerfile
+Built locally with Docker on Macbook Pro M1 10 core 32GB memory
+Lack permissions on MSU HPCC for Docker or building with Singularity
+
+
+Fastq QC and Trim Dockerfile (Should change to preprocess and add bowtie2 and stuff?)
+```
+FROM staphb/fastp:0.24.1
+
+# Install fastqc, jq, unzip, curl
+RUN apt-get update && apt-get install -y \
+    fastqc \
+    jq \
+    unzip \
+    curl \
+    && apt-get clean
+
+# Set default command to bash
+ENTRYPOINT ["/bin/bash"]
+```
+
+Build container
+```
+docker build --platform linux/amd64 -t fastq-qc-env .
+```
+
+Push to DockerHub
+```
+docker tag fastq-qc-env:latest scrumpis/fastq-qc-env:latest
+docker push scrumpis/fastq-qc-env:latest
+```
+
+Pull from DockerHub to MSU HPCC
+```
+singularity pull fastqc.sif docker://scrumpis/fastq-qc-env:latest![image](https://github.com/user-attachments/assets/004ac872-7fd4-4f6a-a5a8-f8fbf2e6354d)
+```
