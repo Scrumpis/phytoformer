@@ -14,6 +14,7 @@ RUN apt-get update && apt-get install -y \
     git \
     fastqc \
     bowtie2 \
+    samtools \
     jq \
     unzip \
     curl \
@@ -23,7 +24,7 @@ RUN apt-get update && apt-get install -y \
 # Upgrade pip
 RUN python3 -m pip install --upgrade pip
 
-# Install Python packages required by bam_cov.py and basenji_data2.py
+# Install Python packages required by bam_cov.py and basenji_data.py
 RUN pip3 install \
     numpy \
     pandas \
