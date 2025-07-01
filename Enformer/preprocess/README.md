@@ -6,3 +6,16 @@ Then we will have list of SRRs to download, align, etc. and not waste time or re
 We generated a bed file of unmappable gaps just using assembly gaps file from NCBI for TAIR10 and grabbed coords for all =>1000, however I see a unmappable_bed.py script on basenji github I should maybe checkout. This takes in a mappability big wig, so need to find out what that is too.
 
 Align any fastqs which make the cut with bowtie2. Then we can use add_nh.py for the NH: tags, before sending through bam_cov.py. Then generate targets.txt file using SRR list with metadata using write_targetstxt.py
+
+	1. Download metadata (BASH and R script)
+		a. could automate from metadata, grep and awk ATAC beyond 2023 publish data or something
+			i. This should be separate filter step. Get metadata first, then from there pull filter out all SRAs you want
+				1) ATAC, DNAse, etc. and the columns desired like tissue and genotype or anything needed for targets.txt (index, genome, identifier, file, clip, scale, sum_stat, description)
+					a) 0
+	2. Download SRAs
+	3. Clean raw data (trim adapters and other QC)
+		a. Multiple options for if ATAC or if ChIP? (I don't think needed)
+		b. Expects chr as chromosome prefix (Where? Does capitalization matter? Might want to add a chr rename script for the beginning
+	4. BowTie2 alignment with very sensitive parameters
+	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
+Divide data into train/validation/test and bin with basenji_data.py
