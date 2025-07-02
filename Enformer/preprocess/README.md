@@ -19,3 +19,6 @@ Align any fastqs which make the cut with bowtie2. Then we can use add_nh.py for 
 	4. BowTie2 alignment with very sensitive parameters
 	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
 Divide data into train/validation/test and bin with basenji_data.py
+
+
+1. get reference genome and gaps file (if available) > rename_chrs.py (optional) - Not part of wrappers
