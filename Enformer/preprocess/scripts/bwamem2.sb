@@ -1,0 +1,46 @@
+#!/bin/bash --login
+#SBATCH --job-name=bwamem2_ATAC_local
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=200G
+#SBATCH --time=08:00:00
+#SBATCH --output=bwamem2_ATAC_%j.out
+#SBATCH --error=bwamem2_ATAC_%j.err
+
+# Load Singularity if on a module-based system
+# module load singularity
+
+# Define variables
+CONTAINER=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/arabidopsis_enformer/finetune_At_enformer_pytorch/basenji_preprocess.sif
+FASTA=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa
+FASTQ1=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/arabidopsis_enformer/finetune_At_enformer_pytorch/fastqs/SRR32962270/SRR32962270_trimmed_1.fast
+q.gz
+FASTQ2=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/arabidopsis_enformer/finetune_At_enformer_pytorch/fastqs/SRR32962270/SRR32962270_trimmed_2.fast
+q.gz
+OUTBAM=SRR32962270_TAIR10.sorted.bam
+BIND_BASE=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch
+#BIND_BASE=/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch:/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch
+
+# Use 64 threads for BWA-MEM2, 16 for samtools sort
+BWA_THREADS=64
+SAMTOOLS_THREADS=16
+
+# Check if index exists inside container
+if ! singularity exec --bind "$BIND_BASE" "$CONTAINER" test -f "${FASTA}.bwt.2bit.64"; then
+  echo "Indexing FASTA for BWA-MEM2 at $(date)"
+  singularity exec --bind "$BIND_BASE" "$CONTAINER" bwa-mem2 index "$FASTA"
+else
+  echo "BWA-MEM2 index found — skipping indexing step"
+fi
+
+# Run alignment and sort
+echo "Starting BWA-MEM2 alignment at $(date)"
+singularity exec --bind "$BIND_BASE" "$CONTAINER" \
+  bwa-mem2 mem -t "$BWA_THREADS" -h 16 "$FASTA" "$FASTQ1" "$FASTQ2" | \
+singularity exec --bind "$BIND_BASE" "$CONTAINER" \
+  samtools sort -@ "$SAMTOOLS_THREADS" -o "$OUTBAM"
+
+# Index the sorted BAM
+echo "Indexing BAM file at $(date)"
+singularity exec --bind "$BIND_BASE" "$CONTAINER" samtools index "$OUTBAM"
+
+echo "Done at $(date)"
