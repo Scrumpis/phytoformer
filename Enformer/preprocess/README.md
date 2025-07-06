@@ -22,3 +22,10 @@ Divide data into train/validation/test and bin with basenji_data.py
 
 
 1. get reference genome and gaps file (if available) > rename_chrs.py (optional) - Not part of wrappers
+
+
+
+Basenji Preprocessing:
+Scripts used:
+
+basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
