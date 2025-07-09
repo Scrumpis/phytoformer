@@ -29,5 +29,5 @@ nvidia-smi
 date
 
 # Run your training
-python finetune_enformer_pytorch_v8.py
+python finetune_enformer_pytorch.py
 date
