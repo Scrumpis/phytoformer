@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2019 Calico LLC
+# *Altered to write gzip*
 
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -139,7 +140,7 @@ def main():
   fasta_open = pysam.Fastafile(fasta_file)
 
   # define options
-  tf_opts = tf.io.TFRecordOptions(compression_type='ZLIB')
+  tf_opts = tf.io.TFRecordOptions(compression_type='GZIP')   # Changed from ZLIB
 
   with tf.io.TFRecordWriter(tfr_file, tf_opts) as writer:
     for si in range(num_seqs):
