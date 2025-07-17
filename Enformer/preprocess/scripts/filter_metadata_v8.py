@@ -19,6 +19,12 @@ srr_to_data_type = {}  # Dictionary to store SRR -> data_type mappings
 # === Disallowed terms (e.g., "input", "mutant") ===
 excluded_terms = ["input", "mutant", "transgene", "chloroplast", "mitochondria"]  # Expandable list of excluded terms
 
+# === Accepted ChIP Antibodies (terms you want to keep) ===
+accepted_chip_antibodies = [
+    "myc2", "h3k27ac", "h3k4me3", "h3k36me3", "atac-seq", "dnase-seq", "ctcf", 
+    "h3k27me3", "h3k4me1", "h3k79me2", "h2az", "h3k9ac"  # Add more relevant antibodies here
+]
+
 # Optionally, load a mapping of SRRs to their correct data types from a file (e.g., "srr_data_type_mapping.tsv")
 def load_srr_mapping(mapping_file):
     global srr_to_data_type
@@ -132,6 +138,11 @@ with open(input_file, newline='') as f_in, open(output_file, "w", newline='') as
         # Apply filtering if not bypassed by the SRR mapping
         if should_exclude_row(run, strategy, geo_title, characteristics):
             continue
+
+        # New filtering step to check for relevant ChIP antibodies in GEO_Title or GEO_Characteristics
+        if not any(accepted_chip_antibody in geo_title.lower() or accepted_chip_antibody in characteristics.lower() for accepted_chip_antibody in accepted_chip_an
+tibodies):
+            continue  # Skip rows that don't contain any of the accepted ChIP antibodies
 
         # Compose output row
         output = {
