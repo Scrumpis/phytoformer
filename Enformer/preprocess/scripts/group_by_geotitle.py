@@ -1,3 +1,8 @@
+# Might want to rewrite this so that it grabs all SRR names from the directory names in outdir/ in case not all download or fail QC
+# Then pull those rows from filtered_metadata.tsv
+# Then since it is short we could make it just do the averaging of bw values too amongst groups
+# Or keep them separate because you may want to manually look at groups it determined
+
 import re
 import csv
 from collections import defaultdict
