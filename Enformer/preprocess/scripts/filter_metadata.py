@@ -1,68 +1,160 @@
+# Version 1 for Arabidopsis thaliana
+
 import csv
 import re
-from collections import defaultdict
+import string
 
 input_file = "arabidopsis_epigenomics_with_geo.tsv"
 output_file = "filtered_metadata.tsv"
-na_threshold = 0.9  # Drop columns with >90% NA
 
-# === First pass: scan for all keys in GEO_Characteristics ===
-print("First pass: identifying keys in GEO_Characteristics...")
-all_keys = set()
-with open(input_file, newline='') as f:
-    reader = csv.DictReader(f, delimiter="\t")
-    for row in reader:
-        characteristics = row.get("GEO_Characteristics", "")
-        matches = re.findall(r'([\w\s\-]+?):', characteristics)
-        for key in matches:
-            all_keys.add(key.strip().lower().replace(" ", "_"))
-all_keys = sorted(all_keys)
+# === Filters ===
+required_genotype = ["col0", "col-0", "columbia", "columbia-0", "columbia0", "wildtype (col-0)", "wildtype", "wild type", "wild-type", "wt"]
+allowed_categories = ["ecotype", "genotype", "background", "cultivar", "strain", "variation"]
+valid_library_strategies = ["atac-seq"] #, "chip-seq"]
+excluded_terms = ["input", "mutant", "transgene", "chloroplast", "mitochondria"]
+accepted_chip_antibodies = [
+    "myc2", "h3k27ac", "h3k4me3", "h3k36me3", "atac-seq", "dnase-seq", "ctcf", 
+    "h3k27me3", "h3k4me1", "h3k79me2", "h2az", "h3k9ac"
+]
+srr_to_data_type = {}
 
-# === Second pass: count non-NA occurrences ===
-print("Second pass: counting non-NA entries per key...")
-value_counts = defaultdict(int)
-total_rows = 0
-with open(input_file, newline='') as f:
-    reader = csv.DictReader(f, delimiter="\t")
-    for row in reader:
-        total_rows += 1
-        characteristics = row.get("GEO_Characteristics", "")
-        for match in re.finditer(r'([\w\s\-]+?):\s*([^;]+)', characteristics):
-            key = match.group(1).strip().lower().replace(" ", "_")
-            if match.group(2).strip() and key in all_keys:
-                value_counts[key] += 1
+# === Characteristic summarizer ===
+def extract_characteristics_label(characteristics):
+    values = []
+    matches = re.findall(r'[\w\s\-]+:\s*([^;]+)', characteristics)
+    for val in matches:
+        val = val.strip()
+        if val:
+            values.append(val)
+    return " ".join(values)
 
-# === Filter out sparse columns ===
-print("Filtering keys by NA threshold...")
-kept_keys = [k for k in all_keys if value_counts[k] / total_rows >= (1 - na_threshold)]
-print(f"Keeping {len(kept_keys)} keys out of {len(all_keys)}:", kept_keys)
+# === Growth condition summarizer ===
+def extract_growth_conditions(text, window=2):
+    text = text.lower()
+    text = re.sub(r"[^\w\s.%°℃/]", "", text)  # keep useful symbols
+    tokens = text.split()
 
-# === Prepare final fieldnames ===
-fieldnames = ["Run", "LibraryStrategy", "GEO_Characteristics"] + kept_keys
+    number_words = {
+        "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+        "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+        "eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14",
+        "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18",
+        "nineteen": "19", "twenty": "20"
+    }
 
-# === Third pass: extract and write filtered output ===
-print("Third pass: writing filtered metadata...")
+    stopwords = set([
+        "the", "and", "or", "of", "a", "an", "in", "on", "at", "for", "to", "with", "as", "by", "then",
+        "were", "was", "after", "before", "from", "into", "this", "that", "under", "using", "we", "is"
+    ])
+
+    # Convert word-numbers to digits
+    tokens = [number_words.get(t, t) for t in tokens]
+
+    phrases = set()
+
+    # Explicit photoperiod phrases
+    #if "long day" in text or "long-day" in text or "longday" in tokens:
+      #  phrases.add("16h light / 8h dark")
+
+    #if "short day" in text or "short-day" in text or "shortday" in tokens:
+     #   phrases.add("8h light / 16h dark")
+
+    # Stratification phrase
+    strat = re.search(r"(stratified.*?(\d{1,2})).*?(°c|celsius|c)", text)
+    if strat:
+        days_match = re.search(r'(\d{1,2})\s*(d|day|days)', strat.group(0))
+        temp_match = re.search(r'(\d{1,2})\s*°?[c℃]', strat.group(0))
+        if days_match:
+            strat_phrase = f"{days_match.group(1)}d strat"
+            if temp_match:
+                strat_phrase += f" @ {temp_match.group(1)}°C"
+            phrases.add(strat_phrase)
+
+    # Number/percent windows
+    for i, token in enumerate(tokens):
+        if re.match(r'^\d+(\.\d+)?$', token) or any(char in token for char in "°%"):
+            start = max(0, i - window)
+            end = min(len(tokens), i + window + 1)
+            window_tokens = [t for t in tokens[start:end] if t not in stopwords]
+            phrase = " ".join(window_tokens)
+            phrases.add(phrase)
+
+    return " | ".join(sorted(phrases)) if phrases else "NA"
+
+# === Exclusion filter ===
+def should_exclude_row(run, strategy, geo_title, characteristics):
+    if run in srr_to_data_type:
+        return False
+
+    combined = f"{strategy} {geo_title} {characteristics}".lower()
+
+    if any(term in combined for term in excluded_terms):
+        return True
+
+    matched_genotype = False
+    for category in allowed_categories:
+        matches = re.findall(rf'{category}[\w\s\-]*?:\s*([^;]+)', characteristics.lower())
+        for value in matches:
+            values = [x.strip() for x in value.split(",")]
+            if any(geno in values for geno in required_genotype):
+                matched_genotype = True
+                break
+        if matched_genotype:
+            break
+
+    if not matched_genotype:
+        return True
+
+    if strategy.lower() not in valid_library_strategies:
+        return True
+
+    return False
+
+# === Output columns ===
+output_columns = [
+    "Run", "LibraryStrategy", "LibrarySelection", "GEO_Title",
+    "GEO_Characteristics", "GEO_Source", "GEO_Growth_Protocol", "Track_Label"
+]
+
+# === Read, filter, and write ===
+seen = set()
 with open(input_file, newline='') as f_in, open(output_file, "w", newline='') as f_out:
     reader = csv.DictReader(f_in, delimiter="\t")
-    writer = csv.DictWriter(f_out, fieldnames=fieldnames, delimiter="\t")
+    writer = csv.DictWriter(f_out, fieldnames=output_columns, delimiter="\t")
     writer.writeheader()
 
     for row in reader:
-        output = {
-            "Run": row.get("Run", "NA"),
-            "LibraryStrategy": row.get("LibraryStrategy", "NA"),
-            "GEO_Characteristics": row.get("GEO_Characteristics", "NA")
-        }
-        for key in kept_keys:
-            output[key] = "NA"
+        run = row.get("Run", "NA")
+        strategy = row.get("LibraryStrategy", "NA")
+        selection = row.get("LibrarySelection", "NA")
+        geo_title = row.get("GEO_Title", "NA")
+        characteristics = row.get("GEO_Characteristics", "NA")
+        growth_protocol = row.get("GEO_Growth_Protocol", "NA")
 
-        characteristics = row.get("GEO_Characteristics", "")
-        for match in re.finditer(r'([\w\s\-]+?):\s*([^;]+)', characteristics):
-            key = match.group(1).strip().lower().replace(" ", "_")
-            val = match.group(2).strip()
-            if key in kept_keys:
-                output[key] = val
+        if strategy == "RNA-Seq" and selection == "CAGE":
+            strategy = "CAGE-Seq"
 
-        writer.writerow(output)
+        if run in srr_to_data_type:
+            strategy = srr_to_data_type[run]
+
+        if should_exclude_row(run, strategy, geo_title, characteristics):
+            continue
+
+        if not any(ab in geo_title.lower() or ab in characteristics.lower() for ab in accepted_chip_antibodies):
+            continue
+
+        char_label = extract_characteristics_label(characteristics) #, keys_of_interest=["genotype", "ecotype", "tissue", "strain", "variation"])
+        growth_label = extract_growth_conditions(growth_protocol)
+        track_label = f"{char_label} | {growth_label}"
+
+        filtered_row = {col: row.get(col, "NA") for col in output_columns if col != "Track_Label"}
+        filtered_row["Track_Label"] = track_label
+
+        sig = tuple(filtered_row.items())
+        if sig in seen:
+            continue
+        seen.add(sig)
+
+        writer.writerow(filtered_row)
 
 print(f"✅ Done. Output written to: {output_file}")
