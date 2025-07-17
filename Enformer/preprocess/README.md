@@ -29,3 +29,8 @@ Basenji Preprocessing:
 Scripts used:
 
 basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
+
+
+```
+singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
+```
