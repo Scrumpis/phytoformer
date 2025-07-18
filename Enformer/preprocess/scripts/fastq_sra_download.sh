@@ -3,7 +3,7 @@
 # From either a single (-i) or row separated text file list (-l), download SRA files, download associated fastq files and gzip them, and remove used .sra (-x).
 
 # Download sratoolkit container from DockerHub
-#singularity pull sratoolkit_3.2.1.sif docker://staphb/sratoolkit:3.2.1
+#singularity pull sratoolkit_3.2.1.sif docker://scrumpis/sratoolkit:latest
 
 # Default values
 THREADS=4
