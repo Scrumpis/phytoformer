@@ -10,6 +10,9 @@ SINGLE=""
 CONTAINER=""
 CLEAN_SRA=false
 PER_JOB_THREADS=4
+TMPDIR="/mnt/gs21/scratch/$USER/fasterq_tmp"
+mkdir -p "$TMPDIR"
+export TMPDIR
 
 # === Help message ===
 usage() {
@@ -75,20 +78,24 @@ process_sra() {
       singularity exec \
         --bind "$OUTDIR:/data","$HOME:/home" \
         "$CONTAINER" \
-        prefetch "$SRA_ID" --output-directory /data
+        prefetch "$SRA_ID" --max-size 60g --output-directory /data
       [[ $? -ne 0 ]] && echo "  ❌ Prefetch failed" && exit 1
     fi
 
     echo "  🚀 Running fasterq-dump"
     singularity exec \
-      --bind "$OUTDIR:/data","$HOME:/home","/tmp:/tmp" \
+      --bind "$OUTDIR:/data","$HOME:/home","$TMPDIR:/tmp" \
       "$CONTAINER" \
-      fasterq-dump "$SRA_ID" -O "/data/$SRA_ID" --threads "$PER_JOB_THREADS" --temp /tmp
+      fasterq-dump "$SRA_ID" \
+        -O "/data/$SRA_ID" \
+        --threads "$PER_JOB_THREADS" \
+        --temp /tmp
+
     [[ $? -ne 0 ]] && echo "  ❌ fasterq-dump failed" && exit 1
 
     echo "  📦 Compressing fastqs with $COMPRESS"
     $COMPRESS "$SRA_DIR/${SRA_ID}"*.fastq
-
+    rm -rf "$TMPDIR/$SRA_ID"
     [[ "$CLEAN_SRA" == true && -f "$SRA_PATH" ]] && rm -f "$SRA_PATH"
 
     echo "✅ Done with $SRA_ID"
