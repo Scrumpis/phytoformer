@@ -10,7 +10,7 @@ output_file = "filtered_metadata.tsv"
 # === Filters ===
 required_genotype = ["col0", "col-0", "columbia", "columbia-0", "columbia0", "wildtype (col-0)", "wildtype", "wild type", "wild-type", "wt"]
 allowed_categories = ["ecotype", "genotype", "background", "cultivar", "strain", "variation"]
-valid_library_strategies = ["atac-seq"] #, "chip-seq"]
+valid_library_strategies = ["atac-seq", "chip-seq", "cage-seq"]
 excluded_terms = ["input", "mutant", "transgene", "chloroplast", "mitochondria"]
 accepted_chip_antibodies = [
     "myc2", "h3k27ac", "h3k4me3", "h3k36me3", "atac-seq", "dnase-seq", "ctcf", 
@@ -130,9 +130,14 @@ with open(input_file, newline='') as f_in, open(output_file, "w", newline='') as
         geo_title = row.get("GEO_Title", "NA")
         characteristics = row.get("GEO_Characteristics", "NA")
         growth_protocol = row.get("GEO_Growth_Protocol", "NA")
+	layout = row.get("LibraryLayout", "NA")
 
         if strategy == "RNA-Seq" and selection == "CAGE":
             strategy = "CAGE-Seq"
+
+	if ((strategy in ["atac-seq", "chip-seq"] and layout != "PAIRED") or
+    	    (strategy == "cage-seq" and layout != "SINGLE")):
+    	    continue
 
         if run in srr_to_data_type:
             strategy = srr_to_data_type[run]
