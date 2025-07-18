@@ -10,10 +10,17 @@ output_file = "filtered_metadata.tsv"
 # === Filters ===
 required_genotype = ["col0", "col-0", "columbia", "columbia-0", "columbia0", "wildtype (col-0)", "wildtype", "wild type", "wild-type", "wt"]
 allowed_categories = ["ecotype", "genotype", "background", "cultivar", "strain", "variation"]
-valid_library_strategies = ["atac-seq", "chip-seq", "cage-seq"]
+#valid_library_strategies = ["atac-seq", "chip-seq", "cage-seq", "rna-seq"]
+valid_library_strategies = {
+    "atac-seq": {"required_layout": "PAIRED"},
+    "chip-seq": {"required_layout": "PAIRED"},
+    "cage-seq": {"required_layout": "SINGLE"},
+    # You can add this in the future:
+    # "rna-seq": {"required_layout": "PAIRED"}
+}
 excluded_terms = ["input", "mutant", "transgene", "chloroplast", "mitochondria"]
-accepted_chip_antibodies = [
-    "myc2", "h3k27ac", "h3k4me3", "h3k36me3", "atac-seq", "dnase-seq", "ctcf", 
+accepted_keywords = [
+    "myc2", "h3k27ac", "h3k4me3", "h3k36me3", "ctcf", 
     "h3k27me3", "h3k4me1", "h3k79me2", "h2az", "h3k9ac"
 ]
 srr_to_data_type = {}
@@ -91,24 +98,28 @@ def should_exclude_row(run, strategy, geo_title, characteristics):
     if any(term in combined for term in excluded_terms):
         return True
 
-    matched_genotype = False
+    found_category = False
+    genotype_allowed = False
+
     for category in allowed_categories:
         matches = re.findall(rf'{category}[\w\s\-]*?:\s*([^;]+)', characteristics.lower())
-        for value in matches:
-            values = [x.strip() for x in value.split(",")]
-            if any(geno in values for geno in required_genotype):
-                matched_genotype = True
-                break
-        if matched_genotype:
-            break
+        if matches:
+            found_category = True
+            for value in matches:
+                values = [x.strip() for x in value.split(",")]
+                for val in values:
+                    if val in required_genotype:
+                        genotype_allowed = True
+                    else:
+                        return True  # ❌ Found a category with disallowed genotype
 
-    if not matched_genotype:
-        return True
+    # If no category present, allow. If present and acceptable genotype found, allow.
+    if not found_category or genotype_allowed:
+        return False
 
-    if strategy.lower() not in valid_library_strategies:
-        return True
+    return True  # Found category but no acceptable genotype
 
-    return False
+
 
 # === Output columns ===
 output_columns = [
@@ -130,14 +141,20 @@ with open(input_file, newline='') as f_in, open(output_file, "w", newline='') as
         geo_title = row.get("GEO_Title", "NA")
         characteristics = row.get("GEO_Characteristics", "NA")
         growth_protocol = row.get("GEO_Growth_Protocol", "NA")
-	layout = row.get("LibraryLayout", "NA")
+        layout = row.get("LibraryLayout", "NA")
 
         if strategy == "RNA-Seq" and selection == "CAGE":
             strategy = "CAGE-Seq"
 
-	if ((strategy in ["atac-seq", "chip-seq"] and layout != "PAIRED") or
-    	    (strategy == "cage-seq" and layout != "SINGLE")):
-    	    continue
+        strategy_lc = strategy.lower()
+
+        # ❗ Skip if strategy is not in whitelist
+        if strategy_lc not in valid_library_strategies:
+            continue
+
+        expected_layout = valid_library_strategies[strategy_lc].get("required_layout")
+        if expected_layout and layout.upper() != expected_layout:
+            continue
 
         if run in srr_to_data_type:
             strategy = srr_to_data_type[run]
@@ -145,14 +162,24 @@ with open(input_file, newline='') as f_in, open(output_file, "w", newline='') as
         if should_exclude_row(run, strategy, geo_title, characteristics):
             continue
 
-        if not any(ab in geo_title.lower() or ab in characteristics.lower() for ab in accepted_chip_antibodies):
-            continue
-
+        if strategy_lc in ["chip-seq"]:
+            if not any(term in geo_title.lower() or term in characteristics.lower() for term in accepted_keywords):
+                continue
+                
         char_label = extract_characteristics_label(characteristics) #, keys_of_interest=["genotype", "ecotype", "tissue", "strain", "variation"])
         growth_label = extract_growth_conditions(growth_protocol)
         track_label = f"{char_label} | {growth_label}"
 
-        filtered_row = {col: row.get(col, "NA") for col in output_columns if col != "Track_Label"}
+        #filtered_row = {col: row.get(col, "NA") for col in output_columns if col != "Track_Label"}
+        filtered_row = {}
+        for col in output_columns:
+            if col == "Track_Label":
+                continue
+            elif col == "LibraryStrategy":
+                filtered_row[col] = strategy  # use possibly updated strategy
+            else:
+                filtered_row[col] = row.get(col, "NA")
+
         filtered_row["Track_Label"] = track_label
 
         sig = tuple(filtered_row.items())
