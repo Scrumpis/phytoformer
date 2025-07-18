@@ -1,0 +1,26 @@
+#!/bin/bash --login
+#SBATCH --time=157:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+##SBATCH --qos=scavenger
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=300G
+#SBATCH --job-name=bwamem2
+#SBATCH --mail-type=END
+#SBATCH --mail-user=john7932@msu.edu
+#SBATCH -o "stdout.%x.%j.%N"
+#SBATCH -e "stderr.%x.%j.%N"
+
+
+date
+
+# Run your training
+bash /mnt/gs21/scratch/john7932/enformer/athaliana/scripts/align_dedup.sh \
+-c /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif \
+-f /mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa \
+-l /mnt/gs21/scratch/john7932/enformer/athaliana/data/filtered_metadata_trim.tsv \
+-o /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess \
+-t 80 \
+-x
+
+date
