@@ -13,11 +13,11 @@
 set -euo pipefail
 date
 
-#sbatch run_bam_cov_parallel.slurm --tsv filtered_metadata_trim.tsv
+#sbatch bam_cov.sb --tsv /mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/filtered_metadata_trim.tsv
 
 # === Config ===
 FASTA="/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
-SIF="$HOME/at_enformer/finetune_At_enformer_pytorch/basenji_preprocess.sif"
+SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji_preprocess.sif"
 BAM_SUFFIX=".dedup.bam"
 BW_SUFFIX=".dedup.bw"
 PARALLEL_JOBS=20
