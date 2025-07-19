@@ -22,29 +22,30 @@ echo "$header" > "$OUT_TSV"
 tail -n +2 "$INPUT_TSV" | while IFS=$'\t' read -r srr strategy rest; do
   srr_trimmed=$(echo "$srr" | xargs)
   strategy_lower=$(echo "$strategy" | tr '[:upper:]' '[:lower:]')
-
   dir="$OUTPUT_DIR/$srr_trimmed"
 
   if [[ ! -d "$dir" ]]; then
     continue  # Skip if SRR directory doesn't exist
   fi
 
-  # Count fastq.gz files (case-insensitive)
-  fastq_count=$(find "$dir" -maxdepth 1 -type f -iname "*.fastq.gz" | wc -l)
+  # Count raw fastqs (not trimmed) — include single and paired-end naming schemes
+  raw_count=$(find "$dir" -maxdepth 1 -type f \
+    \( -iname "${srr_trimmed}.fastq.gz" -o -iname "${srr_trimmed}_1.fastq.gz" -o -iname "${srr_trimmed}_2.fastq.gz" \) \
+    | wc -l)
 
   case "$strategy_lower" in
     "atac-seq"|"chip-seq")
-      if [[ "$fastq_count" -eq 2 ]]; then
+      if [[ "$raw_count" -eq 2 ]]; then
         grep -P "^$srr_trimmed\t" "$INPUT_TSV" >> "$OUT_TSV"
       fi
       ;;
     "cage-seq")
-      if [[ "$fastq_count" -eq 1 ]]; then
+      if [[ "$raw_count" -eq 1 ]]; then
         grep -P "^$srr_trimmed\t" "$INPUT_TSV" >> "$OUT_TSV"
       fi
       ;;
     *)
-      continue  # Skip unrecognized strategies
+      continue
       ;;
   esac
 done
