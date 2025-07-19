@@ -1,35 +1,79 @@
 #!/bin/bash --login
-#SBATCH --time=2:00:00
+#SBATCH --time=157:00:00
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-##SBATCH --qos=scavenger
 #SBATCH --cpus-per-task=80
 #SBATCH --mem=300G
-#SBATCH --job-name=bwamem2
+#SBATCH --job-name=bam_cov
 #SBATCH --mail-type=END
 #SBATCH --mail-user=john7932@msu.edu
 #SBATCH -o "stdout.%x.%j.%N"
 #SBATCH -e "stderr.%x.%j.%N"
 
-
+set -euo pipefail
 date
 
-# Run your training
-bash /mnt/gs21/scratch/john7932/enformer/athaliana/scripts/align_dedup.sh \
--c /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif \
--f /mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa \
--l /mnt/gs21/scratch/john7932/enformer/athaliana/data/filtered_metadata_trim.tsv \
--o /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess \
--t 80 \
--x
+#sbatch run_bam_cov_parallel.slurm --tsv filtered_metadata_trim.tsv
 
-singularity exec ~/at_enformer/finetune_At_enformer_pytorch/basenji_preprocess.sif  python3 /opt/basenji_minimal/bam_cov.py \
--m 10 \
--s 32 \
--g \
--f /mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa \
-SRR32962270_TAIR10.dedup.bam \
-SRR32962270_TAIR10.dedup.bw
+# === Config ===
+FASTA="/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
+SIF="$HOME/at_enformer/finetune_At_enformer_pytorch/basenji_preprocess.sif"
+BAM_SUFFIX=".dedup.bam"
+BW_SUFFIX=".dedup.bw"
+PARALLEL_JOBS=20
 
+# === Argument parsing ===
+LIST=""
+TSV=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --list)
+      LIST="$2"
+      shift 2
+      ;;
+    --tsv)
+      TSV="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
+# === Collect SRRs ===
+if [[ -n "$LIST" && -f "$LIST" ]]; then
+  SRRS=$(grep -v '^#' "$LIST" | awk NF)
+elif [[ -n "$TSV" && -f "$TSV" ]]; then
+  SRRS=$(tail -n +2 "$TSV" | cut -f1)
+else
+  echo "Error: Must provide either --list or --tsv with a valid file." >&2
+  exit 1
+fi
+
+# === Run bam_cov.py in parallel using xargs ===
+echo "$SRRS" | xargs -n 1 -P "$PARALLEL_JOBS" -I {} bash -c '
+  SRR="{}"
+  OUT_DIR="$SRR"
+  BAM_FILE="$OUT_DIR/${SRR}'"$BAM_SUFFIX"'"
+  BW_FILE="$OUT_DIR/${SRR}'"$BW_SUFFIX"'"
+
+  if [[ -f "$BW_FILE" ]]; then
+    echo "✅ Skipping $SRR (output exists)"
+    exit 0
+  fi
+
+  if [[ ! -f "$BAM_FILE" ]]; then
+    echo "❌ Missing BAM file for $SRR"
+    exit 1
+  fi
+
+  echo "🚀 Running bam_cov.py for $SRR"
+  singularity exec "'"$SIF"'" python3 /opt/basenji_minimal/bam_cov.py \
+    -m 10 -s 32 -g \
+    -f "'"$FASTA"'" \
+    "$BAM_FILE" "$BW_FILE"
+'
 
 date
