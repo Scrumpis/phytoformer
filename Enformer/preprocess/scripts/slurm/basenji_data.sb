@@ -1,0 +1,88 @@
+#!/bin/bash --login
+#SBATCH --time=157:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=300G
+#SBATCH --job-name=basenji_data
+#SBATCH --mail-type=END
+#SBATCH --mail-user=john7932@msu.edu
+#SBATCH -o "stdout.%x.%j.%N"
+#SBATCH -e "stderr.%x.%j.%N"
+
+set -euo pipefail
+date
+
+# sbatch run_basenji_data.slurm --tsv filtered_metadata.tsv
+
+# === Config ===
+FASTA="/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
+TARGETS="/mnt/gs21/scratch/john7932/enformer/athaliana/data/tair10_atac_targets.txt"
+GAPS="/mnt/gs21/scratch/john7932/enformer/athaliana/data/gaps_tair10_clean.bed"
+OUTDIR_BASE="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets"
+SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif"
+LOG="$OUTDIR_BASE/basenji_data_resume.log"
+
+# === Argument parsing ===
+LIST=""
+TSV=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --list)
+      LIST="$2"
+      shift 2
+      ;;
+    --tsv)
+      TSV="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
+# === Collect SRRs ===
+if [[ -n "$LIST" && -f "$LIST" ]]; then
+  SRRS=$(grep -v '^#' "$LIST" | awk NF)
+elif [[ -n "$TSV" && -f "$TSV" ]]; then
+  SRRS=$(tail -n +2 "$TSV" | cut -f1)
+else
+  echo "Error: Must provide either --list or --tsv with a valid file." >&2
+  exit 1
+fi
+
+# === Run basenji_data.py for each SRR (serially, logging what was run) ===
+for SRR in $SRRS; do
+  echo "🚀 Starting basenji_data.py for $SRR" | tee -a "$LOG"
+  echo "BW source: $SRR/*.bw" | tee -a "$LOG"
+
+  singularity exec \
+    --env PATH=/opt/basenji_minimal:$PATH \
+    "$SIF" \
+    python3 /opt/basenji_minimal/basenji_data.py \
+      -g "$GAPS" \
+      -l 196608 \
+      --snap 128 \
+      --stride_train 196608 \
+      --stride_test 196608 \
+      --local \
+      -o "$OUTDIR_BASE" \
+      -p 80 \
+      -t .1 \
+      -v .1 \
+      -w 128 \
+      "$FASTA" \
+      "$TARGETS"
+
+  echo "✅ Finished $SRR" | tee -a "$LOG"
+
+  # List newly written TFRs
+  echo "📁 Generated TFRs:" | tee -a "$LOG"
+  find "$OUTDIR_BASE/tfrecords" -type f -name '*.tfr' -printf "  - %p\n" | tee -a "$LOG"
+
+  echo "" >> "$LOG"
+done
+
+date
