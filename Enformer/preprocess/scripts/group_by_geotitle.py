@@ -22,7 +22,7 @@ def normalize_title(title):
     return title
 
 # Reading the input file
-with open("filtered_metadata.tsv", newline='') as f:
+with open("filtered_metadata_trim.tsv", newline='') as f:
     reader = csv.DictReader(f, delimiter="\t")
     for row in reader:
         srr = row["Run"]
