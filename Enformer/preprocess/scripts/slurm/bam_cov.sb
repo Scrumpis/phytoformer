@@ -13,11 +13,11 @@
 set -euo pipefail
 date
 
-#sbatch bam_cov.sb --tsv /mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/filtered_metadata_trim.tsv
+#sbatch /mnt/gs21/scratch/john7932/enformer/athaliana/scripts/bam_cov.sb --tsv /mnt/gs21/scratch/john7932/enformer/athaliana/data/filtered_metadata_trim.tsv
 
 # === Config ===
-FASTA="/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
-SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji_preprocess.sif"
+FASTA="/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
+SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif"
 BAM_SUFFIX=".dedup.bam"
 BW_SUFFIX=".dedup.bw"
 PARALLEL_JOBS=20
@@ -55,9 +55,14 @@ fi
 # === Run bam_cov.py in parallel using xargs ===
 echo "$SRRS" | xargs -n 1 -P "$PARALLEL_JOBS" -I {} bash -c '
   SRR="{}"
-  OUT_DIR="$SRR"
-  BAM_FILE="$OUT_DIR/${SRR}'"$BAM_SUFFIX"'"
-  BW_FILE="$OUT_DIR/${SRR}'"$BW_SUFFIX"'"
+  if [[ ! -d "$SRR" ]]; then
+    echo "❌ Directory $SRR not found"
+    exit 1
+  fi
+
+  cd "$SRR"
+  BAM_FILE="${SRR}'"$BAM_SUFFIX"'"
+  BW_FILE="${SRR}'"$BW_SUFFIX"'"
 
   if [[ -f "$BW_FILE" ]]; then
     echo "✅ Skipping $SRR (output exists)"
@@ -65,7 +70,7 @@ echo "$SRRS" | xargs -n 1 -P "$PARALLEL_JOBS" -I {} bash -c '
   fi
 
   if [[ ! -f "$BAM_FILE" ]]; then
-    echo "❌ Missing BAM file for $SRR"
+    echo "❌ Missing BAM file: $BAM_FILE"
     exit 1
   fi
 
@@ -75,5 +80,6 @@ echo "$SRRS" | xargs -n 1 -P "$PARALLEL_JOBS" -I {} bash -c '
     -f "'"$FASTA"'" \
     "$BAM_FILE" "$BW_FILE"
 '
+
 
 date
