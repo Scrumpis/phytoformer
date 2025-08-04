@@ -34,3 +34,9 @@ basenji_data_read.py - applied very small patch so that during clipping, values 
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
+
+
+Generate targets.txt
+```
+singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
+```
