@@ -46,7 +46,20 @@ The SRA metadata is mostly sufficient, however, important information such as ge
 GEOquery library in R was used for GEO (GSM) metadata extraction
 
 
+Group and collapse/average replicates  
+To get a fuller and closer to the true average signal per track (condition, tissue, etc.), replicates were averaged.
+Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
+```
+singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/group_by_geotitle.py replicate_groups_to_curate.tsv /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/
+```
+The output was manually looked over. Reps which were ungrouped were manually grouped by changing their corresponding value in "Manual" column from NA to a new group (1,2,3,etc.). SRRs with ambigious metadata were discarded from further analysis by changing their value from NA to "x".  
+Then, this manually updated tsv was used as input for a second run of group_by_geotitle.py to group first by the manual assignments (1,2,3,etc.) and then continue automatically grouping as down previously, beginning with the last group number from manual grouping.  
+
+Group by 
+
 Generate targets.txt
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
 ```
+
+
