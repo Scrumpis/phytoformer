@@ -46,7 +46,7 @@ The SRA metadata is mostly sufficient, however, important information such as ge
 GEOquery library in R was used for GEO (GSM) metadata extraction
 
 
-Group and collapse/average replicates  
+### Group and collapse/average replicates  
 To get a fuller and closer to the true average signal per track (condition, tissue, etc.), replicates were averaged.
 Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
 ```
