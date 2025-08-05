@@ -40,7 +40,7 @@ def main(metadata_tsv, srr_dir):
                 continue
 
             row_data = {
-                "SRR": srr,
+                "Run": srr,
                 "Track_Label": track_label,
                 "LibraryStrategy": library_strategy,
                 "GEO_Title": geo_title,
@@ -73,18 +73,18 @@ def main(metadata_tsv, srr_dir):
     out_file = "replicate_groups_to_curate.tsv"
     with open(out_file, "w", newline='') as out:
         writer = csv.writer(out, delimiter="\t")
-        writer.writerow(["Group_ID", "SRR", "LibraryStrategy", "GEO_Title", "Track_Label", "Manual"])
+        writer.writerow(["Group_ID", "Run", "LibraryStrategy", "GEO_Title", "Track_Label", "Manual"])
 
         # Write manual groups first
         for group_id in sorted(manual_groups.keys()):
             for row in manual_groups[group_id]:
-                writer.writerow([group_id, row["SRR"], row["LibraryStrategy"], row["GEO_Title"], row["Track_Label"], group_id])
+                writer.writerow([group_id, row["Run"], row["LibraryStrategy"], row["GEO_Title"], row["Track_Label"], group_id])
 
         # Write auto groups
         for group in auto_groups.values():
             group_id = group["Group_ID"]
             for row in group["entries"]:
-                writer.writerow([group_id, row["SRR"], row["LibraryStrategy"], row["GEO_Title"], row["Track_Label"], "NA"])
+                writer.writerow([group_id, row["Run"], row["LibraryStrategy"], row["GEO_Title"], row["Track_Label"], "NA"])
 
     print(f"✅ Written: {out_file}")
 
