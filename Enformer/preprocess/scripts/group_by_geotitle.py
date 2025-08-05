@@ -1,39 +1,94 @@
-# Might want to rewrite this so that it grabs all SRR names from the directory names in outdir/ in case not all download or fail QC
-# Then pull those rows from filtered_metadata.tsv
-# Then since it is short we could make it just do the averaging of bw values too amongst groups
-# Or keep them separate because you may want to manually look at groups it determined
-
+import os
 import re
 import csv
-from collections import defaultdict
-
-group_dict = defaultdict(list)
+import sys
+from collections import defaultdict, OrderedDict
 
 def normalize_title(title):
-    # Convert title to lowercase for uniformity
     title = title.lower()
-    
-    # Remove variations of "rep", "rep-1", "rep-2", "replicate-1", "replicate-2", etc.
-    title = re.sub(r'(\brep(?:licate)?[-\s]*\d+\b)', '', title)
-    
-    # Replace multiple spaces with a single space
-    title = re.sub(r'\s+', ' ', title).strip()
-    
+    title = re.sub(r'[_\-\s]?(rep(?:licate)?)[_\-\s]?(\d+)', '', title)
+    title = re.sub(r'[\s\-_]+', ' ', title).strip()
     return title
 
-# Reading the input file
-with open("filtered_metadata_trim.tsv", newline='') as f:
-    reader = csv.DictReader(f, delimiter="\t")
-    for row in reader:
-        srr = row["Run"]
-        geo_title = row.get("GEO_Title", "NA")
-        group_id = normalize_title(geo_title)  # Normalize title to remove replicate info
-        group_dict[group_id].append((srr, geo_title))
+def main(metadata_tsv, srr_dir):
+    manual_mode = False
+    rows = []
+    manual_groups = {}
+    max_manual_group = 0
 
-# Write the groupings to a file for manual review
-with open("replicate_groups_to_curate.tsv", "w", newline='') as out:
-    writer = csv.writer(out, delimiter="\t")
-    writer.writerow(["Group_ID", "SRR", "GEO_Title"])
-    for group_id, entries in group_dict.items():
-        for srr, title in entries:
-            writer.writerow([group_id, srr, title])
+    # === First pass: Load file and detect manual column ===
+    with open(metadata_tsv, newline='') as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        fieldnames = reader.fieldnames
+        manual_mode = "Manual" in fieldnames
+
+        for row in reader:
+            srr = row["Run"]
+            track_label = row.get("Track_Label", "NA")
+            geo_title = row.get("GEO_Title", "NA")
+            manual = row.get("Manual", "NA").strip() if manual_mode else "NA"
+            dedup_bw_path = os.path.join(srr_dir, srr, f"{srr}.dedup.bw")
+
+            if not os.path.isfile(dedup_bw_path):
+                continue
+
+            # Skip rows explicitly marked as "x"
+            if manual.lower() == "x":
+                continue
+
+            row_data = {
+                "SRR": srr,
+                "Track_Label": track_label,
+                "GEO_Title": geo_title,
+                "Manual": manual,
+                "Norm_Title": normalize_title(geo_title),
+            }
+
+            if manual_mode and manual != "NA":
+                group_num = int(manual)
+                manual_groups[group_num] = manual_groups.get(group_num, []) + [row_data]
+                max_manual_group = max(max_manual_group, group_num)
+            else:
+                rows.append(row_data)
+
+    # === Second pass: Auto group remaining rows ===
+    auto_groups = OrderedDict()
+    next_group_num = max_manual_group + 1
+
+    for row in rows:
+        key = f"{row['Norm_Title']}__{row['Track_Label']}"
+        if key not in auto_groups:
+            auto_groups[key] = {
+                "Group_ID": next_group_num,
+                "entries": []
+            }
+            next_group_num += 1
+        auto_groups[key]["entries"].append(row)
+
+    # === Write final output ===
+    out_file = "replicate_groups_to_curate.tsv"
+    with open(out_file, "w", newline='') as out:
+        writer = csv.writer(out, delimiter="\t")
+        writer.writerow(["Group_ID", "SRR", "GEO_Title", "Track_Label", "Manual"])
+
+        # Write manual groups first
+        for group_id in sorted(manual_groups.keys()):
+            for row in manual_groups[group_id]:
+                writer.writerow([group_id, row["SRR"], row["GEO_Title"], row["Track_Label"], group_id])
+
+        # Write auto groups
+        for group in auto_groups.values():
+            group_id = group["Group_ID"]
+            for row in group["entries"]:
+                writer.writerow([group_id, row["SRR"], row["GEO_Title"], row["Track_Label"], "NA"])
+
+    print(f"✅ Written: {out_file}")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print("Usage: python group_replicates.py <filtered_metadata.tsv> <srr_dir_path>")
+        sys.exit(1)
+
+    metadata_tsv = sys.argv[1]
+    srr_dir = sys.argv[2]
+    main(metadata_tsv, srr_dir)
