@@ -59,9 +59,10 @@ Then, this manually updated tsv was used as input for a second run of group_by_g
 ```
 
 ```
+
   
 ### Group similar tracks 
-To eliminate redundancy in output and the overrepresentation of similar tracks in fine-tuning, tracks were manually grouped
+To eliminate redundancy in output and the overrepresentation of similar tracks (same tissue in same environment at same age, etc.) in fine-tuning, tracks were manually grouped with same method as replicates were.  
 Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/group_by_geotitle.py replicate_groups_to_curate.tsv /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/
