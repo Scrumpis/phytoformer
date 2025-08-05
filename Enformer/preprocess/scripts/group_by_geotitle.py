@@ -1,3 +1,5 @@
+# singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/group_by_geotitle_v4.py replicate_groups_to_curate_man.tsv /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/
+
 import os
 import re
 import csv
