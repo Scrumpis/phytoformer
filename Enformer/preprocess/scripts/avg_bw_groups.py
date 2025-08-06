@@ -3,6 +3,7 @@
 import os
 import sys
 import pandas as pd
+import numpy as np
 import subprocess
 from pathlib import Path
 import argparse
@@ -32,9 +33,12 @@ def average_bigwigs(group_df, group_id, srr_dir, output_dir):
         for start in range(0, chrom_len, step):
             end = min(start + step, chrom_len)
 
+
             values = []
+            skip_block = False
+
             for bw in bws:
-                vals = bw.values(chrom, start, end, np=True)
+                vals = bw.values(chrom, start, end, np=True, missing=0.0)
                 values.append(vals)
 
             avg = sum(values) / len(values)
