@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 # Check to see which chrs are present in each bw using an input tsv.
-
+# Usage: singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/check_bw_chrs.py --tsv replicate_groups_to_curate_strats.tsv --dir ../preprocess/ --out chroms_per_bw.tsv
 
 import pyBigWig
 import os
