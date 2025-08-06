@@ -86,4 +86,4 @@ if __name__ == "__main__":
     parser.add_argument("-d", "--dir", required=True, help="Directory containing SRR subdirs")
 
     args = parser.parse_args()
-    main(args.tsv, args.dir, args.chrom_sizes)
+    main(args.tsv, args.dir)
