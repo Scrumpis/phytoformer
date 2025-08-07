@@ -22,7 +22,7 @@ SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preproces
 LOG="$OUTDIR_BASE/basenji_data_run.log"
 
 # === Ensure output directory exists ===
-mkdir -p "$OUTDIR_BASE"
+#mkdir -p "$OUTDIR_BASE"
 
 echo "🚀 Starting basenji_data.py" | tee "$LOG"
 
