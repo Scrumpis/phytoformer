@@ -2,8 +2,8 @@
 
 import csv
 import argparse
-
-# python3 make_targets.py --tsv filtered_metadata_trim.tsv
+import os
+import re
 
 # === Constants ===
 GENOME_INDEX = 2
@@ -15,9 +15,15 @@ TYPE_PARAMS = {
 
 # === Args ===
 parser = argparse.ArgumentParser(description="Generate tair10_targets.txt for basenji_data.py")
-parser.add_argument("--tsv", required=True, help="Input metadata TSV (must include Run and LibraryStrategy columns)")
+parser.add_argument("--tsv", required=True, help="Input metadata TSV (must include Run, LibraryStrategy, GEO_Title, Track_Label)")
 parser.add_argument("--out", default="tair10_targets.txt", help="Output targets file name")
+parser.add_argument("--srr_dir", default=".", help="Directory containing SRR folders with bigWig files")
+parser.add_argument("--use_raw_paths", action="store_true", help="Use SRR/<srr>.dedup.bw paths directly (default is to use srr_dir/<srr>/<srr>.dedup.bw)")
 args = parser.parse_args()
+
+# === Clean GEO_Title for description ===
+def clean_title(title):
+    return re.sub(r'\b(chip|atac|rep(licate)?)\b', '', title, flags=re.IGNORECASE).strip()
 
 # === Process ===
 rows = []
@@ -32,13 +38,21 @@ with open(args.tsv) as f:
             continue
 
         clip, scale, sum_stat = TYPE_PARAMS[strategy]
-        description = f"{strategy.split('-')[0].upper()}:{row.get('GEO_Title', 'unknown')[:30]}"
+
+        cleaned_title = clean_title(row.get("GEO_Title", "unknown"))
+        track_label = row.get("Track_Label", "unknown")
+        description = f"{strategy.split('-')[0].upper()}:{cleaned_title} {track_label}".strip()
+
+        if args.use_raw_paths:
+            bw_path = f"{srr}/{srr}.dedup.bw"
+        else:
+            bw_path = os.path.join(args.srr_dir, srr, f"{srr}.dedup.bw")
 
         rows.append({
             "index": len(rows),
             "genome": GENOME_INDEX,
             "identifier": srr,
-            "file": f"{srr}/{srr}.dedup.bw",
+            "file": bw_path,
             "clip": clip,
             "scale": scale,
             "sum_stat": sum_stat,
