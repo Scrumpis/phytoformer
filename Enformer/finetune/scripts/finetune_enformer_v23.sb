@@ -1,0 +1,35 @@
+#!/bin/bash --login
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+##SBATCH --qos=scavenger
+#SBATCH --cpus-per-task=20
+##SBATCH --partition=general-long-gpu
+##SBATCH --gpus=v100:1
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --job-name=enformer
+#SBATCH -o "stdout.%x.%j.%N"
+#SBATCH -e "stderr.%x.%j.%N"
+
+# Load modules and activate environment
+module purge
+module load Conda/3
+conda activate enformer
+
+# Pick GPU 2 explicitly
+#export CUDA_VISIBLE_DEVICES=2
+
+# Optional: mitigate fragmentation
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
+# Debug which GPU is visible
+nvidia-smi
+
+date
+
+# Run your training
+#python finetune_enformer_v18.py
+srun python -u finetune_enformer_v23.py --lr-sweep "1e-4,2e-4,3e-4" --trial-epochs 2 --epochs 60
+
+date
