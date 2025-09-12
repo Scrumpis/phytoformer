@@ -1,0 +1,62 @@
+#!/bin/bash --login
+#SBATCH --time=1:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --job-name=ft_subsets
+#SBATCH -o logs/ft_one.%x.%j.out
+#SBATCH -e logs/ft_one.%x.%j.err
+#SBATCH --mail-type=END
+#SBATCH --mail-user=john7932@msu.edu
+
+set -euo pipefail
+
+# INPUT: export TARGET_FILE=/path/to/tair10_targets_*.txt
+: "${TARGET_FILE:?Must set TARGET_FILE to a targets .txt}"
+
+module purge
+module load Conda/3
+eval "$(conda shell.bash hook)"
+conda activate enformer || { echo "Failed to activate 'enformer'"; exit 1; }
+
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+command -v nvidia-smi >/dev/null && nvidia-smi || true
+
+FT_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune_enformer_v25.py"
+
+STEM="${TARGET_FILE%.txt}"
+OUTDIR="${STEM}"
+TFR_DIR="${OUTDIR}/tfrecords"
+TRAIN_GLOB="${TFR_DIR}/train-*.tfr"
+VALID_FILE="${TFR_DIR}/valid-0.tfr"
+BASENAME="$(basename "${OUTDIR}")"
+SAVE_PATH="${OUTDIR}/${BASENAME}_finetuned_enformer.pth"
+mkdir -p "${OUTDIR}/logs"
+
+N_TRACKS=$(awk 'NR>1{c++} END{print c+0}' "${TARGET_FILE}")
+
+echo "Subset: ${BASENAME}  Tracks: ${N_TRACKS}"
+
+if ! compgen -G "${TRAIN_GLOB}" >/dev/null || [[ ! -f "${VALID_FILE}" ]]; then
+  echo "❌ Missing TFRecords; exiting."; exit 0
+fi
+if [[ -s "${SAVE_PATH}" ]]; then
+  echo "⏩  Exists; skipping."; exit 0
+fi
+
+python -u "${FT_PY}" \
+  --train_glob "${TRAIN_GLOB}" \
+  --valid_glob "${VALID_FILE}" \
+  --num_tracks "${N_TRACKS}" \
+  --save_path "${SAVE_PATH}" \
+  --batch_size 2 \
+  --accum_steps 8 \
+  --epochs 100 \
+  --patience 8 \
+  --min_delta 1e-3 \
+  --warmup_steps 5000 \
+  --reverse_complement \
+  --jitter_bp 3 \
+  2>&1 | tee "${OUTDIR}/logs/ft_${BASENAME}.log"
