@@ -1,0 +1,100 @@
+#!/bin/bash --login
+#SBATCH --time=1:59:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --job-name=eval_subset
+#SBATCH -o logs/eval_subset.%j.out
+#SBATCH -e logs/eval_subset.%j.err
+#SBATCH --mail-type=END
+#SBATCH --mail-user=john7932@msu.edu
+
+set -euo pipefail
+
+# REQUIRED exports from submitter:
+: "${TARGET_FILE:?Must set TARGET_FILE=/path/to/tair10_targets_XX_repY.txt}"
+: "${BASELINE:?Must set BASELINE=finetuned|linear_probe}"
+
+module purge
+module load Conda/3
+eval "$(conda shell.bash hook)"
+conda activate enformer
+
+# --- Paths ---
+EVAL_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_enformer_v5.py"
+
+STEM="${TARGET_FILE%.txt}"                    # /.../tair10_targets_16_rep3
+OUTDIR="${STEM}"                              # subset dir
+BASENAME="$(basename "${OUTDIR}")"            # tair10_targets_16_rep3
+SUBSET_N="$(sed -E 's/.*tair10_targets_([0-9]+)_rep[0-9]+/\1/' <<< "${BASENAME}")"
+
+TFR_DIR="${OUTDIR}/tfrecords"
+TRAIN_GLOB="${TFR_DIR}/train-*.tfr"
+VALID_FILE="${TFR_DIR}/valid-0.tfr"
+TEST_GLOB="${TFR_DIR}/test-*.tfr"
+
+# Output dirs per baseline
+if [[ "${BASELINE}" == "finetuned" ]]; then
+  CKPT="${OUTDIR}/${BASENAME}_finetuned_enformer.pth"
+  OUT_EVAL="${OUTDIR}/eval_finetuned"
+elif [[ "${BASELINE}" == "linear_probe" ]]; then
+  CKPT=""
+  OUT_EVAL="${OUTDIR}/eval_probe"
+else
+  echo "Unknown BASELINE=${BASELINE}"; exit 2
+fi
+mkdir -p "${OUT_EVAL}" "${OUTDIR}/logs"
+
+# ---- Skips ----
+if [[ ! -d "${TFR_DIR}" ]]; then
+  echo "❌ Missing ${TFR_DIR}; exiting."; exit 0
+fi
+if ! compgen -G "${TRAIN_GLOB}" >/dev/null; then
+  echo "❌ Missing train TFRecords: ${TRAIN_GLOB}; exiting."; exit 0
+fi
+if [[ ! -f "${VALID_FILE}" && -z "$(compgen -G "${TEST_GLOB}")" ]]; then
+  echo "❌ Missing valid/test TFRecords; exiting."; exit 0
+fi
+if [[ "${BASELINE}" == "finetuned" ]]; then
+  if [[ ! -s "${CKPT}" ]]; then
+    echo "❌ Missing checkpoint: ${CKPT}; exiting."; exit 0
+  fi
+fi
+if [[ -s "${OUT_EVAL}/summary.json" ]]; then
+  echo "⏩  ${BASENAME} [${BASELINE}] already evaluated -> ${OUT_EVAL}/summary.json"; exit 0
+fi
+
+echo "=== $(date) ==="
+echo "Subset: ${BASENAME}  tracks=${SUBSET_N}  baseline=${BASELINE}"
+
+# Decide split: prefer test if present, else valid
+SPLIT="test"
+if ! compgen -G "${TEST_GLOB}" >/dev/null; then
+  SPLIT="valid"
+fi
+
+# Common eval flags
+COMMON_ARGS=(
+  --num-tracks "${SUBSET_N}"
+  --batch-size 2
+  --split "${SPLIT}"
+  --rc-tta
+  --outdir "${OUT_EVAL}"
+  --out-csv per_track_metrics.csv
+  --summary-json summary.json
+)
+
+# Baseline-specific args
+if [[ "${BASELINE}" == "finetuned" ]]; then
+  BL_ARGS=( --baseline finetuned --ckpt "${CKPT}" )
+else
+  BL_ARGS=( --baseline linear_probe --train-glob "${TRAIN_GLOB}" --probe-steps 5000 --probe-lr 3e-4 --probe-weight-decay 1e-4 )
+fi
+
+# Run (no shell activation needed)
+python -u "${EVAL_PY}" "${COMMON_ARGS[@]}" "${BL_ARGS[@]}" \
+  2>&1 | tee "${OUTDIR}/logs/eval_${BASELINE}.log"
+
+echo "Done: $(date)"
