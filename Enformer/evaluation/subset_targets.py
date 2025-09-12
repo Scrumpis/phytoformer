@@ -7,7 +7,7 @@ def parse_args():
         description="Make cumulative ATAC+ChIP target subsets from a TAIR10 targets.tsv"
     )
     p.add_argument("targets", type=Path, help="Input TSV with header like your example")
-    p.add_argument("-o","--outdir", type=Path, default=Path("targets_subsets"),
+    p.add_argument("-o","--outdir", type=Path, default=Path("subsets"),
                    help="Output dir (default: targets_subsets)")
     p.add_argument("--sizes", type=str,
                    default="1,2,4,8,16,32,64",
