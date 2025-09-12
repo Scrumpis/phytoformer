@@ -1,7 +1,4 @@
 #!/usr/bin/env python3
-
-#python3 subset_targets.py tair10_targets.txt -o subsets --replicates 3 --seed 43
-
 import argparse, csv, json, random, re
 from pathlib import Path
 
@@ -36,11 +33,17 @@ def parse_args():
                          r"  CHIP:.*?\b(H3K[0-9acme]+)\b      (captures histone mark only)"))
     p.add_argument("--prefix", type=str, default="tair10_targets",
                    help="Output file prefix (default: tair10_targets)")
+
+    # Index renumbering controls
+    p.add_argument("--renumber-index", dest="renumber_index", action="store_true", default=True,
+                   help="Renumber the 'index' column in each subset to 0..N-1 (default: on)")
+    p.add_argument("--keep-original-index", dest="renumber_index", action="store_false",
+                   help="Keep original 'index' values from the full TSV")
+
     return p.parse_args()
 
 def read_tsv(path: Path):
     with path.open("r", newline="") as f:
-        sniffer = csv.Sniffer()
         sample = f.read(2048); f.seek(0)
         dialect = csv.excel_tab if "\t" in sample else csv.excel
         reader = csv.DictReader(f, dialect=dialect)
@@ -92,11 +95,30 @@ def pick_unique(rows, want, rng, desc_col, grouping_pat):
             break
     return chosen
 
-def write_tsv(path: Path, header, rows):
+def write_tsv(path: Path, header, rows, renumber=False, index_col="index"):
+    # Ensure header contains index_col if renumbering or if index exists in rows
+    header = header[:] if header else []
+    if (renumber and index_col not in header) or \
+       (not renumber and (rows and index_col in rows[0] and index_col not in header)):
+        header = [index_col] + [h for h in header if h != index_col]
+
+    out_rows = []
+    if renumber:
+        for i, r in enumerate(rows):
+            r2 = dict(r)
+            r2[index_col] = str(i)
+            out_rows.append(r2)
+    else:
+        out_rows = [dict(r) for r in rows]
+
+    # If header is empty for some reason, infer from first row
+    if not header and out_rows:
+        header = list(out_rows[0].keys())
+
     with path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=header, dialect=csv.excel_tab, extrasaction="ignore")
         writer.writeheader()
-        for r in rows:
+        for r in out_rows:
             writer.writerow(r)
 
 def main():
@@ -141,7 +163,7 @@ def main():
         for n in sizes:
             subset_rows = atac_order[:n] + chip_order[:n]
             out = args.outdir / f"{args.prefix}_{n}{rep_suffix}.txt"
-            write_tsv(out, header, subset_rows)
+            write_tsv(out, header, subset_rows, renumber=args.renumber_index, index_col="index")
             manifest["files"].append({
                 "subset": out.name, "replicate": rep+1, "N_per_class": n,
                 "ATAC_count": n, "ChIP_count": n,
