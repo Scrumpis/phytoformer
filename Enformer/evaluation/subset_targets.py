@@ -10,7 +10,7 @@ def parse_args():
     p.add_argument("-o","--outdir", type=Path, default=Path("targets_subsets"),
                    help="Output dir (default: targets_subsets)")
     p.add_argument("--sizes", type=str,
-                   default="1,2,3,4,5,10,15,20,30,40,50,64",
+                   default="1,2,4,8,16,32,64",
                    help="Comma-separated N values (N ATAC + N ChIP per file)")
     p.add_argument("--seed", type=int, default=1337, help="RNG seed")
     p.add_argument("--replicates", type=int, default=1,
