@@ -12,7 +12,7 @@ def parse_args():
     p.add_argument("--sizes", type=str,
                    default="1,2,4,8,16,32,64",
                    help="Comma-separated N values (N ATAC + N ChIP per file)")
-    p.add_argument("--seed", type=int, default=1337, help="RNG seed")
+    p.add_argument("--seed", type=int, default=43, help="RNG seed")
     p.add_argument("--replicates", type=int, default=1,
                    help="Number of cumulative sequences to generate (different seeds)")
     # Classification knobs
