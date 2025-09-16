@@ -13,9 +13,12 @@
 
 set -euo pipefail
 
-# REQUIRED exports from submitter:
 : "${TARGET_FILE:?Must set TARGET_FILE=/path/to/tair10_targets_XX_repY.txt}"
 : "${BASELINE:?Must set BASELINE=finetuned|linear_probe}"
+EVAL_SPLIT="${EVAL_SPLIT:-test}"
+
+# NEW: how many tracks per “unit” in the name (ATAC+ChIP => 2)
+TRACK_MULTIPLIER="${TRACK_MULTIPLIER:-2}"
 
 module purge
 module load Conda/3
@@ -23,16 +26,30 @@ eval "$(conda shell.bash hook)"
 conda activate enformer
 
 # --- Paths ---
-EVAL_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_enformer_v5.py"
+EVAL_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_enformer_v6.py"
 
-STEM="${TARGET_FILE%.txt}"                    # /.../tair10_targets_16_rep3
-OUTDIR="${STEM}"                              # subset dir
-BASENAME="$(basename "${OUTDIR}")"            # tair10_targets_16_rep3
-SUBSET_N="$(sed -E 's/.*tair10_targets_([0-9]+)_rep[0-9]+/\1/' <<< "${BASENAME}")"
+STEM="${TARGET_FILE%.txt}"
+OUTDIR="${STEM}"
+BASENAME="$(basename "${OUTDIR}")"
+
+# SUBSET_UNITS = number encoded in name (e.g., 16 means 16 *pairs*)
+SUBSET_UNITS="$(sed -E 's/.*tair10_targets_([0-9]+)_rep[0-9]+/\1/' <<< "${BASENAME}")"
+
+# Compute total tracks from multiplier
+if ! [[ "${SUBSET_UNITS}" =~ ^[0-9]+$ ]]; then
+  echo "❌ Could not parse units from name: ${BASENAME}"; exit 2
+fi
+if ! [[ "${TRACK_MULTIPLIER}" =~ ^[0-9]+$ ]]; then
+  echo "❌ TRACK_MULTIPLIER must be an integer (got: ${TRACK_MULTIPLIER})"; exit 2
+fi
+NUM_TRACKS=$(( SUBSET_UNITS * TRACK_MULTIPLIER ))
+if (( NUM_TRACKS <= 0 )); then
+  echo "❌ Computed NUM_TRACKS=${NUM_TRACKS} is invalid"; exit 2
+fi
 
 TFR_DIR="${OUTDIR}/tfrecords"
 TRAIN_GLOB="${TFR_DIR}/train-*.tfr"
-VALID_FILE="${TFR_DIR}/valid-0.tfr"
+VALID_GLOB="${TFR_DIR}/valid-*.tfr"
 TEST_GLOB="${TFR_DIR}/test-*.tfr"
 
 # Output dirs per baseline
@@ -47,53 +64,53 @@ else
 fi
 mkdir -p "${OUT_EVAL}" "${OUTDIR}/logs"
 
-# ---- Skips ----
+# ---- Skips / Guards (unchanged paths, stricter existence checks) ----
 if [[ ! -d "${TFR_DIR}" ]]; then
   echo "❌ Missing ${TFR_DIR}; exiting."; exit 0
 fi
 if ! compgen -G "${TRAIN_GLOB}" >/dev/null; then
   echo "❌ Missing train TFRecords: ${TRAIN_GLOB}; exiting."; exit 0
 fi
-if [[ ! -f "${VALID_FILE}" && -z "$(compgen -G "${TEST_GLOB}")" ]]; then
-  echo "❌ Missing valid/test TFRecords; exiting."; exit 0
+if ! compgen -G "${VALID_GLOB}" >/dev/null; then
+  echo "❌ Missing valid TFRecords: ${VALID_GLOB}; exiting."; exit 0
 fi
-if [[ "${BASELINE}" == "finetuned" ]]; then
-  if [[ ! -s "${CKPT}" ]]; then
-    echo "❌ Missing checkpoint: ${CKPT}; exiting."; exit 0
-  fi
+if ! compgen -G "${TEST_GLOB}" >/dev/null; then
+  echo "❌ Missing test TFRecords: ${TEST_GLOB}; exiting."; exit 0
+fi
+if [[ "${BASELINE}" == "finetuned" && ! -s "${CKPT}" ]]; then
+  echo "❌ Missing checkpoint: ${CKPT}; exiting."; exit 0
 fi
 if [[ -s "${OUT_EVAL}/summary.json" ]]; then
   echo "⏩  ${BASENAME} [${BASELINE}] already evaluated -> ${OUT_EVAL}/summary.json"; exit 0
 fi
 
 echo "=== $(date) ==="
-echo "Subset: ${BASENAME}  tracks=${SUBSET_N}  baseline=${BASELINE}"
+echo "Subset: ${BASENAME}  units=${SUBSET_UNITS}  TRACK_MULTIPLIER=${TRACK_MULTIPLIER}  → num_tracks=${NUM_TRACKS}"
+echo "Baseline: ${BASELINE}  eval_split=${EVAL_SPLIT}"
+echo "Globs:"
+echo "  train: ${TRAIN_GLOB}"
+echo "  valid: ${VALID_GLOB}"
+echo "  test : ${TEST_GLOB}"
 
-# Decide split: prefer test if present, else valid
-SPLIT="test"
-if ! compgen -G "${TEST_GLOB}" >/dev/null; then
-  SPLIT="valid"
-fi
-
-# Common eval flags
 COMMON_ARGS=(
-  --num-tracks "${SUBSET_N}"
+  --num-tracks "${NUM_TRACKS}"
   --batch-size 2
-  --split "${SPLIT}"
+  --train-glob "${TRAIN_GLOB}"
+  --valid-glob "${VALID_GLOB}"
+  --test-glob  "${TEST_GLOB}"
+  --eval-split "${EVAL_SPLIT}"
   --rc-tta
   --outdir "${OUT_EVAL}"
   --out-csv per_track_metrics.csv
   --summary-json summary.json
 )
 
-# Baseline-specific args
 if [[ "${BASELINE}" == "finetuned" ]]; then
   BL_ARGS=( --baseline finetuned --ckpt "${CKPT}" )
 else
-  BL_ARGS=( --baseline linear_probe --train-glob "${TRAIN_GLOB}" --probe-steps 5000 --probe-lr 3e-4 --probe-weight-decay 1e-4 )
+  BL_ARGS=( --baseline linear_probe --probe-steps 5000 --probe-lr 3e-4 --probe-weight-decay 1e-4 )
 fi
 
-# Run (no shell activation needed)
 python -u "${EVAL_PY}" "${COMMON_ARGS[@]}" "${BL_ARGS[@]}" \
   2>&1 | tee "${OUTDIR}/logs/eval_${BASELINE}.log"
 
