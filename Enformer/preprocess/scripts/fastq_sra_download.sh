@@ -10,7 +10,7 @@ SINGLE=""
 CONTAINER=""
 CLEAN_SRA=false
 PER_JOB_THREADS=4
-TMPDIR="/mnt/gs21/scratch/$USER/fasterq_tmp"
+TMPDIR="/mnt/gs21/scratch/$USER/fasterq_tmp" # Make this an input flag with default to ./fasterq_tmp
 mkdir -p "$TMPDIR"
 export TMPDIR
 
