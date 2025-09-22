@@ -71,6 +71,11 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc
 sbatch align_dedup.sb
 ```
 
+### Create BigWigs with bam_cov.py
+```
+sbatch bam_cov.sb --tsv /mnt/gs21/scratch/john7932/enformer/alyrata/filtered_metadata.tsv
+```
+  
 ### Group replicates  
 To get a fuller and closer to the true average signal per track (condition, tissue, etc.), replicates were grouped and averaged.
 Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
