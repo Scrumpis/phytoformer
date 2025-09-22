@@ -47,7 +47,7 @@ The SRA metadata is mostly sufficient, however, important information such as ge
 GEOquery library in R was used for GEO (GSM) metadata extraction. Just change input file, working directory, and output file and run the script.
 
 ### Filter_metadata.py
-Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Napponbare), relevant ChIP, and non-input datasets.
+Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_metadata_v2.py \
 --input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
