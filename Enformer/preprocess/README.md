@@ -54,18 +54,20 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_
 --chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
 ```
 
-### Download SRAs
+### Download SRRs
 SRAs and their associated FASTQs were downloaded with the below command using the filtered metadata.  
 ```
 singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/sratoolkit_3.2.1.sif ./fastq_sra_download.sh -l filtered_metadata.tsv
 ```
 
 ### Trim and QC FASTQs
+Run one level up from SRRs  
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc.sh -l filtered_metadata.tsv -s -o .
 ```
   
 ### Align FASTQs to Reference Genome
+Run one level up from SRRs  
 ```
 
 ```
