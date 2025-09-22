@@ -1,5 +1,6 @@
 # Preprocessing NCBI SRR and GEO associated data
 Before getting regulomic data, download the reference genome and gaps.gff/.txt, use rename_chrs.py if needed.
+  
 Download metadata as is with BASH and R broad filtering, since harder to do so through NCBI CLI, then have script to filter out SRRs by some given constraints, such as column blah = ATAC, DNAse, CAGE, etc., case-insensitive, and at the end filter any which of NAs in any of the required columns
 Then we will have list of SRRs to download, align, etc. and not waste time or resources. QC filtering step on the fastqs. I think the current script does this for all SRR dirs it downloads and then outputs the summary.tsv one level above them all. If I remember right, fastqc would need a little extra to get in there, but probably would be good. Like I think we have to unzip the dir it makes, then grab the values from the file within the unzipped dir. Then from summary.tsv we can further filter based on quality. We may want to pause here for users to manually look over the output SRR list with quality scores and basenji required metadata. If it is not too much processing power to have a bigger metadatafile, we could also take the input sra_geo_metadata.tsv, filter for only rows which make the cut after QC, then append their QC scores to their metadata row by SRR number. 
 
@@ -45,6 +46,24 @@ esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR
 The SRA metadata is mostly sufficient, however, important information such as genotype, tissue type, growth stage, etc. appear to only be contained on GEO. Unfortunately, entrez appears to be incapable of pulling this data unless it is from one of the curated GEO datasets, which this data is not.    
 GEOquery library in R was used for GEO (GSM) metadata extraction. Just change input file, working directory, and output file and run the script.
 
+### Filter_metadata.py
+Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Napponbare), relevant ChIP, and non-input datasets.
+```
+singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_metadata_v2.py \
+--input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
+--chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
+```
+
+### Download SRAs
+SRAs and their associated FASTQs were downloaded with the below command using the filtered metadata.  
+```
+singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/sratoolkit_3.2.1.sif ./fastq_sra_download.sh -l
+```
+  
+### Align FASTQs to Reference Genome
+```
+
+```
 
 ### Group replicates  
 To get a fuller and closer to the true average signal per track (condition, tissue, etc.), replicates were grouped and averaged.
