@@ -11,16 +11,40 @@
 #SBATCH -o "stdout.%x.%j.%N"
 #SBATCH -e "stderr.%x.%j.%N"
 
+set -euo pipefail
+
+# --- Env ---
+#module purge
+#module load Singularity || module load Apptainer || true
 
 date
+echo "Host: $(hostname)"
+echo "SLURM_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK:-unset}  SLURM_CPUS_ON_NODE=${SLURM_CPUS_ON_NODE:-unset}"
 
-# Run your training
-bash /mnt/gs21/scratch/john7932/enformer/athaliana/scripts/align_dedup.sh \
--c /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif \
--f /mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa \
--l /mnt/gs21/scratch/john7932/enformer/athaliana/data/filtered_metadata_trim.tsv \
--o /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess \
--t 80 \
--x
+# --- Paths (edit if you move things) ---
+SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif"
+SCRIPT="/mnt/gs21/scratch/john7932/enformer/alyrata/align_dedup.sh"
+FASTA="/mnt/gs21/scratch/john7932/enformer/alyrata/Alyrata_384_v1_scaffolds1_15.fa"
+LIST="/mnt/gs21/scratch/john7932/enformer/alyrata/filtered_metadata.tsv"
+OUTDIR="/mnt/gs21/scratch/john7932/enformer/alyrata"
+
+# --- Threads ---
+THREADS="${SLURM_CPUS_PER_TASK:-${SLURM_CPUS_ON_NODE:-80}}"
+echo "Using THREADS=${THREADS}"
+
+# --- Optional: show tool versions inside the container ---
+singularity exec -B /mnt:/mnt "${SIF}" bash -lc 'echo "bwa-mem2: $(bwa-mem2 2>&1 | head -n1)"; samtools --version | head -n1'
+
+# --- Run alignment + dedup (script runs INSIDE the container) ---
+singularity exec -B /mnt:/mnt "${SIF}" bash -lc "
+  set -euo pipefail
+  bash '${SCRIPT}' \
+    -f '${FASTA}' \
+    -l '${LIST}'  \
+    -o '${OUTDIR}' \
+    -t '${THREADS}' \
+    -x
+"
 
 date
+echo "Done."
