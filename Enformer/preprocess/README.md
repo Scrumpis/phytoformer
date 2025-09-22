@@ -27,16 +27,15 @@ Divide data into train/validation/test and bin with basenji_data.py
 
 
 Basenji Preprocessing:
-Scripts used:
-
 basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
 
-
+### Pull containers
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
 
 ### Pull SRA metadata
+***I don't think Entrez is in either container currently***  
 Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)
 ```
 esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR ChIP-Seq OR CAGE)' | efetch -format runinfo > arabidopsis_epigenomics.csv
