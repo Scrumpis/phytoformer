@@ -57,7 +57,12 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_
 ### Download SRAs
 SRAs and their associated FASTQs were downloaded with the below command using the filtered metadata.  
 ```
-singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/sratoolkit_3.2.1.sif ./fastq_sra_download.sh -l
+singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/sratoolkit_3.2.1.sif ./fastq_sra_download.sh -l filtered_metadata.tsv
+```
+
+### Trim and QC FASTQs
+```
+singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc.sh -l filtered_metadata.tsv -s -o .
 ```
   
 ### Align FASTQs to Reference Genome
