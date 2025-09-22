@@ -86,20 +86,12 @@ This script automatically groups rows of replicates from ```filtered_metadata.ts
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 group_by_geotitle.py replicate_groups_to_curate.tsv /mnt/gs21/scratch/john7932/enformer/alyrata/
 ```  
-
+  
 ### Average Replicate BigWigs into a Single BigWig
 ```
-
+singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_groups.py --tsv replicate_groups_to_curate.tsv --dir .
 ```
-
   
-### Group similar tracks 
-To eliminate redundancy in output and the overrepresentation of similar tracks (same tissue in same environment at same age, etc.) in fine-tuning, tracks were manually grouped with same method as replicates were.  
-Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
-```
-singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/group_by_geotitle.py replicate_groups_to_curate.tsv /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/
-```
-
 Generate targets.txt
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
