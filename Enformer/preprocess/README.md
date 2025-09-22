@@ -67,9 +67,8 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc
 ```
   
 ### Align FASTQs to Reference Genome
-Run one level up from SRRs  
 ```
-
+sbatch align_dedup.sb
 ```
 
 ### Group replicates  
