@@ -24,53 +24,55 @@ def extract_characteristics_label(characteristics: str) -> str:
     return " ".join(values) if values else "NA"
 
 
-def extract_growth_conditions(text: str, window: int = 2) -> str:
-    """Crude growth-condition summarizer that keeps small numeric windows and a stratification phrase."""
+def extract_growth_conditions(text: str) -> str:
     if not text:
         return "NA"
 
     t = text.lower()
-    # keep %, degrees, slashes; drop most punctuation
-    t = re.sub(r"[^\w\s.%°℃/]", "", t)
-    tokens = t.split()
 
+    # --- normalize units ---
+    t = re.sub(r'\bhours?\b', 'h', t)
+    t = re.sub(r'\bdays?\b',  'd', t)
+    t = re.sub(r'\s*degrees?\s*(c|f)\b', r' \1', t)  # "22 degrees c" -> "22 c"
+
+    # --- number words -> digits (only when followed by unit/percent/temp) ---
     number_words = {
-        "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
-        "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
-        "eleven": "11", "twelve": "12", "thirteen": "13", "fourteen": "14",
-        "fifteen": "15", "sixteen": "16", "seventeen": "17", "eighteen": "18",
-        "nineteen": "19", "twenty": "20"
+        "one":"1","two":"2","three":"3","four":"4","five":"5","six":"6","seven":"7",
+        "eight":"8","nine":"9","ten":"10","eleven":"11","twelve":"12","thirteen":"13",
+        "fourteen":"14","fifteen":"15","sixteen":"16","seventeen":"17","eighteen":"18",
+        "nineteen":"19","twenty":"20"
     }
-
-    stopwords = {
-        "the","and","or","of","a","an","in","on","at","for","to","with","as","by","then",
-        "were","was","after","before","from","into","this","that","under","using","we","is"
-    }
-
-    # convert number-words → digits
-    tokens = [number_words.get(tok, tok) for tok in tokens]
+    nw_pat = r'\b(' + '|'.join(number_words.keys()) + r')\b(?=\s*(h|d|%|°?\s*[cf]\b))'
+    t = re.sub(nw_pat, lambda m: number_words[m.group(1)], t)
 
     phrases = set()
 
-    # Stratification phrase, e.g., "3d strat @ 4°C"
-    strat = re.search(r"(stratified.*?(\d{1,2})).*?(°c|celsius|c)", t)
-    if strat:
-        days_match = re.search(r'(\d{1,2})\s*(d|day|days)', strat.group(0))
-        temp_match = re.search(r'(\d{1,2})\s*°?[c℃]', strat.group(0))
-        if days_match:
-            phrase = f"{days_match.group(1)}d strat"
-            if temp_match:
-                phrase += f" @ {temp_match.group(1)}°C"
-            phrases.add(phrase)
+    # photoperiod: "16h light/8h dark" (or separate)
+    m = re.search(r'(\d+(?:\.\d+)?)\s*h\s*light\s*/\s*(\d+(?:\.\d+)?)\s*h\s*dark', t)
+    if m:
+        phrases.add(f"{m.group(1)}h light/{m.group(2)}h dark")
+    else:
+        light = re.search(r'(\d+(?:\.\d+)?)\s*h\s*light', t)
+        dark  = re.search(r'(\d+(?:\.\d+)?)\s*h\s*dark',  t)
+        if light: phrases.add(f"{light.group(1)}h light")
+        if dark:  phrases.add(f"{dark.group(1)}h dark")
 
-    # small numeric/percent windows (e.g., "16 h light", "22 °c", "1% sucrose")
-    for i, tok in enumerate(tokens):
-        if re.match(r'^\d+(\.\d+)?$', tok) or any(ch in tok for ch in "°%"):
-            start = max(0, i - window)
-            end = min(len(tokens), i + window + 1)
-            window_tokens = [w for w in tokens[start:end] if w not in stopwords]
-            phrase = " ".join(window_tokens)
-            phrases.add(phrase)
+    # long-/short-day hints
+    if "long day" in t or "long-day" in t or re.search(r'\bld\b', t): phrases.add("long-day")
+    if "short day" in t or "short-day" in t or re.search(r'\bsd\b', t): phrases.add("short-day")
+
+    # temperature: "22.5C", "4 c", "22 °c"
+    for val, unit in re.findall(r'(\d+(?:\.\d+)?)\s*°?\s*(c|f)\b', t):
+        phrases.add(f"{val}°{unit.upper()}")
+
+    # percent additives: "1% sucrose", "0.8% agar"
+    for val, thing in re.findall(r'(\d+(?:\.\d+)?)\s*%\s*([a-z][a-z0-9\-_]*)', t):
+        phrases.add(f"{val}% {thing}")
+
+    # stratification: "... stratified ... 3 d ... 4 c"
+    strat = re.search(r'(stratif\w+).*?(\d+(?:\.\d+)?)\s*d.*?(\d+(?:\.\d+)?)\s*°?\s*c', t)
+    if strat:
+        phrases.add(f"{strat.group(2)}d strat @ {strat.group(3)}°C")
 
     return " | ".join(sorted(phrases)) if phrases else "NA"
 
@@ -118,25 +120,53 @@ def should_exclude_row(row, cfg, reasons: Counter) -> bool:
         return True
 
     # Optional genotype restriction
+    # Policy:
+    # - If ANY of the identity categories are present, then:
+    #     * Every value in those categories must be in the whitelist (required_genotype)
+    #     * At least one value must intersect the whitelist (guard against all-NAs or weird tokens)
+    #   Otherwise -> EXCLUDE.
+    # - If NONE of the identity categories are present -> EXCLUDE (safer default: no mutants slip by).
     req_genos = cfg["required_genotype"]
     if req_genos:
         req = {g.lower() for g in req_genos}
-        found_category = False
-        has_allowed = False
-        for category in cfg["allowed_categories"]:
-            matches = re.findall(rf'{category}[\w\s\-]*?:\s*([^;]+)', characteristics.lower())
-            if matches:
-                found_category = True
-                for value in matches:
-                    for val in (x.strip().lower() for x in value.split(",")):
-                        if val in req:
-                            has_allowed = True
-        # If genotype restriction is active:
-        if not found_category:
-            reasons["genotype_required_but_missing_category"] += 1
-            return True
-        if not has_allowed:
-            reasons["genotype_required_but_not_matched"] += 1
+
+        def get_vals(cat: str, text: str) -> set:
+            # capture "cat: value1, value2; ..." blocks; split by commas; trim
+            matches = re.findall(rf'{cat}[\w\s\-]*?:\s*([^;]+)', text.lower())
+            vals = set()
+            for m in matches:
+                for v in m.split(","):
+                    v = v.strip()
+                    if v:
+                        vals.add(v)
+            return vals
+
+        id_cats = cfg["allowed_categories"]  # e.g., ["genotype","ecotype","background","cultivar","strain","variation"]
+        present_any = False
+        seen_any_allowed = False
+
+        for cat in id_cats:
+            vals = get_vals(cat, characteristics)
+            if not vals:
+                continue
+            present_any = True
+
+            # hard fail if any value in this category is NOT in the whitelist
+            disallowed = [v for v in vals if v not in req]
+            if disallowed:
+                reasons[f"{cat}_contains_disallowed"] += 1
+                return True
+
+            # track at least one allowed value overall
+            if vals & req:
+                seen_any_allowed = True
+
+        if not present_any:
+            reasons["identity_category_missing"] += 1
+            return True  # strict: exclude when none present
+
+        if not seen_any_allowed:
+            reasons["identity_category_present_but_no_allowed_values"] += 1
             return True
 
     # Optional ChIP keyword gate
@@ -164,12 +194,15 @@ def main():
                         help="Comma-separated list of allowed genotypes (empty = allow any)")
     parser.add_argument("--chip-keywords", default="",
                         help="Comma-separated keywords required for ChIP-seq (empty = no keyword gate)")
-    parser.add_argument("--accept-chip-layout-any", action="store_true", default=True,
-                        help="(default true) Accept either SINGLE or PAIRED for ChIP-seq")
+
+    # Symmetric layout controls
     parser.add_argument("--atac-layout", default="PAIRED", choices=["PAIRED","SINGLE","ANY"],
                         help="Required layout for ATAC-seq (ANY accepts both)")
     parser.add_argument("--cage-layout", default="SINGLE", choices=["PAIRED","SINGLE","ANY"],
                         help="Required layout for CAGE-seq (ANY accepts both)")
+    parser.add_argument("--chip-layout", default="PAIRED", choices=["PAIRED","SINGLE","ANY"],
+                        help="Required layout for ChIP-seq (ANY accepts both)")
+
     args = parser.parse_args()
 
     # Config
@@ -177,14 +210,12 @@ def main():
     accepted_keywords = [k.strip().lower() for k in args.chip_keywords.split(",") if k.strip()]
 
     def req_layout(val):
-        if val == "ANY":
-            return None
-        return val
+        return None if val == "ANY" else val
 
     valid_library_strategies = {
         "atac-seq": {"required_layout": req_layout(args.atac_layout)},
         "cage-seq": {"required_layout": req_layout(args.cage_layout)},
-        "chip-seq": {"required_layout": None},  # accept both by default
+        "chip-seq": {"required_layout": req_layout(args.chip_layout)},
     }
 
     cfg = {
