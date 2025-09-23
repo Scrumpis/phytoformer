@@ -100,6 +100,7 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_
 Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = Rice eventually, so 4 would be a new genome for fine-tuning (for now its 3)?
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
+singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 make_targets.py --tsv averaged_bws/averaged_metadata.tsv --out alyrata_targets.txt
 ```
 
 
