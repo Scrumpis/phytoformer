@@ -96,7 +96,8 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 group_b
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_groups.py --tsv replicate_groups_to_curate.tsv --dir .
 ```
   
-Generate targets.txt
+### Generate targets.txt
+Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = Rice eventually, so 4 would be a new genome for fine-tuning (for now its 3)?
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
 ```
