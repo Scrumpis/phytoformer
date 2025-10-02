@@ -1,36 +1,7 @@
 #!/usr/bin/env python3
-# run_zero_shot.py
-#
-# Zero-shot genome-wide predictions to per-track bigWigs using Enformer.
-# - Fine-tuned mode: HeadAdapterWrapper + checkpoint (num_tracks ~= your targets).
-# - Base mode: use Enformer's pretrained human/mouse heads (no adapter).
-#
-# Input targets.txt columns (tab/CSV, header required):
-#   index  genome  identifier  file  clip  scale  sum_stat  description
-#
-# Output:
-#   outdir/
-#     predictions/<identifier>.pred.bin{BIN}.bw
-#     preds_list.tsv    # index, genome, identifier, file, sum_stat, description
-#
-# Base-mode channel selection:
-#   - default: base_channel = index (0-based), --base-head controls head for ALL tracks
-#   - or provide --base-map TSV with: index,base_channel[,base_head]
-#
-# Example (fine-tuned):
-#   python run_zero_shot.py --targets targets.txt --fasta Aly.fa \
-#       --checkpoint finetuned_enformer.pth --outdir zs_preds_aly --genome-id 3
-#
-# Example (base human head, channels == indices):
-#   python run_zero_shot.py --targets targets.txt --fasta Aly.fa \
-#       --use-base-enformer --base-head human --outdir zs_base_human --genome-id 3
-#
-# Example (base with explicit map):
-#   python run_zero_shot.py --targets targets.txt --fasta Aly.fa \
-#       --use-base-enformer --base-map base_map.tsv --outdir zs_base_map --genome-id 3
-#
-import os, csv, sys, re, math, argparse
-from typing import Dict, List, Tuple, Optional
+# run_zero_shot.py  (fixed: monotonic writes + correct fine-tuned call + always-close writers)
+import os, csv, sys, re, argparse
+from typing import Dict, List, Tuple
 
 import numpy as np
 import torch
@@ -94,7 +65,8 @@ def fasta_iter(fa_path: str):
                 buf = []
             else:
                 s = ln.strip()
-                if s: buf.append(s)
+                if s:
+                    buf.append(s)
         if chrom is not None:
             yield chrom, "".join(buf).upper()
 
@@ -107,7 +79,8 @@ def one_hot_encode(seq: str) -> torch.Tensor:
     arr = np.zeros((len(seq),4), dtype=np.float32)
     for i,ch in enumerate(seq):
         k = BASE_TO_IDX.get(ch, -1)
-        if k >= 0: arr[i,k] = 1.0
+        if k >= 0:
+            arr[i,k] = 1.0
     return torch.from_numpy(arr)
 
 # --- misc ---
@@ -115,10 +88,11 @@ def sanitize_identifier(s: str) -> str:
     s = re.sub(r"[^\w\-\.]+", "_", str(s).strip())
     return s[:200]
 
-def open_bw_writers(outdir: str, chrom_sizes: Dict[str,int], track_rows: List[Dict], bin_size: int) -> Dict[int, pyBigWig.pyBigWig]:
+def open_bw_writers(outdir: str, chrom_sizes: Dict[str, int], track_rows: List[Dict], bin_size: int):
     os.makedirs(os.path.join(outdir, "predictions"), exist_ok=True)
     header = list(chrom_sizes.items())
     writers = {}
+    last_written = {}  # track_idx -> { chrom -> last_start }
     for r in track_rows:
         idx = int(r["index"])
         ident = sanitize_identifier(r["identifier"])
@@ -126,43 +100,81 @@ def open_bw_writers(outdir: str, chrom_sizes: Dict[str,int], track_rows: List[Di
         bw = pyBigWig.open(path, "w")
         bw.addHeader(header)
         writers[idx] = bw
+        last_written[idx] = {}
         r["_out_path"] = path
-    return writers
+    return writers, last_written
 
-def write_window_to_bws(chrom: str, cen_start_bp: int, bin_bp: int,
-                        pred_bins_by_track: torch.Tensor,
-                        writers: Dict[int, pyBigWig.pyBigWig],
-                        chrom_len: int,
-                        index_order: List[int]):
+def write_window_to_bws(
+    chrom: str,
+    cen_start_bp: int,
+    bin_bp: int,
+    pred_bins_by_track: torch.Tensor,  # (TBINS, Nsel) on CPU
+    writers: Dict[int, "pyBigWig.pyBigWig"],
+    chrom_len: int,
+    index_order: List[int],
+    last_written: Dict[int, Dict[str, int]],  # stores LAST END per (track, chrom)
+    warn_label: str = ""
+):
     """
-    pred_bins_by_track: (TBINS, Nsel) float on CPU
-    index_order: the list of target 'index' for each selected column in pred_bins_by_track
+    Append bins to per-track bigWigs, enforcing monotonic, non-overlapping writes.
+
+    We require: next_start >= last_end (not just > last_start).
     """
     tb, nt = pred_bins_by_track.shape
     starts = np.arange(tb, dtype=np.int64) * bin_bp + cen_start_bp
     ends   = np.minimum(starts + bin_bp, chrom_len)
-    mask   = starts < chrom_len
-    if not np.any(mask):
+
+    # bins that are within chromosome (pyBigWig also rejects out-of-bounds)
+    base_mask = starts < chrom_len
+    if not np.any(base_mask):
         return
-    starts = starts[mask]; ends = ends[mask]
-    vals = pred_bins_by_track.numpy().astype(np.float64, copy=False)[mask, :]
+
+    vals = pred_bins_by_track.numpy().astype(np.float64, copy=False)
+
     for j, targ_idx in enumerate(index_order):
         w = writers.get(int(targ_idx))
-        if w is None: continue
-        w.addEntries([chrom]*len(starts), starts.tolist(), ends=ends.tolist(), values=vals[:, j].tolist())
+        if w is None:
+            continue
+
+        # default "no prior" -> allow everything
+        last_end = int(last_written[int(targ_idx)].get(chrom, -1))
+
+        # Enforce strict non-overlap: start >= last_end
+        mask = base_mask & (starts >= last_end)
+        if not np.any(mask):
+            continue
+
+        ss = starts[mask]
+        ee = ends[mask]
+        vv = vals[mask, j]
+
+        try:
+            w.addEntries([chrom] * len(ss), ss.tolist(), ends=ee.tolist(), values=vv.tolist())
+        except RuntimeError as e:
+            msg = (
+                f"[ERR] addEntries failed (chrom={chrom}, track_idx={targ_idx}, "
+                f"last_end={last_end}, first_new={int(ss[0])}, n_bins={len(ss)})"
+            )
+            raise RuntimeError(msg) from e
+
+        # Store the last END we successfully wrote for this (track, chrom)
+        last_written[int(targ_idx)][chrom] = int(ee[-1])
+
+        # Optional visibility: how many bins we dropped from this window due to overlap
+        dropped = int(base_mask.sum() - mask.sum())
+        if dropped > 0 and warn_label:
+            # (Logs per track; if too chatty, gate on a single index like before.)
+            print(f"[WARN] Dropped {dropped} duplicate/overlapping bins for track {targ_idx} on {chrom} {warn_label}")
 
 # --- base-mode channel selection ---
 def load_base_map(path: str) -> Dict[int, Tuple[str,int]]:
-    """
-    Returns dict: target_index -> (base_head, base_channel)
-    """
     out = {}
     if not path:
         return out
     with open(path, "r") as f:
         reader = csv.DictReader(f, delimiter="\t")
         if reader.fieldnames is None:
-            f.seek(0); reader = csv.DictReader(f)  # try CSV
+            f.seek(0); reader = csv.DictReader(f)
         for r in reader:
             idx = int(r["index"])
             ch  = int(r["base_channel"])
@@ -173,37 +185,21 @@ def load_base_map(path: str) -> Dict[int, Tuple[str,int]]:
     return out
 
 def select_head_tensor(base_out, want: str):
-    """
-    Tries to extract human/mouse tensors from different enformer_pytorch return styles.
-    Returns tensor shaped (B, TBINS, C) preferably; if (B, C, TBINS), we transpose.
-    """
     human = mouse = None
-    # common patterns:
     if isinstance(base_out, dict):
         human = base_out.get("human", None)
         mouse = base_out.get("mouse", None)
     elif isinstance(base_out, (list, tuple)) and len(base_out) >= 2:
         human, mouse = base_out[0], base_out[1]
     else:
-        # single tensor case (treat as 'human')
         human = base_out
-
     tensor = human if want == "human" else mouse
     if tensor is None:
-        # fallback: if want==mouse but only human exists, raise
         raise RuntimeError(f"Base head '{want}' not available from model output.")
-
-    # ensure (B, TBINS, C)
     if tensor.dim() != 3:
         raise RuntimeError(f"Unexpected base head tensor shape: {tuple(tensor.shape)}")
-    B, A, Bdim = tensor.shape
-    # try to detect which dimension is TBINS by matching > channels
-    if A >= Bdim:
-        # assume (B, TBINS, C)
-        return tensor
-    else:
-        # assume (B, C, TBINS) -> (B, TBINS, C)
-        return tensor.transpose(1, 2)
+    B, A, C = tensor.shape
+    return tensor if A >= C else tensor.transpose(1, 2)  # -> (B, TBINS, C)
 
 # --- model loading ---
 def load_model_finetuned(num_tracks: int, checkpoint: str, device: torch.device):
@@ -291,9 +287,7 @@ def main():
         print("[WARN] Both --use-base-enformer and --checkpoint provided; proceeding in BASE mode.")
     if use_base:
         model = load_model_base(device)
-        # base channel mapping
         base_map = load_base_map(args.base_map)  # may be empty
-        # build selection order and per-index base_head/channel
         selection = []
         for r in rows:
             idx = int(r["index"])
@@ -303,11 +297,9 @@ def main():
             else:
                 head, ch = args.base_head, idx  # default: channel==index
             selection.append((idx, head, int(ch)))
-        # group by head for efficient selection
         by_head = {"human": [], "mouse": []}
         for idx, head, ch in selection:
             by_head[head].append((idx, ch))
-
         num_tracks = len(selection)
         print(f"[INFO] Base mode: selecting {num_tracks} channels "
               f"({len(by_head['human'])} human, {len(by_head['mouse'])} mouse).")
@@ -322,102 +314,110 @@ def main():
     if not chrom_sizes:
         raise SystemExit("[ERR] No chromosomes >= --min-chrom-len.")
     os.makedirs(args.outdir, exist_ok=True)
-    writers = open_bw_writers(args.outdir, chrom_sizes, rows, BIN)
+    writers, last_written = open_bw_writers(args.outdir, chrom_sizes, rows, BIN)
 
     # --- inference ---
     print("[INFO] Predicting genome-wide…")
     model.eval()
-    for chrom, seq in fasta_iter(args.fasta):
-        L = len(seq)
-        if chrom not in chrom_sizes or L < SEQ:
-            continue
-        starts = list(range(0, L - SEQ + 1, STRIDE_BP))
-        if starts[-1] != L - SEQ:
-            starts.append(L - SEQ)
+    try:
+        for chrom, seq in fasta_iter(args.fasta):
+            L = len(seq)
+            if chrom not in chrom_sizes or L < SEQ:
+                continue
+            starts = list(range(0, L - SEQ + 1, STRIDE_BP))
+            if starts[-1] != L - SEQ:
+                starts.append(L - SEQ)
 
-        batch_oh = []
-        batch_st = []
+            batch_oh: List[torch.Tensor] = []
+            batch_st: List[int] = []
 
-        def flush_batch():
-            if not batch_oh:
-                return
-            x = torch.stack(batch_oh, 0).to(device)  # (B, SEQ, 4)
+            def flush_batch():
+                if not batch_oh:
+                    return
+                x = torch.stack(batch_oh, 0).to(device)  # (B, SEQ, 4)
 
-            # AMP
-            if args.dtype == "fp32" or (device.type != "cuda"):
-                from contextlib import nullcontext
-                amp_ctx = nullcontext()
-            else:
-                dtype = (torch.float16 if args.dtype in ["auto","fp16"] else torch.bfloat16)
-                amp_ctx = torch.autocast(device_type="cuda", dtype=dtype)
+                # AMP
+                if args.dtype == "fp32" or (device.type != "cuda"):
+                    from contextlib import nullcontext
+                    amp_ctx = nullcontext()
+                else:
+                    dtype = (torch.float16 if args.dtype in ["auto","fp16"] else torch.bfloat16)
+                    amp_ctx = torch.autocast(device_type="cuda", dtype=dtype)
 
-            with torch.no_grad(), amp_ctx:
-                out = model(x)
+                with torch.no_grad(), amp_ctx:
+                    out = model(x)
 
-            if use_base:
-                # Build (B, TBINS, Nsel) by stitching human/mouse selections
-                parts = []
-                index_orders = []
-                for head_name in ["human", "mouse"]:
-                    if not by_head[head_name]:
-                        continue
-                    head_tensor = select_head_tensor(out, head_name)  # (B, TBINS, Cbase)
-                    # gather channels
-                    chans = [ch for (_idx, ch) in by_head[head_name]]
-                    # safety: clip channels to available range
-                    Cbase = head_tensor.shape[2]
-                    safe = [c for c in chans if 0 <= c < Cbase]
-                    if len(safe) < len(chans):
-                        missing = set(chans) - set(safe)
-                        print(f"[WARN] {head_name}: skipping out-of-range channels {sorted(missing)}")
-                    if not safe:
-                        continue
-                    sel = head_tensor[:, :, safe]           # (B, TBINS, len(safe))
-                    parts.append(sel)
-                    index_orders.extend([idx for (idx,_c) in by_head[head_name] if 0 <= _c < Cbase])
+                if use_base:
+                    parts = []
+                    index_orders = []
+                    for head_name in ["human", "mouse"]:
+                        if not by_head[head_name]:
+                            continue
+                        head_tensor = select_head_tensor(out, head_name)  # (B, TBINS, Cbase)
+                        chans = [ch for (_idx, ch) in by_head[head_name]]
+                        Cbase = head_tensor.shape[2]
+                        safe = [c for c in chans if 0 <= c < Cbase]
+                        if len(safe) < len(chans):
+                            missing = set(chans) - set(safe)
+                            print(f"[WARN] {head_name}: skipping out-of-range channels {sorted(missing)}")
+                        if not safe:
+                            continue
+                        sel = head_tensor[:, :, safe]           # (B, TBINS, len(safe))
+                        parts.append(sel)
+                        index_orders.extend([idx for (idx,_c) in by_head[head_name] if 0 <= _c < Cbase])
 
-                if not parts:
-                    raise RuntimeError("No valid base channels selected.")
-                pred_bt = torch.cat(parts, dim=2).float().cpu()  # (B, TBINS, Nsel)
-                # Write each batch window
-                for bi, s in enumerate(batch_st):
-                    cen_start = s + (SEQ - TBINS * BIN)//2
-                    write_window_to_bws(chrom, cen_start, BIN,
-                                        pred_bt[bi], writers, L, index_orders)
-            else:
-                # fine-tuned adapter returns (B, TBINS, num_tracks) or (B, num_tracks, TBINS)
-                pred = out
-                if isinstance(pred, (list,tuple)):
-                    pred = pred[0]
-                if pred.dim() == 3 and pred.shape[1] != TBINS and pred.shape[-1] == TBINS:
-                    pred = pred.transpose(1,2)
-                if pred.shape[1] != TBINS or pred.shape[2] != num_tracks:
-                    raise RuntimeError(f"Unexpected fine-tuned output shape {tuple(pred.shape)}; expected (B,{TBINS},{num_tracks}).")
-                pred = pred.float().cpu()
-                index_order = [int(r["index"]) for r in rows]
-                for bi, s in enumerate(batch_st):
-                    cen_start = s + (SEQ - TBINS * BIN)//2
-                    write_window_to_bws(chrom, cen_start, BIN,
-                                        pred[bi], writers, L, index_order)
+                    if not parts:
+                        raise RuntimeError("No valid base channels selected.")
+                    pred_bt = torch.cat(parts, dim=2).float().cpu()  # (B, TBINS, Nsel)
+                    for bi, s in enumerate(batch_st):
+                        cen_start = s + OFFSET_BP
+                        write_window_to_bws(
+                           chrom, cen_start, BIN,
+                           pred_bt[bi], writers, L, index_orders,
+                           last_written=last_written,
+                           warn_label="(base)"
+                        )
+                else:
+                    # fine-tuned adapter: (B, TBINS, num_tracks) or (B, num_tracks, TBINS)
+                    pred = out
+                    if isinstance(pred, (list,tuple)):
+                        pred = pred[0]
+                    if pred.dim() == 3 and pred.shape[1] != TBINS and pred.shape[-1] == TBINS:
+                        pred = pred.transpose(1,2)
+                    if pred.shape[1] != TBINS or pred.shape[2] != num_tracks:
+                        raise RuntimeError(f"Unexpected fine-tuned output shape {tuple(pred.shape)}; expected (B,{TBINS},{num_tracks}).")
+                    pred = pred.float().cpu()
+                    index_order = [int(r["index"]) for r in rows]
+                    for bi, s in enumerate(batch_st):
+                        cen_start = s + OFFSET_BP
+                        write_window_to_bws(
+                           chrom, cen_start, BIN,
+                           pred[bi], writers, L, index_order,
+                           last_written=last_written,
+                           warn_label="(fine-tuned)"
+                        )
 
-            # cleanup
-            del x, out
-            batch_oh.clear()
-            batch_st.clear()
-            if device.type == "cuda":
-                torch.cuda.empty_cache()
+                # cleanup
+                del x, out
+                batch_oh.clear()
+                batch_st.clear()
+                if device.type == "cuda":
+                    torch.cuda.empty_cache()
 
-        for s in starts:
-            win = seq[s:s+SEQ]
-            batch_oh.append(one_hot_encode(win))
-            batch_st.append(s)
-            if len(batch_oh) >= args.batch_windows:
-                flush_batch()
-        flush_batch()
-
-    # close writers
-    for bw in writers.values():
-        bw.close()
+            for s in starts:
+                win = seq[s:s+SEQ]
+                batch_oh.append(one_hot_encode(win))
+                batch_st.append(s)
+                if len(batch_oh) >= args.batch_windows:
+                    flush_batch()
+            flush_batch()
+    finally:
+        # close writers even if something throws
+        for bw in writers.values():
+            try:
+                bw.close()
+            except Exception:
+                pass
 
     # write preds_list.tsv
     manifest = os.path.join(args.outdir, "preds_list.tsv")
