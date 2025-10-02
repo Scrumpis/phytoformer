@@ -1,23 +1,25 @@
 #!/usr/bin/env python3
-# eval_zero_shot.py — zero-shot bigWig↔bigWig eval with per-target ranked reports + plots
+# eval_zero_shot.py — zero-shot bigWig↔bigWig eval with dtype-aware per-target ranking + plots
 #
-# What you get:
+# Outputs:
 #   outdir/
-#     pairwise_metrics.csv                         # all pred×targ pairs (+ pred_/targ_ metadata at end)
-#     summary_best_per_target.tsv                  # best pred per target (sorted)
-#     summary_one_to_one.tsv                       # same-index pairs (if any)
-#     summary.json                                 # stats over BEST-per-target set
-#     best_per_target_bar.png/.pdf                 # one bar per target (its best r_raw)
+#     pairwise_metrics.csv                         # all pred×targ pairs (+ pred_/targ_ metadata, pred/targ dtype)
+#     summary_best_per_target_prioritized.tsv      # BEST per target by dtype-prioritized ranking (matches first)
+#     summary_best_per_target_numeric.tsv          # BEST per target by raw numeric correlation (ignores dtype)
+#     summary_one_to_one.tsv                       # same-index pairs (if any; optional)
+#     summary.json                                 # stats over PRIORITIZED-best set
+#     best_per_target_bar.png/.pdf                 # one bar per target (PRIORITIZED best r_raw) [global plot]
+#     best_per_target_hist.png/.pdf                # histogram of PRIORITIZED best r_raw        [global plot]
 #     per_target/
 #       idx{t}__{identifier}/
-#         rankings.tsv                             # ALL preds ranked vs this target (best first)
-#         pearson_hist.png/.pdf                    # histogram of r_raw across preds for this target
-#         scatter_global.png/.pdf                  # best pred vs this target (sampled pairs)
-#         calibration.png/.pdf                     # best pred vs this target (binned means)
-#         residual_hist.png/.pdf                   # residuals (target - pred) for best pair
-#         plot_pairs.npz                           # pairs used for plots (best pair)
+#         rankings.tsv                             # ALL preds ranked (dtype matches first; within-group by r_raw)
+#         pearson_hist.png/.pdf                    # histogram of r_raw across preds for this target   [per-target]
+#         scatter_global.png/.pdf                  # PRIORITIZED best pred vs this target (sampled)     [per-target]
+#         calibration.png/.pdf                     # PRIORITIZED best pred vs this target (binned means)[per-target]
+#         residual_hist.png/.pdf                   # residuals (target - pred) for best pair            [per-target]
+#         plot_pairs.npz                           # pairs used for plots (PRIORITIZED best pair)
 #
-import os, csv, json, argparse, re
+import os, csv, json, argparse, re, time, math, hashlib, multiprocessing as mp
 from typing import List, Tuple, Dict, Any
 import numpy as np
 
@@ -64,7 +66,6 @@ def read_list_with_meta(path: str, use_sumstat: bool, default_sumstat: str = "me
     if pd is None:
         raise SystemExit("pandas is required. pip install pandas")
     df = pd.read_csv(path, sep=None, engine="python")
-    # Try to find key columns (case-insensitive)
     cols = {c.lower(): c for c in df.columns}
     c_index = cols.get("index", df.columns[0])
     c_file  = cols.get("file", None) or next((c for c in df.columns if str(c).lower() in {"bw","bigwig","path"}), None)
@@ -86,13 +87,30 @@ def read_list_with_meta(path: str, use_sumstat: bool, default_sumstat: str = "me
         desc = ""
         if c_desc is not None and not pd.isna(row[c_desc]):
             desc = str(row[c_desc]).strip().replace("\n"," ")
-        # full meta (stringify so we can write cleanly)
         meta = {str(k): ("" if pd.isna(row[k]) else row[k]) for k in df.columns}
-        # ensure identifier exists in meta for folder naming
         if c_ident is None:
             meta["identifier"] = meta.get(c_desc, f"idx{idx}")
         entries.append(TrackEntry(idx=idx, path=pth, desc=desc, sum_stat=ss, meta=meta))
     return entries, meta_cols
+
+def parse_dtype_from_desc(desc: str) -> str:
+    """
+    Extract coarse data type from the start of description: 'CHIP:...' -> 'CHIP', 'ATAC:...' -> 'ATAC'.
+    Falls back to the token before ':'; normalized upper-case.
+    """
+    if not desc:
+        return ""
+    head = str(desc).split(":", 1)[0].strip()
+    up = head.upper()
+    if "ATAC" in up:
+        return "ATAC"
+    if "CHIP" in up:
+        return "CHIP"
+    return up
+
+def entry_dtype(entry: TrackEntry) -> str:
+    desc = str(entry.meta.get("description", entry.desc or ""))
+    return parse_dtype_from_desc(desc)
 
 def pearson_raw(x: np.ndarray, y: np.ndarray) -> float:
     m = np.isfinite(x) & np.isfinite(y)
@@ -212,6 +230,220 @@ def save_calibration_curve(pred: np.ndarray, target: np.ndarray, out_png: str, b
     plt.title(f"Calibration\nslope={slope:.3f}, intercept={intercept:.3f}")
     plt.tight_layout(); plt.savefig(out_png, dpi=300); plt.savefig(out_png.replace(".png",".pdf")); plt.close()
 
+# ----------------------- New infra helpers -----------------------
+
+def _progress_print(s: str, enabled: bool=True):
+    if enabled:
+        print(s, flush=True)
+
+def _set_intra_threads(n: int):
+    if n and n > 0:
+        os.environ["MKL_NUM_THREADS"] = str(n)
+        os.environ["OPENBLAS_NUM_THREADS"] = str(n)
+        os.environ["OMP_NUM_THREADS"] = str(n)
+        try:
+            import mkl  # type: ignore
+            mkl.set_num_threads(n)
+        except Exception:
+            pass
+
+def _regions_sig(regions, bin_bp):
+    # compact signature of regions + bin
+    h = hashlib.md5()
+    h.update(str(bin_bp).encode())
+    h.update(str(len(regions)).encode())
+    if regions:
+        h.update(str(regions[0]).encode())
+        h.update(str(regions[-1]).encode())
+    return h.hexdigest()
+
+def get_binned_vector_cached(bw_path, bw, regions, bin_bp, stat, cache_dir):
+    if not cache_dir:
+        return bw_binned_vector(bw, regions, bin_bp, stat)
+    os.makedirs(cache_dir, exist_ok=True)
+    try:
+        mtime = int(os.path.getmtime(bw_path))
+    except Exception:
+        mtime = 0
+    sig = _regions_sig(regions, bin_bp)
+    key = hashlib.md5(f"{bw_path}|{mtime}|{bin_bp}|{stat}|{sig}".encode()).hexdigest()
+    npz = os.path.join(cache_dir, f"{key}.npz")
+    if os.path.exists(npz):
+        try:
+            return np.load(npz)["v"]
+        except Exception:
+            pass  # fall through to recompute
+    v = bw_binned_vector(bw, regions, bin_bp, stat)
+    try:
+        np.savez_compressed(npz, v=v)
+    except Exception:
+        pass
+    return v
+
+def _dtype_prioritized_sort(per_rows, targ_dtype):
+    def _rkey(d):
+        v = d["pearson_raw"]
+        return -(v if (v is not None and np.isfinite(v)) else -1e18)
+    if not per_rows:
+        return []
+    if targ_dtype:
+        matches = [d for d in per_rows if d.get("pred_dtype","") == targ_dtype and d.get("pred_dtype","")]
+        nonmatches = [d for d in per_rows if d.get("pred_dtype","") != targ_dtype]
+        return sorted(matches, key=_rkey) + sorted(nonmatches, key=_rkey)
+    return sorted(per_rows, key=_rkey)
+
+def _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, targ_dtype=None):
+    rows_sorted = _dtype_prioritized_sort(per_rows, targ_dtype)
+    with open(rank_path, "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        hdr = ["rank","targ_idx","pred_idx","targ_dtype","pred_dtype",
+               "pearson_raw","pearson","mse","mae","ev","r2","calib_a","calib_b"]
+        hdr += [f"pred_{c}" for c in pred_meta_cols] + [f"targ_{c}" for c in targ_meta_cols]
+        w.writerow(hdr)
+        for rk, d in enumerate(rows_sorted, start=1):
+            pe = d["pred_meta"]; te2 = d["targ_meta"]
+            pred_meta_vals = [pe.get(c, "") for c in pred_meta_cols]
+            targ_meta_vals = [te2.get(c, "") for c in targ_meta_cols]
+            w.writerow([
+                rk, d["targ_idx"], d["pred_idx"], d.get("targ_dtype",""), d.get("pred_dtype",""),
+                d["pearson_raw"], d["pearson"], d["mse"], d["mae"], d["ev"], d["r2"], d["a"], d["b"]
+            ] + pred_meta_vals + targ_meta_vals)
+
+# --------------------- Per-target worker ------------------------
+
+def _eval_one_target(payload):
+    (ti, te_meta, targ_dtype, targ_path, use_targ_stat, regions, bin_bp, plot_sample,
+     hist_bins, pairs_cap, pred_items, pred_meta_cols, targ_meta_cols,
+     outdir, cache_dir, progress, flush_every, calibrate_linear, calib_bins,
+     intra_threads, seed, do_per_target_plots) = payload
+
+    _set_intra_threads(intra_threads)
+
+    rng = np.random.default_rng(seed + ti)
+    targ_dir_root = os.path.join(outdir, "per_target")
+    os.makedirs(targ_dir_root, exist_ok=True)
+
+    targ_ident = str(te_meta.get("identifier", f"idx{ti}"))
+    targ_dir = os.path.join(targ_dir_root, f"idx{ti}__{sanitize_name(targ_ident)}")
+    os.makedirs(targ_dir, exist_ok=True)
+
+    # Open tbw here (avoid sharing pyBigWig handles across processes)
+    tbw = open_bw(targ_path)
+    t_vec = get_binned_vector_cached(
+        targ_path, tbw, regions, bin_bp,
+        te_meta.get("sum_stat","mean") if use_targ_stat else "mean",
+        cache_dir
+    )
+    tbw.close()
+    if t_vec.size == 0:
+        _progress_print(f"[WARN] No target data after binning for targ idx={ti}", progress)
+        return (ti, None, None, None, targ_dir, [])
+
+    # Prepare rankings file (header)
+    rank_path = os.path.join(targ_dir, "rankings.tsv")
+    with open(rank_path, "w", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        hdr = ["rank","targ_idx","pred_idx","targ_dtype","pred_dtype",
+               "pearson_raw","pearson","mse","mae","ev","r2","calib_a","calib_b"]
+        hdr += [f"pred_{c}" for c in pred_meta_cols] + [f"targ_{c}" for c in targ_meta_cols]
+        w.writerow(hdr)
+
+    per_rows = []
+    best_numeric = None
+    t0 = time.time()
+    N = len(pred_items)
+    _progress_print(f"[INFO] Target idx={ti} ident={targ_ident}  preds={N}", progress)
+
+    for j,(pi, pe_meta, pred_path) in enumerate(pred_items, start=1):
+        pbw = open_bw(pred_path)
+        p_vec = get_binned_vector_cached(
+            pred_path, pbw, regions, bin_bp,
+            pe_meta.get("sum_stat","mean"),
+            cache_dir
+        )
+        pbw.close()
+        if p_vec.size == 0:
+            continue
+        n = min(len(p_vec), len(t_vec))
+        if n == 0:
+            continue
+        pv = p_vec[:n].astype(np.float64, copy=False)
+        tv = t_vec[:n].astype(np.float64, copy=False)
+
+        r_raw = pearson_raw(pv, tv)
+
+        a, b = 1.0, 0.0
+        if calibrate_linear and n > 0:
+            m = min(calib_bins, n)
+            idx = rng.choice(n, size=m, replace=False)
+            X = np.vstack([pv[idx], np.ones(m)]).T
+            try:
+                a, b = np.linalg.lstsq(X, tv[idx], rcond=None)[0]
+            except Exception:
+                a, b = 1.0, 0.0
+        pv_cal = a * pv + b
+        r, mse, mae, ev, r2 = metrics_all(pv_cal, tv)
+
+        pred_dtype = parse_dtype_from_desc(str(pe_meta.get("description","")))
+        row = {
+            "targ_idx": ti, "pred_idx": pi,
+            "pearson_raw": r_raw, "pearson": r, "mse": mse, "mae": mae, "ev": ev, "r2": r2, "a": a, "b": b,
+            "pred_meta": pe_meta, "targ_meta": te_meta,
+            "pred_dtype": pred_dtype, "targ_dtype": targ_dtype,
+            "_pv": pv if pairs_cap else None,
+            "_tv": tv if pairs_cap else None
+        }
+        per_rows.append(row)
+        if (best_numeric is None) or (np.isfinite(r_raw) and r_raw > best_numeric["pearson_raw"]):
+            best_numeric = row
+
+        # progress & intermittent flush
+        if progress and (j == 1 or j % 8 == 0 or j == N):
+            elapsed = time.time() - t0
+            rate = j / max(elapsed,1e-6)
+            eta = (N - j)/max(rate,1e-6)
+            _progress_print(f"  [target idx={ti}] {j}/{N} preds  {rate:.2f}/s  ETA {eta/60:.1f}m", progress)
+
+        if flush_every and (j % flush_every == 0 or j == N):
+            _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, targ_dtype=targ_dtype)
+
+    # final sort + write (ensures consistent order)
+    _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, targ_dtype=targ_dtype)
+
+    # choose bests (prioritized vs numeric)
+    per_rows_sorted = _dtype_prioritized_sort(per_rows, targ_dtype)
+    top_prioritized = per_rows_sorted[0] if per_rows_sorted else None
+
+    # per-target plots here if requested
+    if do_per_target_plots and per_rows:
+        # histogram of r_raw across preds
+        rvals_target = np.array([d["pearson_raw"] for d in per_rows], dtype=float)
+        save_hist(rvals_target, f"Correlations vs target: {targ_ident}", "Pearson (raw)",
+                  os.path.join(targ_dir, "pearson_hist.png"))
+
+    if do_per_target_plots and top_prioritized and pairs_cap:
+        pv = top_prioritized.get("_pv"); tv = top_prioritized.get("_tv")
+        if pv is not None and tv is not None:
+            n = min(pv.size, tv.size)
+            take = min(n, pairs_cap) if pairs_cap else 0
+            if take > 0:
+                idx = np.arange(n) if take == n else np.random.default_rng(123).choice(n, size=take, replace=False)
+                X = pv[idx]; Y = tv[idx]
+                np.savez_compressed(os.path.join(targ_dir, "plot_pairs.npz"), pred=X, target=Y)
+                pred_idx = top_prioritized["pred_idx"]
+                save_scatter_with_fit(X, Y, f"Best (dtype-prioritized): pred idx {pred_idx} vs {targ_ident}",
+                                      os.path.join(targ_dir, "scatter_global.png"), sample=plot_sample)
+                save_calibration_curve(X, Y, os.path.join(targ_dir, "calibration.png"))
+                plt = _mpl()
+                plt.figure(figsize=(6,4))
+                plt.hist((Y - X)[np.isfinite(Y - X)], bins=50)
+                plt.xlabel("Residual (target - pred)"); plt.ylabel("Count")
+                plt.title(f"Residuals — best (dtype-prioritized) for {targ_ident}")
+                out_png = os.path.join(targ_dir, "residual_hist.png")
+                plt.tight_layout(); plt.savefig(out_png, dpi=300); plt.savefig(out_png.replace(".png",".pdf")); plt.close()
+
+    return (ti, top_prioritized, best_numeric, per_rows, targ_dir, per_rows_sorted)
+
 # ----------------------------- Main ------------------------------
 
 def main():
@@ -227,18 +459,42 @@ def main():
     ap.add_argument("--calib-bins", type=int, default=200000)
     ap.add_argument("--plot-sample", type=int, default=200000)
     ap.add_argument("--hist-bins", type=int, default=50)
-    ap.add_argument("--collect-pairs", type=int, default=2_000_000, help="Per-target best-pair pairs cap")
+    ap.add_argument("--collect-pairs", type=int, default=2_000_000, help="(Deprecated) Per-target best-pair pairs cap")
     ap.add_argument("--outdir", default="eval_zero_shot_out")
+
+    # New controls
+    ap.add_argument("--progress", action="store_true", help="Show per-target and per-pred progress with ETA")
+    ap.add_argument("--limit-targets", type=int, default=0, help="Evaluate only first N targets (debug)")
+    ap.add_argument("--no-plots", action="store_true", help="Skip all plots (both per-target and global)")
+    ap.add_argument("--skip-per-target-plots", action="store_true", help="Skip per-target plots only")
+    ap.add_argument("--skip-global-plots", action="store_true", help="Skip global plots only")
+    ap.add_argument("--cache-dir", default="", help="Directory for on-disk bin cache (.npz per BW/stat/bin/regions)")
+    ap.add_argument("--jobs", type=int, default=1, help="Targets in parallel (multiprocessing)")
+    ap.add_argument("--intra-threads", type=int, default=0, help="Threads per worker for BLAS/OpenMP")
+    ap.add_argument("--flush-every", type=int, default=8, help="Write partial rankings every K preds")
+    ap.add_argument("--pairs-cap", type=int, default=None, help="Cap saved pairs for plots (replaces --collect-pairs)")
+
     args = ap.parse_args()
 
+    # Back-compat + plot flag logic
+    if args.pairs_cap is None:
+        args.pairs_cap = args.collect_pairs
+
+    # If --no-plots is set, it implies skipping both kinds unless user explicitly overrode
+    if args.no_plots:
+        if not args.skip_per_target_plots and not args.skip_global_plots:
+            args.skip_per_target_plots = True
+            args.skip_global_plots = True
+
     os.makedirs(args.outdir, exist_ok=True)
-    rng = np.random.default_rng(123)
+
+    _set_intra_threads(args.intra_threads)
 
     # Read lists (with full metadata)
     preds, pred_meta_cols = read_list_with_meta(args.pred_list, use_sumstat=True,  default_sumstat="mean")
     targs, targ_meta_cols = read_list_with_meta(args.targ_list, use_sumstat=args.use_target_sumstat_from_list, default_sumstat="mean")
 
-    # Open BWs
+    # Open BWs (once, just to compute common regions)
     def _open_all(entries: List[TrackEntry]):
         out = {}
         for e in entries:
@@ -258,204 +514,132 @@ def main():
     # Regions
     if args.whole_genome or not args.eval_bed:
         regions = derive_common_regions(pred_bws, targ_bws)
-        print(f"[INFO] Using whole-genome common regions across {len(pred_bws)} preds and {len(targ_bws)} targets.")
+        _progress_print(f"[INFO] Using whole-genome common regions across {len(pred_bws)} preds and {len(targ_bws)} targets.", args.progress)
     else:
         regions = load_bed(args.eval_bed)
         if not regions:
             raise SystemExit(f"[ERR] No regions loaded from {args.eval_bed}")
 
-    # Containers
-    pair_rows = []     # global pairwise table (with metadata later)
-    best_list = []     # best per target
-    one_to_one = {}    # same-index pairs
+    # Close the initially-opened BWs (workers will reopen per-process)
+    for bw in list(pred_bws.values()) + list(targ_bws.values()):
+        try:
+            bw.close()
+        except Exception:
+            pass
 
-    # Evaluate all pairs, and emit per-target dirs as we go
-    per_target_root = os.path.join(args.outdir, "per_target")
-    os.makedirs(per_target_root, exist_ok=True)
+    total_bp = sum(e - s for (_, s, e) in regions)
+    est_bins = math.ceil(total_bp / args.bin)
+    _progress_print(f"[INFO] Regions: {len(regions)} chunks, ~{est_bins:,} bins per track.", args.progress)
 
-    for ti, te in targ_map.items():
-        tbw = targ_bws[ti]
-        t_vec = bw_binned_vector(tbw, regions, args.bin, stat=te.sum_stat if args.use_target_sumstat_from_list else "mean")
-        if t_vec.size == 0:
-            print(f"[WARN] No target data after binning for targ idx={ti}")
-            continue
+    # Build payloads
+    pred_items = [(pi, e.meta, e.path) for pi,e in sorted(pred_map.items())]
+    payloads = []
+    tkeys = sorted(targ_map.keys())
+    if args.limit_targets > 0:
+        tkeys = tkeys[:args.limit_targets]
 
-        # Per-target accumulators
-        per_rows = []   # for rankings.tsv
-        best_entry = None
-        pairs_x = []; pairs_y = []; collected = 0  # for best pair plots
+    for ti in tkeys:
+        te = targ_map[ti]
+        payloads.append((
+            ti, te.meta, entry_dtype(te), te.path,
+            args.use_target_sumstat_from_list,
+            regions, args.bin, args.plot_sample, args.hist_bins,
+            args.pairs_cap,
+            pred_items, pred_meta_cols, targ_meta_cols, args.outdir,
+            args.cache_dir, args.progress, args.flush_every,
+            args.calibrate_linear, args.calib_bins, args.intra_threads, 123,
+            (not args.skip_per_target_plots)
+        ))
+    _progress_print(f"[INFO] Launching {len(payloads)} targets with jobs={args.jobs}", args.progress)
 
-        for pi, pe in pred_map.items():
-            pbw = pred_bws[pi]
-            p_vec = bw_binned_vector(pbw, regions, args.bin, stat=pe.sum_stat)
-            if p_vec.size == 0:
-                continue
+    # Run workers
+    results = []
+    if args.jobs > 1:
+        try:
+            ctx = mp.get_context("fork")
+        except ValueError:
+            ctx = mp.get_context("spawn")
+        with ctx.Pool(processes=args.jobs) as pool:
+            for r in pool.imap_unordered(_eval_one_target, payloads):
+                results.append(r)
+    else:
+        for p in payloads:
+            results.append(_eval_one_target(p))
 
-            n = min(len(p_vec), len(t_vec))
-            if n == 0: continue
-            pv = p_vec[:n]; tv = t_vec[:n]
+    # Collect results
+    prioritized_best = []
+    numeric_best = []
+    pair_rows = []
 
-            r_raw = pearson_raw(pv, tv)
+    for (ti, top_prioritized, best_numeric, per_rows, targ_dir, per_rows_sorted) in results:
+        if per_rows:
+            for d in per_rows:
+                pe = d["pred_meta"]; te = d["targ_meta"]
+                base_cols = [
+                    d["targ_idx"], te.get("file",""), te.get("description",""), te.get("sum_stat",""),
+                    d["pred_idx"], pe.get("file",""), pe.get("description",""), pe.get("sum_stat",""),
+                    d["pearson_raw"], d["pearson"], d["mse"], d["mae"], d["ev"], d["r2"], d["a"], d["b"],
+                    d.get("pred_dtype",""), d.get("targ_dtype","")
+                ]
+                pred_meta_vals = [pe.get(c, "") for c in pred_meta_cols]
+                targ_meta_vals = [te.get(c, "") for c in targ_meta_cols]
+                pair_rows.append(base_cols + pred_meta_vals + targ_meta_vals)
 
-            a, b = 1.0, 0.0
-            if args.calibrate_linear and n > 0:
-                m = min(args.calib_bins, n)
-                idx = rng.choice(n, size=m, replace=False)
-                X = np.vstack([pv[idx], np.ones(m)]).T
-                try:
-                    a, b = np.linalg.lstsq(X, tv[idx], rcond=None)[0]
-                except Exception:
-                    a, b = 1.0, 0.0
-            pv_cal = a * pv + b
-            r, mse, mae, ev, r2 = metrics_all(pv_cal, tv)
-
-            # Row for global table
-            base_cols = [
-                ti, te.path, te.desc, te.sum_stat if args.use_target_sumstat_from_list else "mean",
-                pi, pe.path, pe.desc, pe.sum_stat,
-                r_raw, r, mse, mae, ev, r2, a, b
-            ]
-            # Append metadata: pred_*, then targ_*
-            pred_meta_vals = [pe.meta.get(c, "") for c in pred_meta_cols]
-            targ_meta_vals = [te.meta.get(c, "") for c in targ_meta_cols]
-            pair_rows.append(base_cols + pred_meta_vals + targ_meta_vals)
-
-            # Row for per-target rankings
-            per_rows.append({
-                "targ_idx": ti, "pred_idx": pi,
-                "pearson_raw": r_raw, "pearson": r, "mse": mse, "mae": mae, "ev": ev, "r2": r2, "a": a, "b": b,
-                "pred_entry": pe, "targ_entry": te,
-                "_pv": pv, "_tv": tv
-            })
-
-            if (best_entry is None) or (np.isfinite(r_raw) and r_raw > best_entry["pearson_raw"]):
-                best_entry = per_rows[-1]
-
-            if pi == ti:
-                one_to_one[ti] = per_rows[-1]
-
-        if best_entry is None:
-            continue
-        best_list.append({
-            "targ_idx": ti, "pred_idx": best_entry["pred_idx"],
-            "r_raw": best_entry["pearson_raw"],
-            "r": best_entry["pearson"], "mse": best_entry["mse"], "mae": best_entry["mae"],
-            "ev": best_entry["ev"], "r2": best_entry["r2"],
-            "a": best_entry["a"], "b": best_entry["b"],
-            "_pv": best_entry["_pv"], "_tv": best_entry["_tv"],
-            "targ_entry": best_entry["targ_entry"], "pred_entry": best_entry["pred_entry"]
-        })
-
-        # ----- Per-target output dir -----
-        targ_ident = str(te.meta.get("identifier", f"idx{ti}"))
-        targ_dir = os.path.join(per_target_root, f"idx{ti}__{sanitize_name(targ_ident)}")
-        os.makedirs(targ_dir, exist_ok=True)
-
-        # rankings.tsv (sorted best-first)
-        per_rows_sorted = sorted(per_rows, key=lambda d: (-(d["pearson_raw"] if np.isfinite(d["pearson_raw"]) else -np.inf)))
-        rank_path = os.path.join(targ_dir, "rankings.tsv")
-        with open(rank_path, "w", newline="") as f:
-            w = csv.writer(f, delimiter="\t")
-            # header: core metrics + pred_/targ_ metadata
-            hdr = ["rank","targ_idx","pred_idx","pearson_raw","pearson","mse","mae","ev","r2","calib_a","calib_b"]
-            hdr += [f"pred_{c}" for c in pred_meta_cols] + [f"targ_{c}" for c in targ_meta_cols]
-            w.writerow(hdr)
-            for rk, d in enumerate(per_rows_sorted, start=1):
-                pe = d["pred_entry"]; te2 = d["targ_entry"]
-                pred_meta_vals = [pe.meta.get(c, "") for c in pred_meta_cols]
-                targ_meta_vals = [te2.meta.get(c, "") for c in targ_meta_cols]
-                w.writerow([
-                    rk, d["targ_idx"], d["pred_idx"],
-                    d["pearson_raw"], d["pearson"], d["mse"], d["mae"], d["ev"], d["r2"], d["a"], d["b"]
-                ] + pred_meta_vals + targ_meta_vals)
-
-        # plots for THIS target: histogram over r_raw across preds
-        rvals_target = np.array([d["pearson_raw"] for d in per_rows], dtype=float)
-        save_hist(rvals_target, f"Correlations vs target: {targ_ident}", "Pearson (raw)",
-                  os.path.join(targ_dir, "pearson_hist.png"))
-
-        # best-pair plots (scatter/calibration/residuals)
-        pv = best_entry["_pv"].astype(np.float64)
-        tv = best_entry["_tv"].astype(np.float64)
-        # sample pairs (cap)
-        n = min(pv.size, tv.size)
-        take = min(n, max(0, args.collect_pairs))
-        if take > 0:
-            idx = np.arange(n) if take == n else np.random.default_rng(123).choice(n, size=take, replace=False)
-            X = pv[idx]; Y = tv[idx]
-        else:
-            X = np.array([]); Y = np.array([])
-        if X.size > 0:
-            np.savez_compressed(os.path.join(targ_dir, "plot_pairs.npz"), pred=X, target=Y)
-            save_scatter_with_fit(X, Y, f"Best match: pred idx {best_entry['pred_idx']} vs {targ_ident}",
-                                  os.path.join(targ_dir, "scatter_global.png"), sample=args.plot_sample)
-            save_calibration_curve(X, Y, os.path.join(targ_dir, "calibration.png"))
-            # residual hist
-            plt = _mpl()
-            plt.figure(figsize=(6,4))
-            plt.hist((Y - X)[np.isfinite(Y - X)], bins=args.hist_bins)
-            plt.xlabel("Residual (target - pred)"); plt.ylabel("Count")
-            plt.title(f"Residuals — best match for {targ_ident}")
-            out_png = os.path.join(targ_dir, "residual_hist.png")
-            plt.tight_layout(); plt.savefig(out_png, dpi=300); plt.savefig(out_png.replace(".png",".pdf")); plt.close()
+        if top_prioritized: prioritized_best.append(top_prioritized)
+        if best_numeric:    numeric_best.append(best_numeric)
 
     # ----- Global artifacts -----
 
-    # pairwise_metrics.csv (with metadata appended at end; NOT sorted to keep stable)
+    # pairwise_metrics.csv (with dtype + metadata; stable order)
     pairwise_csv = os.path.join(args.outdir, "pairwise_metrics.csv")
     with open(pairwise_csv, "w", newline="") as f:
         w = csv.writer(f)
         hdr = [
             "targ_idx","targ_path","targ_desc","targ_sum_stat",
             "pred_idx","pred_path","pred_desc","pred_sum_stat",
-            "pearson_raw","pearson","mse","mae","explained_variance","r2","calib_a","calib_b"
+            "pearson_raw","pearson","mse","mae","explained_variance","r2","calib_a","calib_b",
+            "pred_dtype","targ_dtype"
         ] + [f"pred_{c}" for c in pred_meta_cols] + [f"targ_{c}" for c in targ_meta_cols]
         w.writerow(hdr)
         for row in pair_rows:
             w.writerow(row)
     print(f"[INFO] pairwise metrics -> {pairwise_csv} (rows={len(pair_rows)})")
 
-    # summary tables (best per target sorted; one_to_one if any)
-    best_list.sort(key=lambda d: (-(d["r_raw"] if np.isfinite(d["r_raw"]) else -np.inf)))
+    # summaries (PRIORITIZED best and NUMERIC best)
     def _write_summary(path, dlist):
         with open(path, "w", newline="") as f:
             w = csv.writer(f, delimiter="\t")
-            w.writerow(["targ_idx","pred_idx","pearson_raw","pearson","mse","mae","ev","r2","a","b",
+            w.writerow(["targ_idx","pred_idx","targ_dtype","pred_dtype",
+                        "pearson_raw","pearson","mse","mae","ev","r2","a","b",
                         "pred_identifier","targ_identifier"])
             for d in dlist:
-                pe = d["pred_entry"] if "pred_entry" in d else None
-                te = d["targ_entry"] if "targ_entry" in d else None
-                pid = "" if pe is None else str(pe.meta.get("identifier",""))
-                tid = "" if te is None else str(te.meta.get("identifier",""))
-                w.writerow([d["targ_idx"], d["pred_idx"], d["r_raw"], d["r"], d["mse"], d["mae"], d["ev"], d["r2"], d["a"], d["b"], pid, tid])
+                pe = d["pred_meta"]; te = d["targ_meta"]
+                pid = str(pe.get("identifier",""))
+                tid = str(te.get("identifier",""))
+                w.writerow([d["targ_idx"], d["pred_idx"], d.get("targ_dtype",""), d.get("pred_dtype",""),
+                            d["pearson_raw"], d["pearson"], d["mse"], d["mae"], d["ev"], d["r2"], d["a"], d["b"],
+                            pid, tid])
 
-    _write_summary(os.path.join(args.outdir, "summary_best_per_target.tsv"), best_list)
-    if one_to_one:
-        oto = []
-        for k in sorted(one_to_one.keys()):
-            d = one_to_one[k]
-            oto.append({
-                "targ_idx": d["targ_idx"], "pred_idx": d["pred_idx"],
-                "r_raw": d["pearson_raw"], "r": d["pearson"], "mse": d["mse"], "mae": d["mae"],
-                "ev": d["ev"], "r2": d["r2"], "a": d["a"], "b": d["b"],
-                "pred_entry": d["pred_entry"], "targ_entry": d["targ_entry"]
-            })
-        _write_summary(os.path.join(args.outdir, "summary_one_to_one.tsv"), oto)
+    prioritized_best_sorted = sorted([d for d in prioritized_best if d is not None],
+                                     key=lambda d: (-(d["pearson_raw"] if np.isfinite(d["pearson_raw"]) else -np.inf)))
+    _write_summary(os.path.join(args.outdir, "summary_best_per_target_prioritized.tsv"), prioritized_best_sorted)
 
-    # Global bar plot: one bar per target = best r_raw
-    best_vals = [d["r_raw"] for d in best_list]
-    best_labels = []
-    for d in best_list:
-        te = d["targ_entry"]
-        best_labels.append(str(te.meta.get("identifier", f"idx{te.idx}")))
-    save_bar(best_vals, best_labels, "Best correlation per target", os.path.join(args.outdir, "best_per_target_bar.png"))
+    if numeric_best:
+        numeric_best_sorted = sorted([d for d in numeric_best if d is not None],
+                                     key=lambda d: (-(d["pearson_raw"] if np.isfinite(d["pearson_raw"]) else -np.inf)))
+        _write_summary(os.path.join(args.outdir, "summary_best_per_target_numeric.tsv"), numeric_best_sorted)
 
-    # Also save a classical histogram of those best r's (useful when T is large)
-    save_hist(np.array(best_vals, dtype=float), "Best-per-target correlations", "Pearson (raw)",
-              os.path.join(args.outdir, "best_per_target_hist.png"))
+    # ----- Global plots (respect flags) -----
+    if not args.skip_global_plots:
+        best_vals = [d["pearson_raw"] for d in prioritized_best_sorted]
+        best_labels = [str(d["targ_meta"].get("identifier", f"idx{d['targ_idx']}")) for d in prioritized_best_sorted]
+        save_bar(best_vals, best_labels, "Best (dtype-prioritized) correlation per target",
+                 os.path.join(args.outdir, "best_per_target_bar.png"))
+        save_hist(np.array(best_vals, dtype=float), "Best (dtype-prioritized) per-target correlations", "Pearson (raw)",
+                  os.path.join(args.outdir, "best_per_target_hist.png"))
 
-    # summary.json over BEST-per-target set
-    rvals = np.array(best_vals, dtype=float)
+    # summary.json over PRIORITIZED-best
+    rvals = np.array([d["pearson_raw"] for d in prioritized_best_sorted], dtype=float)
     rvals = rvals[np.isfinite(rvals)]
     def bootstrap_mean(arr: np.ndarray, B: int = 2000, seed: int = 123):
         rng2 = np.random.default_rng(seed)
@@ -470,15 +654,15 @@ def main():
     p90 = float(np.nanpercentile(rvals, 90)) if rvals.size else float("nan")
     ci_lo, ci_hi = bootstrap_mean(rvals)
 
-    # means of error metrics across best set
-    mse_vals = np.array([d["mse"] for d in best_list], dtype=float)
-    mae_vals = np.array([d["mae"] for d in best_list], dtype=float)
-    ev_vals  = np.array([d["ev"]  for d in best_list], dtype=float)
-    r2_vals  = np.array([d["r2"]  for d in best_list], dtype=float)
+    # means of error metrics across PRIORITIZED-best set
+    mse_vals = np.array([d["mse"] for d in prioritized_best_sorted], dtype=float)
+    mae_vals = np.array([d["mae"] for d in prioritized_best_sorted], dtype=float)
+    ev_vals  = np.array([d["ev"]  for d in prioritized_best_sorted], dtype=float)
+    r2_vals  = np.array([d["r2"]  for d in prioritized_best_sorted], dtype=float)
 
     summary = {
-        "set": "best_per_target",
-        "n_targets": len(best_list),
+        "set": "best_per_target_dtype_prioritized",
+        "n_targets": len(prioritized_best_sorted),
         "mean_pearson": mean_r,
         "median_pearson": median_r,
         "pearson_p10": p10,
@@ -494,7 +678,7 @@ def main():
     with open(os.path.join(args.outdir, "summary.json"), "w") as f:
         json.dump(summary, f, indent=2)
     print(f"[INFO] Summary -> {os.path.join(args.outdir, 'summary.json')}")
-    print(f"[INFO] Per-target reports -> {per_target_root}")
+    print(f"[INFO] Per-target reports -> {os.path.join(args.outdir, 'per_target')}")
 
 if __name__ == "__main__":
     main()
