@@ -14,7 +14,7 @@ python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --chec
 
 Athaliana (base enformer)
 ```
-python run_zero_shot.py --targets ../data/tair10_targets.txt -use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
+python run_zero_shot.py --targets ../data/tair10_targets.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
 ```
 
 ## eval_zero_shot.py
