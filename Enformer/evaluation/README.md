@@ -11,15 +11,16 @@ Notes:
 
 
 ## Zero-shot prediictions
-
-### make_tss_promoters.sh
-Create pseudo-tss to center windows around. Default is 2000bp upstream of the gene (strand aware), create a 4096bp window.
+We will use these scripts to compare the predicted and true bws to see how much they overlap.  
+  
+### make_windows.sh
+Create pseudo or real tss centered windows. Default is 2000bp upstream of the gene (strand aware), create a 4096bp window. You can use real TSS bed for windows too.  
+By using smaller windows centered around genes, we can get a computationally faster and less resource-intensive, more relevant evaluation of zero-shot performance.  
 ```
-singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_tss_promoters.sh \
+singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_windows.sh \
 -G Alyrata_384_v2.1.gene.gff3 \
 -F Alyrata_384_v1_scaffolds1_15.fa \
--R '^scaffold_([1-8])$' \
--W 2048 -T gene -O alyrata
+-R '^scaffold_([1-8])$' -D greedy -O alyrata
 ```
-
-### make_centered_wiindows.sh
+  
+### 
