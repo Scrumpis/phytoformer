@@ -12,3 +12,14 @@ Notes:
 
 ## Zero-shot prediictions
 
+### make_tss_promoters.sh
+Create pseudo-tss to center windows around. Default is 2000bp upstream of the gene (strand aware), create a 4096bp window.
+```
+singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_tss_promoters.sh \
+-G Alyrata_384_v2.1.gene.gff3 \
+-F Alyrata_384_v1_scaffolds1_15.fa \
+-R '^scaffold_([1-8])$' \
+-W 2048 -T gene -O alyrata
+```
+
+### make_centered_wiindows.sh
