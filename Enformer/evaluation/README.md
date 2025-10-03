@@ -1,4 +1,5 @@
-# Subset the full 176 Athaliana target.txt file for evaluation of r value correlation with track number for fine-tuning
+# Evaluation
+## Subset the full 176 Athaliana target.txt file for evaluation of r value correlation with track number for fine-tuning
 Ran from within ```data``` directory.
 ```python3 subset_targets.py tair10_targets.txt -o ../evaluation/subsets --replicates 3```
 
@@ -7,4 +8,7 @@ Within the new ../evaluation/subsets directory, mv finetune_subsets.sb into it (
 Notes:
 - Slurm script for subsets expects the name of the file to contain the number of ATAC and ChIP seq tracks used. Currently, our files are named as 1, meaning 1 ATAC and 1 ChIP, 2, 2 ATAC and 2 ChIP, etc., so the slurm script when detecting track number multiplies this value by 2 to get the total number of tracks in the TFR. This is important to note for further validation, that naming of files will affect the expected track size and could cause size mismatch errors during evaluation, for instance if you renamed them so the number was the total number of tracks for 1, then it would be 2, the slurm script would multply this by 2 and expect 4 total tracks. If you want to change track number, change track modality to 1, multiplier will then be 1 and expect the number in the file name to be total track number.
 - The slurm script also uses a regex specific to our tair10 naming convention which will fail during rice and combined rice/athaliana eval since they will be named differently.
+
+
+## Zero-shot prediictions
 
