@@ -7,14 +7,14 @@ module load Conda/3
 conda activate enformer
 ```
 ## run_zero_shot.py
-Alyrata
+Alyrata (Athaliana fine-tuned enformer)
 ```
 python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
 ```
 
-Athaliana
+Athaliana (base enformer)
 ```
-python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
+python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
 ```
 
 ## eval_zero_shot.py
