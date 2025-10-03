@@ -1,6 +1,8 @@
 # Preprocessing NCBI SRR and GEO associated data
-Before getting regulomic data, download the reference genome and gaps.gff/.txt, use rename_chrs.py if needed.
-  
+Before getting regulomic data, download the reference genome and gaps.gff/.txt, use rename_chrs.py if needed.  
+
+Do we need to add frip, nsc, rsc scores or anything for alignment qc?  
+   
 Download metadata as is with BASH and R broad filtering, since harder to do so through NCBI CLI, then have script to filter out SRRs by some given constraints, such as column blah = ATAC, DNAse, CAGE, etc., case-insensitive, and at the end filter any which of NAs in any of the required columns
 Then we will have list of SRRs to download, align, etc. and not waste time or resources. QC filtering step on the fastqs. I think the current script does this for all SRR dirs it downloads and then outputs the summary.tsv one level above them all. If I remember right, fastqc would need a little extra to get in there, but probably would be good. Like I think we have to unzip the dir it makes, then grab the values from the file within the unzipped dir. Then from summary.tsv we can further filter based on quality. We may want to pause here for users to manually look over the output SRR list with quality scores and basenji required metadata. If it is not too much processing power to have a bigger metadatafile, we could also take the input sra_geo_metadata.tsv, filter for only rows which make the cut after QC, then append their QC scores to their metadata row by SRR number. 
 
