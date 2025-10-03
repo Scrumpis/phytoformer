@@ -184,7 +184,7 @@ def load_base_map(path: str) -> Dict[int, Tuple[str,int]]:
             out[idx] = (head, ch)
     return out
 
-def select_head_tensor(base_out, want: str):
+def select_head_tensor(base_out, want: str, tbins_expected: int):
     human = mouse = None
     if isinstance(base_out, dict):
         human = base_out.get("human", None)
@@ -193,13 +193,22 @@ def select_head_tensor(base_out, want: str):
         human, mouse = base_out[0], base_out[1]
     else:
         human = base_out
+
     tensor = human if want == "human" else mouse
     if tensor is None:
         raise RuntimeError(f"Base head '{want}' not available from model output.")
     if tensor.dim() != 3:
         raise RuntimeError(f"Unexpected base head tensor shape: {tuple(tensor.shape)}")
-    B, A, C = tensor.shape
-    return tensor if A >= C else tensor.transpose(1, 2)  # -> (B, TBINS, C)
+
+    B, D1, D2 = tensor.shape
+    # Expect TBINS on either axis 1 or 2
+    if D1 == tbins_expected and D2 != tbins_expected:
+        return tensor  # already (B, TBINS, C)
+    if D2 == tbins_expected and D1 != tbins_expected:
+        return tensor.transpose(1, 2)  # (B, TBINS, C)
+
+    # Fallback: prefer putting the smaller dim as TBINS
+    return tensor if D1 < D2 else tensor.transpose(1, 2)
 
 # --- model loading ---
 def load_model_finetuned(num_tracks: int, checkpoint: str, device: torch.device):
@@ -353,7 +362,7 @@ def main():
                     for head_name in ["human", "mouse"]:
                         if not by_head[head_name]:
                             continue
-                        head_tensor = select_head_tensor(out, head_name)  # (B, TBINS, Cbase)
+                        head_tensor = select_head_tensor(out, head_name, TBINS)  # (B, TBINS, Cbase)
                         chans = [ch for (_idx, ch) in by_head[head_name]]
                         Cbase = head_tensor.shape[2]
                         safe = [c for c in chans if 0 <= c < Cbase]
