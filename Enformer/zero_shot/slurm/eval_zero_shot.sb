@@ -1,0 +1,67 @@
+#!/usr/bin/bash --login
+#SBATCH --job-name=eval_zero_shot
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --qos=scavenger
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=300G
+#SBATCH --time=150:00:00
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --error=slurm-%x-%j.err
+
+set -euo pipefail
+
+# ---------- user-tweakable vars ----------
+PRED_LIST="preds_list.tsv"
+TARG_LIST="../data/tair10_targets.txt"
+PRED_WINDOWS="../data/athaliana.Chr4_half2.win4096.nonoverlap.bed"
+BIN_SIZE=128
+JOBS=10
+INTRA_THREADS=8
+CACHE_DIR="/mnt/gs21/scratch/john7932"
+OUTDIR="eval_zero_shot"
+# ----------------------------------------
+
+module purge
+module load Conda/3
+
+# Ensure "conda activate" works in batch
+# (Conda/3 usually provides 'conda' in PATH; this is the safest way)
+if command -v conda >/dev/null 2>&1; then
+  # shellcheck disable=SC1091
+  source "$(conda info --base)/etc/profile.d/conda.sh"
+else
+  echo "[FATAL] 'conda' not found after module load." >&2
+  exit 1
+fi
+
+conda activate enformer
+
+mkdir -p "$OUTDIR" "$CACHE_DIR"
+
+# Threading/env best practices
+export OMP_NUM_THREADS="${INTRA_THREADS}"
+export MKL_NUM_THREADS="${INTRA_THREADS}"
+export NUMEXPR_MAX_THREADS="${INTRA_THREADS}"
+export PYTHONUNBUFFERED=1
+
+echo "[INFO] Starting eval_zero_shot at $(date)"
+echo "[INFO] SLURM_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK  JOBS=$JOBS  INTRA_THREADS=$INTRA_THREADS"
+
+# Run it
+  python eval_zero_shot.py \
+    --pred-list ${PRED_LIST} \
+    --targ-list ${TARG_LIST} \
+    --eval-bed  ${PRED_WINDOWS}\
+    --bin ${BIN_SIZE} \
+    --jobs ${JOBS} \
+    --intra-threads ${INTRA_THREADS} \
+    --cache-dir ${CACHE_DIR} \
+    --progress \
+    --bin 512 \
+    --flush-every 8 \
+    --skip-per-target-plots \
+    --use-target-sumstat-from-list \
+    --outdir ${OUTDIR}
+
+echo "[INFO] Done at $(date)"
