@@ -12,7 +12,7 @@ Used to split chrs or extract regions of interest to reduce prediction and evalu
 ```
 singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh \
 -F GCF_000001735.4_TAIR10.1_genomic_clean.fa -G GCF_000001735.4_TAIR10.1_genomic_clean.gff \
--c Chr4 --split-half
+-c Chr4 --split-half -O athaliana
 ```
 
 ## run_zero_shot.py
