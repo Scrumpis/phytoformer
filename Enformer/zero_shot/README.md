@@ -37,9 +37,9 @@ singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_windo
 ```
 Athaliana
 ```
-singularity exec ../singularity/basenji-preprocess.sif ./make_windows.sh \
--G athaliana.Chr4_half2.gff3 -F athaliana.Chr4_half2.fa \
--T gene -D greedy -O athaliana.Chr4_half2
+singularity exec ../singularity/basenji-preprocess.sif ./make_windows_v2.sh \
+-G athaliana.Chr4:9292529-18585056.gff3 -F athaliana.Chr4_9292529-18585056.fa \
+-T gene -D greedy -O athaliana.Chr4_9292529-18585056
 ```
 
 
