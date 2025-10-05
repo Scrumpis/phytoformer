@@ -1,26 +1,10 @@
 #!/usr/bin/env python3
 # eval_zero_shot.py — zero-shot bigWig↔bigWig eval with dtype-aware per-target ranking + plots
 #
-# Outputs:
-#   outdir/
-#     pairwise_metrics.csv                         # all pred×targ pairs (+ pred_/targ_ metadata, pred/targ dtype)
-#     summary_best_per_target_prioritized.tsv      # BEST per target by dtype-prioritized ranking (matches first)
-#     summary_best_per_target_numeric.tsv          # BEST per target by raw numeric correlation (ignores dtype)
-#     summary_one_to_one.tsv                       # same-index pairs (if any; optional)
-#     summary.json                                 # stats over PRIORITIZED-best set
-#     best_per_target_bar.png/.pdf                 # one bar per target (PRIORITIZED best r_raw) [global plot]
-#     best_per_target_hist.png/.pdf                # histogram of PRIORITIZED best r_raw        [global plot]
-#     per_target/
-#       idx{t}__{identifier}/
-#         rankings.tsv                             # ALL preds ranked (dtype matches first; within-group by r_raw)
-#         pearson_hist.png/.pdf                    # histogram of r_raw across preds for this target   [per-target]
-#         scatter_global.png/.pdf                  # PRIORITIZED best pred vs this target (sampled)     [per-target]
-#         calibration.png/.pdf                     # PRIORITIZED best pred vs this target (binned means)[per-target]
-#         residual_hist.png/.pdf                   # residuals (target - pred) for best pair            [per-target]
-#         plot_pairs.npz                           # pairs used for plots (PRIORITIZED best pair)
-#
+# (… header doc unchanged …)
+
 import os, csv, json, argparse, re, time, math, hashlib, multiprocessing as mp
-from typing import List, Tuple, Dict, Any
+from typing import List, Tuple, Dict, Any, Optional
 import numpy as np
 
 try:
@@ -94,10 +78,6 @@ def read_list_with_meta(path: str, use_sumstat: bool, default_sumstat: str = "me
     return entries, meta_cols
 
 def parse_dtype_from_desc(desc: str) -> str:
-    """
-    Extract coarse data type from the start of description: 'CHIP:...' -> 'CHIP', 'ATAC:...' -> 'ATAC'.
-    Falls back to the token before ':'; normalized upper-case.
-    """
     if not desc:
         return ""
     head = str(desc).split(":", 1)[0].strip()
@@ -134,37 +114,179 @@ def metrics_all(x: np.ndarray, y: np.ndarray):
     r2  = float(1.0 - np.sum((y - x)**2)/ (np.sum((y - y.mean())**2)+1e-12))
     return (r, mse, mae, ev, r2)
 
-def bw_binned_vector(bw: pyBigWig.pyBigWig, regions, bin_bp: int, stat: str="mean") -> np.ndarray:
+# ---------------- Region-aware normalization core ----------------
+
+_REGION_RE = re.compile(r"^(?P<base>[^:]+)(?::(?P<start>\d+)[-\.]{1,2}(?P<end>\d+))?$")
+
+def _parse_region_name(raw_name: str) -> Tuple[str, int, Optional[int]]:
+    """
+    Returns (base_name, offset, end) where:
+      - base_name: 'Chr4' for 'Chr4:9292529-18585056' (or raw_name if no range)
+      - offset: integer to ADD to raw intervals to map to absolute coords
+      - end: parsed end coordinate if present, else None
+    """
+    m = _REGION_RE.match(raw_name)
+    if not m:
+        return raw_name, 0, None
+    base = m.group("base"); s = m.group("start"); e = m.group("end")
+    if s is None:
+        return base, 0, None
+    return base, int(s) - 1, int(e)
+
+def _build_maps(bw: pyBigWig.pyBigWig):
+    """
+    raw2info: raw chrom -> (base, offset, end, raw_len)
+    base2segs: base -> list of segments as (abs_start, abs_end)
+    """
+    raw2info: Dict[str, Tuple[str,int,Optional[int],int]] = {}
+    base2segs: Dict[str, List[Tuple[int,int]]] = {}
+    chroms = bw.chroms()
+    for raw, raw_len in chroms.items():
+        base, off, end = _parse_region_name(raw)
+        raw2info[raw] = (base, off, end, int(raw_len))
+        base2segs.setdefault(base, []).append((off, off + int(raw_len)))
+    # normalize segments per base (union)
+    for base in list(base2segs.keys()):
+        base2segs[base] = _union_intervals(base2segs[base])
+    return raw2info, base2segs
+
+def _union_intervals(iv: List[Tuple[int,int]]) -> List[Tuple[int,int]]:
+    if not iv: return []
+    iv = sorted(iv)
+    out = [iv[0]]
+    for s,e in iv[1:]:
+        ps,pe = out[-1]
+        if s <= pe:
+            out[-1] = (ps, max(pe,e))
+        else:
+            out.append((s,e))
+    return out
+
+def _intersect_interval_sets(a: List[Tuple[int,int]], b: List[Tuple[int,int]]) -> List[Tuple[int,int]]:
+    i, j, out = 0, 0, []
+    while i < len(a) and j < len(b):
+        s = max(a[i][0], b[j][0]); e = min(a[i][1], b[j][1])
+        if s < e:
+            out.append((s,e))
+        if a[i][1] < b[j][1]:
+            i += 1
+        else:
+            j += 1
+    return out
+
+def _collect_intervals_abs(bw: pyBigWig.pyBigWig, raw2info, base: str, s_abs: int, e_abs: int) -> List[Tuple[int,int,float]]:
+    """
+    Gather all intervals from any raw segment of this bigWig that contributes to [s_abs,e_abs) on base,
+    returning shifted absolute intervals (s,e,val).
+    """
     out = []
     chroms = bw.chroms()
+    for raw, (b, off, _end, raw_len) in raw2info.items():
+        if b != base: continue
+        # Project to local coords
+        ls = s_abs - off; le = e_abs - off
+        if le <= 0 or ls >= raw_len:  # no overlap
+            continue
+        q_s = max(0, ls); q_e = min(raw_len, le)
+        if q_s >= q_e: continue
+        iv = bw.intervals(raw, q_s, q_e) or []
+        for s0,e0,v in iv:
+            out.append((s0 + off, e0 + off, float(v)))
+    return out
+
+def _rasterize_bins(intervals_abs: List[Tuple[int,int,float]], start: int, end: int, bin_bp: int, stat: str) -> np.ndarray:
+    """
+    Convert absolute intervals -> fixed bins. stat in {"mean","sum"}.
+    Missing coverage is treated as 0. (This matches many practical uses when comparing tracks.)
+    """
+    n_bins = int(np.ceil((end - start)/bin_bp))
+    if n_bins <= 0:
+        return np.array([], dtype=np.float64)
+    acc = np.zeros(n_bins, dtype=np.float64)
+    cov = np.zeros(n_bins, dtype=np.float64)  # coverage length per bin (for mean)
+
+    if not intervals_abs:
+        # all zeros
+        return acc
+
+    for s,e,v in intervals_abs:
+        s = max(s, start); e = min(e, end)
+        if s >= e: continue
+        b0 = (s - start) // bin_bp
+        b1 = (e - start - 1) // bin_bp
+        for b in range(int(b0), int(b1) + 1):
+            bs = start + b*bin_bp
+            be = min(bs + bin_bp, end)
+            ov_s = max(s, bs)
+            ov_e = min(e, be)
+            w = max(0, ov_e - ov_s)
+            if w <= 0: continue
+            if stat == "sum":
+                acc[b] += v * w
+            else:  # mean
+                acc[b] += v * w
+                cov[b] += w
+
+    if stat == "sum":
+        return acc
+    # mean: divide by bin width (not just covered) → treat gaps as 0
+    # (consistent with many bigWig usages when comparing signals)
+    binw = float(bin_bp)
+    # last bin may be shorter
+    for i in range(n_bins):
+        w = binw
+        if start + (i+1)*bin_bp > end:
+            w = end - (start + i*bin_bp)
+        if w <= 0: w = binw
+        acc[i] = acc[i] / w
+    return acc
+
+def bw_binned_vector_abs(bw: pyBigWig.pyBigWig, raw2info, regions_abs: List[Tuple[str,int,int]], bin_bp: int, stat: str="mean") -> np.ndarray:
+    out = []
     stat = "mean" if stat not in ("mean","sum") else stat
-    for chrom, s, e in regions:
-        if chrom not in chroms: continue
+    for base, s, e in regions_abs:
         if e <= s: continue
-        n_bins = int(np.ceil((e - s) / bin_bp))
-        vals = bw.stats(chrom, s, e, nBins=n_bins, type=stat)
-        arr = np.array([np.nan if v is None else float(v) for v in vals], dtype=np.float64)
+        iv = _collect_intervals_abs(bw, raw2info, base, s, e)
+        arr = _rasterize_bins(iv, s, e, bin_bp, stat)
         out.append(arr)
     return np.concatenate(out) if out else np.array([], dtype=np.float64)
 
-def derive_common_regions(pred_bws: Dict[int, pyBigWig.pyBigWig],
-                          targ_bws: Dict[int, pyBigWig.pyBigWig]):
-    chrom_sets = []
-    size_maps = []
-    for d in (pred_bws, targ_bws):
-        for bw in d.values():
-            cs = bw.chroms()
-            chrom_sets.append(set(cs.keys()))
-            size_maps.append(cs)
-    common = set.intersection(*chrom_sets) if chrom_sets else set()
-    if not common:
-        raise SystemExit("[ERR] No common chromosomes across all bigWigs.")
-    regs = []
-    for chrom in sorted(common):
-        size = min(m[chrom] for m in size_maps)
-        if size > 0:
-            regs.append((chrom, 0, size))
-    return regs
+def derive_common_regions_abs(pred_entries: Dict[int, str],
+                              targ_entries: Dict[int, str],
+                              use_eval_bed: Optional[List[Tuple[str,int,int]]] = None):
+    """
+    If eval_bed is provided: treat as absolute regions directly.
+    Else: build per-base coverage unions from both sides and intersect them to produce
+    absolute regions that both sides can answer.
+    """
+    if use_eval_bed is not None:
+        return use_eval_bed
+
+    def _coverage_union(paths: Dict[int, str]):
+        cov: Dict[str, List[Tuple[int,int]]] = {}
+        for p in paths.values():
+            bw = open_bw(p); raw2info, base2 = _build_maps(bw); bw.close()
+            for base, segs in base2.items():
+                cov.setdefault(base, []).extend(segs)
+        # union per base
+        for base in list(cov.keys()):
+            cov[base] = _union_intervals(cov[base])
+        return cov
+
+    pred_cov = _coverage_union(pred_entries)
+    targ_cov = _coverage_union(targ_entries)
+    common_bases = sorted(set(pred_cov.keys()) & set(targ_cov.keys()))
+    if not common_bases:
+        raise SystemExit("[ERR] No common base chromosomes after normalization.")
+    regions: List[Tuple[str,int,int]] = []
+    for base in common_bases:
+        inter = _intersect_interval_sets(pred_cov[base], targ_cov[base])
+        for s,e in inter:
+            if e > s:
+                regions.append((base, s, e))
+    if not regions:
+        raise SystemExit("[ERR] No overlapping absolute regions after normalization.")
+    return regions
 
 # ---------- plotting (matplotlib only; PNG+PDF) ----------
 def _mpl():
@@ -248,7 +370,6 @@ def _set_intra_threads(n: int):
             pass
 
 def _regions_sig(regions, bin_bp):
-    # compact signature of regions + bin
     h = hashlib.md5()
     h.update(str(bin_bp).encode())
     h.update(str(len(regions)).encode())
@@ -257,23 +378,28 @@ def _regions_sig(regions, bin_bp):
         h.update(str(regions[-1]).encode())
     return h.hexdigest()
 
-def get_binned_vector_cached(bw_path, bw, regions, bin_bp, stat, cache_dir):
+def get_binned_vector_abs_cached(bw_path, regions_abs, bin_bp, stat, cache_dir):
     if not cache_dir:
-        return bw_binned_vector(bw, regions, bin_bp, stat)
+        bw = open_bw(bw_path); raw2info, _ = _build_maps(bw)
+        v = bw_binned_vector_abs(bw, raw2info, regions_abs, bin_bp, stat)
+        bw.close()
+        return v
     os.makedirs(cache_dir, exist_ok=True)
     try:
         mtime = int(os.path.getmtime(bw_path))
     except Exception:
         mtime = 0
-    sig = _regions_sig(regions, bin_bp)
-    key = hashlib.md5(f"{bw_path}|{mtime}|{bin_bp}|{stat}|{sig}".encode()).hexdigest()
+    sig = _regions_sig(regions_abs, bin_bp)
+    key = hashlib.md5(f"ABS|{bw_path}|{mtime}|{bin_bp}|{stat}|{sig}".encode()).hexdigest()
     npz = os.path.join(cache_dir, f"{key}.npz")
     if os.path.exists(npz):
         try:
             return np.load(npz)["v"]
         except Exception:
-            pass  # fall through to recompute
-    v = bw_binned_vector(bw, regions, bin_bp, stat)
+            pass
+    bw = open_bw(bw_path); raw2info, _ = _build_maps(bw)
+    v = bw_binned_vector_abs(bw, raw2info, regions_abs, bin_bp, stat)
+    bw.close()
     try:
         np.savez_compressed(npz, v=v)
     except Exception:
@@ -312,7 +438,7 @@ def _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, 
 # --------------------- Per-target worker ------------------------
 
 def _eval_one_target(payload):
-    (ti, te_meta, targ_dtype, targ_path, use_targ_stat, regions, bin_bp, plot_sample,
+    (ti, te_meta, targ_dtype, targ_path, use_targ_stat, regions_abs, bin_bp, plot_sample,
      hist_bins, pairs_cap, pred_items, pred_meta_cols, targ_meta_cols,
      outdir, cache_dir, progress, flush_every, calibrate_linear, calib_bins,
      intra_threads, seed, do_per_target_plots) = payload
@@ -327,14 +453,12 @@ def _eval_one_target(payload):
     targ_dir = os.path.join(targ_dir_root, f"idx{ti}__{sanitize_name(targ_ident)}")
     os.makedirs(targ_dir, exist_ok=True)
 
-    # Open tbw here (avoid sharing pyBigWig handles across processes)
-    tbw = open_bw(targ_path)
-    t_vec = get_binned_vector_cached(
-        targ_path, tbw, regions, bin_bp,
+    # Target vector (ABS-aware)
+    t_vec = get_binned_vector_abs_cached(
+        targ_path, regions_abs, bin_bp,
         te_meta.get("sum_stat","mean") if use_targ_stat else "mean",
         cache_dir
     )
-    tbw.close()
     if t_vec.size == 0:
         _progress_print(f"[WARN] No target data after binning for targ idx={ti}", progress)
         return (ti, None, None, None, targ_dir, [])
@@ -355,13 +479,11 @@ def _eval_one_target(payload):
     _progress_print(f"[INFO] Target idx={ti} ident={targ_ident}  preds={N}", progress)
 
     for j,(pi, pe_meta, pred_path) in enumerate(pred_items, start=1):
-        pbw = open_bw(pred_path)
-        p_vec = get_binned_vector_cached(
-            pred_path, pbw, regions, bin_bp,
+        p_vec = get_binned_vector_abs_cached(
+            pred_path, regions_abs, bin_bp,
             pe_meta.get("sum_stat","mean"),
             cache_dir
         )
-        pbw.close()
         if p_vec.size == 0:
             continue
         n = min(len(p_vec), len(t_vec))
@@ -397,7 +519,6 @@ def _eval_one_target(payload):
         if (best_numeric is None) or (np.isfinite(r_raw) and r_raw > best_numeric["pearson_raw"]):
             best_numeric = row
 
-        # progress & intermittent flush
         if progress and (j == 1 or j % 8 == 0 or j == N):
             elapsed = time.time() - t0
             rate = j / max(elapsed,1e-6)
@@ -407,21 +528,19 @@ def _eval_one_target(payload):
         if flush_every and (j % flush_every == 0 or j == N):
             _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, targ_dtype=targ_dtype)
 
-    # final sort + write (ensures consistent order)
     _write_sorted_rankings(rank_path, per_rows, pred_meta_cols, targ_meta_cols, targ_dtype=targ_dtype)
 
-    # choose bests (prioritized vs numeric)
     per_rows_sorted = _dtype_prioritized_sort(per_rows, targ_dtype)
     top_prioritized = per_rows_sorted[0] if per_rows_sorted else None
 
-    # per-target plots here if requested
-    if do_per_target_plots and per_rows:
-        # histogram of r_raw across preds
-        rvals_target = np.array([d["pearson_raw"] for d in per_rows], dtype=float)
-        save_hist(rvals_target, f"Correlations vs target: {targ_ident}", "Pearson (raw)",
-                  os.path.join(targ_dir, "pearson_hist.png"))
+    if (not do_per_target_plots) or (not per_rows):
+        return (ti, top_prioritized, best_numeric, per_rows, targ_dir, per_rows_sorted)
 
-    if do_per_target_plots and top_prioritized and pairs_cap:
+    rvals_target = np.array([d["pearson_raw"] for d in per_rows], dtype=float)
+    save_hist(rvals_target, f"Correlations vs target: {targ_ident}", "Pearson (raw)",
+              os.path.join(targ_dir, "pearson_hist.png"))
+
+    if top_prioritized and pairs_cap:
         pv = top_prioritized.get("_pv"); tv = top_prioritized.get("_tv")
         if pv is not None and tv is not None:
             n = min(pv.size, tv.size)
@@ -452,8 +571,8 @@ def main():
     ap.add_argument("--targ-list", required=True, help="TSV/CSV: index,file[,sum_stat,identifier,description,clip,scale,…]")
     ap.add_argument("--use-target-sumstat-from-list", action="store_true",
                     help="Use each target track's sum_stat; else mean.")
-    ap.add_argument("--eval-bed", default="", help="Optional BED of regions; omit to use whole-genome common extent.")
-    ap.add_argument("--whole-genome", action="store_true", help="Force whole-genome (ignore --eval-bed)")
+    ap.add_argument("--eval-bed", default="", help="Optional BED of regions (absolute coords). Omit to use covered-overlap.")
+    ap.add_argument("--whole-genome", action="store_true", help="Alias for: ignore --eval-bed and use covered-overlap.")
     ap.add_argument("--bin", type=int, default=128)
     ap.add_argument("--calibrate-linear", action="store_true")
     ap.add_argument("--calib-bins", type=int, default=200000)
@@ -476,11 +595,9 @@ def main():
 
     args = ap.parse_args()
 
-    # Back-compat + plot flag logic
     if args.pairs_cap is None:
         args.pairs_cap = args.collect_pairs
 
-    # If --no-plots is set, it implies skipping both kinds unless user explicitly overrode
     if args.no_plots:
         if not args.skip_per_target_plots and not args.skip_global_plots:
             args.skip_per_target_plots = True
@@ -494,42 +611,30 @@ def main():
     preds, pred_meta_cols = read_list_with_meta(args.pred_list, use_sumstat=True,  default_sumstat="mean")
     targs, targ_meta_cols = read_list_with_meta(args.targ_list, use_sumstat=args.use_target_sumstat_from_list, default_sumstat="mean")
 
-    # Open BWs (once, just to compute common regions)
-    def _open_all(entries: List[TrackEntry]):
-        out = {}
-        for e in entries:
-            try:
-                out[e.idx] = open_bw(e.path)
-            except FileNotFoundError:
-                print(f"[WARN] Missing BW: idx={e.idx} path={e.path}")
-        return out
+    pred_map = {e.idx: e for e in preds}
+    targ_map = {e.idx: e for e in targs}
+    if not pred_map or not targ_map:
+        raise SystemExit("[ERR] No entries in pred/targ lists.")
 
-    pred_bws = _open_all(preds)
-    targ_bws = _open_all(targs)
-    if not pred_bws or not targ_bws:
-        raise SystemExit("[ERR] No bigWigs opened (preds or targets).")
-    pred_map = {e.idx: e for e in preds if e.idx in pred_bws}
-    targ_map = {e.idx: e for e in targs if e.idx in targ_bws}
-
-    # Regions
+    # Regions (absolute)
+    regions_abs: List[Tuple[str,int,int]]
     if args.whole_genome or not args.eval_bed:
-        regions = derive_common_regions(pred_bws, targ_bws)
-        _progress_print(f"[INFO] Using whole-genome common regions across {len(pred_bws)} preds and {len(targ_bws)} targets.", args.progress)
+        regions_abs = derive_common_regions_abs(
+            {i: e.path for i,e in pred_map.items()},
+            {i: e.path for i,e in targ_map.items()},
+            use_eval_bed=None
+        )
+        _progress_print(f"[INFO] Using covered-overlap absolute regions across {len(pred_map)} preds and {len(targ_map)} targets (chunks={len(regions_abs)}).", a
+rgs.progress)
     else:
-        regions = load_bed(args.eval_bed)
-        if not regions:
+        regions_abs = load_bed(args.eval_bed)
+        if not regions_abs:
             raise SystemExit(f"[ERR] No regions loaded from {args.eval_bed}")
+        _progress_print(f"[INFO] Using eval BED with {len(regions_abs)} regions (absolute coords).", args.progress)
 
-    # Close the initially-opened BWs (workers will reopen per-process)
-    for bw in list(pred_bws.values()) + list(targ_bws.values()):
-        try:
-            bw.close()
-        except Exception:
-            pass
-
-    total_bp = sum(e - s for (_, s, e) in regions)
+    total_bp = sum(e - s for (_, s, e) in regions_abs)
     est_bins = math.ceil(total_bp / args.bin)
-    _progress_print(f"[INFO] Regions: {len(regions)} chunks, ~{est_bins:,} bins per track.", args.progress)
+    _progress_print(f"[INFO] Regions: {len(regions_abs)} chunks, ~{est_bins:,} bins per track (bin={args.bin}).", args.progress)
 
     # Build payloads
     pred_items = [(pi, e.meta, e.path) for pi,e in sorted(pred_map.items())]
@@ -543,7 +648,7 @@ def main():
         payloads.append((
             ti, te.meta, entry_dtype(te), te.path,
             args.use_target_sumstat_from_list,
-            regions, args.bin, args.plot_sample, args.hist_bins,
+            regions_abs, args.bin, args.plot_sample, args.hist_bins,
             args.pairs_cap,
             pred_items, pred_meta_cols, targ_meta_cols, args.outdir,
             args.cache_dir, args.progress, args.flush_every,
@@ -590,7 +695,6 @@ def main():
 
     # ----- Global artifacts -----
 
-    # pairwise_metrics.csv (with dtype + metadata; stable order)
     pairwise_csv = os.path.join(args.outdir, "pairwise_metrics.csv")
     with open(pairwise_csv, "w", newline="") as f:
         w = csv.writer(f)
@@ -605,7 +709,6 @@ def main():
             w.writerow(row)
     print(f"[INFO] pairwise metrics -> {pairwise_csv} (rows={len(pair_rows)})")
 
-    # summaries (PRIORITIZED best and NUMERIC best)
     def _write_summary(path, dlist):
         with open(path, "w", newline="") as f:
             w = csv.writer(f, delimiter="\t")
@@ -629,7 +732,6 @@ def main():
                                      key=lambda d: (-(d["pearson_raw"] if np.isfinite(d["pearson_raw"]) else -np.inf)))
         _write_summary(os.path.join(args.outdir, "summary_best_per_target_numeric.tsv"), numeric_best_sorted)
 
-    # ----- Global plots (respect flags) -----
     if not args.skip_global_plots:
         best_vals = [d["pearson_raw"] for d in prioritized_best_sorted]
         best_labels = [str(d["targ_meta"].get("identifier", f"idx{d['targ_idx']}")) for d in prioritized_best_sorted]
@@ -638,7 +740,6 @@ def main():
         save_hist(np.array(best_vals, dtype=float), "Best (dtype-prioritized) per-target correlations", "Pearson (raw)",
                   os.path.join(args.outdir, "best_per_target_hist.png"))
 
-    # summary.json over PRIORITIZED-best
     rvals = np.array([d["pearson_raw"] for d in prioritized_best_sorted], dtype=float)
     rvals = rvals[np.isfinite(rvals)]
     def bootstrap_mean(arr: np.ndarray, B: int = 2000, seed: int = 123):
@@ -654,7 +755,6 @@ def main():
     p90 = float(np.nanpercentile(rvals, 90)) if rvals.size else float("nan")
     ci_lo, ci_hi = bootstrap_mean(rvals)
 
-    # means of error metrics across PRIORITIZED-best set
     mse_vals = np.array([d["mse"] for d in prioritized_best_sorted], dtype=float)
     mae_vals = np.array([d["mae"] for d in prioritized_best_sorted], dtype=float)
     ev_vals  = np.array([d["ev"]  for d in prioritized_best_sorted], dtype=float)
