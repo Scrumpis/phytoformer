@@ -10,6 +10,7 @@ set -euo pipefail
 #   * Edge handling: drop (default) or crop at chrom ends
 #   * Optional de-duplication: none | greedy | cluster, with a min-sep (bp)
 #   * Regex filter for seqids
+#   * NEW: Normalize regional chrom labels (e.g., Chr4:9292529-18585056) to absolute coords
 #
 # Requirements: awk, sort; samtools if --fasta; bedtools if --dedup cluster
 
@@ -40,8 +41,10 @@ Window + output:
 
 Outputs:
   OUT.sizes
-  OUT.tss_1bp.bed                    (generated or sanitized TSS used downstream)
+  OUT.tss_1bp.bed                    (generated/sanitized TSS used downstream)
+  OUT.tss_1bp.abs.bed                (absolute coords if regional labels present)
   OUT.win<W>.bed                     (TSS-centered; cropped if -E crop)
+  OUT.win<W>.abs.bed                 (absolute coords if regional labels present)
   OUT.win<W>.nonoverlap.bed          (if -D greedy)
   OUT.win<W>.one_per_cluster.bed     (if -D cluster)
 EOF
@@ -178,6 +181,39 @@ awk -v OFS='\t' -v rx="$REGEX" '
 cp -f "$TMP_TSS2" "$TSS_BED_OUT"
 echo "[INFO] Wrote TSS BED used downstream: $TSS_BED_OUT"
 
+# --- Normalize regional chrom labels in TSS BED to absolute coords ---
+ABS_TSS_BED="${OUT_PREFIX}.tss_1bp.abs.bed"
+echo "[INFO] Normalizing regional chrom labels in TSS -> $ABS_TSS_BED"
+
+awk -v OFS='\t' '
+{
+  raw = $1
+  base = raw; off = 0
+
+  # If raw looks like Base:START-END or Base:START..END, convert to absolute
+  if (index(raw, ":") > 0) {
+    n = split(raw, a, ":")
+    if (n == 2) {
+      base = a[1]
+      seg = a[2]
+      gsub(/\.\./, "-", seg)       # unify .. to -
+      m = split(seg, b, "-")
+      if (m == 2) {
+        s = b[1] + 0
+        off = s - 1                # 1-based -> 0-based offset
+      }
+    }
+  }
+
+  $1 = base
+  $2 = $2 + off
+  $3 = $3 + off
+  print
+}
+' "$TSS_BED_OUT" | LC_ALL=C sort -k1,1 -k2,2n > "$ABS_TSS_BED"
+
+echo "[DONE] Wrote absolute TSS BED: $ABS_TSS_BED"
+
 # --- Make windows with edge handling ---
 echo "[INFO] Making TSS-centered windows (W=${WINDOW}, edge=${EDGE})"
 if [[ "$EDGE" == "drop" ]]; then
@@ -208,6 +244,38 @@ fi
 cp -f "$TMP_WIN" "$WIN_BED"
 echo "[INFO] Wrote windows: $WIN_BED"
 
+# --- Normalize regional chrom labels in windows to absolute coords ---
+ABS_WIN_BED="${OUT_PREFIX}.win${WINDOW}.abs.bed"
+echo "[INFO] Normalizing regional chrom labels to absolute coords -> $ABS_WIN_BED"
+
+awk -v OFS='\t' '
+{
+  raw = $1
+  base = raw; off = 0
+
+  if (index(raw, ":") > 0) {
+    n = split(raw, a, ":")
+    if (n == 2) {
+      base = a[1]
+      seg = a[2]
+      gsub(/\.\./, "-", seg)
+      m = split(seg, b, "-")
+      if (m == 2) {
+        s = b[1] + 0
+        off = s - 1
+      }
+    }
+  }
+
+  $1 = base
+  $2 = $2 + off
+  $3 = $3 + off
+  print
+}
+' "$WIN_BED" | LC_ALL=C sort -k1,1 -k2,2n > "$ABS_WIN_BED"
+
+echo "[DONE] Wrote absolute windows: $ABS_WIN_BED"
+
 # --- Dedup options ---
 if [[ "$DEDUP" == "greedy" ]]; then
   OUT_NON="${OUT_PREFIX}.win${WINDOW}.nonoverlap.bed"
@@ -219,12 +287,12 @@ if [[ "$DEDUP" == "greedy" ]]; then
       if ($1!=chr || $2 >= last_end + sep) {
         print; chr=$1; last_end=$3
       }
-    }' "$WIN_BED" > "$OUT_NON"
+    }' "$ABS_WIN_BED" > "$OUT_NON"
   echo "[DONE] Wrote: $OUT_NON"
 elif [[ "$DEDUP" == "cluster" ]]; then
   OUT_CLU="${OUT_PREFIX}.win${WINDOW}.one_per_cluster.bed"
   echo "[INFO] Cluster de-dup (min-sep=${MINSEP}) -> $OUT_CLU"
-  bedtools cluster -d "$MINSEP" -i "$WIN_BED" \
+  bedtools cluster -d "$MINSEP" -i "$ABS_WIN_BED" \
   | awk -v OFS='\t' '{cid=$NF} !seen[cid]++ {print $1,$2,$3,$4,$5,$6}' > "$OUT_CLU"
   echo "[DONE] Wrote: $OUT_CLU"
 fi
