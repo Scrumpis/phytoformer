@@ -1,11 +1,5 @@
 # Zero-shot
-Use to predict track values in an input genomic sequence using either base Enformer or a fine-tuned checkpoint, such as with Athaliana, 
-```
-srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=8 --time=1:59:00 --pty bash -l
-module purge
-module load Conda/3
-conda activate enformer
-```
+Use to predict track values in an input genomic sequence using either base Enformer or a fine-tuned checkpoint, such as with Athaliana
 
 ## split_genome_regions.sh (optional)
 Used to split chrs or extract regions of interest to reduce prediction or evalutation compute resources and time
@@ -16,6 +10,12 @@ singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh 
 ```
 
 ## run_zero_shot.py
+```
+srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=8 --time=1:59:00 --pty bash -l
+module purge
+module load Conda/3
+conda activate enformer
+```
 Alyrata (Athaliana fine-tuned enformer)
 ```
 python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
