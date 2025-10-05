@@ -6,6 +6,15 @@ module purge
 module load Conda/3
 conda activate enformer
 ```
+
+## split_genome_regions.sh
+Used to split chrs or extract regions of interest to reduce prediction and evalutation compute resources and time
+```
+singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh \
+-F GCF_000001735.4_TAIR10.1_genomic_clean.fa -G GCF_000001735.4_TAIR10.1_genomic_clean.gff \
+-c Chr4 --split-half
+```
+
 ## run_zero_shot.py
 Alyrata (Athaliana fine-tuned enformer)
 ```
