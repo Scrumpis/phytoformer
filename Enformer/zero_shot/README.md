@@ -43,7 +43,7 @@ singularity exec ../singularity/basenji-preprocess.sif ./make_windows.sh \
 
 
 ## eval_zero_shot.py
-Use to compare predicted bws to actual bws preprocessed with the pipeline or other bws, if you have them for species. Gives idea of zero-shot accuracy.  
+Use to compare predicted bws to actual bws preprocessed with the pipeline or other bws, if you have them for species. Gives idea of zero-shot accuracy. Scales with track count in model you are using. Base (5k+ tracks) is much slower to evaluate than Athaliana (176 tracks). We recommend using specific regions and using TSS centered windows for base evaluation.
 ```
 srun --mem=300G --cpus-per-task=80 --time=8:00:00 --pty bash -l
 module purge
