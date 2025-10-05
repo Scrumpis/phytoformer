@@ -7,8 +7,8 @@ module load Conda/3
 conda activate enformer
 ```
 
-## split_genome_regions.sh
-Used to split chrs or extract regions of interest to reduce prediction and evalutation compute resources and time
+## split_genome_regions.sh (optional)
+Used to split chrs or extract regions of interest to reduce prediction or evalutation compute resources and time
 ```
 singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh \
 -F GCF_000001735.4_TAIR10.1_genomic_clean.fa -G GCF_000001735.4_TAIR10.1_genomic_clean.gff \
@@ -26,6 +26,22 @@ Athaliana (base enformer)
 python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
 ```
 
+## make_windows.sh (optional)
+Alyrata
+```
+singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_windows.sh \
+-G Alyrata_384_v2.1.gene.gff3 \
+-F Alyrata_384_v1_scaffolds1_15.fa \
+-R '^scaffold_([1-8])$' -D greedy -O alyrata
+```
+Athaliana
+```
+singularity exec ../singularity/basenji-preprocess.sif ./make_windows.sh \
+-G athaliana.Chr4_half2.gff3 -F athaliana.Chr4_half2.fa \
+-T gene -D greedy -O athaliana.Chr4_half2
+```
+
+
 ## eval_zero_shot.py
 Use to compare predicted bws to actual bws preprocessed with the pipeline or other bws, if you have them for species. Gives idea of zero-shot accuracy.  
 ```
@@ -37,5 +53,5 @@ conda activate enformer
   
 Alyrata  
 ```
-nohup python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/alyrata_targets.txt   --whole-genome --bin 128   --jobs 2 --intra-threads 38   --cache-dir /mnt/gs21/scratch/john7932   --progress --flush-every 8 --skip-per-target-plots --use-target-sumstat-from-list   --outdir eval_zero_shot &
+python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/alyrata_targets.txt   --whole-genome --bin 128   --jobs 2 --intra-threads 40 --cache-dir /mnt/gs21/scratch/john7932   --progress --flush-every 8 --skip-per-target-plots --use-target-sumstat-from-list   --outdir eval_zero_shot
 ```
