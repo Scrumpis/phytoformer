@@ -15,7 +15,7 @@ set -euo pipefail
 PRED_LIST="preds_list.tsv"
 TARG_LIST="../data/tair10_targets.txt"
 PRED_WINDOWS="../data/athaliana.Chr4_half2.win4096.nonoverlap.bed"
-BIN_SIZE=128
+BIN_SIZE=512
 JOBS=10
 INTRA_THREADS=8
 CACHE_DIR="/mnt/gs21/scratch/john7932"
@@ -58,7 +58,6 @@ echo "[INFO] SLURM_CPUS_PER_TASK=$SLURM_CPUS_PER_TASK  JOBS=$JOBS  INTRA_THREADS
     --intra-threads ${INTRA_THREADS} \
     --cache-dir ${CACHE_DIR} \
     --progress \
-    --bin 512 \
     --flush-every 8 \
     --skip-per-target-plots \
     --use-target-sumstat-from-list \
