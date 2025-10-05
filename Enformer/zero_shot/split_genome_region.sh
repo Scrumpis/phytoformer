@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# split_genome_region.sh  (FASTA header now matches GFF seqid)
+# split_genome_region.sh
+# - Filenames are colon-safe by default (Chr4_1-1000000.*)
+# - FASTA header and GFF seqid use region-style with colon (Chr4:1-1000000) unless --keep-original-seqid
 # Requirements: samtools, awk, sed
 
 usage() {
@@ -17,12 +19,13 @@ Required:
 
 Choose ONE mode:
   --region START-END        (can be repeated)
-  --split-half
+  --split-half              (names slices as CHR:1-HALF and CHR:(HALF+1)-LEN)
 
 Options:
   -O, --out-prefix STR      [default: slice]
-      --contain-only
-      --keep-original-seqid
+      --contain-only        (GFF features must be fully contained; default: allow overlaps and crop)
+      --keep-original-seqid (keep original CHR as FASTA/GFF seqid instead of region name)
+      --allow-colon-filenames  (use colons in filenames too; default is colon-safe filenames)
   -h, --help
 EOF
 }
@@ -31,6 +34,7 @@ FA=""; GFF=""; CHR=""; OUT="slice"
 MODE=""
 CONTAIN_ONLY=0
 KEEP_ORIG_SEQID=0
+ALLOW_COLON_FILENAMES=0
 REGIONS=()
 
 while [[ $# -gt 0 ]]; do
@@ -43,6 +47,7 @@ while [[ $# -gt 0 ]]; do
     --split-half) MODE="half"; shift ;;
     --contain-only) CONTAIN_ONLY=1; shift ;;
     --keep-original-seqid) KEEP_ORIG_SEQID=1; shift ;;
+    --allow-colon-filenames) ALLOW_COLON_FILENAMES=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown arg: $1" >&2; usage; exit 1 ;;
   esac
@@ -61,8 +66,17 @@ CHR_LEN=$(awk -v c="$CHR" '$1==c{print $2}' "$FA.fai" | head -1 || true)
 
 # --- helpers ---
 
+# Convert region tag (with colon) to a filename-safe tag (colon -> underscore)
+file_safe_tag() {
+  local t="$1"
+  if [[ "$ALLOW_COLON_FILENAMES" -eq 1 ]]; then
+    printf "%s" "$t"
+  else
+    printf "%s" "${t//:/_}"
+  fi
+}
+
 # slice_fasta <chr> <start> <end> <out_fa> <header_name>
-# NOTE: we replace the first FASTA header with the provided header_name so FASTA matches GFF seqid.
 slice_fasta() {
   local chr="$1" start="$2" end="$3" outfa="$4" hdr="$5"
   samtools faidx "$FA" "${chr}:${start}-${end}" \
@@ -106,22 +120,24 @@ write_gff_slice() {
 }
 
 do_region() {
-  local start="$1" end="$2" tag="$3"
+  local start="$1" end="$2" tag="$3"  # tag like CHR:START-END
 
   (( start < 1 )) && start=1
   (( end > CHR_LEN )) && end="$CHR_LEN"
   (( end < start )) && { echo "[WARN] Skipping invalid slice $tag (end<start)"; return; }
 
-  # Choose the seqid to use in BOTH GFF and FASTA header:
   local seqid_hdr
   if [[ "$KEEP_ORIG_SEQID" -eq 1 ]]; then
     seqid_hdr="$CHR"
   else
-    seqid_hdr="$tag"
+    seqid_hdr="$tag"   # region-style CHR:START-END
   fi
 
-  local outfa="${OUT}.${tag}.fa"
-  local outgff="${OUT}.${tag}.gff3"
+  local filetag
+  filetag="$(file_safe_tag "$tag")"
+
+  local outfa="${OUT}.${filetag}.fa"
+  local outgff="${OUT}.${filetag}.gff3"
 
   echo "[INFO] Writing FASTA slice: $outfa   ($CHR:${start}-${end}) with header >$seqid_hdr"
   slice_fasta "$CHR" "$start" "$end" "$outfa" "$seqid_hdr"
@@ -132,13 +148,18 @@ do_region() {
 
 if [[ "$MODE" == "half" ]]; then
   HALF=$(( CHR_LEN / 2 ))
-  do_region 1 "$HALF" "${CHR}_half1"
-  do_region $((HALF+1)) "$CHR_LEN" "${CHR}_half2"
+  # First half: 1..HALF
+  TAG1="${CHR}:1-${HALF}"
+  do_region 1 "$HALF" "$TAG1"
+  # Second half: (HALF+1)..LEN
+  START2=$((HALF+1))
+  TAG2="${CHR}:${START2}-${CHR_LEN}"
+  do_region "$START2" "$CHR_LEN" "$TAG2"
 else
   for r in "${REGIONS[@]}"; do
     [[ "$r" =~ ^[0-9]+-[0-9]+$ ]] || { echo "[ERROR] Bad --region format: $r"; exit 1; }
     START=${r%-*}; END=${r#*-}
-    TAG="${CHR}_$START-$END"   # tag is just a filename label; FASTA/GFF seqid comes from seqid_hdr logic
+    TAG="${CHR}:${START}-${END}"   # region-style tag for header/seqid (filenames become colon-safe)
     do_region "$START" "$END" "$TAG"
   done
 fi
