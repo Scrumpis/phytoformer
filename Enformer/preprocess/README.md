@@ -106,3 +106,5 @@ singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make
 ```
 
 
+### Notes to implement:  
+Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
