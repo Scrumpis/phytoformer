@@ -14,7 +14,9 @@ conda activate enformer
 python ../../finetune_enformer.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-0.tfr --num_tracks 1 --save_path alyrata_track0.pth
 ```
 ```
-python ../../finetune_enformer_v28.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-0.tfr --dual_head --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth --freeze_base_head --num_tracks_base 176 --num_tracks_new 1 --save_path alyrata_track0.pth
+python ../../finetune_enformer_v28.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-*.tfr \
+--dual_head --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth --freeze_base_head \
+--num_tracks_base 176 --num_tracks_new 1 --save_path alyrata_track0.pth
 ```
 
 Notes:
