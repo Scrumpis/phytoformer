@@ -1,6 +1,13 @@
 # Zero-shot
 Use to predict track values in an input genomic sequence using either base Enformer or a fine-tuned checkpoint, such as with Athaliana
 
+
+Took a little over 1.5hrs to zeroshot all human tracks on half of chr4 with batchwindows 8 on h200 with bg16
+
+See if we have flag for users to be able to select a single track or list of tracks to predict so they don't have to have all of it.
+
+Add option for bedgraph output instead of bw for annotation
+  
 ## split_genome_regions.sh (optional)
 Used to split chrs or extract regions of interest to reduce prediction or evalutation compute resources and time
 ```
