@@ -24,14 +24,19 @@ module purge
 module load Conda/3
 conda activate enformer
 ```
+Athaliana (base enformer)
+```
+python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
+```
 Alyrata (Athaliana fine-tuned enformer)
 ```
 python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
 ```
-
-Athaliana (base enformer)
+Alyrata track 0 (Athaliana and Alyrata track 1 fine-tuned enformer)
 ```
-python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
+python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt \
+--checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth \
+--fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
 ```
 
 ## make_windows.sh (optional)
