@@ -36,6 +36,7 @@ singularity exec \
     --snap 128 \
     --stride_train 196608 \
     --stride_test 196608 \
+    --crop 40960 \
     --local \
     -o "$OUTDIR_BASE" \
     -p 80 \
