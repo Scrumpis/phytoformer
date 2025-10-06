@@ -19,7 +19,9 @@ singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh 
 ## run_zero_shot.py
 Would be nice to have run_zero_shot.py option to only predict regions based on input bed, like eval, so that you don't have to split a bunch of fastas up for separate runs.
 ```
-srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=8 --time=1:59:00 --pty bash -l
+srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=80 --time=1:59:00 --pty bash -l
+```
+```
 module purge
 module load Conda/3
 conda activate enformer
