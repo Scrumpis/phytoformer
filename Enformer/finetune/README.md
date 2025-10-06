@@ -1,7 +1,7 @@
 # Finetune Enformer
 ### Request GPU
 ```
-srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=8 --time=1:59:00 --pty bash -l
+srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=80 --time=1:59:00 --pty bash -l
 ```
 ### Load modules and activate enformer conda env
 ```
