@@ -1,0 +1,102 @@
+#!/usr/bin/bash --login
+#SBATCH --job-name=eval_zero_shot
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --qos=scavenger
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=300G
+#SBATCH --time=24:00:00
+#SBATCH --output=slurm-%x-%j.out
+#SBATCH --error=slurm-%x-%j.err
+
+set -euo pipefail
+
+# ---------- user-tweakable vars ----------
+# Path to the evaluator COMMAND (Python script path or installed CLI name)
+EVAL_CMD="/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/eval_zero_shot.py"   # e.g., "/mnt/gs21/.../eval_zero_shot.py" or "eval-zero-shot"
+
+PRED_LIST="/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/track0_finetuned/preds_list.tsv"
+TARG_LIST="/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets_track0.txt"  # Real data
+PRED_WINDOWS=""                         # optional BED to restrict evaluation (leave empty to skip)
+
+BIN_SIZE=128
+JOBS=10
+INTRA_THREADS=8
+CACHE_DIR="/mnt/gs21/scratch/john7932/npz_alyrata_track0"
+OUTDIR="eval_zero_shot"
+# ----------------------------------------
+
+module purge
+module load Conda/3
+
+# Ensure "conda activate" works in batch
+if command -v conda >/dev/null 2>&1; then
+  # shellcheck disable=SC1091
+  source "$(conda info --base)/etc/profile.d/conda.sh"
+else
+  echo "[FATAL] 'conda' not found after module load." >&2
+  exit 1
+fi
+
+conda activate enformer
+
+mkdir -p "$OUTDIR" "$CACHE_DIR"
+
+# Threading/env best practices
+export OMP_NUM_THREADS="${INTRA_THREADS}"
+export MKL_NUM_THREADS="${INTRA_THREADS}"
+export NUMEXPR_MAX_THREADS="${INTRA_THREADS}"
+export PYTHONUNBUFFERED=1
+
+# Resolve how to run EVAL_CMD (python script vs executable)
+RUNNER=()
+if [[ "$EVAL_CMD" == *.py ]]; then
+  if [[ ! -f "$EVAL_CMD" ]]; then
+    echo "[FATAL] Python script not found: $EVAL_CMD" >&2
+    exit 1
+  fi
+  RUNNER=(python "$EVAL_CMD")
+else
+  # If it's an executable in PATH or absolute path
+  if ! command -v "$EVAL_CMD" >/dev/null 2>&1 && [[ ! -x "$EVAL_CMD" ]]; then
+    echo "[FATAL] Evaluator command not found or not executable: $EVAL_CMD" >&2
+    exit 1
+  fi
+  RUNNER=("$EVAL_CMD")
+fi
+
+# Build argument list safely
+ARGS=(
+  --pred-list "$PRED_LIST"
+  --targ-list "$TARG_LIST"
+  --bin "$BIN_SIZE"
+  --jobs "$JOBS"
+  --intra-threads "$INTRA_THREADS"
+  --cache-dir "$CACHE_DIR"
+  --progress
+  --flush-every 8
+  --skip-per-target-plots
+  --use-target-sumstat-from-list
+  --outdir "$OUTDIR"
+)
+
+if [[ -n "${PRED_WINDOWS}" ]]; then
+  ARGS+=( --eval-bed "$PRED_WINDOWS" )
+fi
+
+echo "[INFO] Starting eval at $(date)"
+echo "[INFO] EVAL_CMD=${EVAL_CMD}"
+echo "[INFO] SLURM_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK:-unset}  JOBS=$JOBS  INTRA_THREADS=$INTRA_THREADS"
+
+# Optional: sanity check that JOBS*INTRA_THREADS <= SLURM_CPUS_PER_TASK
+if [[ -n "${SLURM_CPUS_PER_TASK:-}" ]]; then
+  want=$(( JOBS * INTRA_THREADS ))
+  if (( want > SLURM_CPUS_PER_TASK )); then
+    echo "[WARN] JOBS*INTRA_THREADS ($want) exceeds SLURM_CPUS_PER_TASK ($SLURM_CPUS_PER_TASK). Consider adjusting." >&2
+  fi
+fi
+
+# Run it
+"${RUNNER[@]}" "${ARGS[@]}"
+
+echo "[INFO] Done at $(date)"
