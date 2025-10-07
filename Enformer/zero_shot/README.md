@@ -83,3 +83,47 @@ Alyrata
 ```
 python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/alyrata_targets.txt   --whole-genome --bin 128   --jobs 2 --intra-threads 40 --cache-dir /mnt/gs21/scratch/john7932   --progress --flush-every 8 --skip-per-target-plots --use-target-sumstat-from-list   --outdir eval_zero_shot
 ```
+
+
+
+### Print top 5 best and worst track matches for tracks with the same datatype (both ChIP or both ATAC)
+```
+python - <<'PY'
+import csv
+
+infile = "rankings.tsv"
+outfile = "subset.tsv"
+k = 5
+cols = ["rank","targ_idx","pred_idx","pearson_raw","targ_dtype","pred_description","targ_description"]
+
+with open(infile, encoding="utf-8", newline="") as f:
+    r = csv.DictReader(f, delimiter="\t")
+    all_rows = list(r)
+
+# Filter: only rows where targ_dtype == pred_dtype (trimmed)
+filtered = []
+for row in all_rows:
+    targ = (row.get("targ_dtype") or "").strip()
+    pred = (row.get("pred_dtype") or "").strip()
+    if targ == pred:
+        filtered.append(row)
+
+# Select only desired columns, in order
+filtered = [{c: row.get(c, "") for c in cols} for row in filtered]
+
+n = len(filtered)
+top = filtered[:k]
+start_tail = max(k, n - k)   # avoids duplicates when n <= 2k
+bottom = filtered[start_tail:]
+subset = top + bottom
+
+with open(outfile, "w", encoding="utf-8", newline="") as f:
+    w = csv.writer(f, delimiter="\t")
+    w.writerow(cols)
+    for row in subset:
+        w.writerow([row[c] for c in cols])
+
+print(f"Kept {len(filtered)} rows after dtype filter; wrote {len(subset)} rows (+ header) to {outfile}")
+PY
+
+```
