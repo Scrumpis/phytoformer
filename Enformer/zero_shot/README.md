@@ -42,6 +42,14 @@ python ../run_zero_shot.py --targets ../../../athaliana/data/tair10_targets.txt 
 --fasta ../../preprocess/Alyrata_384_v1_scaffs1-8.fa \
 --finetuned-head base --batch-windows 8 --outdir .
 ```
+Alyrata track 1 (Athaliana and Alyrata track 0 fine-tuned enformer)
+```
+python ../run_zero_shot.py --targets ../../../athaliana/data/tair10_targets.txt \
+--checkpoint ../../finetune/track_0/alyrata_targets/alyrata_track0.pth \
+--fasta ../../preprocess/Alyrata_384_v1_scaffs1-8.fa \
+--finetuned-head base --batch-windows 16 --outdir .
+```
+
 
 ## make_windows.sh (optional)
 Alyrata
