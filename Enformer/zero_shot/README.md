@@ -88,5 +88,8 @@ python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/
 
 ### Print top 5 best and worst track matches for tracks with the same datatype (both ChIP or both ATAC)
 ```
-python ../../../../track0_finetuned/eval_zero_shot/filter_rankings.py --in rankings.tsv --out alyrata_track1_antibodies_subset.tsv --mode chipmatch -k 5
+python filter_rankings.py --in pairwise_metrics.csv --out alyrata_zeroshot_pairwise_metrics_subset.tsv --mode chipmatch -k 5 --per-target
+```
+```
+
 ```
