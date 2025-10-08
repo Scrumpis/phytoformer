@@ -1,4 +1,5 @@
 # Cis-Regulatory Element Annotation from Predicted BigWigs
+## Annotation
 ### Alyrata Track0
 Best Athaliana track (81) from zero-shot  
 Preds
@@ -23,4 +24,11 @@ True
 ```
 python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw \
 --assay chip --antibody H3K4me3 --track-label H3K4me3_young-leaf_16-8h_22.5C --out-gff alyrata_track1_true_annotation.gff
+```
+
+## Venn Diagram
+```
+python venn_gff_overlap_v2.py --gffA alyrata_track1_pred_annotation.gff --labelA Predicted \
+--gffB alyrata_track1_true_annotation.gff --labelB Targets --min-overlap-bp 1 \
+--out alyrata1_venn_pred_vs_true.png --out-tsv alyrata1_venn_clusters.tsv
 ```
