@@ -1,7 +1,7 @@
 # Cis-Regulatory Element Annotation from Predicted BigWigs
 ### Alyrata Track0
 Best Athaliana track (81) from zero-shot  
-False
+Preds
 ```
 python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR25249657_avg2.pred.bin128.bw \
 --assay chip --antibody H3K27me3 --track-label H3K27me3_seedling_2d-4Cstrat_23C_16-8h --out-gff alyrata_track0_pred_annotation.gff
