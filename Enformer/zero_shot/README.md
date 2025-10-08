@@ -90,6 +90,3 @@ python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/
 ```
 python filter_rankings.py --in pairwise_metrics.csv --out alyrata_zeroshot_pairwise_metrics_subset.tsv --mode chipmatch -k 5 --per-target
 ```
-```
-
-```
