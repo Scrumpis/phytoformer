@@ -27,8 +27,13 @@ python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess
 ```
 
 ## Venn Diagram
+Alyrata track0
 ```
-python venn_gff_overlap_v2.py --gffA alyrata_track1_pred_annotation.gff --labelA Predicted \
+python venn_gff_overlap.py --gffA alyrata_track0_pred_annotation.gff --labelA Predicted --gffB alyrata_track0_true_annotation.gff --labelB Targets --min-overlap-bp 1 --out alyrata0_venn_pred_vs_true.png --out-tsv alyrata0_venn_clusters.tsv
+```
+Alyrata track1
+```
+python venn_gff_overlap.py --gffA alyrata_track1_pred_annotation.gff --labelA Predicted \
 --gffB alyrata_track1_true_annotation.gff --labelB Targets --min-overlap-bp 1 \
 --out alyrata1_venn_pred_vs_true.png --out-tsv alyrata1_venn_clusters.tsv
 ```
