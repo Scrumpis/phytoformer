@@ -8,6 +8,10 @@ Needs updating. Will likely change repo structure to only contain the enformer s
     ├── README.md
     ├── scripts
         ├── annotate.sh
+├── evaluation - this dir only contains evaluation of training size on in-domain prediction accuracy
+    ├── README.md
+    ├── scripts
+        ├── subset.sh
 ├── finetune
     ├── README.md
     ├── scripts
