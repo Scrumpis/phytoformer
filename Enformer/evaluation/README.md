@@ -1,4 +1,6 @@
 # Evaluation
+This directory contains scripts for evaluating the effect of different sized subsets of training data on correlation of in-domain predictions and targets.
+
 ## Subset the full 176 Athaliana target.txt file for evaluation of r value correlation with track number for fine-tuning
 Ran from within ```data``` directory.
 ```python3 subset_targets.py tair10_targets.txt -o ../evaluation/subsets --replicates 3```
