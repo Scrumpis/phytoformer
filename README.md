@@ -2,7 +2,7 @@
 Deep learning annotation of cis-regulatory elements in plants
 
 ## Repo Structure
-Template structure. Edit later.
+Needs updating. Will likely change repo structure to only contain the enformer stuff since it's extensive and we want it packaged as a tool and the repo to not be cluttered with things users won't use. If we include any of the DeepCRE or Evo2 stuff in the paper we can have a separate repo for that. I may rename this repo as well.
 ```
 ├── annotation
     ├── README.md
