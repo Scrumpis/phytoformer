@@ -29,3 +29,5 @@ Docker containers
 
 ### 2. Fine-tuning
 - enformer_finetune: Takes input TFRs
+
+### Annotation
