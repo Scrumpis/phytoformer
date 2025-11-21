@@ -158,6 +158,11 @@ class EnformerTFRecordDataset(IterableDataset):
                 seq = torch.from_numpy(seq_codes.astype(np.int64))
                 seq_onehot = torch.nn.functional.one_hot(seq, num_classes=5).float()[:, :4]
 
+                # guard: sequence NaN/Inf
+                if torch.isnan(seq_onehot).any() or torch.isinf(seq_onehot).any():
+                    print(f"[WARN] Skipping example from {path} with NaN/Inf in sequence")
+                    continue
+
                 # targets -> (bins, num_tracks)
                 buf = ex["target"]
                 nbytes = len(buf)
@@ -171,6 +176,11 @@ class EnformerTFRecordDataset(IterableDataset):
                 else:
                     raise ValueError(f"Target buffer size {nbytes} not divisible by {nt} tracks")
                 target_all = torch.from_numpy(tgt.reshape(bins, nt))
+
+                # guard: target NaN/Inf
+                if torch.isnan(target_all).any() or torch.isinf(target_all).any():
+                    print(f"[WARN] Skipping example from {path} with NaN/Inf in targets")
+                    continue
 
                 # if we only want a single target channel (e.g. Aly)
                 if self.target_channel is not None:
@@ -396,7 +406,7 @@ valid_dataset_aly = EnformerTFRecordDataset(
     target_channel=args.aly_target_idx,
 )
 
-# Generator for deterministic shuffling / sampling
+# Generator for deterministic sampling where possible
 dl_generator = torch.Generator()
 dl_generator.manual_seed(args.seed)
 
@@ -434,6 +444,9 @@ def parse_ath_channels(spec: str, C: int):
         arr = []
         with open(path) as fh:
             for line in fh:
+                line = fh.readline()
+                if not line:
+                    continue
                 line = line.strip()
                 if not line:
                     continue
@@ -501,7 +514,12 @@ def distill_loss_fn():
         return nn.SmoothL1Loss(beta=0.02)
 
 dloss = distill_loss_fn()
-poisson = nn.PoissonNLLLoss(log_input=False, full=True, eps=1e-8)
+poisson = nn.PoissonNLLLoss(
+    log_input=False,
+    full=False,          # no Stirling term, more numerically stable
+    eps=1e-8,
+    reduction="mean",
+)
 
 
 # ---------- optimizer/scheduler ----------
@@ -584,9 +602,20 @@ for epoch in range(args.epochs):
 
         with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
             pred_all = model(seq)                     # (B, T, C)
+
+            # guard: model output NaN/Inf
+            if torch.isnan(pred_all).any() or torch.isinf(pred_all).any():
+                print(f"[WARN] NaN/Inf in model outputs at epoch {epoch+1}, train step {seen_steps+1}; skipping batch.")
+                optimizer.zero_grad(set_to_none=True)
+                continue
+
             pred_track = pred_all[..., track_idx]     # (B, T)
 
-            loss_sup = poisson(pred_track.float().clamp_min(1e-8), target.float())
+            # clamp preds/targets for Poisson stability
+            pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
+            target_clamped = target.float().clamp(min=0.0, max=1e6)
+
+            loss_sup = poisson(pred_clamped, target_clamped)
 
             # L2-SP on trainable trunk params
             loss_l2sp = torch.tensor(0.0, device=dev)
@@ -603,6 +632,17 @@ for epoch in range(args.epochs):
                     loss_l2sp = args.l2sp * loss_l2sp / wsum
 
             loss = loss_sup + loss_l2sp
+
+        # numerical safety: skip NaN/Inf loss
+        if torch.isnan(loss) or torch.isinf(loss):
+            print(f"[WARN] NaN/Inf loss at epoch {epoch+1}, train step {seen_steps+1}; "
+                  f"loss_sup={float(loss_sup)}, loss_l2sp={float(loss_l2sp)}")
+            print("       pred_clamped stats: min", float(torch.nanmin(pred_clamped)),
+                  "max", float(torch.nanmax(pred_clamped)))
+            print("       target_clamped stats: min", float(torch.nanmin(target_clamped)),
+                  "max", float(torch.nanmax(target_clamped)))
+            optimizer.zero_grad(set_to_none=True)
+            continue
 
         # backprop (accum)
         if scaler:
@@ -634,12 +674,15 @@ for epoch in range(args.epochs):
 
                 loss_replay = args.distill_ath_weight * dloss(stud_r_sel, teach_r_sel)
 
-            if scaler:
-                scaler.scale(loss_replay / args.accum_steps).backward()
+            # guard: NaN/Inf in replay loss
+            if torch.isnan(loss_replay) or torch.isinf(loss_replay):
+                print(f"[WARN] NaN/Inf replay loss at epoch {epoch+1}, train step {seen_steps+1}; skipping replay batch.")
             else:
-                (loss_replay / args.accum_steps).backward()
-
-            tr_loss += loss_replay.item()
+                if scaler:
+                    scaler.scale(loss_replay / args.accum_steps).backward()
+                else:
+                    (loss_replay / args.accum_steps).backward()
+                tr_loss += loss_replay.item()
             aly_steps_since_replay = 0
 
         # ---- optimizer step on accum boundary ----
@@ -675,9 +718,19 @@ for epoch in range(args.epochs):
             target = target.to(dev, non_blocking=True)
             with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
                 pred_all = model(seq)                   # (B, T, C)
+
+                if torch.isnan(pred_all).any() or torch.isinf(pred_all).any():
+                    print(f"[WARN] NaN/Inf in model outputs on validation; skipping batch.")
+                    continue
+
                 pred_track = pred_all[..., track_idx]   # (B, T)
-                l = poisson(pred_track.float().clamp_min(1e-8), target.float())
+                pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
+                target_clamped = target.float().clamp(min=0.0, max=1e6)
+
+                l = poisson(pred_clamped, target_clamped)
+
             if torch.isnan(l) or torch.isinf(l):
+                print("[WARN] NaN/Inf val loss; skipping batch.")
                 continue
             va_loss += l.item()
             vseen += 1
