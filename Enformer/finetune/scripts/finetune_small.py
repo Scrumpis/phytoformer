@@ -260,18 +260,37 @@ set_requires_grad(model, False)
 
 # Unfreeze last N transformer blocks of trunk
 def unfreeze_last_trunk_blocks(model, n_blocks: int):
+    """
+    Try to unfreeze the last N transformer blocks if the structure matches;
+    otherwise fall back to unfreezing the entire trunk.
+    """
     n_blocks = max(0, n_blocks)
-    # This depends on enformer_pytorch internals; adjust if needed.
-    blocks = list(model.trunk.transformer.blocks)
-    if n_blocks > len(blocks):
-        n_blocks = len(blocks)
+
+    trunk = model.trunk
+
+    # Case 1: trunk has a transformer.blocks attribute (some Enformer variants)
+    if hasattr(trunk, "transformer") and hasattr(trunk.transformer, "blocks"):
+        blocks = list(trunk.transformer.blocks)
+        if n_blocks > len(blocks):
+            n_blocks = len(blocks)
+        if n_blocks == 0:
+            return 0
+        to_unfreeze = blocks[-n_blocks:]
+        for blk in to_unfreeze:
+            for p in blk.parameters():
+                p.requires_grad = True
+        return n_blocks
+
+    # Case 2: trunk is a Sequential or something else → just unfreeze everything
     if n_blocks == 0:
         return 0
-    to_unfreeze = blocks[-n_blocks:]
-    for blk in to_unfreeze:
-        for p in blk.parameters():
-            p.requires_grad = True
-    return n_blocks
+
+    for p in trunk.parameters():
+        p.requires_grad = True
+
+    print("[WARN] trunk has no transformer.blocks; unfroze entire trunk instead.")
+    # Return -1 just as a signal that we used the fallback
+    return -1
 
 n_unfrozen = unfreeze_last_trunk_blocks(model, args.unfreeze_last_blocks)
 print(f"[FINETUNE] Unfroze last {n_unfrozen} transformer blocks in trunk.")
