@@ -20,5 +20,10 @@ python ../../finetune_enformer_v28.py --train_glob "tfrecords/train-*.tfr" --val
 ```
 Dual head single track (athaliana base, alyrata new) took 15min.
 
+
+```
+python ../../finetune_small.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-*.tfr --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth --track_idx 48 --ath_replay_glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
+```
+
 Notes:
 If you see this ```[WARN] NaN/Inf batch skipped``` begin to consume most of the epochs while finetuning, restart. Sometimes it seems to have a bad seed start or something.
