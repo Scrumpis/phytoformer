@@ -3,6 +3,7 @@ import glob
 import random
 import copy
 import math
+import os
 from contextlib import nullcontext
 import argparse
 from pathlib import Path
@@ -85,10 +86,35 @@ def get_args():
     p.add_argument("--head_lr_scale", type=float, default=1.0,
                    help="Head LR = base_lr * this")
 
+    # Reproducibility
+    p.add_argument("--seed", type=int, default=42,
+                   help="Random seed for reproducibility")
+
     return p.parse_args()
 
 
 args = get_args()
+
+# ------------- seeding / reproducibility -------------
+def seed_all(seed: int):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed(seed)
+        torch.cuda.manual_seed_all(seed)
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    # Max determinism (might be a bit slower, but reproducible)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+seed_all(args.seed)
+
+def seed_worker(worker_id: int):
+    # Make dataloader workers deterministic
+    worker_seed = args.seed + worker_id
+    np.random.seed(worker_seed)
+    random.seed(worker_seed)
 
 # ------------- perf toggles -------------
 torch.backends.cuda.matmul.allow_tf32 = True
@@ -370,8 +396,25 @@ valid_dataset_aly = EnformerTFRecordDataset(
     target_channel=args.aly_target_idx,
 )
 
-train_loader_aly = DataLoader(train_dataset_aly, batch_size=args.batch_size, pin_memory=True)
-valid_loader_aly = DataLoader(valid_dataset_aly, batch_size=args.batch_size, pin_memory=True)
+# Generator for deterministic shuffling / sampling
+dl_generator = torch.Generator()
+dl_generator.manual_seed(args.seed)
+
+train_loader_aly = DataLoader(
+    train_dataset_aly,
+    batch_size=args.batch_size,
+    pin_memory=True,
+    worker_init_fn=seed_worker,
+    generator=dl_generator,
+)
+
+valid_loader_aly = DataLoader(
+    valid_dataset_aly,
+    batch_size=args.batch_size,
+    pin_memory=True,
+    worker_init_fn=seed_worker,
+    generator=dl_generator,
+)
 
 # Ath replay dataset (optional)
 replay_loader_ath, replay_iter_ath = None, None
@@ -415,7 +458,13 @@ if use_replay:
         jitter_bp=0,
         target_channel=None,  # we want all channels
     )
-    replay_loader_ath = DataLoader(replay_dataset_ath, batch_size=args.batch_size, pin_memory=True)
+    replay_loader_ath = DataLoader(
+        replay_dataset_ath,
+        batch_size=args.batch_size,
+        pin_memory=True,
+        worker_init_fn=seed_worker,
+        generator=dl_generator,
+    )
     replay_iter_ath = iter(replay_loader_ath)
 
     ath_chan_idx = parse_ath_channels(args.ath_channels, args.num_tracks)
@@ -526,7 +575,7 @@ if not (0 <= track_idx < args.num_tracks):
 
 for epoch in range(args.epochs):
     model.train()
-    tr_loss, seen = 0.0, 0
+    tr_loss, seen_steps = 0.0, 0
     optimizer.zero_grad(set_to_none=True)
 
     for step, (seq, target) in enumerate(train_loader_aly, start=1):
@@ -562,7 +611,7 @@ for epoch in range(args.epochs):
             (loss / args.accum_steps).backward()
 
         tr_loss += loss.item()
-        seen += 1
+        seen_steps += 1
         aly_steps_since_replay += 1
 
         # ---- optional Ath replay distillation ----
@@ -611,10 +660,10 @@ for epoch in range(args.epochs):
             if global_step <= args.warmup_steps:
                 warmup.step()
 
-        if seen % 10 == 0:
-            print(f"[Train] epoch {epoch+1} step {seen} loss {tr_loss/seen:.4f}")
+        if seen_steps % 10 == 0:
+            print(f"[Train] epoch {epoch+1} step {seen_steps} loss {tr_loss/seen_steps:.4f}")
 
-    avg_tr = tr_loss / max(1, seen)
+    avg_tr = tr_loss / max(1, seen_steps)
     print(f"[Train] Epoch {epoch+1} avg: {avg_tr:.4f}")
 
     # ---------- validation on Aly (same track) ----------
