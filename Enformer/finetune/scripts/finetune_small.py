@@ -458,20 +458,52 @@ poisson = nn.PoissonNLLLoss(log_input=False, full=True, eps=1e-8)
 # ---------- optimizer/scheduler ----------
 pg = []
 
-# trunk params
+# 1) Trunk group (lower LR)
 trunk_params = [p for p in model.trunk.parameters() if p.requires_grad]
 if trunk_params:
-    pg.append({"params": trunk_params, "lr": args.base_lr * args.trunk_lr_scale})
+    pg.append({
+        "params": trunk_params,
+        "lr": args.base_lr * args.trunk_lr_scale
+    })
 
-# head params
-head_params = [p for p in model.head.parameters() if p.requires_grad]
-if head_params:
-    pg.append({"params": head_params, "lr": args.base_lr * args.head_lr_scale})
+# 2) Head group (higher LR), but exclude any params already in trunk
+head_like = getattr(model, "head", None)
+if head_like is None:
+    head_like = getattr(model, "new", None)  # for dual-head version
+
+if head_like is not None:
+    head_params_all = [p for p in head_like.parameters() if p.requires_grad]
+    trunk_ids = {id(p) for p in trunk_params}
+    head_params = [p for p in head_params_all if id(p) not in trunk_ids]
+    if head_params:
+        pg.append({
+            "params": head_params,
+            "lr": args.base_lr * args.head_lr_scale
+        })
 
 if not pg:
-    raise SystemExit("[ERROR] No trainable parameters. Did you unfreeze anything?")
+    raise SystemExit("[ERROR] No trainable parameters. Did you freeze everything?")
 
-optimizer = optim.Adam(pg, betas=(0.9, 0.999), eps=1e-8)
+# 3) Final safety: deduplicate across groups (just in case)
+seen = set()
+dedup_pg = []
+for group in pg:
+    new_params = []
+    for p in group["params"]:
+        pid = id(p)
+        if pid in seen:
+            continue
+        seen.add(pid)
+        new_params.append(p)
+    if new_params:
+        g = dict(group)
+        g["params"] = new_params
+        dedup_pg.append(g)
+
+if not dedup_pg:
+    raise SystemExit("[ERROR] No unique trainable parameters after deduplication.")
+
+optimizer = optim.Adam(dedup_pg, betas=(0.9, 0.999), eps=1e-8)
 scaler = GradScaler(device="cuda") if dev.type == "cuda" else None
 
 global_step = 0
