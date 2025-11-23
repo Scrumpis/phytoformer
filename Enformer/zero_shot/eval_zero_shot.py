@@ -1,7 +1,24 @@
 #!/usr/bin/env python3
 # eval_zero_shot.py — zero-shot bigWig↔bigWig eval with dtype-aware per-target ranking + plots
 #
-# (… header doc unchanged …)
+# Outputs:
+#   outdir/
+#     pairwise_metrics.csv                         # all pred×targ pairs (+ pred_/targ_ metadata, pred/targ dtype)
+#     summary_best_per_target_prioritized.tsv      # BEST per target by dtype-prioritized ranking (matches first)
+#     summary_best_per_target_numeric.tsv          # BEST per target by raw numeric correlation (ignores dtype)
+#     summary_one_to_one.tsv                       # same-index pairs (if any; optional)
+#     summary.json                                 # stats over PRIORITIZED-best set
+#     best_per_target_bar.png/.pdf                 # one bar per target (PRIORITIZED best r_raw) [global plot]
+#     best_per_target_hist.png/.pdf                # histogram of PRIORITIZED best r_raw        [global plot]
+#     per_target/
+#       idx{t}__{identifier}/
+#         rankings.tsv                             # ALL preds ranked (dtype matches first; within-group by r_raw)
+#         pearson_hist.png/.pdf                    # histogram of r_raw across preds for this target   [per-target]
+#         scatter_global.png/.pdf                  # PRIORITIZED best pred vs this target (sampled)     [per-target]
+#         calibration.png/.pdf                     # PRIORITIZED best pred vs this target (binned means)[per-target]
+#         residual_hist.png/.pdf                   # residuals (target - pred) for best pair            [per-target]
+#         plot_pairs.npz                           # pairs used for plots (PRIORITIZED best pair)
+#
 
 import os, csv, json, argparse, re, time, math, hashlib, multiprocessing as mp
 from typing import List, Tuple, Dict, Any, Optional
