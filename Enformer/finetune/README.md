@@ -67,7 +67,7 @@ python eval_enformer_cross_tracks.py \
       --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
       --batch-size 2 \
       --rc-tta \
-      --outdir cross_eval_aly_singletrack
+      --outdir cross_eval_aly_singletrack_athaliana_zeroshot
 ```
 
 #### In-domain fine-tuned Alyrata Track 0
