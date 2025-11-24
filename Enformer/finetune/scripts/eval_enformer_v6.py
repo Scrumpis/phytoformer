@@ -403,9 +403,47 @@ def main():
     if args.baseline == "finetuned":
         if not os.path.exists(args.ckpt):
             raise SystemExit(f"[ERR] --ckpt not found: {args.ckpt}")
-        state = torch.load(args.ckpt, map_location=dev)
-        model.load_state_dict(state)
+
+        raw_state = torch.load(args.ckpt, map_location="cpu")
+        new_state = {}
+
+        for k, v in raw_state.items():
+            new_k = k
+
+            # Old style: trunk.* at top level
+            if k.startswith("trunk."):
+                new_k = k.replace("trunk.", "enformer.", 1)
+
+            # Older wrapper: head.trunk.*  → enformer.*
+            elif k.startswith("head.trunk."):
+                new_k = k.replace("head.trunk.", "enformer.", 1)
+
+            # Older wrapper: head.enformer.* → enformer.*
+            elif k.startswith("head.enformer."):
+                new_k = k.replace("head.enformer.", "enformer.", 1)
+
+            # Adapter head: head.to_tracks.* → to_tracks.*
+            elif k.startswith("head.to_tracks."):
+                new_k = k.replace("head.to_tracks.", "to_tracks.", 1)
+
+            # else: leave as-is
+            new_state[new_k] = v
+
+        # Be a bit forgiving and print what doesn't match
+        incompatible = model.load_state_dict(new_state, strict=False)
         print(f"[INFO] Loaded weights from {args.ckpt}")
+
+        if incompatible.missing_keys:
+            print("[WARN] Missing keys in ckpt (not loaded into model):")
+            for mk in incompatible.missing_keys:
+                print("   ", mk)
+
+        if incompatible.unexpected_keys:
+            print("[WARN] Unexpected keys in ckpt (ignored):")
+            for uk in list(incompatible.unexpected_keys)[:20]:
+                print("   ", uk)
+            if len(incompatible.unexpected_keys) > 20:
+                print(f"   ... ({len(incompatible.unexpected_keys) - 20} more)")
 
     elif args.baseline == "linear_probe":
         print("[INFO] Baseline = linear_probe (frozen trunk, train head only)")
