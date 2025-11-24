@@ -43,7 +43,14 @@ python eval_enformer_cross_tracks.py   --ckpt /mnt/gs21/scratch/john7932/enforme
 
 ##### Out of domain Athaliana into Alyrata
 ```
-python eval_enformer_cross_tracks.py   --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth   --model-num-tracks 176   --tgt-num-tracks 1   --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr"   --batch-size 2   --rc-tta   --outdir cross_eval_aly_singletrack
+python eval_enformer_cross_tracks.py \
+      --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth \
+      --model-num-tracks 176   \
+      --tgt-num-tracks 1 \
+      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
+      --batch-size 2 \
+      --rc-tta \
+      --outdir cross_eval_aly_singletrack
 ```
 
 #### In-domain fine-tuned Alyrata Track 0
