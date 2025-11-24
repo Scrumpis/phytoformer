@@ -256,6 +256,8 @@ def main():
     new_state = {}
     for k, v in raw_state.items():
         new_k = k
+
+        # Older naming patterns
         if k.startswith("trunk."):
             new_k = k.replace("trunk.", "enformer.", 1)
         elif k.startswith("head.trunk."):
@@ -264,6 +266,21 @@ def main():
             new_k = k.replace("head.enformer.", "enformer.", 1)
         elif k.startswith("head.to_tracks."):
             new_k = k.replace("head.to_tracks.", "to_tracks.", 1)
+
+        # Newer/other pattern you’re actually seeing
+        elif k.startswith("base.enformer."):
+            new_k = k.replace("base.enformer.", "enformer.", 1)
+        elif k.startswith("base.to_tracks."):
+            new_k = k.replace("base.to_tracks.", "to_tracks.", 1)
+
+        # Old checkpoints that stored to_tracks as a single Linear
+        elif k == "to_tracks.weight":
+            new_state["to_tracks.0.weight"] = v
+            continue
+        elif k == "to_tracks.bias":
+            new_state["to_tracks.0.bias"] = v
+            continue
+
         new_state[new_k] = v
 
     incompatible = model.load_state_dict(new_state, strict=False)
