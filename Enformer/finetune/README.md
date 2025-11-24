@@ -38,7 +38,14 @@ If you see this ```[WARN] NaN/Inf batch skipped``` begin to consume most of the 
 
 ##### Out of domain Alyrata zero-shot into held-out track
 ```
-python eval_enformer_cross_tracks.py   --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_1/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth   --model-num-tracks 176   --tgt-num-tracks 1   --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr"   --batch-size 2   --rc-tta   --outdir cross_eval_aly_singletrack
+python eval_enformer_cross_tracks.py \
+      --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_1/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
+      --model-num-tracks 176 \
+      --tgt-num-tracks 1 \
+      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
+      --batch-size 2 \
+      --rc-tta \
+      --outdir cross_eval_aly_singletrack
 ```
 
 ##### Out of domain Athaliana into Alyrata
