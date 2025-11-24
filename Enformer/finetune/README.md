@@ -22,12 +22,22 @@ Dual head single track (athaliana base, alyrata new) took 15min.
 
 Single athaliana head, finetune on new species with athaliana replay
 ```
-python ../../finetune_small.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-*.tfr --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth --track_idx 48 --ath_replay_glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
+python ../../finetune_small.py \
+--train_glob "tfrecords/train-*.tfr" \
+--valid_glob tfrecords/valid-*.tfr \
+--base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth \
+--track_idx 48 \
+--ath_replay_glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
 ```
 
 
 ```
-python ../../finetune_small.py   --train_glob "tfrecords/train-*.tfr"   --valid_glob "tfrecords/valid-*.tfr"   --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth   --track_idx 48   --unfreeze_last_blocks 0   --l2sp 0   --base_lr 1e-4   --head_lr_scale 0.5   --epochs 30   --patience 4   --min_delta 0.002   --accum_steps 4
+python ../../finetune_small.py \
+--train_glob "tfrecords/train-*.tfr" \
+--valid_glob "tfrecords/valid-*.tfr" \
+--base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth \
+--track_idx 48 --unfreeze_last_blocks 0 --l2sp 0 --base_lr 1e-4 \
+--head_lr_scale 0.5 --epochs 30 --patience 4 --min_delta 0.002 --accum_steps 4
 ```
 
 Notes:
