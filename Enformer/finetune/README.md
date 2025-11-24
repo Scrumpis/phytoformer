@@ -73,3 +73,4 @@ python eval_enformer_v6.py \
       --compute-spearman --spearman-batches 5 --spearman-subset-bins 512 \
       --outdir eval_out_finetuned_alyrata_track0
 ```
+For fine-tuning athaliana indexed tracks with new species, first select candidate tracks based on metadata, then correlation second if you have a dataset for the new species.
