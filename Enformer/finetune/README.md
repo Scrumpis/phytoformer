@@ -32,3 +32,18 @@ python ../../finetune_small.py   --train_glob "tfrecords/train-*.tfr"   --valid_
 
 Notes:
 If you see this ```[WARN] NaN/Inf batch skipped``` begin to consume most of the epochs while finetuning, restart. Sometimes it seems to have a bad seed start or something.
+
+
+### Eval
+```
+python eval_enformer_v6.py \
+      --baseline finetuned --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_1/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
+      --num-tracks 176 \
+      --train-glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/train-*.tfr" \
+      --valid-glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/valid-*.tfr" \
+      --test-glob  "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
+      --eval-split test \
+      --rc-tta \
+      --compute-spearman --spearman-batches 5 --spearman-subset-bins 512 \
+      --outdir eval_out_finetune1_zeroshot0_alyrata
+```
