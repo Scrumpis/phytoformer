@@ -30,7 +30,7 @@ python ../../finetune_small.py \
 --ath_replay_glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
 ```
 
-
+Without replay, just head
 ```
 python ../../finetune_small.py \
 --train_glob "tfrecords/train-*.tfr" \
