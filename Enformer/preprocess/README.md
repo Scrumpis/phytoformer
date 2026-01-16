@@ -47,7 +47,9 @@ esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR
 The SRA metadata is mostly sufficient, however, important information such as genotype, tissue type, growth stage, etc. appear to only be contained on GEO. Unfortunately, entrez appears to be incapable of pulling this data unless it is from one of the curated GEO datasets, which this data is not.    
 GEOquery library in R was used for GEO (GSM) metadata extraction. Just change input file, working directory, and output file and run the script.
 R and dependencies are not in Dockerfile either
-
+  
+Filter_metadata.py could optionally be combined GEOmetadata.R to reduce steps, but we need the metadata first to filter.
+  
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
 ***Note: filter_metadata_v2.py does not have the same output as v1 with Athaliana. But V1 only works with Athaliana, not lyrata. It appears to have filtered more in v2 than v1. Need to make sure v2 gets same 176 tracks, or more, in the end before overwriting v1.***
