@@ -114,10 +114,32 @@ elif [[ -n "$LIST" ]]; then
   if [[ ! -f "$LIST" ]]; then echo "Error: List file '$LIST' not found." >&2; exit 1; fi
 
   JOBS=$(( THREADS / PER_JOB_THREADS ))
+  if [[ "$JOBS" -lt 1 ]]; then JOBS=1; fi
   echo "🧵 Running with $THREADS threads total, $PER_JOB_THREADS per job → $JOBS jobs in parallel."
 
-  SRR_LIST=$(awk -F'\t' 'NR==1 && $1=="Run" {next} {print $1}' "$LIST")
-  echo "$SRR_LIST" | grep -v '^$' | xargs -n 1 -P "$JOBS" -I {} bash -c 'process_sra "$@"' _ {}
+  # Read first column by default.
+  # If the first non-empty (non-comment) line starts with "Run" in col1, treat it as a header and skip it.
+  SRR_LIST=$(
+    awk '
+      BEGIN { header_checked=0 }
+      /^[[:space:]]*$/ { next }                 # skip blank lines
+      /^[[:space:]]*#/ { next }                 # skip comments
+      {
+        # Split on tabs or spaces
+        n = split($0, a, /[[:space:]]+/)
+        sra = a[1]
+
+        if (header_checked == 0) {
+          header_checked = 1
+          if (sra == "Run") next               # header line from SRA RunTable
+        }
+
+        print sra
+      }
+    ' "$LIST"
+  )
+
+  echo "$SRR_LIST" | grep -v '^[[:space:]]*$' | xargs -n 1 -P "$JOBS" -I {} bash -c 'process_sra "$@"' _ {}
 fi
 
 echo "✅ All jobs submitted. Check $OUTDIR/logs/*.log for output."
