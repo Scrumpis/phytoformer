@@ -12,9 +12,6 @@ LIST=""
 SINGLE=""
 CLEAN_SRA=false
 PER_JOB_THREADS=4
-TMPDIR="/mnt/gs21/scratch/$USER/fasterq_tmp" # TODO: make flag later if you want
-mkdir -p "$TMPDIR"
-export TMPDIR
 
 # === Help message ===
 usage() {
@@ -62,6 +59,11 @@ mkdir -p "$OUTDIR"
 mkdir -p "$OUTDIR/logs"
 OUTDIR=$(realpath "$OUTDIR")
 
+# === Run-scoped temporary directory (under output dir) ===
+RUN_TMPDIR="$OUTDIR/.tmp"
+mkdir -p "$RUN_TMPDIR"
+export RUN_TMPDIR
+
 # === Compression command ===
 if command -v pigz >/dev/null 2>&1; then
   COMPRESS="pigz -p $PER_JOB_THREADS"
@@ -94,18 +96,23 @@ process_sra() {
       [[ $? -ne 0 ]] && echo "  ❌ Prefetch failed" && exit 1
     fi
 
+    # Create per-job temp dir inside run temp root
+    local JOB_TMP
+    JOB_TMP="$(mktemp -d -p "$RUN_TMPDIR" "${SRA_ID}.XXXXXX")"
+    echo "  🧪 Using temp dir: $JOB_TMP"
+
     echo "  🚀 Running fasterq-dump"
     fasterq-dump "$SRA_ID" \
       -O "$SRA_DIR" \
       --threads "$PER_JOB_THREADS" \
-      --temp /tmp
+      --temp "$JOB_TMP"
 
     [[ $? -ne 0 ]] && echo "  ❌ fasterq-dump failed" && exit 1
 
     echo "  📦 Compressing fastqs with $COMPRESS"
     $COMPRESS "$SRA_DIR/${SRA_ID}"*.fastq
 
-    rm -rf "$TMPDIR/$SRA_ID"
+    rm -rf "$JOB_TMP"
     [[ "$CLEAN_SRA" == true && -f "$SRA_PATH" ]] && rm -f "$SRA_PATH"
 
     echo "✅ Done with $SRA_ID"
@@ -113,7 +120,7 @@ process_sra() {
 }
 
 export -f process_sra
-export OUTDIR CLEAN_SRA PER_JOB_THREADS COMPRESS TMPDIR
+export OUTDIR CLEAN_SRA PER_JOB_THREADS COMPRESS RUN_TMPDIR
 
 # === Process single ID ===
 if [[ -n "$SINGLE" ]]; then
