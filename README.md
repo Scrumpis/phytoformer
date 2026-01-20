@@ -22,7 +22,7 @@ Needs updating. Will likely change repo structure to only contain the enformer s
        ├── subset.sh
 ├── finetune/
     ├── README.md
-     ├── scripts/
+    ├── scripts/
         ├── eval_enformer.py
         ├── finetune_enformer.py
 ├── preprocess/
