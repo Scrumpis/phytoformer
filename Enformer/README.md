@@ -1,5 +1,7 @@
 # Enformer Used on Plants
 
+IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
+
 ## Directories
 arabidopsis_enformer - Only _A. thaliana_ used to test base enformer and fine-tune
 
