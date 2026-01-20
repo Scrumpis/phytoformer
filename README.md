@@ -4,27 +4,37 @@ Deep learning annotation of cis-regulatory elements in plants
 ## Repo Structure
 Needs updating. Will likely change repo structure to only contain the enformer stuff since it's extensive and we want it packaged as a tool and the repo to not be cluttered with things users won't use. If we include any of the DeepCRE or Evo2 stuff in the paper we can have a separate repo for that. I may rename this repo as well.
 ```
-├── annotation
+├── annotation/
     ├── README.md
-    ├── scripts
+    ├── scripts/
         ├── annotate.sh
-├── evaluation - this dir only contains evaluation of training size on in-domain prediction accuracy
+├── docker/
+   ├── README.md
+   ├── enformer/
+      ├── Dockerfile
+   ├── preprocess/
+      ├── Dockerfile
+   |── annotation/
+       ├── Dockerfile
+├── evaluation/ - this dir only contains evaluation of training size on in-domain prediction accuracy
+   ├── README.md
+   ├── scripts/
+       ├── subset.sh
+├── finetune/
     ├── README.md
-    ├── scripts
-        ├── subset.sh
-├── finetune
-    ├── README.md
-    ├── scripts
+     ├── scripts/
         ├── eval_enformer.py
         ├── finetune_enformer.py
-├── preprocess
+├── preprocess/
     ├── README.md
-    ├── scripts
+    ├── scripts/
         ├── align_dedup.sh
 ├── README.md
-├── zeroshot
+├── zeroshot/
     ├── README.md
-    ├── scripts
+    ├── scripts/
         ├── eval_zeroshot.py
         ├── run_zeroshot.py
+
 ```
+
