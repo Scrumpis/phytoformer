@@ -1,2 +1,0 @@
-#This is for DeepCRE testing
-We were uncertain if DeepCRE was appropriate for the accuracy of annotation we want to attain. It currently classifies genes as high or low expression, as soon as a mid class is added, the accuracy dumps hard. Also the prediction window is smaller, leading to smaller windows of annotation for CREs. We are proceeding with Enformer and Evo2 for now and putting this simpler model on the backburner.
