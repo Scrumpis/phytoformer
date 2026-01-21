@@ -10,7 +10,7 @@ singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif   datasets dow
 unzip ncbi_dataset.zip
 rm -r ncbi_dataset.zip
 ```
-Ensure short chromosome names, especially for public FASTA and GFF3 files. Make sure FASTA and GFF3 chr names match. In this example, GFF3 chr names matched FASTA post-trim.
+Ensure short chromosome names, especially for public FASTA and GFF3 files. Make sure FASTA and GFF3 chr names match. The below trims all headers at the first space present in each header (```>NC_063434.1 Brassica napus cultivar```... becomes ```>NC_063434.1```). In this example, GFF3 chr names matched FASTA post-trim.
 ```
 awk ' 
   /^>/ {
