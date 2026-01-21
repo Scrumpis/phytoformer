@@ -7,9 +7,8 @@ singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_c
 Download genome from NCBI
 ```
 singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif   datasets download genome accession GCF_020379485.1   --include genome,gff3   --no-progressbar
-mkdir -p ncbi_genomes/GCF_020379485.1
-unzip -q ncbi_dataset.zip -d ncbi_genomes/GCF_020379485.1
-rm -f ncbi_dataset.zip
+unzip -q ncbi_dataset.zip
+rm -r ncbi_dataset.zip
 ```
 
 Do we need to add frip, nsc, rsc scores or anything for alignment qc? Do we filter by read QC? All Athaliana were decent when I manually looked over so I skipped filtering. Garbage in garbage out though.
