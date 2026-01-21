@@ -1,5 +1,5 @@
 # Preprocessing NCBI SRR and GEO associated data
-Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes), use rename_chrs.py if needed (not necessary, but can be useful for quick reference).  
+Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes).  
 Pull ncbi_cli from Dockerhub
 ```
 singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
@@ -38,12 +38,7 @@ We generated a bed file of unmappable gaps just using assembly gaps file from NC
 		b. Expects chr as chromosome prefix (Where? Does capitalization matter? Might want to add a chr rename script for the beginning
 	4. BowTie2 alignment with very sensitive parameters
 	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
-Divide data into train/validation/test and bin with basenji_data.py
-
-
-1. get reference genome and gaps file (if available) > rename_chrs.py (optional) - Not part of wrappers
-
-
+	6. Divide data into train/validation/test and bin with basenji_data.py
 
 Basenji Preprocessing:
 basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
