@@ -1,5 +1,5 @@
 # Preprocessing NCBI SRR and GEO associated data
-Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes).  
+Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes) if needed.  
 Pull ncbi_cli from Dockerhub
 ```
 singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
@@ -23,10 +23,7 @@ awk '
 ```
 
 
-Do we need to add frip, nsc, rsc scores or anything for alignment qc? Do we filter by read QC? All Athaliana were decent when I manually looked over so I skipped filtering. Garbage in garbage out though.
-
-We generated a bed file of unmappable gaps just using assembly gaps file from NCBI for TAIR10 and grabbed coords for all =>1000, however I see a unmappable_bed.py script on basenji github I should maybe checkout. This takes in a mappability big wig, so need to find out what that is too.
-
+## Basenji Preprocessing
 	1. Download metadata (BASH and R script)
 		a. could automate from metadata, grep and awk ATAC beyond 2023 publish data or something
 			i. This should be separate filter step. Get metadata first, then from there pull filter out all SRAs you want
@@ -40,16 +37,20 @@ We generated a bed file of unmappable gaps just using assembly gaps file from NC
 	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
 	6. Divide data into train/validation/test and bin with basenji_data.py
 
-Basenji Preprocessing:
-basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
-
 ### Pull containers
+Entrez?
+```
+```
+Basenji preprocess - check if we have R in here for GSM_metadata.R, if not, make image with Entrez and GSM R dependencies, unless entrez has a container already
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
+SRA toolkit
+```
+sratoolkit_3.2.1.sif
+```
 
 ### Pull SRA metadata
-***I don't think Entrez is in either container currently***  
 Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)
 ```
 esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR ChIP-Seq OR CAGE)' | efetch -format runinfo > arabidopsis_epigenomics.csv
@@ -58,10 +59,7 @@ esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR
 ### Pull GSM metadata
 The SRA metadata is mostly sufficient, however, important information such as genotype, tissue type, growth stage, etc. appear to only be contained on GEO. Unfortunately, entrez appears to be incapable of pulling this data unless it is from one of the curated GEO datasets, which this data is not.    
 GEOquery library in R was used for GEO (GSM) metadata extraction. Just change input file, working directory, and output file and run the script.
-R and dependencies are not in Dockerfile either
-  
-Filter_metadata.py could optionally be combined GEOmetadata.R to reduce steps, but we need the metadata first to filter.
-  
+
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
 ***Note: filter_metadata_v2.py does not have the same output as v1 with Athaliana. But V1 only works with Athaliana, not lyrata. It appears to have filtered more in v2 than v1. Need to make sure v2 gets same 176 tracks, or more, in the end before overwriting v1.***
@@ -128,3 +126,8 @@ singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make
 ### Notes to implement:  
 - Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
 - Add entrez, SRA, and GEO_meta.R dependencies to Docker image
+
+### Other notes:
+- Do we need to add frip, nsc, rsc scores or anything for alignment qc? Do we filter by read QC? All Athaliana were decent when I manually looked over so I skipped filtering. Garbage in garbage out though.
+- We generated a bed file of unmappable gaps just using assembly gaps file from NCBI for TAIR10 and grabbed coords for all =>1000, however I see a unmappable_bed.py script on basenji github I should maybe checkout. This takes in a mappability big wig, so need to find out what that is too.
+- basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
