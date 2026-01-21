@@ -38,3 +38,12 @@ Needs updating. Will likely change repo structure to only contain the enformer s
 
 ```
 
+## Install scripts
+Clone repo
+```
+git clone https://github.com/Scrumpis/DL_CRE
+```
+Update scripts to current repo version (if needed). From within DL_CRE directory...
+```
+git pull
+```
