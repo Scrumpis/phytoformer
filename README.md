@@ -1,8 +1,9 @@
-# DL_CRE
+# Enformer Used on Plants
 Deep learning annotation of cis-regulatory elements in plants
 
+IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
+
 ## Repo Structure
-Needs updating. Will likely change repo structure to only contain the enformer stuff since it's extensive and we want it packaged as a tool and the repo to not be cluttered with things users won't use. If we include any of the DeepCRE or Evo2 stuff in the paper we can have a separate repo for that. I may rename this repo as well.
 ```
 ├── annotation/
     ├── README.md
@@ -48,18 +49,6 @@ Update scripts to current repo version (if needed). From within DL_CRE directory
 git pull
 ```
 
-
-# Enformer Used on Plants
-
-IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
-
-## Directories
-arabidopsis_enformer - Only _A. thaliana_ used to test base enformer and fine-tune
-
-Must have at least scaffolds >198kbp to use this tool.
-
-Only data needed pre-pipeline is a genome (we have scripts for these, should we just include them? probably)
-
 ## Setup
 Docker containers
 
@@ -84,3 +73,6 @@ Docker containers
 - enformer_finetune: Takes input TFRs
 
 ### Annotation
+
+### Run notes
+- Must have at least scaffolds >198kbp to use this tool.
