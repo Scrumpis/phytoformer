@@ -1,5 +1,5 @@
 # Preprocessing NCBI SRR and GEO associated data
-Before getting regulomic data, download the reference genome and gaps.gff/.txt, use rename_chrs.py if needed.  
+Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes), use rename_chrs.py if needed (not necessary, but can be useful for quick reference).  
 Pull ncbi_cli from Dockerhub
 ```
 singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
