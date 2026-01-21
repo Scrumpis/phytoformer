@@ -10,6 +10,18 @@ singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif   datasets dow
 unzip ncbi_dataset.zip
 rm -r ncbi_dataset.zip
 ```
+Ensure short chromosome names, especially for public FASTA and GFF3 files. Make sure FASTA and GFF3 chr names match. In this example, GFF3 chr names matched FASTA post-trim.
+```
+awk ' 
+  /^>/ {
+    split($0,a," ");
+    print a[1];
+    next
+  }
+  { print }
+' GCF_020379485.1_Da-Ae_genomic.fna > GCF_020379485.1_Da-Ae_genomic_cleaned.fasta
+```
+
 
 Do we need to add frip, nsc, rsc scores or anything for alignment qc? Do we filter by read QC? All Athaliana were decent when I manually looked over so I skipped filtering. Garbage in garbage out though.
 
