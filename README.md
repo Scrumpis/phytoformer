@@ -39,7 +39,7 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 
 ```
 
-## Install scripts
+## Setup
 Clone repo
 ```
 git clone https://github.com/Scrumpis/DL_CRE
@@ -49,8 +49,7 @@ Update scripts to current repo version (if needed). From within DL_CRE directory
 git pull
 ```
 
-## Setup
-Docker containers
+Follow README instructions within each task's subdirectory to set them up.
 
 ## Zero-Shot Usage
 - run_zero_shot.py: Predict tracks from either base (human & mouse) or fine-tuned enformer (input checkpoint) on input genome
