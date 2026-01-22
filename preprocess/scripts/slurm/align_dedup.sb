@@ -23,7 +23,7 @@ echo "SLURM_CPUS_PER_TASK=${SLURM_CPUS_PER_TASK:-unset}  SLURM_CPUS_ON_NODE=${SL
 
 # --- Paths (edit if you move things) ---
 SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif"
-SCRIPT="/mnt/gs21/scratch/john7932/enformer/alyrata/align_dedup.sh"
+SCRIPT="/mnt/gs21/scratch/john7932/enformer/DL_CRE/preprocess/scripts/align_dedup.sh"
 FASTA="/mnt/gs21/scratch/john7932/enformer/alyrata/Alyrata_384_v1_scaffolds1_15.fa"
 LIST="/mnt/gs21/scratch/john7932/enformer/alyrata/filtered_metadata.tsv"
 OUTDIR="/mnt/gs21/scratch/john7932/enformer/alyrata"
