@@ -6,7 +6,9 @@ singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_c
 ```
 Download genome from NCBI
 ```
-singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif   datasets download genome accession GCF_020379485.1   --include genome,gff3   --no-progressbar
+singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif \
+datasets download genome accession GCF_020379485.1 \
+--include genome,gff3 --no-progressbar
 unzip ncbi_dataset.zip
 rm -r ncbi_dataset.zip
 ```
