@@ -87,6 +87,7 @@ singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/srato
 
 ### Trim and QC FASTQs
 Run one level up from SRRs  
+Check parallelization. Currently gives 4 threads per job, so need multiple of 4 for multithreading (I think), so 80 threads gives 20 SRRs running at a time.
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc.sh -l filtered_metadata.tsv -s -o .
 ```
