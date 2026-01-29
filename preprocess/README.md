@@ -124,7 +124,10 @@ Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 =
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
 singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make_targets.py --tsv averaged_bws/averaged_metadata.tsv --out alyrata_targets.txt --use_raw_paths
 ```
-
+### Generate TensorFlow Records (TFRs)
+Run basenji_data.py to generate tfrs
+```
+```
 
 ### Notes to implement:  
 - Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
