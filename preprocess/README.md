@@ -103,16 +103,13 @@ sbatch bam_cov.sb --tsv /mnt/gs21/scratch/john7932/enformer/alyrata/filtered_met
 ```
   
 ### Group replicates  
-To get a fuller and closer to the true average signal per track (condition, tissue, etc.), replicates were grouped and averaged.
+To get a fuller and closer to the true average signal per track (condition, tissue, etc.), technical replicates were grouped and averaged.
 Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
-```
-singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 group_by_geotitle.py filtered_metadata.tsv /mnt/gs21/scratch/john7932/enformer/alyrata/
-```
 This script automatically groups rows of replicates from ```filtered_metadata.tsv``` based on the presence of rep1, replicate 1, etc. and matching basenames (e.g., Al_H3K27me3_rep1 & Al_H3K27me3_rep2) and assigns them a ```Group_ID``` in column 1. The initial run will also append a final column called ```Manual``` containing only NA values. The user can then look over the automated grouping in the output .tsv and if any groups are missed or incorrect, the user can manually replace NA with the next numerical value proceeding the last called group - for instance, if the rows containing Al_H3K27me3_rep1 & Al_H3K27me3_rep2 were not assigned a ```Group_ID``` but you know they are reps, if the last group to be called automatically was 54, change both of their ```Manual``` values to 55. Afterwards, rerun the ```group_by_geotitle.py``` command using the manually updated .tsv as input to update ```Group_ID``` values with the ```Manual``` values. You can also remove SRRs from further preprocessing by making their ```Manual``` value "x". If no manual adjustments are required, you can skip these manual updates and rerunning the script.
 ```
-singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 group_by_geotitle.py replicate_groups_to_curate.tsv /mnt/gs21/scratch/john7932/enformer/alyrata/
-```  
-  
+singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 ../DL_CRE/preprocess/scripts/group_by_geotitle.py populus_trichocarpa_filtered_metadata.tsv .
+```
+
 ### Average Replicate BigWigs into a Single BigWig
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_groups.py --tsv replicate_groups_to_curate.tsv --dir .
