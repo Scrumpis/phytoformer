@@ -14,6 +14,12 @@ datasets download genome accession GCF_020379485.1 \
 unzip ncbi_dataset.zip
 rm -r ncbi_dataset.zip
 ```
+
+Optional Genome QC scripts
+- BUSCO
+- QUAST
+- LAI? Requires time consuming EDTA run
+
 Ensure short chromosome names, especially for public FASTA and GFF3 files. Make sure FASTA and GFF3 chr names match. The below trims all headers at the first space present in each header (```>NC_063434.1 Brassica napus cultivar...``` becomes ```>NC_063434.1```). In this example, GFF3 chr names matched FASTA post-trim.
 ```
 awk ' 
