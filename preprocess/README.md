@@ -1,7 +1,7 @@
 # Preprocessing NCBI SRR and GEO associated data
 
 If using public data, consider finding a genome until after collecting and manually curating metadata if you want assembly genotype to match genotype with highest ATAC and ChIP abundance, if known.
-Before getting regulomic data, download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes) if needed.  
+For Athaliana, we just grabbed TAIR10 from the beginning, knowing Col-0 would have sufficient data. download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes) if needed.  
 Pull ncbi_cli from Dockerhub
 ```
 singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
