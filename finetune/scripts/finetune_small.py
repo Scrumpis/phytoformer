@@ -444,9 +444,6 @@ def parse_ath_channels(spec: str, C: int):
         arr = []
         with open(path) as fh:
             for line in fh:
-                line = fh.readline()
-                if not line:
-                    continue
                 line = line.strip()
                 if not line:
                     continue
