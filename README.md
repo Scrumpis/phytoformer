@@ -5,7 +5,7 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 
 ## Repo Structure
 ```
-├── annotation/
+├── annotation/ - experimental, not ready for public use
     ├── README.md
     ├── scripts/
         ├── annotate.sh
