@@ -1,5 +1,5 @@
 # Enformer Used on Plants
-Deep learning annotation of cis-regulatory elements in plants
+An Enformer-based workflow for predicting and analyzing cis-regulatory patterns in plants
 
 IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 
@@ -42,7 +42,7 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 ## Setup
 Clone repo
 ```
-git clone https://github.com/Scrumpis/DL_CRE
+git clone https://github.com/Scrumpis/phytoformer
 ```
 Update scripts to current repo version (if needed). From within DL_CRE directory...
 ```
