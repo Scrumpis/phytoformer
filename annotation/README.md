@@ -1,6 +1,5 @@
 # Cis-Regulatory Element Annotation from Predicted BigWigs
-**WARNING**  
-**EXPERIMENTAL - Requires extensive further testing and benchmarking before ready for public use**  
+**WARNING - EXPERIMENTAL - Requires extensive further testing and benchmarking before ready for public use**  
 ## Annotation
 ### Alyrata Track0
 Best Athaliana track (81) from zero-shot  
