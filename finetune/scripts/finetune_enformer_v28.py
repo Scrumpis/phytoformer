@@ -340,7 +340,8 @@ base_lr = 2e-4
 params = (p for p in model.parameters() if p.requires_grad) if dual_mode else model.parameters()
 optimizer = optim.Adam(params, lr=base_lr, betas=(0.9, 0.999), eps=1e-8)
 scaler = GradScaler(device="cuda") if dev.type == "cuda" else None
-poisson = nn.PoissonNLLLoss(log_input=False, full=True, eps=1e-8)
+#poisson = nn.PoissonNLLLoss(log_input=False, full=True, eps=1e-8)
+poisson = nn.PoissonNLLLoss(log_input=False, full=False, eps=1e-8)
 
 global_step = 0
 warmup = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda=lambda s: min(1.0, s / max(1, args.warmup_steps)))
@@ -365,7 +366,10 @@ for epoch in range(args.epochs):
         try:
             with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
                 pred = model(seq) if not dual_mode else model(seq, head=args.active_head)
-                loss = poisson(pred.float().clamp_min(1e-8), target.float())
+                #loss = poisson(pred.float().clamp_min(1e-8), target.float())
+                raw = pred.float()
+                rate = torch.nn.functional.softplus(raw) + 1e-8
+                loss = poisson(rate, target.float())
 
             if torch.isnan(loss) or torch.isinf(loss):
                 print("[WARN] NaN/Inf batch skipped"); continue
@@ -406,7 +410,10 @@ for epoch in range(args.epochs):
             target = target.to(dev, non_blocking=True)
             with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
                 pred = model(seq) if not dual_mode else model(seq, head=args.active_head)
-            l = poisson(pred.float().clamp_min(1e-8), target.float())
+            #l = poisson(pred.float().clamp_min(1e-8), target.float())
+            raw = pred.float()
+            rate = torch.nn.functional.softplus(raw) + 1e-8
+            l = poisson(rate, target.float())
             if torch.isnan(l) or torch.isinf(l): continue
             va_loss += l.item(); vseen += 1
 
