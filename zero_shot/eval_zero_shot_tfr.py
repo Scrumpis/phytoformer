@@ -118,7 +118,42 @@ def _pick_index_from_meta(meta_tsv: str, pattern: str, index_col: str = "index")
         print(f"[META] Selected idx={chosen}.")
     return chosen
 
+def pool_bins_1d(x: torch.Tensor, factor: int, mode: str = "mean") -> torch.Tensor:
+    """
+    Pool along bin dimension.
+    x: (B, bins)
+    factor: integer pooling factor
+    mode: mean | sum | max
+    """
+    if factor == 1:
+        return x
+    B, L = x.shape
+    if L % factor != 0:
+        raise ValueError(f"Cannot pool bins: bins={L} not divisible by factor={factor}")
+    x = x.view(B, L // factor, factor)
+    if mode == "mean":
+        return x.mean(dim=2)
+    if mode == "sum":
+        return x.sum(dim=2)
+    if mode == "max":
+        return x.max(dim=2).values
+    raise ValueError(f"Unknown pool mode: {mode}")
 
+
+def align_target_to_pred_bins(target: torch.Tensor, pred_bins: int, mode: str = "mean") -> torch.Tensor:
+    """
+    target: (B, targ_bins)
+    returns: (B, pred_bins), pooled if needed
+    """
+    targ_bins = target.shape[1]
+    if targ_bins == pred_bins:
+        return target
+    if targ_bins % pred_bins == 0:
+        factor = targ_bins // pred_bins
+        print(f"[BINALIGN] Pooling target bins {targ_bins} -> {pred_bins} (factor={factor}, mode={mode})")
+        return pool_bins_1d(target, factor=factor, mode=mode)
+    raise ValueError(f"Target bins ({targ_bins}) not compatible with pred bins ({pred_bins}).")
+  
 # ---------------------------- TFRecord dataset ----------------------------
 
 class EnformerTFRecordDataset(IterableDataset):
@@ -599,13 +634,14 @@ def main():
             raw = pred_all[..., args.ath_track_idx].float()         # (B,bins)
             rate = F.softplus(raw) + float(args.min_rate)           # (B,bins), >0
 
-            # mask invalid targets
+            # --- align target binning to prediction binning (handles 3584 vs 896, etc.) ---
+            pred_bins = rate.shape[1]
+            target = align_target_to_pred_bins(target, pred_bins, mode="mean")  # change to "sum" if targets are true counts
+
+            # mask invalid targets (after bin alignment!)
             mask = torch.isfinite(target) & torch.isfinite(rate)
             if args.mask_negative_targets:
                 mask = mask & (target >= 0)
-
-            if mask.sum().item() == 0:
-                continue
 
             # Poisson NLL per element, masked
             # NOTE: target is "k" (count/coverage-like); rate is "lambda"
