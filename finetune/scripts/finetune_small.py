@@ -609,10 +609,13 @@ for epoch in range(args.epochs):
             pred_track = pred_all[..., track_idx]     # (B, T)
 
             # clamp preds/targets for Poisson stability
-            pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
-            target_clamped = target.float().clamp(min=0.0, max=1e6)
+            #pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
+            #target_clamped = target.float().clamp(min=0.0, max=1e6)
 
-            loss_sup = poisson(pred_clamped, target_clamped)
+            #loss_sup = poisson(pred_clamped, target_clamped)
+            raw = pred_all[..., track_idx].float()
+            rate = torch.nn.functional.softplus(raw) + 1e-8
+            loss_sup = poisson(rate, target_clamped)
 
             # L2-SP on trainable trunk params
             loss_l2sp = torch.tensor(0.0, device=dev)
@@ -721,10 +724,13 @@ for epoch in range(args.epochs):
                     continue
 
                 pred_track = pred_all[..., track_idx]   # (B, T)
-                pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
-                target_clamped = target.float().clamp(min=0.0, max=1e6)
+                #pred_clamped = pred_track.float().clamp(min=1e-4, max=1e4)
+                #target_clamped = target.float().clamp(min=0.0, max=1e6)
 
-                l = poisson(pred_clamped, target_clamped)
+                #l = poisson(pred_clamped, target_clamped)
+                raw = pred_all[..., track_idx].float()
+                rate = torch.nn.functional.softplus(raw) + 1e-8
+                l = poisson(rate, target_clamped)
 
             if torch.isnan(l) or torch.isinf(l):
                 print("[WARN] NaN/Inf val loss; skipping batch.")
