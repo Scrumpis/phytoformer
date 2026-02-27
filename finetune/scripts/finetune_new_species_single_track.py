@@ -10,22 +10,17 @@ Key behavior:
 - Selects ONE target channel by index: --targ_track_idx
 - Trains a model whose output head has exactly 1 channel (so nothing else can "leak" into the loss).
 - Uses Enformer trunk from pretrained, optionally initialized from a checkpoint (trunk-only load).
-- Optional light trunk finetune: unfreeze last N transformer blocks.
+- Optional light trunk finetune: unfreeze last N transformer blocks (ROBUST for your trunk naming).
 - Optional L2-SP anchoring on trainable trunk params.
 - Uses PoissonNLLLoss on softplus(rate) outputs to match your eval conventions.
 
-Outputs:
+Output:
 - Saves best model state_dict to --save_path
-
-Notes:
-- This uses enformer_pytorch HeadAdapterWrapper so outputs match your eval script conventions:
-  pred shape is (B, bins, out_tracks), where out_tracks=1 here.
 """
 
 import glob
 import os
 import random
-import copy
 from contextlib import nullcontext
 import argparse
 
@@ -82,7 +77,7 @@ def get_args():
 
     # Light trunk finetune
     p.add_argument("--unfreeze_last_blocks", type=int, default=2,
-                   help="Unfreeze last N transformer blocks in trunk. 0 = freeze trunk.")
+                   help="Unfreeze last N transformer blocks in trunk by name. 0 = freeze trunk.")
     p.add_argument("--l2sp", type=float, default=0.0,
                    help="L2-SP strength on trainable trunk params (0 disables).")
 
@@ -135,6 +130,11 @@ def must_glob(pattern: str):
     if not paths:
         raise SystemExit(f"[ERROR] Glob matched no files: {pattern}")
     return paths
+
+
+def set_requires_grad(module: nn.Module, requires: bool):
+    for p in module.parameters():
+        p.requires_grad = requires
 
 
 # ---------- dataset ----------
@@ -205,54 +205,63 @@ class EnformerTFRecordDataset(IterableDataset):
                 yield seq_oh, target
 
 
-def set_requires_grad(module: nn.Module, requires: bool):
-    for p in module.parameters():
-        p.requires_grad = requires
-
-
+# ---------- trunk unfreezing (FIXED FOR YOUR MODEL) ----------
 def unfreeze_last_trunk_blocks(trunk: nn.Module, n_blocks: int) -> int:
     """
-    Best-effort: unfreeze last N transformer blocks (if found), else unfreeze all trunk.
+    Freeze trunk, then unfreeze the last N transformer blocks using name pattern:
+      transformer.<block_idx>....
+
+    This matches your actual trunk param names like:
+      transformer.7.0.fn.1.to_q.weight
+
     Returns:
-      0  -> trunk frozen
-      N  -> last N blocks unfrozen
-      -1 -> fallback (entire trunk unfrozen)
+      0 -> trunk frozen
+      N -> number of blocks unfrozen
     """
+    import re
+
     n_blocks = max(0, int(n_blocks))
 
-    # start by freezing everything in trunk
+    # Freeze everything first
     set_requires_grad(trunk, False)
-
     if n_blocks == 0:
         return 0
 
-    if hasattr(trunk, "transformer") and hasattr(trunk.transformer, "blocks"):
-        blocks = list(trunk.transformer.blocks)
-        if not blocks:
-            set_requires_grad(trunk, True)
-            print("[WARN] trunk.transformer.blocks empty; unfroze entire trunk.")
-            return -1
-        n = min(n_blocks, len(blocks))
-        for blk in blocks[-n:]:
-            set_requires_grad(blk, True)
-        return n
+    rx = re.compile(r"^transformer\.(\d+)\.")
+    idx_to_params = {}
 
-    set_requires_grad(trunk, True)
-    print("[WARN] trunk has no transformer.blocks; unfroze entire trunk.")
-    return -1
+    for name, p in trunk.named_parameters():
+        m = rx.match(name)
+        if not m:
+            continue
+        i = int(m.group(1))
+        idx_to_params.setdefault(i, []).append(p)
+
+    if not idx_to_params:
+        print("[WARN] No transformer.<i>. params found; keeping trunk frozen.")
+        return 0
+
+    all_idx = sorted(idx_to_params.keys())
+    chosen = all_idx[-min(n_blocks, len(all_idx)):]  # last N indices
+
+    for i in chosen:
+        for p in idx_to_params[i]:
+            p.requires_grad = True
+
+    print(f"[FINETUNE] Unfroze trunk transformer blocks: {chosen} (found total={len(all_idx)})")
+    return len(chosen)
 
 
+# ---------- ckpt loader (TRUNK ONLY) ----------
 def load_trunk_only_ckpt(model: HeadAdapterWrapper, ckpt_path: str):
     """
     Load trunk weights only into HeadAdapterWrapper(enformer=..., to_tracks=...).
 
-    Handles checkpoints that store trunk as:
-      - enformer.*
-      - head.enformer.*
-      - trunk.*
-      - head.trunk.*
-      - module. prefix
-    Ignores head/to_tracks weights (since new head has different shape).
+    Your Athaliana-style checkpoints have keys:
+      - enformer.*   (trunk)
+      - to_tracks.*  (head)
+
+    We only load enformer.* into model.enformer.* and ignore to_tracks.*.
     """
     print(f"[CKPT] Loading trunk-only init: {ckpt_path}")
     sd_raw = torch.load(ckpt_path, map_location="cpu")
@@ -274,27 +283,17 @@ def load_trunk_only_ckpt(model: HeadAdapterWrapper, ckpt_path: str):
     target_sd = model.state_dict()
     remapped = {}
 
+    # model keys we want: enformer.*
     for tk in target_sd.keys():
         if not tk.startswith("enformer."):
             continue
-        suf = tk[len("enformer."):]
-        candidates = [
-            f"enformer.{suf}",
-            f"head.enformer.{suf}",
-            f"trunk.{suf}",
-            f"head.trunk.{suf}",
-            f"head.enformer.{suf}",
-        ]
-        for ck in candidates:
-            if ck in src and src[ck].shape == target_sd[tk].shape:
-                remapped[tk] = src[ck]
-                break
+        if tk in src and src[tk].shape == target_sd[tk].shape:
+            remapped[tk] = src[tk]
 
     missing, unexpected = model.load_state_dict(remapped, strict=False)
     print(f"[CKPT] trunk-only loaded keys: {len(remapped)}")
-    # Missing will include to_tracks.* (expected) and maybe others depending on checkpoint
-    print("[CKPT] missing (first 15):", missing[:15], ("..." if len(missing) > 15 else ""))
-    print("[CKPT] unexpected (first 15):", unexpected[:15], ("..." if len(unexpected) > 15 else ""))
+    print("[CKPT] missing (first 20):", missing[:20], ("..." if len(missing) > 20 else ""))
+    print("[CKPT] unexpected (first 20):", unexpected[:20], ("..." if len(unexpected) > 20 else ""))
 
 
 # ---------- main ----------
@@ -317,7 +316,7 @@ def main():
     print(f"[INFO] Training ONLY target channel idx={args.targ_track_idx} from targ_num_tracks={args.targ_num_tracks}")
     print(f"[INFO] Saving best -> {args.save_path}")
 
-    # build model: shared trunk + NEW head with out_tracks (default 1)
+    # build model: trunk + NEW head with out_tracks (default 1)
     print("[INFO] Loading Enformer trunk…")
     enformer_core = from_pretrained("EleutherAI/enformer-official-rough")
     model = HeadAdapterWrapper(enformer=enformer_core, num_tracks=args.out_tracks, post_transformer_embed=False).to(dev)
@@ -328,14 +327,14 @@ def main():
     else:
         print("[CKPT] base_ckpt empty; using pretrained trunk init.")
 
-    # unfreeze trunk lightly
+    # unfreeze trunk lightly (FIXED)
     n_unfrozen = unfreeze_last_trunk_blocks(model.enformer, args.unfreeze_last_blocks)
-    print(f"[FINETUNE] trunk unfreeze result: {n_unfrozen} (0=frozen; -1=fallback all trunk)")
+    print(f"[FINETUNE] Unfroze last {n_unfrozen} trunk block(s).")
 
     # head always trainable
     set_requires_grad(model.to_tracks, True)
 
-    # L2-SP anchor (trainable trunk params only)
+    # L2-SP anchor (all trunk params; penalty applied only to trainable ones)
     anchor_trunk = None
     if args.l2sp > 0:
         anchor_trunk = {name: p.detach().clone()
@@ -384,8 +383,9 @@ def main():
     seq0, tgt0 = next(iter(train_loader))
     seq0 = seq0.to(dev)
     tgt0 = tgt0.to(dev)
+    amp_ctx = autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()
     with torch.no_grad():
-        with autocast(device_type="cuda"):
+        with amp_ctx:
             pred0 = model(seq0)  # (B, bins, 1)
     print("[DEBUG] seq:", tuple(seq0.shape), "tgt:", tuple(tgt0.shape), "pred:", tuple(pred0.shape))
     if pred0.shape[-1] != args.out_tracks:
@@ -435,22 +435,21 @@ def main():
             seq = seq.to(dev, non_blocking=True).float()         # (B,L,4)
             target = target.to(dev, non_blocking=True).float()   # (B,bins)
 
-            with autocast(device_type="cuda"):
+            with amp_ctx:
                 pred = model(seq).float()                        # (B,bins,1)
                 pred = pred.squeeze(-1)                          # (B,bins)
 
-                # guards
+                # guard
                 if torch.isnan(pred).any() or torch.isinf(pred).any():
                     optimizer.zero_grad(set_to_none=True)
                     continue
 
-                # Poisson expects non-negative rate; softplus is consistent with your eval
                 rate = F.softplus(pred) + 1e-8
                 targ = target.clamp_min(0.0)
 
                 loss_sup = poisson(rate, targ)
 
-                # L2-SP on trainable trunk params
+                # L2-SP on trainable trunk params only
                 loss_l2sp = torch.tensor(0.0, device=dev)
                 if anchor_trunk is not None and trunk_params:
                     wsum = 0.0
@@ -501,8 +500,7 @@ def main():
             for seq, target in valid_loader:
                 seq = seq.to(dev, non_blocking=True).float()
                 target = target.to(dev, non_blocking=True).float()
-
-                with autocast(device_type="cuda"):
+                with amp_ctx:
                     pred = model(seq).float().squeeze(-1)  # (B,bins)
                     if torch.isnan(pred).any() or torch.isinf(pred).any():
                         continue
