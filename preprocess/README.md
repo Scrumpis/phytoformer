@@ -61,7 +61,8 @@ sratoolkit_3.2.1.sif
 ```
 
 ### Pull SRA metadata
-Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)
+Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)  
+***Note: May not find all data. For species with limited data, consider searching on GEO or similar website yourself***
 ```
 esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR ChIP-Seq OR CAGE)' | efetch -format runinfo > arabidopsis_epigenomics.csv
 ```
@@ -72,7 +73,7 @@ GEOquery library in R was used for GEO (GSM) metadata extraction. Just change in
 
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
-***Note: filter_metadata_v2.py does not have the same output as v1 with Athaliana. But V1 only works with Athaliana, not lyrata. It appears to have filtered more in v2 than v1. Need to make sure v2 gets same 176 tracks, or more, in the end before overwriting v1.*** - this is maybe not that important as we did manual filtering too for Athaliana and there was plenty of data. This script is meant to speed up filtering, but manual curation is still required.
+***Note: This script is meant to get a rough pass with filters on species with lots of data, like A. thaliana, and manual curation is still required. For species with limited data, consider manually curating only.***
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_metadata_v2.py \
 --input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
