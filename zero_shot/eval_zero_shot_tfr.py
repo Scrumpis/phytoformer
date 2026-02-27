@@ -118,6 +118,7 @@ def _pick_index_from_meta(meta_tsv: str, pattern: str, index_col: str = "index")
         print(f"[META] Selected idx={chosen}.")
     return chosen
 
+
 def pool_bins_1d(x: torch.Tensor, factor: int, mode: str = "mean") -> torch.Tensor:
     """
     Pool along bin dimension.
@@ -153,7 +154,8 @@ def align_target_to_pred_bins(target: torch.Tensor, pred_bins: int, mode: str = 
         print(f"[BINALIGN] Pooling target bins {targ_bins} -> {pred_bins} (factor={factor}, mode={mode})")
         return pool_bins_1d(target, factor=factor, mode=mode)
     raise ValueError(f"Target bins ({targ_bins}) not compatible with pred bins ({pred_bins}).")
-  
+
+
 # ---------------------------- TFRecord dataset ----------------------------
 
 class EnformerTFRecordDataset(IterableDataset):
@@ -196,17 +198,7 @@ class EnformerTFRecordDataset(IterableDataset):
 
 
 # ---------------------------- model wrapper + ckpt loader ----------------------------
-
-class EnformerWithHead(nn.Module):
-    """Enformer trunk + Ath head (num_tracks channels)."""
-    def __init__(self, enformer_core, num_tracks: int):
-        super().__init__()
-        self.trunk = enformer_core
-        self.head = HeadAdapterWrapper(enformer=self.trunk, num_tracks=num_tracks, post_transformer_embed=False)
-
-    def forward(self, x):
-        return self.head(x)  # expected: (B, bins, C)
-
+# Fix option A: Build HeadAdapterWrapper directly (no extra head/trunk nesting)
 
 def load_base_ckpt_compat(model: nn.Module, ckpt_path: str):
     """
@@ -215,56 +207,72 @@ def load_base_ckpt_compat(model: nn.Module, ckpt_path: str):
     """
     print(f"[CKPT] Loading base checkpoint: {ckpt_path}")
     sd_raw = torch.load(ckpt_path, map_location="cpu")
-    sd = sd_raw.get("state_dict", sd_raw) if isinstance(sd_raw, dict) else sd_raw
+
+    # handle common nesting patterns
+    sd = sd_raw
+    if isinstance(sd_raw, dict):
+        for key in ("state_dict", "model", "model_state_dict"):
+            if key in sd_raw and isinstance(sd_raw[key], dict):
+                sd = sd_raw[key]
+                break
+
     if not isinstance(sd, dict):
         raise ValueError(f"Unexpected checkpoint format: {ckpt_path}")
 
+    # strip DistributedDataParallel prefix if present
     src = {(k[7:] if k.startswith("module.") else k): v
            for k, v in sd.items() if isinstance(v, torch.Tensor)}
 
-    src_trunk, src_head = {}, {}
-    for k, v in src.items():
-        if k.startswith("head.enformer."):
-            src_trunk[k[len("head.enformer."):]] = v
-            continue
-        if k.startswith("enformer."):
-            src_trunk[k[len("enformer."):]] = v
-            continue
-
-        if k.startswith("head.to_tracks."):
-            src_head[k[len("head."):]] = v
-            continue
-        if k.startswith("to_tracks."):
-            src_head[k] = v
-            continue
-        if k.startswith("head.head."):
-            src_head[k[len("head."):]] = v
-            continue
-        if k.startswith("head.") and not k.startswith("head.enformer."):
-            src_head[k[len("head."):]] = v
-            continue
-
-    target_sd = model.state_dict()
+    # We want to load into a HeadAdapterWrapper whose keys are:
+    #   enformer.* and to_tracks.*
+    # Accept checkpoints that may have:
+    #   enformer.*, to_tracks.*
+    #   head.enformer.*, head.to_tracks.*
+    #   trunk.* / head.* variants (older wrappers)
     remapped = {}
+    target_sd = model.state_dict()
 
     for tk in target_sd.keys():
-        if tk.startswith("trunk."):
-            suf = tk[len("trunk."):]
-            if suf in src_trunk:
-                remapped[tk] = src_trunk[suf]
+        # Direct match
+        if tk in src:
+            remapped[tk] = src[tk]
             continue
-        if tk.startswith("head."):
-            suf = tk[len("head."):]
-            if suf in src_head:
-                remapped[tk] = src_head[suf]
-                continue
-            if suf.startswith("head.") and suf[len("head."):] in src_head:
-                remapped[tk] = src_head[suf[len("head."):]]
-                continue
 
-    missing, unexpected = model.load_state_dict(remapped, strict=False)
-    print("[CKPT] missing:", missing if missing else "(none)")
-    print("[CKPT] unexpected:", unexpected if unexpected else "(none)")
+        # Allow head.* prefix around everything
+        hk = f"head.{tk}"
+        if hk in src:
+            remapped[tk] = src[hk]
+            continue
+
+        # Allow trunk/head wrappers
+        if tk.startswith("enformer."):
+            suf = tk[len("enformer."):]
+            cand = [
+                f"trunk.{suf}",
+                f"head.enformer.{suf}",
+                f"head.trunk.{suf}",
+            ]
+            for ck in cand:
+                if ck in src:
+                    remapped[tk] = src[ck]
+                    break
+            continue
+
+        if tk.startswith("to_tracks."):
+            suf = tk[len("to_tracks."):]
+            cand = [
+                f"head.to_tracks.{suf}",
+                f"head.head.to_tracks.{suf}",
+            ]
+            for ck in cand:
+                if ck in src:
+                    remapped[tk] = src[ck]
+                    break
+            continue
+
+    incompatible = model.load_state_dict(remapped, strict=False)
+    print("[CKPT] missing:", incompatible.missing_keys if incompatible.missing_keys else "(none)")
+    print("[CKPT] unexpected:", incompatible.unexpected_keys if incompatible.unexpected_keys else "(none)")
 
 
 # ---------------------------- TTA helpers ----------------------------
@@ -364,9 +372,6 @@ class StreamingPairStats:
         x = x.astype(np.float64, copy=False)
         y = y.astype(np.float64, copy=False)
 
-        n0 = self.n
-        n1 = n0 + x.size
-
         self.sum_x += float(x.sum())
         self.sum_y += float(y.sum())
         self.sum_x2 += float((x * x).sum())
@@ -378,7 +383,6 @@ class StreamingPairStats:
         self.sae += float(np.abs(d).sum())
 
         # Welford update for y variance
-        # update element-wise
         for yi in y:
             self.n += 1
             delta = yi - self.y_mean
@@ -390,9 +394,6 @@ class StreamingPairStats:
         if poiss_nll is not None and poiss_nll.size == x.size:
             self.poiss_sum += float(np.sum(poiss_nll.astype(np.float64, copy=False)))
             self.poiss_n += int(poiss_nll.size)
-
-        # self.n already updated inside loop; but if you want speed, you can remove loop and compute batch M2.
-        # Keeping correctness > speed here since this is eval-time only.
 
     def pearson(self, eps=1e-12) -> float:
         n = float(self.n)
@@ -415,9 +416,7 @@ class StreamingPairStats:
         # EV = 1 - Var(y-x)/Var(y)
         if self.n <= 1:
             return float("nan")
-        var_y = self.y_M2 / max(1, self.n)  # population-ish
-        # Var(y-x) we can approximate from SSE/n - (mean error)^2, but we didn't store mean error.
-        # Use SSE/n as second-moment of error around 0 (slight bias if mean error != 0).
+        var_y = self.y_M2 / max(1, self.n)
         var_err = self.sse / max(1, self.n)
         return float(1.0 - (var_err / (var_y + 1e-12)))
 
@@ -588,10 +587,10 @@ def main():
         raise SystemExit("[ERR] CUDA is not available (this eval expects GPU).")
     print("[INFO] CUDA:", torch.cuda.get_device_name(0))
 
-    # build model
+    # build model (Fix option A)
     print("[INFO] Loading Enformer trunk…")
     enformer_core = from_pretrained("EleutherAI/enformer-official-rough")
-    model = EnformerWithHead(enformer_core, num_tracks=args.num_tracks).to(dev)
+    model = HeadAdapterWrapper(enformer=enformer_core, num_tracks=args.num_tracks, post_transformer_embed=False).to(dev)
     load_base_ckpt_compat(model, args.base_ckpt)
     model.eval()
 
