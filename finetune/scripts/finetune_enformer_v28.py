@@ -35,7 +35,7 @@ def get_args():
     p.add_argument("--reverse_complement", action="store_true", default=True)
     p.add_argument("--jitter_bp", type=int, default=3)
 
-    # === new, generic dual-head flags (optional) ===
+    # === generic dual-head flags (optional) === # untested
     p.add_argument("--dual_head", action="store_true", default=False,
                    help="Enable dual-head mode with a shared trunk (base + new heads)")
     p.add_argument("--base_ckpt", type=str, default=None,
