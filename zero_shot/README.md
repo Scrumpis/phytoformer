@@ -85,6 +85,12 @@ python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/
 ```
 
 
+```
+python ../../phytoformer/zero_shot/eval_zero_shot_tfr.py \
+--base_ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth \
+--num_tracks 176 --ath_track_idx 128 --test_glob "ptrichocarpa_targets/tfrecords/test-*.tfr" \
+--targ_num_tracks 4 --targ_track_idx 1 --outdir zero_shot_ath128_ptrichocarpa1
+```
 
 ### Print top 5 best and worst track matches for tracks with the same datatype (both ChIP or both ATAC)
 ```
