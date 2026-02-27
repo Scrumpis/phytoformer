@@ -135,6 +135,7 @@ singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make
 ### Generate TensorFlow Records (TFRs)
 Run basenji_data.py to generate tfrs
 ```
+sbatch basenji_data.sb
 ```
 
 ### Notes to implement:  
