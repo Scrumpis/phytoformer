@@ -41,6 +41,7 @@ python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta 
 Alyrata (Athaliana fine-tuned enformer)
 ```
 python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt --checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
+singularity exec enformer-pytorch.sif python run_zero_shot.py --targets ../../../athaliana/data/tair10_targets.txt --checkpoint ../../../athaliana/finetune/fine_tuned_enformer.pth --fasta ../../preprocess/Alyrata_384_v1_scaffolds1_15.fa --outdir .
 ```
 Alyrata track 0 (Athaliana and Alyrata track 1 fine-tuned enformer)
 ```
