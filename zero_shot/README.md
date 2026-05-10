@@ -30,6 +30,10 @@ module purge
 module load Conda/3
 conda activate enformer
 ```
+Singularity pull from Dockerhub
+```
+singularity pull enformer-pytorch.sif docker://scrumpis/enformer-pytorch:0.1
+```
 Athaliana (base enformer)
 ```
 python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
