@@ -1,26 +1,26 @@
 index	genome	identifier	file	clip	scale	sum_stat	description
 0	2	SRR31357441_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357441_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d)
 1	2	SRR31357461_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357461_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:seedling (14d)
-2	2	SRR31357470_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357470_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d or 5d)
-3	2	SRR28566021_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28566021_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:rosette_leaf (3rd and or 4th pair) 16_8h 20C
+2	2	SRR31357470_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357470_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling
+3	2	SRR28566021_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28566021_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:rosette_leaf (3rd-4th pair) 16_8h 20C
 4	2	SRR27441436_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27441436_avg2.dedup.bw	64	1	sum	ATAC:seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1
 5	2	SRR24717967_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24717967_avg3.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d) 8_16h 22C ZT0
 6	2	SRR23350414_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23350414_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:endosperm
 7	2	SRR22253154_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22253154_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling
-8	2	SRR21449906_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449906_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (14d) 6h at 4C then 18h at 21C four times each then 6h at 0C
-9	2	SRR21449910_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449910_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (14d) 6h at 4C then 18h at 21C then 6h at 0C
+8	2	SRR21449906_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449906_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C
+9	2	SRR21449910_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449910_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C
 10	2	SRR21449916_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449916_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (14d) 21C
 11	2	SRR19784279_avg5	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19784279_avg5.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling 16_8h
 12	2	SRR16770536_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16770536_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (12d) 16_8h 23C
 13	2	SRR16134571_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16134571_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (5d)
 14	2	SRR16134565_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16134565_avg3.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (5d)
-15	2	SRR15853573_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853573_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (5w) 16_8h 22C
-16	2	SRR15853525_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853525_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:shoot (2w) 16_8h 22C
+15	2	SRR15853573_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853573_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (35d) 16_8h 22C
+16	2	SRR15853525_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853525_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:shoot (14d) 16_8h 22C
 17	2	SRR15525949_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15525949_avg3.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (10d)
 18	2	SRR13520467_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13520467_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling 16_8h
 19	2	SRR13169678_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169678_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (14d) 8_16h
 20	2	SRR13169673_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169673_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (11d) 16_8h
-21	2	SRR12362023_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12362023_avg4.dedup.bw	64	1	sum	ATAC:flower (4w) 16_8h 22C
+21	2	SRR12362023_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12362023_avg4.dedup.bw	64	1	sum	ATAC:flower (28d) 16_8h 22C
 22	2	SRR12265344_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12265344_avg2.dedup.bw	64	1	sum	ATAC:seedling (10d)
 23	2	SRR12265325_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12265325_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (10d)
 24	2	SRR11685306_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11685306_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (14d) 0.75_alcohol_20min
@@ -34,17 +34,17 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 32	2	SRR18908786_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908786_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C
 33	2	SRR18908798_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908798_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C K27
 34	2	SRR18901373_avg5	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18901373_avg5.dedup.bw	64	1	sum	ATAC:seedling (14d) 22C
-35	2	SRR15737004_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737004_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (4w) 12_12h 22C 0.6_humidity
-36	2	SRR15737012_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737012_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (4w) 12_12h 22C 0.95_humidity
+35	2	SRR15737004_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737004_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.6_humidity
+36	2	SRR15737012_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737012_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.95_humidity
 37	2	SRR31537757_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31537757_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d) 16_8h 22C
 38	2	SRR31537811_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31537811_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (14d) 16_8h 22C
-39	2	SRR32962267_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962267_avg2.dedup.bw	64	1	sum	ATAC:flower (4-5w) 16_8h 23C 2d_strat_4C
-40	2	SRR32962274_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962274_avg2.dedup.bw	64	1	sum	ATAC:flower (4-5w) 16_8h 23C 2d_strat_4C
+39	2	SRR32962267_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962267_avg2.dedup.bw	64	1	sum	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C
+40	2	SRR32962274_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962274_avg2.dedup.bw	64	1	sum	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C
 41	2	SRR32962271_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962271_avg2.dedup.bw	64	1	sum	ATAC:seedling (12d) 16_8h 23C 2d_strat_4C
 42	2	SRR31283454_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31283454_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (11d) 16_8h 22C
-43	2	SRR30853441_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30853441_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (3w) 16_8h 22C
-44	2	SRR30678077_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678077_avg4.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (4-5w) 16_8h 25C H1866K_mutant
-45	2	SRR30678084_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678084_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (4-5w) 16_8h 25C
+43	2	SRR30853441_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30853441_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:leaf (21d) 16_8h 22C
+44	2	SRR30678077_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678077_avg4.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant
+45	2	SRR30678084_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678084_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C
 46	2	SRR28352223_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28352223_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seed aChIP dry_seed_cells
 47	2	SRR28352221_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28352221_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3: seed aChIP dry_seed_cells
 48	2	SRR27927418_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927418_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C
@@ -59,14 +59,14 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 57	2	SRR27227498_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27227498_avg2.dedup.bw	64	1	sum	ATAC:germinating_seed 26h_light
 58	2	SRR26666725_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26666725_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (3d_after_imbibition)
 59	2	SRR26666726_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26666726_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (1d_after_imbibition)
-60	2	SRR26589612_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589612_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (2w) 16_8h 22C
-61	2	SRR26589633_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589633_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (2w) 16_8h 22C
-62	2	SRR26589629_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589629_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (2w) 16_8h 22C
-63	2	SRR26589402_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589402_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (2w) 16_8h 22C
-64	2	SRR26589412_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589412_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (2w) 16_8h 22C
-65	2	SRR26589464_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589464_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (2w) 16_8h 22C
-66	2	SRR26589516_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589516_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (2w) 16_8h 22C
-67	2	SRR26589532_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589532_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (2w) 16_8h 22C
+60	2	SRR26589612_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589612_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (14d) 16_8h 22C
+61	2	SRR26589633_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589633_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d) 16_8h 22C
+62	2	SRR26589629_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589629_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (14d) 16_8h 22C
+63	2	SRR26589402_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589402_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (14d) 16_8h 22C
+64	2	SRR26589412_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589412_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d) 16_8h 22C
+65	2	SRR26589464_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589464_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d) 16_8h 22C
+66	2	SRR26589516_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589516_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (14d) 16_8h 22C
+67	2	SRR26589532_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589532_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (14d) 16_8h 22C
 68	2	SRR26098075_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098075_avg3.dedup.bw	64	1	sum	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light
 69	2	SRR26098079_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098079_avg3.dedup.bw	64	1	sum	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light
 70	2	SRR26098090_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098090_avg3.dedup.bw	64	1	sum	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light
@@ -82,7 +82,7 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 80	2	SRR26098124_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098124_avg2.dedup.bw	64	1	sum	ATAC:seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light
 81	2	SRR25249657_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR25249657_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d) 16_8h 23C 2d_strat_4C
 82	2	SRR24877655_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24877655_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d)
-83	2	SRR24744704_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24744704_avg2.dedup.bw	64	1	sum	ATAC:shoots (2w) 16_8h 22C
+83	2	SRR24744704_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24744704_avg2.dedup.bw	64	1	sum	ATAC:shoots (14d) 16_8h 22C
 84	2	SRR24636308_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24636308_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (12d) 16_8h 22C
 85	2	SRR23719447_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719447_avg2.dedup.bw	64	1	sum	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_9h
 86	2	SRR23719451_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719451_avg2.dedup.bw	64	1	sum	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h
@@ -97,32 +97,32 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 95	2	SRR23719404_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719404_avg3.dedup.bw	64	1	sum	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_4h
 96	2	SRR23719408_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719408_avg3.dedup.bw	64	1	sum	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_6h
 97	2	SRR23719412_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719412_avg3.dedup.bw	64	1	sum	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_9h
-98	2	SRR22881553_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22881553_avg2.dedup.bw	64	1	sum	ATAC:flower (4w) 16_8h unopened_buds
+98	2	SRR22881553_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22881553_avg2.dedup.bw	64	1	sum	ATAC:flower (28d) 16_8h unopened_buds
 99	2	SRR22306265_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306265_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (12d) 16_8h 22C
 100	2	SRR22306264_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306264_avg2.dedup.bw	64	1	sum	ATAC:seedling (12d) 16_8h 22C ddm1
 101	2	SRR22306262_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306262_avg2.dedup.bw	64	1	sum	ATAC:seedling (12d) 16_8h 22C
 102	2	SRR22306274_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306274_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712
 103	2	SRR22306278_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306278_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (12d) 16_8h 22C ddm1
 104	2	SRR22123979_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22123979_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF
-105	2	SRR21456840_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21456840_avg2.dedup.bw	64	1	sum	ATAC:flower (5-6w) 16_8h 22C
-106	2	SRR19375287_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375287_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3: seedling (2-3w) 16_8h 22C
-107	2	SRR19375310_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375310_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3: seedling (2-3w) 16_8h 22C
-108	2	SRR18534270_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18534270_avg2.dedup.bw	32	2	mean	CHIP:H3K9Ac:seedling (12d) 16_8h 22C
+105	2	SRR21456840_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21456840_avg2.dedup.bw	64	1	sum	ATAC:flower (35d-42d) 16_8h 22C
+106	2	SRR19375287_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375287_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3: seedling (14-21d) 16_8h 22C
+107	2	SRR19375310_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375310_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3: seedling (14-21d) 16_8h 22C
+108	2	SRR18534270_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18534270_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:seedling (12d) 16_8h 22C
 109	2	SRR17535797_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17535797_avg2.dedup.bw	64	1	sum	ATAC:seedling (12d) 16_8h 22C 3d_strat_4C
 110	2	SRR17488636_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488636_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (10d) 16_8h 23C
 111	2	SRR17488650_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488650_avg2.dedup.bw	32	2	mean	CHIP:H3K36me3:seedling (10d) 16_8h 23C
 112	2	SRR17488663_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488663_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (10d) 16_8h 23C
-113	2	SRR16892891_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16892891_avg2.dedup.bw	64	1	sum	ATAC:flower (5-6w) 16_8h 22C
-114	2	SRR16131156_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16131156_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (2w) 22C 2d_strat_4C
+113	2	SRR16892891_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16892891_avg2.dedup.bw	64	1	sum	ATAC:flower (35-42d) 16_8h 22C
+114	2	SRR16131156_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16131156_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (14d) 22C 2d_strat_4C
 115	2	SRR15853578_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853578_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:leaf (35d) 16_8h 22C
 116	2	SRR15853579_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853579_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:leaf (35d) 16_8h 22C
 117	2	SRR15853575_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853575_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:leaf (35d) 16_8h 22C
 118	2	SRR15853571_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853571_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:leaf (35d) 16_8h 22C
-119	2	SRR15853528_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853528_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:shoot (2w) 16_8h 22C
-120	2	SRR15853529_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853529_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:shoot (2w) 16_8h 22C
-121	2	SRR15853531_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853531_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:shoot (2w) 16_8h 22C
-122	2	SRR15853523_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853523_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:shoot (2w) 16_8h 22C
-123	2	SRR15376079_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15376079_avg2.dedup.bw	64	1	sum	ATAC:leaf (4w) 12_12h 21C 0.45_humidity
+119	2	SRR15853528_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853528_avg2.dedup.bw	32	2	mean	CHIP:H3K4me1:shoot (14d) 16_8h 22C
+120	2	SRR15853529_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853529_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:shoot (14d) 16_8h 22C
+121	2	SRR15853531_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853531_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:shoot (14d) 16_8h 22C
+122	2	SRR15853523_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853523_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:shoot (14d) 16_8h 22C
+123	2	SRR15376079_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15376079_avg2.dedup.bw	64	1	sum	ATAC:leaf (28d) 12_12h 21C 0.45_humidity
 124	2	SRR15322708_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15322708_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (6d) 16_8h 22C 3d_strat_4C
 125	2	SRR14368901_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR14368901_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (11d) 16_8h 23C
 126	2	SRR13866939_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13866939_avg3.dedup.bw	64	1	sum	ATAC:root (7d) 130um_root_tip
@@ -133,13 +133,13 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 131	2	SRR13195594_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13195594_avg2.dedup.bw	64	1	sum	ATAC:pollen vegetative cell (mature) pollinated_styles_PGM_6h
 132	2	SRR13085090_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13085090_avg3.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C
 133	2	SRR13085083_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13085083_avg3.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C
-134	2	SRR13067375_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13067375_avg2.dedup.bw	32	2	mean	CHIP:H3K9Ac:seedling 16_8h 22C
+134	2	SRR13067375_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13067375_avg2.dedup.bw	32	2	mean	CHIP:H3K9ac:seedling 16_8h 22C
 135	2	SRR12343565_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12343565_avg3.dedup.bw	64	1	sum	ATAC:microspore
 136	2	SRR12340627_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12340627_avg4.dedup.bw	64	1	sum	ATAC:root (7d) 16_8h 25C
-137	2	SRR12207910_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12207910_avg4.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (2w) 16_8h 22C
+137	2	SRR12207910_avg4	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12207910_avg4.dedup.bw	32	2	mean	CHIP:H3K4me1:seedling (14d) 16_8h 22C
 138	2	SRR11680171_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11680171_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (14d) 27C
 139	2	SRR11680167_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11680167_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (14d) 22C
-140	2	SRR11206337_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11206337_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:leaf (3w) 16_8h
+140	2	SRR11206337_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11206337_avg2.dedup.bw	32	2	mean	CHIP:H3K27ac:leaf (21d) 16_8h
 141	2	SRR10881986_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881986_avg3.dedup.bw	384	1	sum	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_30min
 142	2	SRR10881981_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881981_avg3.dedup.bw	384	1	sum	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_10min
 143	2	SRR10423069_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10423069_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (14d) 16_8h 22C
@@ -154,7 +154,7 @@ index	genome	identifier	file	clip	scale	sum_stat	description
 152	2	SRR7945262_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945262_avg3.dedup.bw	32	2	mean	CHIP:H3K4me3:sperm_cell_nuclei
 153	2	SRR7945259_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945259_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:sperm_cell_nuclei
 154	2	SRR7945248_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945248_avg3.dedup.bw	32	2	mean	CHIP:H3K27ac:sperm_cell_nuclei
-155	2	SRR7242010_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7242010_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (7d) 22C 35S:SUC2
+155	2	SRR7242010_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7242010_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (7d) 22C 35S_SUC2
 156	2	SRR7224597_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7224597_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (10d) 16_8h 23C
 157	2	SRR6410823_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR6410823_avg2.dedup.bw	64	1	sum	ATAC:seedling (12-14d) constant_light
 158	2	SRR5996715_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5996715_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:shoot (3w) 18_6h 23C
