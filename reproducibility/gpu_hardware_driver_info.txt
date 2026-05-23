@@ -1,0 +1,33 @@
+============== SYSTEM / GPU ENVIRONMENT ==============
+
+GPU:
+  Product Name                : NVIDIA H200
+  Architecture                : Hopper
+  GPU Memory                  : 143771 MiB (~141 GB)
+  ECC                         : Enabled
+  MIG Mode                    : Disabled
+
+Driver / CUDA:
+  NVIDIA Driver Version       : 560.35.05
+  CUDA Version                : 12.6
+
+PCIe:
+  PCIe Generation             : Gen5
+  PCIe Link Width             : x16
+
+Clocks:
+  Max Graphics Clock          : 1980 MHz
+  Max Memory Clock            : 3201 MHz
+
+Container / Runtime:
+  Container Runtime           : Singularity
+
+Deep Learning Environment:
+  Mixed Precision             : Enabled
+  TF32                        : Enabled
+  Gradient Checkpointing      : Enabled
+
+Notes:
+  Minor numerical variation may occur across GPU architectures,
+  CUDA/cuDNN versions, or deep learning library versions due to
+  floating-point precision and nondeterministic GPU operations.
