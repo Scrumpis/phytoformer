@@ -1,5 +1,5 @@
 # Enformer Used on Plants
-An Enformer-based workflow for predicting and analyzing cis-regulatory patterns in plants
+An Enformer-based workflow for predicting and analyzing cis-regulatory patterns in plants. Although this research is focused on plants, this workflow is species-agnostic and useful for any eukaryotic data.
 
 IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 
