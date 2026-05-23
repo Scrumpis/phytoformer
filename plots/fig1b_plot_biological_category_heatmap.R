@@ -46,10 +46,19 @@ get_col <- function(data, candidates) {
 # Assay parsing
 # =========================
 
+clean_chip_name <- function(x) {
+  x %>%
+    str_replace("^CHIP:", "") %>%
+    str_replace("^(EGFP|3XFLAG|FLAG|HA|MYC)-", "") %>%
+    str_replace(":.*$", "") %>%
+    str_trim()
+}
+
 detect_mark <- function(dtype, desc) {
   dtype_u <- toupper(ifelse(is.na(dtype), "", dtype))
   desc_u  <- toupper(ifelse(is.na(desc), "", desc))
-  txt <- paste(dtype_u, desc_u)
+  clean_u <- toupper(clean_chip_name(desc_u))
+  txt <- paste(dtype_u, desc_u, clean_u)
 
   case_when(
     str_detect(txt, "H3K27AC") ~ "H3K27ac",
@@ -63,13 +72,20 @@ detect_mark <- function(dtype, desc) {
     str_detect(txt, "H3K9ME2") ~ "H3K9me2",
     str_detect(txt, "H2AZ|H2A\\.Z|H2AFZ") ~ "H2A.Z",
     str_detect(txt, "\\bH3\\b") ~ "H3",
-    str_detect(txt, "POLR2A|POLR2H|POLR2APHOSPHOS5") ~ "RNA Pol / transcription machinery",
-    str_detect(txt, "SMARCA4|CHD4|HDAC2|EZH2|RNF2") ~ "Chromatin remodeler / Polycomb",
-    str_detect(txt, "CTCF|MYC2|MYC|MAX|ZBTB33|CLOCK|BMAL1|ADNP|ZNF24|HIF1A|HIF1") ~ "TF/cofactor ChIP",
-    str_detect(txt, "PRPF4|RBM39|HNRNPK") ~ "RNA-binding / splicing",
+
+    str_detect(txt, "POLR2A|POLR2B|POLR2G|POLR2H|RNAPII|RNA POL") ~ "Transcription machinery",
+
+    str_detect(txt, "CTCF|RAD21|SMC3|COHESIN") ~ "Architectural",
+
+    str_detect(txt, "SMARCA|SMARCB|SMARCC|SMARCE|CHD|HDAC|EZH2|SUZ12|EED|RNF2|BMI1|KDM|KMT|DNMT|SETDB|CBX|ASH1L|ASH2L|CREBBP|EP300") ~ "Chromatin remodeler",
+
+    str_detect(txt, "PRPF|RBM|HNRNP|SRSF|U2AF|SNRNP|PTBP|FUS|NONO|SFPQ|YBX") ~ "RNA-binding / splicing",
+
     str_detect(dtype_u, "DNASE") ~ "Accessibility",
     str_detect(dtype_u, "ATAC") ~ "Accessibility",
     str_detect(dtype_u, "CAGE") ~ "Transcription",
+
+    str_detect(dtype_u, "CHIP") ~ clean_chip_name(desc_u),
     TRUE ~ "Other"
   )
 }
@@ -94,13 +110,14 @@ classify_bio <- function(dtype, desc) {
       "H3K27ME3", "H3K9ME3", "H3K9ME2"
     ) ~ "Repressive histone",
 
-    mark %in% c("RNA Pol / transcription machinery") ~ "RNA Pol / transcription machinery",
-    mark %in% c("Chromatin remodeler / Polycomb") ~ "Chromatin remodeler / Polycomb",
-    mark %in% c("TF/cofactor ChIP") ~ "TF/cofactor ChIP",
-    mark %in% c("RNA-binding / splicing") ~ "RNA-binding / splicing",
+    mark == "Transcription machinery" ~ "Transcription machinery",
+    mark == "Architectural" ~ "Architectural",
+    mark == "Chromatin remodeler" ~ "Chromatin remodeler",
+    mark == "RNA-binding / splicing" ~ "RNA-binding / splicing",
+    
+    str_detect(mark_u, "ATF|BACH|BATF|BCL|CEBP|CREB|E2F|ELF|ETS|FOS|FOX|GATA|HIF|HNF|IRF|JUN|KLF|MAF|MAX|MYB|MYC|NF|NR|PAX|POU|REST|RUNX|SMAD|SOX|SP|STAT|TCF|TEAD|TFAP|USF|YY1|ZBTB|ZEB|ZFP|ZNF|ZSCAN") ~ "TF / cofactor",
 
-    str_detect(dtype_u, "CHIP") ~ "Other ChIP",
-    TRUE ~ "Other"
+    str_detect(dtype_u, "CHIP") ~ "Other ChIP"    
   )
 }
 
@@ -177,44 +194,24 @@ readr::write_csv(
 # Factor order
 # =========================
 
-#human_order <- c(
-#  "Active histone",
-#  "Repressive histone",
-#  "Accessibility",
-#  "Chromatin remodeler / Polycomb",
-#  "RNA Pol / transcription machinery",
-#  "TF/cofactor ChIP",
-#  "RNA-binding / splicing",
-#  "Transcription",
-#  "Other ChIP"
-#)
-
 human_order <- c(
   "Accessibility",
   "Active histone",
   "Repressive histone",
   "Transcription",
-  "Chromatin remodeler / Polycomb",
-  "TF/cofactor ChIP",
-  "RNA Pol / transcription machinery",
+  "Transcription machinery",
+  "Architectural",
+  "Chromatin remodeler",
+  "TF / cofactor",
   "RNA-binding / splicing",
   "Other ChIP"
- # "Accessibility",
- # "Active histone",
- # "Repressive histone",
- # "Transcription"
 )
 
 plant_order <- c(
   "Accessibility",
   "Active histone",
   "Repressive histone",
-  "Transcription",
-  "Chromatin remodeler / Polycomb",
-  "TF/cofactor ChIP",
-  "RNA Pol / transcription machinery",
-  "RNA-binding / splicing",
-  "Other ChIP"
+  "Transcription"
 )
 
 heat_plot_df <- heat_df %>%
@@ -222,7 +219,10 @@ heat_plot_df <- heat_df %>%
     human_bio_class = factor(human_bio_class, levels = rev(human_order)),
     plant_bio_class = factor(plant_bio_class, levels = plant_order)
   ) %>%
-#  complete(human_bio_class, plant_bio_class) %>%
+  filter(
+    !is.na(human_bio_class),
+    !is.na(plant_bio_class)
+  ) %>%
   mutate(
     label = ifelse(is.na(mean_pearson), "", label)
   )
@@ -245,14 +245,7 @@ p_heat <- ggplot(
     name = "Mean\nPearson R",
     na.value = "gray90"
   ) +
-#  scale_fill_viridis_c(
-#    option = "cividis",
-#    na.value = "gray90",
-#    name = "Mean\nPearson R"
-#  ) + 
   labs(
- #   title = "Global biological-category transfer across all human–Arabidopsis comparisons",
- #   subtitle = "Mean Pearson correlations summarized across all pairwise track comparisons",
     x = "Arabidopsis",
     y = "Human"
   ) +
