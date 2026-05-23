@@ -22,6 +22,7 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
     ├── README.md
     ├── scripts/
         ├── align_dedup.sh
+├── reproducibility/ (GPU and container info)
 ├── README.md
 ├── zeroshot/
     ├── README.md
