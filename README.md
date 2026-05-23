@@ -9,14 +9,6 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
     ├── README.md
     ├── scripts/
         ├── annotate.sh
-├── docker/
-   ├── README.md
-   ├── enformer/
-      ├── Dockerfile
-   ├── preprocess/
-      ├── Dockerfile
-   |── annotation/
-       ├── Dockerfile
 ├── evaluation/ - this dir only contains evaluation of training size on in-domain prediction accuracy
    ├── README.md
    ├── scripts/
