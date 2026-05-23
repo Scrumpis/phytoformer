@@ -29,7 +29,6 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
     ├── scripts/
         ├── eval_zeroshot.py
         ├── run_zeroshot.py
-
 ```
 
 ## Setup
