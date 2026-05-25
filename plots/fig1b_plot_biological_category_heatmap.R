@@ -187,7 +187,7 @@ heat_df <- global_matches %>%
 
 readr::write_csv(
   heat_df,
-  file.path(outdir, "global_biological_category_summary.csv")
+  file.path(outdir, "fig1b_global_biological_category_summary.csv")
 )
 
 # =========================
@@ -246,7 +246,7 @@ p_heat <- ggplot(
     na.value = "gray90"
   ) +
   labs(
-    x = "Arabidopsis",
+    x = "A. thaliana",
     y = "Human"
   ) +
   theme_pub(base_size = 13) +
@@ -258,14 +258,14 @@ p_heat <- ggplot(
   )
 
 ggsave(
-  file.path(outdir, "global_biological_category_heatmap.pdf"),
+  file.path(outdir, "fig1b_global_biological_category_heatmap.pdf"),
   p_heat,
   width = 7.2,
   height = 5.4
 )
 
 ggsave(
-  file.path(outdir, "global_biological_category_heatmap.png"),
+  file.path(outdir, "fig1b_global_biological_category_heatmap.png"),
   p_heat,
   width = 7.2,
   height = 5.4,
