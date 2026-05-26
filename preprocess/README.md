@@ -73,28 +73,25 @@ Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
-**Run filter_metadata.py:**
+**Run filter_metadata.py:**  
+_A. thaliana_:
 ```
 singularity exec basenji-preprocess.sif \
-python3 phytoformer/preprocess/scripts/filter_metadata_v2.py \
---input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
---chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
-```
-**A. thaliana:**
-```
-singularity exec ../singularity/basenji-preprocess.sif \
-python3 ../scripts/filter_metadata_v2.py \
+python3 phytoformer/preprocess/scripts/filter_metadata.py \
 --input arabidopsis_epigenomics_with_geo.tsv \
---output test_filtered_metadata.tsv \
+--output filtered_metadata.tsv \
 --chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3",\
 "ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac" \
 --required-genotypes "col0","col-0","columbia",\
 "columbia-0","columbia0","wildtype (col-0)",\
 "wildtype","wild type","wild-type","wt"
 ```
-Brassica napus
+_A. lyrata_:
 ```
-singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/filter_metadata_v2.py --input brassica_napus_epigenomics_with_geo.tsv --output brassica_napus_filtered_metadata.tsv --chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
+singularity exec basenji-preprocess.sif \
+python3 phytoformer/preprocess/scripts/filter_metadata.py \
+--input arabidopsis_lyrata_epigenomics_with_geo.tsv --output alyrata_filtered_metadata.tsv \
+--chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
 ```
 
 ### Download SRRs
