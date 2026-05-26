@@ -59,8 +59,11 @@ esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR
 ```
   
 ### Pull GSM metadata
-The SRA metadata is mostly sufficient, however, important information such as genotype, tissue type, growth stage, etc. appear to only be contained on GEO. Unfortunately, entrez appears to be incapable of pulling this data unless it is from one of the curated GEO datasets, which this data is not.    
-GEOquery library in R was used for GEO (GSM) metadata extraction. Just change input file, working directory, and output file and run the script.
+Download biological metadata (genotype, tissue type, growth stage, etc.) from GEO and append to Entrez metadata.  
+Pull 
+```
+singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
+```
 
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
