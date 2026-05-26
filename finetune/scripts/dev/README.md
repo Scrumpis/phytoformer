@@ -41,3 +41,30 @@ python ../../finetune_small.py \
 --track_idx 48 --unfreeze_last_blocks 0 --l2sp 0 --base_lr 1e-4 \
 --head_lr_scale 0.5 --epochs 30 --patience 4 --min_delta 0.002 --accum_steps 4
 ```
+
+
+### Eval
+
+##### Out of domain Alyrata zero-shot into held-out track
+```
+python eval_enformer_cross_tracks.py \
+      --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_1/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
+      --model-num-tracks 176 \
+      --tgt-num-tracks 1 \
+      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
+      --batch-size 2 \
+      --rc-tta \
+      --outdir cross_eval_aly_singletrack
+```
+
+##### Out of domain Athaliana into Alyrata
+```
+python eval_enformer_cross_tracks.py \
+      --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth \
+      --model-num-tracks 176   \
+      --tgt-num-tracks 1 \
+      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
+      --batch-size 2 \
+      --rc-tta \
+      --outdir cross_eval_aly_singletrack_athaliana_zeroshot
+```
