@@ -46,7 +46,8 @@ git pull
 
 Follow README instructions within each task's subdirectory to set them up.
 
-If using A. thaliana fine-tuned model or wanting access to any other data used with this publication, download from [Zenodo](https://zenodo.org/uploads/20388787).
+### Fine-tuned setup
+If using A. thaliana fine-tuned model or wanting access to any other data used with this publication, download from Zenodo:[DOI](https://zenodo.org/uploads/20388787).
 
 ## Zero-Shot Usage
 - run_zero_shot.py: Predict tracks from either base (human & mouse) or fine-tuned enformer (input checkpoint) on input genome
