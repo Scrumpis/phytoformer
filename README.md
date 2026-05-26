@@ -46,6 +46,8 @@ git pull
 
 Follow README instructions within each task's subdirectory to set them up.
 
+If using A. thaliana fine-tuned model or wanting access to any other data used with this publication, download from (Zenodo)[https://zenodo.org/uploads/20388787]
+
 ## Zero-Shot Usage
 - run_zero_shot.py: Predict tracks from either base (human & mouse) or fine-tuned enformer (input checkpoint) on input genome
 - eval_zero_shot.py: Compare predicted and true BigWigs for a new species, genotype, etc.
