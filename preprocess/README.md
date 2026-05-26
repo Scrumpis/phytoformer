@@ -56,7 +56,7 @@ singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:lat
 ```
 SRA toolkit
 ```
-sratoolkit_3.2.1.sif
+singularity pull sratoolkit_3.2.1.sif docker://staphb/sratoolkit:3.2.1
 ```
 
 ### Pull SRA metadata
