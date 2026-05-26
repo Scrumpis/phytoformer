@@ -1,12 +1,14 @@
 # Preprocessing NCBI SRR and GEO associated data
 
-If using public data, consider finding a genome until after collecting and manually curating metadata if you want assembly genotype to match genotype with highest ATAC and ChIP abundance, if known.
-For Athaliana, we just grabbed TAIR10 from the beginning, knowing Col-0 would have sufficient data. download the reference genome and gaps.gff/.txt (used with Athaliana, do not expect to be available for non-model genomes) if needed.  
-Pull ncbi_cli from Dockerhub
+## Download and Pre-process Reference Genome
+- If using public data, consider finding a genome after collecting and manually curating metadata if you want assembly genotype to match genotype with highest ATAC, ChIP, etc. abundance.  
+- For _A. thaliana_, we grabbed TAIR10 from the beginning, knowing Col-0 would have sufficient data. Download the reference genome and gaps.gff/.txt (optional; used with _A. thaliana_, not _A. lyrata_).   
+  
+**Pull ncbi_cli from Dockerhub:**
 ```
 singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
 ```
-Download genome from NCBI
+**Download genome from NCBI:**
 ```
 singularity exec --cleanenv ../athaliana/singularity/ncbi_cli.sif \
 datasets download genome accession GCF_020379485.1 \
@@ -14,10 +16,6 @@ datasets download genome accession GCF_020379485.1 \
 unzip ncbi_dataset.zip
 rm -r ncbi_dataset.zip
 ```
-
-Optional Genome QC scripts
-- BUSCO
-- QUAST
 
 Ensure short chromosome names, especially for public FASTA and GFF3 files. Make sure FASTA and GFF3 chr names match. The below trims all headers at the first space present in each header (```>NC_063434.1 Brassica napus cultivar...``` becomes ```>NC_063434.1```). In this example, GFF3 chr names matched FASTA post-trim.
 ```
