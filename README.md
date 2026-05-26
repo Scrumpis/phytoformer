@@ -44,7 +44,7 @@ Update scripts to current repo version (if needed). From within DL_CRE directory
 git pull
 ```
 - Follow README instructions within each task's subdirectory to set them up.
-- If using _A. thaliana_ fine-tuned model or wanting access to any other data used with this publication, download from Zenodo DOI:[ID](https://zenodo.org/uploads/20388787).
+- If using _A. thaliana_ fine-tuned model or wanting access to any other data used with this publication, download from Zenodo DOI:[10.5281/zenodo.20388787](https://zenodo.org/uploads/20388787).
 
 ## Zero-Shot Usage
 - run_zero_shot.py: Predict tracks from either base (human & mouse) or fine-tuned enformer (input checkpoint) on input genome
