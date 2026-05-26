@@ -62,7 +62,7 @@ singularity pull geoquery.sif docker://scrumpis/geoquery:latest
 **Run GEOquery:**
 ```
 singularity exec geoquery.sif Rscript GEO_metadata.R \
---input arabidopsis_epigenomics.csv   --output arabidopsis_epigenomics_with_geo.tsv
+--input arabidopsis_epigenomics.csv --output arabidopsis_epigenomics_with_geo.tsv
 ```
 
 ### Filter_metadata.py
