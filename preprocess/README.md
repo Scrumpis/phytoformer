@@ -80,7 +80,15 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_
 ```
 Athaliana (different output than v1, need to check)
 ```
-singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/filter_metadata_v2.py --input arabidopsis_epigenomics_with_geo.tsv --output test_filtered_metadata.tsv --chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac" --required-genotypes "col0","col-0","columbia","columbia-0","columbia0","wildtype (col-0)","wildtype","wild type","wild-type","wt"
+singularity exec ../singularity/basenji-preprocess.sif \
+python3 ../scripts/filter_metadata_v2.py \
+--input arabidopsis_epigenomics_with_geo.tsv \
+--output test_filtered_metadata.tsv \
+--chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3",\
+"ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac" \
+--required-genotypes "col0","col-0","columbia",\
+"columbia-0","columbia0","wildtype (col-0)",\
+"wildtype","wild type","wild-type","wt"
 ```
 Brassica napus
 ```
