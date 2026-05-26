@@ -1,5 +1,5 @@
 # Scripts for plots used in the paper
-Pull container image:
+**Pull container image:**
 ```
 singularity pull tidyverse_4.3.3.sif dockerhub://rocker/tidyverse:4.3.3
 ```
