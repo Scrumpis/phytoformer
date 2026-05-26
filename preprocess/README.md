@@ -46,23 +46,14 @@ awk '
 	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
 	6. Divide data into train/validation/test and bin with basenji_data.py
 
-### Pull containers
-**Entrez:**
-```
-singularity pull ncbi_entrez_direct.sif docker://biocontainers/ncbi-entrez-direct:v10.9.20190219ds-1b10-deb_cv1
-```
-**Basenji-preprocess:**
-```
-singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
-```
-**SRA toolkit:**
-```
-singularity pull sratoolkit_3.2.1.sif docker://staphb/sratoolkit:3.2.1
-```
-
 ### Pull SRA metadata
 Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)  
 ***Note: May not find all data. For species with limited data, consider searching on GEO or similar website yourself***
+Pull Entrez container image
+```
+singularity pull ncbi_entrez_direct.sif docker://biocontainers/ncbi-entrez-direct:v10.9.20190219ds-1b10-deb_cv1
+```
+Run Entrez
 ```
 esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR ChIP-Seq OR CAGE)' | efetch -format runinfo > arabidopsis_epigenomics.csv
 ```
@@ -73,7 +64,12 @@ GEOquery library in R was used for GEO (GSM) metadata extraction. Just change in
 
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
-***Note: This script is meant to get a rough pass with filters on species with lots of data, like A. thaliana, and manual curation is still required. For species with limited data, consider manually curating only.***
+***Note: This script is meant to get a rough pass with filters on species with lots of data, like A. thaliana, and manual curation is still required. For species with limited data, consider manually curating only.***  
+Pull basenji-preprocess container image
+```
+singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
+```
+Run filter_metadata.py
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_metadata_v2.py \
 --input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
@@ -98,6 +94,11 @@ singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/filter
 
 ### Download SRRs
 SRAs and their associated FASTQs were downloaded with the below command using the filtered metadata.  
+Pull sratoolkit container image
+```
+singularity pull sratoolkit_3.2.1.sif docker://staphb/sratoolkit:3.2.1
+```
+Run sratoolkit
 ```
 singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/sratoolkit_3.2.1.sif ./fastq_sra_download.sh -l filtered_metadata.tsv
 ```
