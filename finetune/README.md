@@ -1,14 +1,4 @@
 # Finetune Enformer
-### Request GPU
-```
-srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=80 --time=1:59:00 --pty bash -l
-```
-### Load modules and activate enformer conda env
-```
-module purge
-module load Conda/3
-conda activate enformer
-```
 ### Run finetune
 ```
 python ../../finetune_enformer.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-0.tfr --num_tracks 1 --save_path alyrata_track0.pth
@@ -19,16 +9,6 @@ python ../../finetune_enformer_v28.py --train_glob "tfrecords/train-*.tfr" --val
 --num_tracks_base 176 --num_tracks_new 1 --save_path alyrata_track0.pth
 ```
 Dual head single track (athaliana base, alyrata new) took 15min.
-
-Single athaliana head, finetune on new species with athaliana replay
-```
-python ../../finetune_small.py \
---train_glob "tfrecords/train-*.tfr" \
---valid_glob tfrecords/valid-*.tfr \
---base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth \
---track_idx 48 \
---ath_replay_glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
-```
 
 Without replay, just head
 ```
