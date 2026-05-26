@@ -137,28 +137,31 @@ This script automatically groups rows of replicates from ```filtered_metadata.ts
 singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/group_by_geotitle.py athaliana_filtered_metadata.tsv .
 ```
 _**NOTE: Manually check groupings before running ```avg_bw_groups.py```**_
+
 ### Average Replicate BigWigs into a Single BigWig
 ```
-singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_groups.py --tsv replicate_groups_to_curate.tsv --dir .
+singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 phytoformer/preprocess/scripts/avg_bw_groups.py --tsv replicate_groups_to_curate.tsv --dir .
 ```
   
 ### Generate targets.txt
 - Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = New species
+_A. thaliana_:
 ```
-singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
-singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make_targets.py --tsv averaged_bws/averaged_metadata.tsv --out alyrata_targets.txt --use_raw_paths
+singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/make_targets.py \
+--tsv filtered_metadata_trim.tsv --out tair10_targets.txt
 ```
+_A. lyrata_:
+```
+singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/make_targets.py \
+--tsv averaged_bws/averaged_metadata.tsv --out alyrata_targets.txt --use_raw_paths
+```
+
 ### Generate TensorFlow Records (TFRs)
 Run basenji_data.py to generate tfrs
 ```
-sbatch basenji_data.sb
+sbatch phytoformer/preprocess/scripts/basenji_data.sb
 ```
 
-### Notes to implement:  
-- Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
-- Add entrez, SRA, and GEO_meta.R dependencies to Docker image
-
 ### Other notes:
-- Do we need to add frip, nsc, rsc scores or anything for alignment qc? Do we filter by read QC? All Athaliana were decent when I manually looked over so I skipped filtering. Garbage in garbage out though.
-- We generated a bed file of unmappable gaps just using assembly gaps file from NCBI for TAIR10 and grabbed coords for all =>1000, however I see a unmappable_bed.py script on basenji github I should maybe checkout. This takes in a mappability big wig, so need to find out what that is too.
 - basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
+- Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
