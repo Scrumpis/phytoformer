@@ -124,13 +124,20 @@ sbatch align_dedup.sb
 sbatch bam_cov.sb --tsv full_path_to/filtered_metadata.tsv
 ```
   
-### Group replicates
+### Group replicates (optional)
 
-**This should be combined with the filtered metadata up front. Otherwise, we end up with a bunch of data we preprocessed for no reason when we find out we don't have the reps we need to average or whatever. It should be an optional, recommended step, however, if a species only has a single dataset with no reps, it should be able to be used with caution. Get the painful metadata manual curation done upfront so the rest is automated with as little unnecessary computation as possible. We will have group numbers early but they won't be used until the average bw step. Also, remove the whole manual column update thing. We have just been manually updating group number. It doesn't have to be sequential from one, reps just need to have the same group number of any integer**
+**This should be combined with the earlier filter_metadata step to reduce unnecessary computation during preprocessing of datasets if they are later not used. Also, remove manual column update function. We have just been manually updating group number. It doesn't have to be sequential from one, reps just need to have the same group number of any integer**
 
-To get a fuller and closer to the true average signal per track (condition, tissue, etc.), technical replicates were grouped and averaged.
-Usage: python3 group_by_geotitle.py input.tsv (filtered_metadata.tsv, replicate_groups_to_curate_manual.tsv, etc.) output.tsv path/to/SRR_ID/SRR_ID.dedup.bw
-This script automatically groups rows of replicates from ```filtered_metadata.tsv``` based on the presence of rep1, replicate 1, etc. and matching basenames (e.g., Al_H3K27me3_rep1 & Al_H3K27me3_rep2) and assigns them a ```Group_ID``` in column 1. The initial run will also append a final column called ```Manual``` containing only NA values. The user can then look over the automated grouping in the output .tsv and if any groups are missed or incorrect, the user can manually replace NA with the next numerical value proceeding the last called group - for instance, if the rows containing Al_H3K27me3_rep1 & Al_H3K27me3_rep2 were not assigned a ```Group_ID``` but you know they are reps, if the last group to be called automatically was 54, change both of their ```Manual``` values to 55. Afterwards, rerun the ```group_by_geotitle.py``` command using the manually updated .tsv as input to update ```Group_ID``` values with the ```Manual``` values. You can also remove SRRs from further preprocessing by making their ```Manual``` value "x". If no manual adjustments are required, you can skip these manual updates and rerunning the script.
+- Technical replicates were grouped and averaged per track to get a fuller signal closer to the true averages
+- This script...
+	- Automatically groups rows of replicates from ```filtered_metadata.tsv``` based on the presence of rep1, replicate 1, etc. and matching basenames (e.g., Al_H3K27me3_rep1 & Al_H3K27me3_rep2)
+    - Assigns them a ```Group_ID``` in column 1
+	- Initial run will also append a final column called ```Manual``` containing only NA values
+ 	- User can look over automated grouping in the output .tsv and if any groups are missed or incorrect, manually replace NA with the next numerical value proceeding the last called group
+  	- Example:
+  		- If rows containing Al_H3K27me3_rep1 & Al_H3K27me3_rep2 were not assigned a ```Group_ID``` but it is known they are reps and the last group to be called automatically was 54, change both of their ```Manual``` values to 55
+  		- Afterwards, rerun the ```group_by_geotitle.py``` command using the manually updated .tsv as input to update ```Group_ID``` values with the ```Manual``` values. 
+- Remove SRRs from further preprocessing by making ```Manual``` value "x".
   
 **Run group_by_geotitle.py:**
 ```
@@ -144,7 +151,7 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 phytofo
 ```
   
 ### Generate targets.txt
-- Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = New species
+- Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = New species  
 _A. thaliana_:
 ```
 singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/make_targets.py \
@@ -157,7 +164,7 @@ singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/m
 ```
 
 ### Generate TensorFlow Records (TFRs)
-Run basenji_data.py to generate tfrs
+**Run basenji_data.py to generate tfrs:**
 ```
 sbatch phytoformer/preprocess/scripts/basenji_data.sb
 ```
