@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
 args <- commandArgs(trailingOnly = TRUE)
 
 if (length(args) < 1) {
-  stop("Usage: Rscript plot_global_biological_category_heatmap.R pairwise_metrics.csv [output_dir]")
+  stop("Usage: Rscript fig1b_biological_category_heatmap.R pairwise_metrics.csv [output_dir]")
 }
 
 infile <- args[1]
