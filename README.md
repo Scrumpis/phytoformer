@@ -39,7 +39,7 @@ Clone repo
 ```
 git clone https://github.com/Scrumpis/phytoformer
 ```
-Update scripts to current repo version (if needed). From within DL_CRE directory...
+Update scripts to current repo version (if needed). From within phytoformer directory...
 ```
 git pull
 ```
