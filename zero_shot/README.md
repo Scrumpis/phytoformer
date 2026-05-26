@@ -7,7 +7,7 @@ Took a little over 1.5hrs to zeroshot all human tracks on half of chr4 with batc
 See if we have flag for users to be able to select a single track or list of tracks to predict so they don't have to have all of it.
 
 Add option for bedgraph output instead of bw for annotation
-  
+
 ## split_genome_regions.sh (optional)
 Used to split chrs or extract regions of interest to reduce prediction or evalutation compute resources and time
 ```
@@ -18,7 +18,9 @@ singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh 
 
 ## run_zero_shot.py
 Would be nice to have run_zero_shot.py option to only predict regions based on input bed, like eval, so that you don't have to split a bunch of fastas up for separate runs.  
-Give option for bedgraph output in addtion or in substitution of the bws  
+Give option for bedgraph output in addtion or in substitution of the bws   
+  
+To use run_zero_shot.py using base (human/mouse) Enformer, only the human targets file is required. For use with a fine-tuned checkpoint, only the checkpoint file (.pth) and its associated targets.txt file are required.
   
 Tips:  
 Batch windows speeds up run time. Try as high of a value as you can get without OOM from the GPU, won't help with CPU. 2,4,8,16,32,etc.
