@@ -1,4 +1,6 @@
 # Preprocessing NCBI SRR and GEO associated data
+For convenience, _A. thaliana_ Enformer-style BigWigs are available at https://huggingface.co/datasets/Scrumpis/phytoformer_athaliana_bws.
+
 
 ## Download and Pre-process Reference Genome
 - If using public data, consider finding a genome after collecting and manually curating metadata if you want assembly genotype to match genotype with highest ATAC, ChIP, etc. abundance.  
