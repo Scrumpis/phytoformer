@@ -146,7 +146,7 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 avg_bw_
 ```
   
 ### Generate targets.txt
-Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = New species
+- Change genome index based on species: 0 = human, 1 = mouse, 2 = A. thaliana, 3 = New species
 ```
 singularity exec ../singularity/basenji-preprocess.sif python3 ../scripts/make_targets.py --tsv ../data/filtered_metadata_trim.tsv --out tair10_targets.txt
 singularity exec ../../athaliana/singularity/basenji-preprocess.sif python3 make_targets.py --tsv averaged_bws/averaged_metadata.tsv --out alyrata_targets.txt --use_raw_paths
