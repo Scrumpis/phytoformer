@@ -13,5 +13,6 @@ fig1a_overall_distribution_histogram.R pairwise_metrics.csv fig1
 
 b.
 ```
-singularity exec tidyverse_4.3.3.sif Rscript fig1b_plot_best_match_biological_category_heatmap_v2.R pairwise_metrics_updated_targets.csv fig1
+singularity exec tidyverse_4.3.3.sif Rscript \
+fig1b_biological_category_heatmap.R pairwise_metrics_updated_targets.csv fig1
 ```
