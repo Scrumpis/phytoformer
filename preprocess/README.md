@@ -33,52 +33,54 @@ awk '
 
 
 ## Basenji Preprocessing
-	1. Download metadata (BASH and R script)
-		a. could automate from metadata, grep and awk ATAC beyond 2023 publish data or something
-			i. This should be separate filter step. Get metadata first, then from there pull filter out all SRAs you want
-				1) ATAC, DNAse, etc. and the columns desired like tissue and genotype or anything needed for targets.txt (index, genome, identifier, file, clip, scale, sum_stat, description)
-					a) 0
+	1. Download metadata
 	2. Download SRAs
 	3. Clean raw data (trim adapters and other QC)
-		a. Multiple options for if ATAC or if ChIP? (I don't think needed)
-		b. Expects chr as chromosome prefix (Where? Does capitalization matter? Might want to add a chr rename script for the beginning
 	4. BowTie2 alignment with very sensitive parameters
 	5. Distribute multimapped reads and estimate genomic coverage with bam_cov.py
-	6. Divide data into train/validation/test and bin with basenji_data.py
+	6. Average technical replicates into a single BigWig file
+	7. Make targets.txt
+	8. Divide data into train/validation/test and generate TensorFlow Record files with basenji_data.py
 
-### Pull SRA metadata
+### Pull SRA metadata with Entrez
 Entrez was installed locally using curl (NCBI instructions), although this could be done with conda or a container (find container or make one)  
-***Note: May not find all data. For species with limited data, consider searching on GEO or similar website yourself***
-Pull Entrez container image
+***Note: May not find all data. For species with limited data, consider searching on GEO or similar website yourself***  
+  
+**Pull Entrez container image:**
 ```
 singularity pull ncbi_entrez_direct.sif docker://biocontainers/ncbi-entrez-direct:v10.9.20190219ds-1b10-deb_cv1
 ```
-Run Entrez
+**Run Entrez:**
 ```
 esearch -db sra -query 'Arabidopsis thaliana[orgn] AND (ATAC-seq OR DNase-seq OR ChIP-Seq OR CAGE)' | efetch -format runinfo > arabidopsis_epigenomics.csv
 ```
   
-### Pull GSM metadata
+### Pull GSM metadata with GEOquery
 Download biological metadata (genotype, tissue type, growth stage, etc.) from GEO and append to Entrez metadata.  
-Pull 
+**Pull GEOquery container image:**
 ```
-singularity pull ncbi_cli.sif docker://biocontainers/ncbi-datasets-cli:16.22.1_cv1
+singularity pull geoquery.sif docker://scrumpis/geoquery:latest
+```
+Run GEOquery:
+```
+
 ```
 
 ### Filter_metadata.py
 Metadata were filtered to only include non-mutant, reference genotype (Col-0, MN47, Nipponbare), relevant ChIP, and non-input datasets.  
 ***Note: This script is meant to get a rough pass with filters on species with lots of data, like A. thaliana, and manual curation is still required. For species with limited data, consider manually curating only.***  
-Pull basenji-preprocess container image
+  
+**Pull basenji-preprocess container image:**
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
-Run filter_metadata.py
+**Run filter_metadata.py:**
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 filter_metadata_v2.py \
 --input arabidopsis_lyrata_epigenomics_with_geo.tsv --output filtered_metadata.tsv \
 --chip-keywords "myc2","h3k27ac","h3k4me3","h3k36me3","ctcf","h3k27me3","h3k4me1","h3k79me2","h2az","h3k9ac"
 ```
-Athaliana (different output than v1, need to check)
+**A. thaliana:**
 ```
 singularity exec ../singularity/basenji-preprocess.sif \
 python3 ../scripts/filter_metadata_v2.py \
@@ -108,6 +110,7 @@ singularity exec /mnt/gs21/scratch/john7932/enformer/athaliana/singularity/srato
 
 ### Trim and QC FASTQs
 Run one level up from SRRs  
+Expects chr as chromosome prefix  
 Check parallelization. Currently gives 4 threads per job, so need multiple of 4 for multithreading (I think), so 80 threads gives 20 SRRs running at a time.
 ```
 singularity exec ../athaliana/singularity/basenji-preprocess.sif ./fastq_trim_qc.sh -l filtered_metadata.tsv -s -o .
