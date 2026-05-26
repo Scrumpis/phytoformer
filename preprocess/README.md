@@ -155,7 +155,7 @@ singularity exec ../athaliana/singularity/basenji-preprocess.sif python3 phytofo
 _A. thaliana_:
 ```
 singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/make_targets.py \
---tsv filtered_metadata_trim.tsv --out tair10_targets.txt
+--tsv filtered_metadata_trim.tsv --out athaliana_tair10_targets.txt
 ```
 _A. lyrata_:
 ```
