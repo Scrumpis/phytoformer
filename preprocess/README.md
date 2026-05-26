@@ -47,14 +47,15 @@ awk '
 	6. Divide data into train/validation/test and bin with basenji_data.py
 
 ### Pull containers
-Entrez?
+**Entrez:**
 ```
+singularity pull ncbi_entrez_direct.sif docker://biocontainers/ncbi-entrez-direct:v10.9.20190219ds-1b10-deb_cv1
 ```
-Basenji preprocess - check if we have R in here for GSM_metadata.R, if not, make image with Entrez and GSM R dependencies, unless entrez has a container already
+**Basenji-preprocess:**
 ```
 singularity pull basenji-preprocess.sif docker://scrumpis/basenji-preprocess:latest
 ```
-SRA toolkit
+**SRA toolkit:**
 ```
 singularity pull sratoolkit_3.2.1.sif docker://staphb/sratoolkit:3.2.1
 ```
