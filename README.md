@@ -10,28 +10,22 @@ IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
 ```
 ├── annotation/ - experimental, not ready for public use
     ├── README.md
-    ├── scripts/
-        ├── annotate.sh
-├── evaluation/ - this dir only contains evaluation of training size on in-domain prediction accuracy
+    ├── scripts
+├── evaluation/ (move within finetuning)
    ├── README.md
-   ├── scripts/
-       ├── subset.sh
+   ├── scripts
 ├── finetune/
     ├── README.md
-    ├── scripts/
-        ├── eval_enformer.py
-        ├── finetune_enformer.py
+    ├── scripts
 ├── preprocess/
     ├── README.md
-    ├── scripts/
-        ├── align_dedup.sh
-├── reproducibility/ (GPU and container info)
+    ├── scripts
+├── reproducibility/
+    ├── GPU and container info
 ├── README.md
 ├── zeroshot/
     ├── README.md
-    ├── scripts/
-        ├── eval_zeroshot.py
-        ├── run_zeroshot.py
+    ├── scripts
 ```
 
 ## Setup
