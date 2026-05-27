@@ -1,4 +1,4 @@
-# Enformer Used on Plants
+# Containerized, End-to-End, Species-Agnostic Enformer Workflow
 An Enformer-based workflow for predicting and analyzing cis-regulatory patterns in plants. Although this research is focused on plants, this workflow is species-agnostic and useful for any eukaryotic data.
 <p align="center">
     <img width="365" height="512" alt="image" src="https://github.com/user-attachments/assets/2bf850ed-e70e-46f5-a45b-892b345d4bd3" />
