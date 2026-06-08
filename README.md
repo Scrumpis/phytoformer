@@ -4,8 +4,6 @@ An end-to-end Enformer workflow for predicting and analyzing cis-regulatory patt
     <img width="365" height="512" alt="image" src="https://github.com/user-attachments/assets/2bf850ed-e70e-46f5-a45b-892b345d4bd3" />
 </p>
   
-IGNORE arabidopsis_enformer - OLD SCRIPTS I AM NOT SURE IF I WANT TO DELETE YET
-
 ## Repo Structure
 ```
 ├── annotation/ - experimental, not ready for public use
