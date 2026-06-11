@@ -7,6 +7,14 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
+script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_file_arg) > 0) {
+  dirname(normalizePath(sub("^--file=", "", script_file_arg[1])))
+} else {
+  getwd()
+}
+source(file.path(script_dir, "fig1_theme.R"))
+
 args <- commandArgs(trailingOnly = TRUE)
 
 if (length(args) < 1) {
@@ -17,20 +25,6 @@ infile <- args[1]
 outdir <- ifelse(length(args) >= 2, args[2], "global_biological_category_heatmap")
 
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
-
-theme_pub <- function(base_size = 13) {
-  theme_classic(base_size = base_size) +
-    theme(
-      axis.text = element_text(color = "black"),
-      axis.title = element_text(color = "black", face = "plain", size = 15),
-      plot.title = element_text(face = "plain", hjust = 0),
-      plot.subtitle = element_text(color = "gray25"),
-      legend.title = element_text(face = "plain", size = 12),
-      strip.background = element_blank(),
-      strip.text = element_text(face = "plain"),
-      panel.grid = element_blank()
-    )
-}
 
 message("Reading: ", infile)
 
@@ -77,8 +71,7 @@ detect_mark <- function(dtype, desc) {
 
     str_detect(txt, "CTCF|RAD21|SMC3|COHESIN") ~ "Architectural",
 
-    str_detect(txt, "SMARCA|SMARCB|SMARCC|SMARCE|CHD|HDAC|EZH2|SUZ12|EED|RNF2|BMI1|KDM|KMT|DNMT|SETDB|CBX|ASH1L|ASH2L|CREBBP|EP300") ~ "Chromatin re
-modeler",
+    str_detect(txt, "SMARCA|SMARCB|SMARCC|SMARCE|CHD|HDAC|EZH2|SUZ12|EED|RNF2|BMI1|KDM|KMT|DNMT|SETDB|CBX|ASH1L|ASH2L|CREBBP|EP300") ~ "Chromatin remodeler",
 
     str_detect(txt, "PRPF|RBM|HNRNP|SRSF|U2AF|SNRNP|PTBP|FUS|NONO|SFPQ|YBX") ~ "RNA-binding / splicing",
 
@@ -116,8 +109,7 @@ classify_bio <- function(dtype, desc) {
     mark == "Chromatin remodeler" ~ "Chromatin remodeler",
     mark == "RNA-binding / splicing" ~ "RNA-binding / splicing",
     
-    str_detect(mark_u, "ATF|BACH|BATF|BCL|CEBP|CREB|E2F|ELF|ETS|FOS|FOX|GATA|HIF|HNF|IRF|JUN|KLF|MAF|MAX|MYB|MYC|NF|NR|PAX|POU|REST|RUNX|SMAD|SOX|SP
-|STAT|TCF|TEAD|TFAP|USF|YY1|ZBTB|ZEB|ZFP|ZNF|ZSCAN") ~ "TF / cofactor",
+    str_detect(mark_u, "ATF|BACH|BATF|BCL|CEBP|CREB|E2F|ELF|ETS|FOS|FOX|GATA|HIF|HNF|IRF|JUN|KLF|MAF|MAX|MYB|MYC|NF|NR|PAX|POU|REST|RUNX|SMAD|SOX|SP|STAT|TCF|TEAD|TFAP|USF|YY1|ZBTB|ZEB|ZFP|ZNF|ZSCAN") ~ "TF / cofactor",
 
     str_detect(dtype_u, "CHIP") ~ "Other ChIP"    
   )
@@ -238,7 +230,7 @@ p_heat <- ggplot(
   aes(x = plant_bio_class, y = human_bio_class, fill = mean_pearson)
 ) +
   geom_tile(color = "white", linewidth = 0.5) +
-  geom_text(aes(label = label), size = 3.4, lineheight = 0.9) +
+  geom_text(aes(label = label), size = HEATMAP_CELL_SIZE, lineheight = 0.9) +
   scale_fill_gradient2(
     low = "#3B4CC0",
     mid = "white",
@@ -251,28 +243,27 @@ p_heat <- ggplot(
     x = "A. thaliana",
     y = "Human"
   ) +
-  theme_pub(base_size = 13) +
+  theme_fig1() +
   theme(
-    axis.title = element_text(size = 15, face = "plain"),
-    axis.text.x = element_text(angle = 35, hjust = 1),
-    legend.title = element_text(size = 12, face = "plain"),
-    plot.title = element_text(size = 16, face = "plain"),
-    plot.subtitle = element_text(size = 12)
+    axis.title = element_text(size = AXIS_TITLE_SIZE, face = "plain"),
+    axis.text.x = element_text(
+      angle = 35,
+      hjust = 1,
+      vjust = 1,
+      size = AXIS_TEXT_SIZE
+    ),
+    axis.text.y = element_text(size = AXIS_TEXT_SIZE),
+    legend.title = element_text(size = LEGEND_TITLE_SIZE, face = "plain"),
+    legend.text = element_text(size = LEGEND_TEXT_SIZE),
+    plot.margin = margin(6, 8, 10, 6)
   )
 
-ggsave(
-  file.path(outdir, "fig1b_global_biological_category_heatmap.pdf"),
+save_fig1(
   p_heat,
+  "fig1b_global_biological_category_heatmap",
+  outdir = outdir,
   width = 7.2,
   height = 5.4
-)
-
-ggsave(
-  file.path(outdir, "fig1b_global_biological_category_heatmap.png"),
-  p_heat,
-  width = 7.2,
-  height = 5.4,
-  dpi = 400
 )
 
 message("Done. Outputs written to: ", outdir)
