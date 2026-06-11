@@ -5,12 +5,30 @@ library(GenomicRanges)
 library(ggplot2)
 library(patchwork)
 
+script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_file_arg) > 0) {
+  dirname(normalizePath(sub("^--file=", "", script_file_arg[1])))
+} else {
+  getwd()
+}
+source(file.path(script_dir, "fig1_theme.R"))
+
+`%||%` <- function(x, y) if (is.null(x)) y else x
+
+axis_title_pt <- theme_fig1()$axis.title.x$size %||%
+  theme_fig1()$axis.title$size %||%
+  10
+
+TEXT_SIZE <- axis_title_pt / .pt
+#SCALE_LABEL_SIZE <- ANNOTATION_SIZE
+
 region_chr   <- "Chr4"
 region_end   <- 14030000
 region_start <- region_end - 10000 + 1
 
-out_pdf <- "human_zeroshot_athaliana_tracks.igv_like.10kb.pdf"
-out_png <- "human_zeroshot_athaliana_tracks.igv_like.10kb.png"
+args <- commandArgs(trailingOnly = TRUE)
+outdir <- ifelse(length(args) >= 1, args[1], ".")
+dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
 display_bin_bp <- 25
 scale_quantile <- 0.995
@@ -68,11 +86,9 @@ bin_signal_mean <- function(df, region_start, region_end, bin_bp = 25) {
 
 get_track_ymax <- function(dat, q = 0.995) {
   vals <- dat$score[is.finite(dat$score)]
-
   if (length(vals) == 0 || max(vals, na.rm = TRUE) <= 0) return(1)
 
   ymax <- as.numeric(quantile(vals, probs = q, na.rm = TRUE))
-
   if (!is.finite(ymax) || ymax <= 0) ymax <- max(vals, na.rm = TRUE)
   if (!is.finite(ymax) || ymax <= 0) ymax <- 1
 
@@ -96,15 +112,16 @@ make_scale_bar <- function() {
     annotate(
       "text",
       x = mean(c(region_start, region_end)),
-      y = 0.22,
+      y = 0.13,
       label = "10 kb",
-      size = 2.0,
+      size = ANNOTATION_SIZE,
+      color = "black",
       fontface = "plain"
     ) +
     scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
-    scale_y_continuous(limits = c(-0.12, 0.35), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(-0.10, 0.32), expand = c(0, 0)) +
     theme_void() +
-    theme(plot.margin = margin(0, 10, 4, 10))
+    theme(plot.margin = margin(8, 10, 4, 10))
 }
 
 make_track_plot <- function(path, label, color) {
@@ -116,12 +133,7 @@ make_track_plot <- function(path, label, color) {
 
   ggplot(dat) +
     geom_rect(
-      aes(
-        xmin = start,
-        xmax = end + 1,
-        ymin = 0,
-        ymax = score_plot
-      ),
+      aes(xmin = start, xmax = end + 1, ymin = 0, ymax = score_plot),
       fill = color,
       color = color,
       linewidth = 0
@@ -133,22 +145,15 @@ make_track_plot <- function(path, label, color) {
       label = label,
       hjust = 0.5,
       vjust = 0.5,
-      size = 3.3,
+      size = TEXT_SIZE,
+      color = "black",
       fontface = "plain"
     ) +
-    scale_x_continuous(
-      limits = c(region_start, region_end),
-      expand = c(0, 0)
-    ) +
-    scale_y_continuous(
-      limits = c(0, ymax * 1.35),
-      expand = c(0, 0)
-    ) +
+    scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(0, ymax * 1.35), expand = c(0, 0)) +
     coord_cartesian(clip = "off") +
     theme_void() +
-    theme(
-      plot.margin = margin(14, 10, 10, 10)
-    )
+    theme(plot.margin = margin(10, 10, 10, 10))
 }
 
 make_region_label <- function() {
@@ -164,13 +169,14 @@ make_region_label <- function() {
     annotate(
       "text",
       x = 0.5,
-      y = 0.5,
+      y = 0.75,
       label = region_label,
-      size = 4.0,
+      size = TEXT_SIZE,
+      color = "black",
       fontface = "plain"
     ) +
     theme_void() +
-    theme(plot.margin = margin(4, 10, 0, 10))
+    theme(plot.margin = margin(0, 10, 0, 10))
 }
 
 track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
@@ -184,10 +190,15 @@ track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
 fig <- make_scale_bar() /
   wrap_plots(track_plots, ncol = 1) /
   make_region_label() +
-  plot_layout(heights = c(0.45, 5.2, 0.45))
+  plot_layout(heights = c(0.38, 4.8, 0.25))
 
-ggsave(out_pdf, fig, width = 3.6, height = 3.6, units = "in", device = cairo_pdf)
-ggsave(out_png, fig, width = 3.6, height = 3.6, units = "in", dpi = 600)
+save_fig1(
+  fig,
+  "fig1d_human_zeroshot_athaliana_tracks",
+  outdir = outdir,
+  width = 6.8,
+  height = 4.8
+)
 
-message("Wrote: ", out_pdf)
-message("Wrote: ", out_png)
+message("Wrote: ", file.path(outdir, "fig1d_human_zeroshot_athaliana_tracks.pdf"))
+message("Wrote: ", file.path(outdir, "fig1d_human_zeroshot_athaliana_tracks.png"))
