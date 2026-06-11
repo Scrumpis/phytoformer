@@ -22,3 +22,8 @@ fig1b_biological_category_heatmap.R pairwise_metrics_updated_targets.csv fig1
 singularity exec tidyverse_4.3.3.sif Rscript \
 fig1c_best_match_histogram.R pairwise_metrics_updated_targets.csv fig1
 ```
+
+**c.**
+```
+Rscript fig1d_genomic_tracks.R
+```
