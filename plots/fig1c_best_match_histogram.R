@@ -7,6 +7,14 @@ suppressPackageStartupMessages({
   library(stringr)
 })
 
+script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_file_arg) > 0) {
+  dirname(normalizePath(sub("^--file=", "", script_file_arg[1])))
+} else {
+  getwd()
+}
+source(file.path(script_dir, "fig1_theme.R"))
+
 # =========================
 # Args
 # =========================
@@ -20,25 +28,6 @@ if (length(args) < 1) {
 infile <- args[1]
 outdir <- ifelse(length(args) >= 2, args[2], "fig1")
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
-
-# =========================
-# Theme
-# =========================
-
-theme_pub <- function(base_size = 13) {
-  theme_classic(base_size = base_size) +
-    theme(
-      axis.text = element_text(color = "black"),
-      axis.title = element_text(color = "black"),
-      plot.title = element_text(face = "bold", hjust = 0),
-      plot.subtitle = element_text(color = "gray25"),
-      legend.title = element_text(face = "bold"),
-      strip.background = element_blank(),
-      strip.text = element_text(face = "bold"),
-      panel.grid.major.y = element_blank(),
-      panel.grid.major.x = element_blank()
-    )
-}
 
 get_col <- function(data, candidates) {
   hit <- candidates[candidates %in% names(data)]
@@ -196,20 +185,20 @@ p_best_hist <- ggplot(best_matches_by_target, aes(x = pearson)) +
     label = paste0("median = ", round(best_median_r, 3)),
     vjust = 1.6,
     hjust = -0.15,
-    size = 3
+    size = ANNOTATION_SIZE
   ) +
   labs(
     x = "Pearson's R",
-    y = "A. thaliana tracks"
+    y = "Best-Match Comparisons"
   ) +
-  theme_pub()
+  theme_fig1()
 
-ggsave(
-  file.path(outdir, "fig1c_best_match_correlation_histogram.png"),
+save_fig1(
   p_best_hist,
+  "fig1c_best_match_correlation_histogram",
+  outdir = outdir,
   width = 6.8,
-  height = 4.8,
-  dpi = 400
+  height = 4.8
 )
 
 readr::write_tsv(
