@@ -27,3 +27,14 @@ fig1c_best_match_histogram.R pairwise_metrics_updated_targets.csv fig1
 ```
 Rscript fig1d_genomic_tracks.R
 ```
+
+
+## Fig. 2:
+**a.**
+```
+```
+
+**b.**
+```
+singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig2b_subset_track_count_performance.R overall_compare_subsets.csv .
+```
