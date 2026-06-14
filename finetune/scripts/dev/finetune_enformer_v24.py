@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+import glob
+import random
+from contextlib import nullcontext
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.optim as optim
+from enformer_pytorch import from_pretrained
+from enformer_pytorch.finetune import HeadAdapterWrapper
+from tfrecord.torch.dataset import TFRecordDataset as TFRecordTorchDataset
+from torch.amp import autocast, GradScaler
+from torch.utils.data import DataLoader, IterableDataset
+
+# Mixed-precision + cuDNN/TF32 stability/perf toggles
+torch.backends.cuda.matmul.allow_tf32 = True
+torch.backends.cudnn.allow_tf32 = True
+
+# === Parameters ===
+sequence_length = 196_608
+target_length = 896
+num_tracks = 176
+
+# Micro-batch and accumulation → effective batch = batch_size * accum_steps
+batch_size = 2
+accum_steps = 8  # 2 * 8 = eff. 16
+
+epochs = 60
+patience = 8
+min_delta = 1e-3  # require this much improvement to reset patience
+
+reverse_complement_aug = True
+JITTER_BP = 3      # set to 0 to disable ±bp sequence jitter
+warmup_steps = 5000
+save_path = "fine_tuned_enformer.pth"
+
+# === Device check ===
+dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+if not torch.cuda.is_available():
+    print("[ERROR] CUDA is not available. Check GPU visibility and environment.")
+else:
+    print("[INFO] CUDA is available.")
+    print(f"[INFO] Using device: {dev}")
+    print(f"[INFO] Device count: {torch.cuda.device_count()}")
+    print(f"[INFO] Device name: {torch.cuda.get_device_name(0)}")
+    print(f"[INFO] Micro-batch size: {batch_size}, Accum steps: {accum_steps}, "
+          f"Effective batch: {batch_size * accum_steps}")
+
+# === Load Enformer ===
+print("[INFO] Loading Enformer model...")
+enformer = from_pretrained("EleutherAI/enformer-official-rough")
+
+# --- Robust gradient checkpointing enable (best-effort) ---
+def enable_grad_checkpointing(module) -> int:
+    count = 0
+    for m in module.modules():
+        if hasattr(m, "gradient_checkpointing"):
+            try:
+                m.gradient_checkpointing = True
+                count += 1
+            except Exception:
+                pass
+    return count
+
+# === Wrap for fine-tuning ===
+model = HeadAdapterWrapper(
+    enformer=enformer,
+    num_tracks=num_tracks,
+    post_transformer_embed=False,
+).to(dev)
+
+toggled = enable_grad_checkpointing(model)
+if toggled > 0:
+    print(f"[INFO] Gradient checkpointing enabled on {toggled} submodule(s).")
+else:
+    print("[INFO] No checkpointable submodules found (safe to ignore).")
+
+# === Define feature description for tfrecord.torch ===
+tfrecord_description = {
+    "sequence": "byte",
+    "target": "byte",
+}
+
+# === Custom PyTorch TFRecord Dataset ===
+class EnformerTFRecordDataset(IterableDataset):
+    def __init__(self, tfrecord_paths, description, reverse_complement=False, jitter_bp=0):
+        if isinstance(tfrecord_paths, str):
+            tfrecord_paths = [tfrecord_paths]
+        self.paths = tfrecord_paths
+        self.description = description
+        self.reverse_complement = reverse_complement
+        self.jitter_bp = int(jitter_bp) if jitter_bp is not None else 0
+
+    def __iter__(self):
+        for path in self.paths:
+            ds = TFRecordTorchDataset(
+                path,
+                index_path=None,
+                description=self.description,
+                compression_type="gzip",
+            )
+            for ex in ds:
+                # sequence -> one-hot (A,C,G,T; drop N)
+                seq_codes = np.frombuffer(ex["sequence"], dtype=np.uint8)
+                seq = torch.from_numpy(seq_codes.astype(np.int64))
+                seq_onehot = torch.nn.functional.one_hot(seq, num_classes=5).float()[:, :4]
+
+                buf = ex["target"]
+                nbytes = len(buf)
+                if nbytes % (2 * num_tracks) == 0:
+                    bins = nbytes // (2 * num_tracks)
+                    tgt = np.frombuffer(buf, dtype=np.float16).astype(np.float32, copy=False)
+                elif nbytes % (4 * num_tracks) == 0:
+                    bins = nbytes // (4 * num_tracks)
+                    tgt = np.frombuffer(buf, dtype=np.float32)
+                else:
+                    raise ValueError(
+                        f"Unrecognized target buffer size: {nbytes} bytes for {num_tracks} tracks"
+                    )
+                target = torch.from_numpy(tgt.reshape(bins, num_tracks))
+
+                # reverse complement augmentation
+                if self.reverse_complement and random.random() < 0.5:
+                    seq_onehot = torch.flip(seq_onehot, dims=[0])   # reverse positions
+                    seq_onehot = seq_onehot[:, [3, 2, 1, 0]]        # complement channels
+                    target = torch.flip(target, dims=[0])
+
+                # tiny positional jitter up to ±JITTER_BP bp (sequence only)
+                if self.jitter_bp > 0:
+                    shift = random.randint(-self.jitter_bp, self.jitter_bp)
+                    if shift != 0:
+                        if shift > 0:
+                            pad = torch.zeros_like(seq_onehot[:shift])
+                            seq_onehot = torch.cat([seq_onehot[shift:], pad], dim=0)
+                        else:
+                            s = -shift
+                            pad = torch.zeros_like(seq_onehot[:s])
+                            seq_onehot = torch.cat([pad, seq_onehot[:-s]], dim=0)
+
+                yield seq_onehot, target
+
+# === Load Data ===
+print("[INFO] Loading datasets...")
+train_tfrecords = sorted(
+    glob.glob(
+        "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr"
+    )
+)
+valid_tfrecords = [
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/valid-0.tfr"
+]
+
+train_dataset = EnformerTFRecordDataset(
+    train_tfrecords, tfrecord_description, reverse_complement=reverse_complement_aug, jitter_bp=JITTER_BP
+)
+valid_dataset = EnformerTFRecordDataset(
+    valid_tfrecords, tfrecord_description, reverse_complement=False, jitter_bp=0
+)
+
+train_loader = DataLoader(
+    train_dataset,
+    batch_size=batch_size,
+    pin_memory=True,
+)
+
+valid_loader = DataLoader(
+    valid_dataset,
+    batch_size=batch_size,
+    pin_memory=True,
+)
+
+# === Sanity check one batch; free tensors to avoid silent OOMs ===
+seq0, tgt0 = next(iter(train_loader))  # consumes only from this iterator, not the epoch's
+print("[DEBUG] batch shapes:", tuple(seq0.shape), tuple(tgt0.shape))
+seq0 = seq0.to(dev); tgt0 = tgt0.to(dev)
+amp_ctx = autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()
+with torch.no_grad():
+    with amp_ctx:
+        pred0 = model(seq0)
+print("[DEBUG] pred shape:", tuple(pred0.shape))
+del pred0, seq0, tgt0
+if dev.type == "cuda":
+    torch.cuda.empty_cache()
+    torch.cuda.reset_peak_memory_stats()
+
+# === Optimizer, Schedulers, Loss ===
+base_lr = 2e-4  # keep or adjust
+optimizer = optim.Adam(model.parameters(), lr=base_lr, betas=(0.9, 0.999), eps=1e-8)
+scaler = GradScaler(device="cuda") if dev.type == "cuda" else None
+poisson = nn.PoissonNLLLoss(log_input=False, full=True, eps=1e-8)
+
+# Warmup (optimizer-step based), then ReduceLROnPlateau on validation loss
+global_step = 0
+warmup = torch.optim.lr_scheduler.LambdaLR(
+    optimizer, lr_lambda=lambda s: min(1.0, s / max(1, warmup_steps))
+)
+plateau = torch.optim.lr_scheduler.ReduceLROnPlateau(
+    optimizer, mode="min", factor=0.5, patience=2, min_lr=1e-6
+)
+
+# === Training Loop ===
+print("[INFO] Starting training loop...")
+best_val_loss = float("inf")
+early_stop_counter = 0
+
+for epoch in range(epochs):
+    # -------- Train --------
+    model.train()
+    train_loss = 0.0
+    step_count = 0
+
+    optimizer.zero_grad(set_to_none=True)
+
+    for step, (seq, target) in enumerate(train_loader, start=1):
+        seq = seq.to(dev, non_blocking=True)
+        target = target.to(dev, non_blocking=True)
+
+        try:
+            with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
+                pred = model(seq)  # predictions, not loss
+
+            # loss in fp32 for numerical stability
+            loss = poisson(pred.float().clamp_min(1e-8), target.float())
+
+            if torch.isnan(loss) or torch.isinf(loss):
+                print("[WARN] Skipping NaN/Inf batch in training")
+                continue
+
+            if scaler is None:
+                (loss / accum_steps).backward()
+            else:
+                scaler.scale(loss / accum_steps).backward()
+
+            # update every accum_steps
+            if step % accum_steps == 0:
+                if scaler is not None:
+                    scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=0.2)
+                if scaler is None:
+                    optimizer.step()
+                else:
+                    scaler.step(optimizer)
+                    scaler.update()
+                optimizer.zero_grad(set_to_none=True)
+
+                # step warmup on each *optimizer* step
+                global_step += 1
+                if global_step <= warmup_steps:
+                    warmup.step()
+
+        except RuntimeError as e:
+            if "CUDA out of memory" in str(e):
+                print("[OOM] Clearing cache, skipping batch")
+                if dev.type == "cuda":
+                    torch.cuda.empty_cache()
+                optimizer.zero_grad(set_to_none=True)
+                continue
+            else:
+                raise
+
+        train_loss += loss.item()
+        step_count += 1
+
+        if step_count % 10 == 0:
+            print(f"[Train] Epoch {epoch + 1}, Step {step_count}, Batch Loss: {loss.item():.4f}")
+
+    avg_train_loss = train_loss / max(1, step_count)
+    print(f"[Train] Epoch {epoch + 1} - Avg Loss: {avg_train_loss:.4f}")
+
+    # -------- Valid --------
+    model.eval()
+    val_loss = 0.0
+    val_step = 0
+    with torch.no_grad():
+        for seq, target in valid_loader:
+            seq = seq.to(dev, non_blocking=True)
+            target = target.to(dev, non_blocking=True)
+            with (autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()):
+                pred = model(seq)
+            batch_loss = poisson(pred.float().clamp_min(1e-8), target.float())
+            if torch.isnan(batch_loss) or torch.isinf(batch_loss):
+                print("[WARN] Skipping NaN/Inf batch in validation")
+                continue
+            val_loss += batch_loss.item()
+            val_step += 1
+
+    avg_val_loss = val_loss / max(1, val_step)
+    print(f"[Valid] Epoch {epoch + 1} - Avg Loss: {avg_val_loss:.4f}")
+
+    # Plateau LR after warmup
+    if global_step >= warmup_steps:
+        prev_lr = optimizer.param_groups[0]["lr"]
+        plateau.step(avg_val_loss)
+        new_lr = optimizer.param_groups[0]["lr"]
+        if new_lr < prev_lr:
+            print(f"[LR] ReduceLROnPlateau: {prev_lr:g} -> {new_lr:g} (val={avg_val_loss:.6f})")
+
+    # Early stopping with min_delta
+    if (best_val_loss - avg_val_loss) > min_delta:
+        best_val_loss = avg_val_loss
+        early_stop_counter = 0
+        print("[INFO] New best model found. Saving...")
+        torch.save(model.state_dict(), save_path)
+    else:
+        early_stop_counter += 1
+        print(f"[INFO] No significant improvement. Early stop counter: {early_stop_counter}/{patience}")
+        if early_stop_counter >= patience:
+            print("[INFO] Early stopping triggered.")
+            break
+
+print("[INFO] Training complete. Best model saved to:", save_path)
