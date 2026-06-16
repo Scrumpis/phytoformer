@@ -23,35 +23,31 @@ Give option for bedgraph output in addtion or in substitution of the bws
 To use run_zero_shot.py using base (human/mouse) Enformer, only the human targets file is required. For use with a fine-tuned checkpoint, only the checkpoint file (.pth) and its associated targets.txt file are required.
   
 Tips:  
-Batch windows speeds up run time. Try as high of a value as you can get without OOM from the GPU, won't help with CPU. 2,4,8,16,32,etc.
+Batch windows speeds up run time. Try as high of a value as you can get without OOM from the GPU. 2,4,8,16,32,etc.
 ```
 srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=80 --time=1:59:00 --pty bash -l
 ```
-```
-module purge
-module load Conda/3
-conda activate enformer
-```
+
 Singularity pull from Dockerhub
 ```
 singularity pull enformer-pytorch.sif docker://scrumpis/enformer-pytorch:0.1
 ```
 Athaliana (base enformer)
 ```
-python run_zero_shot.py --targets targets_human.txt --use-base-enformer --fasta ../data/GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa --outdir .
+singularity exec --nv enformer-pytorch.sif python run_zero_shot.py \
+--targets targets_human.txt \
+--use-base-enformer \
+--fasta GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa \
+--outdir .
 ```
 Alyrata (Athaliana fine-tuned enformer)
 ```
-python run_zero_shot.py --targets ../../athaliana/data/tair10_targets.txt \
---checkpoint ../../athaliana/finetune/fine_tuned_enformer.pth \
---fasta ../preprocess/Alyrata_384_v1_scaffolds1_15.fa \
---outdir .
-
 singularity exec --nv enformer-pytorch.sif python run_zero_shot.py \
---targets ../../../athaliana/data/tair10_targets.txt \
---checkpoint ../../../athaliana/finetune/fine_tuned_enformer.pth \
---fasta ../../preprocess/Alyrata_384_v1_scaffolds1_15.fa \
---outdir . --batch-windows 8
+--targets tair10_targets.txt \
+--checkpoint fine_tuned_enformer.pth \
+--fasta Alyrata_384_v1_scaffolds1_15.fa \
+--outdir . \
+--batch-windows 8
 ```
 Alyrata track 0 (Athaliana and Alyrata track 1 fine-tuned enformer)
 ```
