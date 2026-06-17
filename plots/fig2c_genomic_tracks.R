@@ -44,7 +44,7 @@ assays <- list(
     tracks = data.frame(
       label = c("Zero-shot (R = 0.18)", "Fine-tuned (R = 0.78)", "True data"),
       path = c(
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/predictions/ENCFF133IZI.pred.bin128.bw",
+        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF133IZI.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR12362023_avg4.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12362023_avg4.dedup.bw"
       ),
@@ -60,7 +60,7 @@ assays <- list(
     tracks = data.frame(
       label = c("Zero-shot (R = 0.22)", "Fine-tuned (R = 0.57)", "True data"),
       path = c(
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/predictions/ENCFF006FZE.pred.bin128.bw",
+        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF006FZE.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR10881981_avg3.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881981_avg3.dedup.bw"
       ),
@@ -76,7 +76,7 @@ assays <- list(
     tracks = data.frame(
       label = c("Zero-shot (R = 0.27)", "Fine-tuned (R = 0.79)", "True data"),
       path = c(
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/predictions/ENCFF967TSR.pred.bin128.bw",
+        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF967TSR.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR31357470_avg2.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357470_avg2.dedup.bw"
       ),
