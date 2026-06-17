@@ -21,8 +21,10 @@ axis_title_pt <- theme_fig1()$axis.title.x$size %||%
 
 TEXT_SIZE <- axis_title_pt / .pt
 ASSAY_LABEL_SIZE <- TEXT_SIZE * 1.15
-COORD_LABEL_SIZE <- TEXT_SIZE * 0.95
+COORD_LABEL_SIZE <- TEXT_SIZE
 SCALE_LABEL_SIZE <- TEXT_SIZE * 0.85
+R_LABEL_SIZE <- ANNOTATION_SIZE
+ROW_LABEL_SIZE <- TEXT_SIZE * 0.85
 
 args <- commandArgs(trailingOnly = TRUE)
 outdir <- ifelse(length(args) >= 1, args[1], ".")
@@ -36,13 +38,18 @@ zeroshot_color <- "#3B6C8E"
 finetuned_color <- "#D989A6"
 true_color <- "#f28e1c"
 
+region_chr <- "Chr4"
+region_start <- 14310000
+region_end <- 14325000
+
 assays <- list(
   ATAC = list(
-    chr = "Chr4",
-    start = 14310000,
-    end = 14325000,
+    chr = region_chr,
+    start = region_start,
+    end = region_end,
     tracks = data.frame(
-      label = c("Zero-shot (R = 0.18)", "Fine-tuned (R = 0.78)", "True data"),
+      label = c("Zero-shot", "Fine-tuned", "True data"),
+      r_label = c("R = 0.18", "R = 0.78", ""),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF133IZI.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR12362023_avg4.pred.bin128.bw",
@@ -54,11 +61,12 @@ assays <- list(
   ),
 
   CAGE = list(
-    chr = "Chr4",
-    start = 14310000,
-    end = 14325000,
+    chr = region_chr,
+    start = region_start,
+    end = region_end,
     tracks = data.frame(
-      label = c("Zero-shot (R = 0.22)", "Fine-tuned (R = 0.57)", "True data"),
+      label = c("Zero-shot", "Fine-tuned", "True data"),
+      r_label = c("R = 0.22", "R = 0.57", ""),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF006FZE.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR10881981_avg3.pred.bin128.bw",
@@ -70,11 +78,12 @@ assays <- list(
   ),
 
   ChIP = list(
-    chr = "Chr4",
-    start = 14310000,
-    end = 14325000,
+    chr = region_chr,
+    start = region_start,
+    end = region_end,
     tracks = data.frame(
-      label = c("Zero-shot (R = 0.27)", "Fine-tuned (R = 0.79)", "True data"),
+      label = c("Zero-shot", "Fine-tuned", "True data"),
+      r_label = c("R = 0.27", "R = 0.79", ""),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF967TSR.pred.bin128.bw",
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR31357470_avg2.pred.bin128.bw",
@@ -151,36 +160,65 @@ make_assay_title <- function(assay_name) {
     theme(plot.margin = margin(0, 5, 2, 5))
 }
 
-make_track_plot <- function(path, label, color, chr, region_start, region_end) {
+make_track_plot <- function(path, row_label, r_label, color, chr, region_start, region_end,
+                            show_row_label = FALSE) {
   raw <- read_bw_region(path, chr, region_start, region_end)
   dat <- bin_signal_mean(raw, region_start, region_end, bin_bp = display_bin_bp)
 
   ymax <- get_track_ymax(dat, q = scale_quantile)
   dat$score_plot <- pmin(dat$score, ymax)
 
-  ggplot(dat) +
+  region_width <- region_end - region_start + 1
+
+  p <- ggplot(dat) +
     geom_rect(
       aes(xmin = start, xmax = end + 1, ymin = 0, ymax = score_plot),
       fill = color,
       color = color,
       linewidth = 0
     ) +
-    annotate(
-      "text",
-      x = mean(c(region_start, region_end)),
-      y = ymax * 1.25,
-      label = label,
-      hjust = 0.5,
-      vjust = 0.5,
-      size = TEXT_SIZE,
-      color = "black",
-      fontface = "plain"
+    scale_x_continuous(expand = c(0, 0)) +
+    scale_y_continuous(expand = c(0, 0)) +
+    coord_cartesian(
+      xlim = c(region_start, region_end),
+      ylim = c(0, ymax * 1.35),
+      clip = "off"
     ) +
-    scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
-    scale_y_continuous(limits = c(0, ymax * 1.35), expand = c(0, 0)) +
-    coord_cartesian(clip = "off") +
     theme_void() +
-    theme(plot.margin = margin(9, 8, 9, 8))
+    theme(plot.margin = margin(9, 8, 9, 22))
+
+  if (show_row_label) {
+    p <- p +
+      annotate(
+        "text",
+        x = region_start - 0.055 * region_width,
+        y = ymax * 0.65,
+        label = row_label,
+        angle = 90,
+        hjust = 0.5,
+        vjust = 0.5,
+        size = ROW_LABEL_SIZE,
+        color = "black",
+        fontface = "plain"
+      )
+  }
+
+  if (!is.na(r_label) && r_label != "") {
+    p <- p +
+      annotate(
+        "text",
+        x = region_end - 0.05 * region_width,
+        y = ymax * 1.20,
+        label = r_label,
+        hjust = 1,
+        vjust = 0.5,
+        size = R_LABEL_SIZE,
+        color = "black",
+        fontface = "plain"
+      )
+  }
+
+  p
 }
 
 make_scale_bar <- function(region_start, region_end) {
@@ -231,11 +269,13 @@ make_assay_stack <- function(assay_name, assay) {
   track_plots <- lapply(seq_len(nrow(assay$tracks)), function(i) {
     make_track_plot(
       path = assay$tracks$path[i],
-      label = assay$tracks$label[i],
+      row_label = assay$tracks$label[i],
+      r_label = assay$tracks$r_label[i],
       color = assay$tracks$color[i],
       chr = assay$chr,
       region_start = assay$start,
-      region_end = assay$end
+      region_end = assay$end,
+      show_row_label = assay_name == "ATAC"
     )
   })
 
@@ -244,14 +284,12 @@ make_assay_stack <- function(assay_name, assay) {
   if (show_scale_bar) {
     make_assay_title(assay_name) /
       make_scale_bar(assay$start, assay$end) /
-      stack_body /
-      make_region_label(assay$chr, assay$start, assay$end) +
-      plot_layout(heights = c(0.35, 0.25, 3.4, 0.28))
+      stack_body +
+      plot_layout(heights = c(0.35, 0.25, 3.4))
   } else {
     make_assay_title(assay_name) /
-      stack_body /
-      make_region_label(assay$chr, assay$start, assay$end) +
-      plot_layout(heights = c(0.35, 3.4, 0.28))
+      stack_body +
+      plot_layout(heights = c(0.35, 3.4))
   }
 }
 
@@ -259,8 +297,12 @@ assay_stacks <- lapply(names(assays), function(nm) {
   make_assay_stack(nm, assays[[nm]])
 })
 
-fig <- wrap_plots(assay_stacks, nrow = 1) +
+track_grid <- wrap_plots(assay_stacks, nrow = 1) +
   plot_layout(widths = c(1, 1, 1))
+
+fig <- track_grid /
+  make_region_label(region_chr, region_start, region_end) +
+  plot_layout(heights = c(1, 0.13))
 
 save_fig1(
   fig,
