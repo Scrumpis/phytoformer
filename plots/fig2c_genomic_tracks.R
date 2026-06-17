@@ -24,7 +24,7 @@ ASSAY_LABEL_SIZE <- TEXT_SIZE * 1.15
 COORD_LABEL_SIZE <- TEXT_SIZE
 SCALE_LABEL_SIZE <- TEXT_SIZE * 0.85
 R_LABEL_SIZE <- ANNOTATION_SIZE
-ROW_LABEL_SIZE <- TEXT_SIZE * 0.85
+ROW_LABEL_SIZE <- TEXT_SIZE * 0.75
 
 args <- commandArgs(trailingOnly = TRUE)
 outdir <- ifelse(length(args) >= 1, args[1], ".")
