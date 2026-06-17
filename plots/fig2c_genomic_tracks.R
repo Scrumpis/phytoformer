@@ -39,8 +39,8 @@ true_color <- "#f28e1c"
 assays <- list(
   ATAC = list(
     chr = "Chr4",
-    start = 14020001,
-    end = 14030000,
+    start = 14310000,
+    end = 14325000,
     tracks = data.frame(
       label = c("Zero-shot (R = 0.18)", "Fine-tuned (R = 0.78)", "True data"),
       path = c(
@@ -55,8 +55,8 @@ assays <- list(
 
   CAGE = list(
     chr = "Chr4",
-    start = 14020001,
-    end = 14030000,
+    start = 14310000,
+    end = 14325000,
     tracks = data.frame(
       label = c("Zero-shot (R = 0.22)", "Fine-tuned (R = 0.57)", "True data"),
       path = c(
@@ -71,8 +71,8 @@ assays <- list(
 
   ChIP = list(
     chr = "Chr4",
-    start = 14020001,
-    end = 14030000,
+    start = 14310000,
+    end = 14325000,
     tracks = data.frame(
       label = c("Zero-shot (R = 0.27)", "Fine-tuned (R = 0.79)", "True data"),
       path = c(
