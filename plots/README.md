@@ -56,6 +56,9 @@ Rscript assemble_fig2.R fig2 fig2
 ## Figure 3: A. lyrata Zero-shot and Annotation
 **a. Violin plot**
 ```
+singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig3a_alyrata_transfer_violin.R \
+--metadata=athaliana_tair10_targets.txt --rankings-h3k4me3=alyrata_h3k4me3_track1_rankings.tsv \
+--rankings-h3k27me3=alyrata_h3k27me3_track0_rankings.tsv --focal-h3k4me3=CHIP:H3K4ME3 --focal-h3k27me3=CHIP:H3K27ME3
 ```
 **b. Genomic tracks**
 ```
