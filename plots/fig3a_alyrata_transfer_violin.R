@@ -16,7 +16,7 @@ extract_chip_mark <- function(description) {
   patterns <- c(
     "H3K27AC", "H3K4ME3", "H3K36ME3", "H3K27ME3",
     "H3K4ME1", "H3K79ME2", "H3K9AC", "H2AZ",
-    "CTCF", "MYC2"
+    "CTCF", "MYC2", "H3"
   )
 
   for (pat in patterns) {
@@ -74,6 +74,23 @@ read_rankings <- function(rankings_file, metadata_file) {
     filter(!is.na(pearson_raw))
 }
 
+filter_min_group_n <- function(df, min_group_n = 3) {
+  excluded <- df %>%
+    count(plot_group, name = "n") %>%
+    filter(n < min_group_n) %>%
+    arrange(plot_group)
+
+  if (nrow(excluded) > 0) {
+    cat("\nExcluded from plotting because n <", min_group_n, ":\n")
+    print(excluded)
+  }
+
+  df %>%
+    add_count(plot_group, name = "group_n") %>%
+    filter(group_n >= min_group_n) %>%
+    select(-group_n)
+}
+
 summarize_and_test <- function(df, focal_group, label = "") {
   cat("\n============================\n")
   cat(label, "\n")
@@ -88,7 +105,7 @@ summarize_and_test <- function(df, focal_group, label = "") {
         median = median(pearson_raw),
         .groups = "drop"
       ) %>%
-      arrange(desc(count))
+      arrange(desc(median))
   )
 
   focal <- df %>% filter(plot_group == focal_group) %>% pull(pearson_raw)
@@ -119,6 +136,8 @@ metadata_file <- get_arg("--metadata", NULL)
 out_png <- get_arg("--out-png", "fig3a_alyrata_transfer_violin.png")
 out_pdf <- get_arg("--out-pdf", "fig3a_alyrata_transfer_violin.pdf")
 
+min_group_n <- as.integer(get_arg("--min-group-n", "3"))
+
 focal_h3k4me3 <- normalize_group_label(get_arg("--focal-h3k4me3", "ChIP:H3K4ME3"))
 focal_h3k27me3 <- normalize_group_label(get_arg("--focal-h3k27me3", "ChIP:H3K27ME3"))
 
@@ -126,40 +145,96 @@ if (is.null(metadata_file)) {
   stop("Please provide --metadata=tair10_targets.txt")
 }
 
-preferred_order <- c(
-  "ATAC",
-  "CAGE",
-  "DNASE",
-  "ChIP:H3K4ME3",
-  "ChIP:H3K27ME3",
-  "ChIP:H3K36ME3",
+repressive_groups <- c(
+  "ChIP:H3K27ME3"
+)
+
+active_groups <- c(
   "ChIP:H3K27AC",
+  "ChIP:H3K36ME3",
+  "ChIP:H3K4ME3",
   "ChIP:H3K9AC",
-  "ChIP:H2AZ",
   "ChIP:H3K4ME1",
   "ChIP:H3K79ME2",
+  "ChIP:H2AZ"
+)
+
+other_groups <- c(
+  "DNASE",
+  "ChIP:H3",
   "ChIP:CTCF",
   "ChIP:MYC2",
   "ChIP:other",
   "OTHER"
 )
 
+make_shared_group_order <- function(df_sort_source, df_other = NULL) {
+  all_groups <- unique(c(
+    as.character(df_sort_source$plot_group),
+    as.character(df_other$plot_group)
+  ))
+
+  sort_stats <- df_sort_source %>%
+    group_by(plot_group) %>%
+    summarise(
+      median_r = median(pearson_raw, na.rm = TRUE),
+      .groups = "drop"
+    )
+
+  atac_order <- intersect("ATAC", all_groups)
+  cage_order <- intersect("CAGE", all_groups)
+
+  repressive_order <- sort_stats %>%
+    filter(plot_group %in% repressive_groups) %>%
+    arrange(desc(median_r), plot_group) %>%
+    pull(plot_group)
+
+  active_order <- sort_stats %>%
+    filter(plot_group %in% active_groups) %>%
+    arrange(desc(median_r), plot_group) %>%
+    pull(plot_group)
+
+  other_order <- sort_stats %>%
+    filter(plot_group %in% other_groups) %>%
+    arrange(desc(median_r), plot_group) %>%
+    pull(plot_group)
+
+  missing_from_sort_source <- setdiff(
+    all_groups,
+    c(atac_order, cage_order, repressive_order, active_order, other_order)
+  )
+
+  c(
+    atac_order,
+    cage_order,
+    repressive_order,
+    active_order,
+    other_order,
+    sort(missing_from_sort_source)
+  )
+}
+
 color_map <- c(
-  "ATAC" = "#117733",
-  "CAGE" = "#999933",
+  "ATAC" = "#D98989",
+  "CAGE" = "#6B8E23",
   "DNASE" = "#44AA99",
-  "ChIP:H3K4ME3" = "#6A3D9A",
-  "ChIP:H3K27ME3" = "#882255",
-  "ChIP:H3K36ME3" = "#8C6D31",
-  "ChIP:H3K27AC" = "#AA4499",
-  "ChIP:H3K9AC" = "#994433",
-  "ChIP:H2AZ" = "#669933",
-  "ChIP:H3K4ME1" = "#7B5EA7",
-  "ChIP:H3K79ME2" = "#996633",
-  "ChIP:CTCF" = "#228833",
-  "ChIP:MYC2" = "#AA3377",
-  "ChIP:other" = "#777711",
-  "OTHER" = "#555522"
+
+  "ChIP:H3K27ME3" = "#7B3294",
+
+  "ChIP:H3K27AC" = "#66A61E",
+  "ChIP:H3K36ME3" = "#8DAA3B",
+  "ChIP:H3K4ME3" = "#2E8B57",
+  "ChIP:H3K9AC" = "#3CB371",
+
+  "ChIP:H3K4ME1" = "#C9A227",
+  "ChIP:H3K79ME2" = "#BDBDBD",
+  "ChIP:H2AZ" = "#6FA8DC",
+
+  "ChIP:H3" = "#969696",
+  "ChIP:CTCF" = "#999999",
+  "ChIP:MYC2" = "#8C8C8C",
+  "ChIP:other" = "#737373",
+  "OTHER" = "#525252"
 )
 
 theme_transfer <- function(base_size = 12) {
@@ -178,32 +253,43 @@ theme_transfer <- function(base_size = 12) {
     )
 }
 
-make_violin_panel <- function(df, focal_group, show_x = FALSE) {
-  groups_present <- preferred_order[preferred_order %in% unique(df$plot_group)]
-  remaining <- sort(setdiff(unique(df$plot_group), groups_present))
-  group_order <- c(groups_present, remaining)
-
+make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
   df <- df %>%
     mutate(plot_group = factor(plot_group, levels = group_order))
 
   label_df <- df %>%
     count(plot_group, name = "n") %>%
-    mutate(label = paste0(as.character(plot_group), "\n(n=", n, ")"))
+    complete(plot_group = factor(group_order, levels = group_order), fill = list(n = 0)) %>%
+    mutate(label = if_else(
+      n > 0,
+      paste0(as.character(plot_group), "\n(n=", n, ")"),
+      as.character(plot_group)
+    ))
+
+  axis_labels <- setNames(label_df$label, as.character(label_df$plot_group))
 
   focal_x <- match(focal_group, group_order)
 
   if (is.na(focal_x)) {
-    warning("Focal group not found: ", focal_group)
+    warning("Focal group not found after filtering: ", focal_group)
   }
 
   y_rng <- range(df$pearson_raw, na.rm = TRUE)
   y_pad <- diff(y_rng) * 0.08
   if (y_pad == 0) y_pad <- 0.05
 
-  p <- ggplot(df, aes(x = plot_group, y = pearson_raw, fill = plot_group)) +
+  box_ymin <- y_rng[1] - y_pad
+  box_ymax <- y_rng[2] + (y_pad * 2.0)
+
+  ggplot(df, aes(x = plot_group, y = pearson_raw, fill = plot_group)) +
+    geom_hline(
+      yintercept = 0,
+      linewidth = 0.65,
+      color = "grey45"
+    ) +
     geom_violin(
       width = 0.78,
-      alpha = 0.72,
+      alpha = 0.76,
       linewidth = 0.35,
       color = "grey25",
       trim = FALSE,
@@ -224,42 +310,58 @@ make_violin_panel <- function(df, focal_group, show_x = FALSE) {
       linewidth = 0.30,
       color = "black"
     ) +
-    annotate(
-      "rect",
-      xmin = focal_x - 0.48,
-      xmax = focal_x + 0.48,
-      ymin = y_rng[1] - y_pad,
-      ymax = y_rng[2] + y_pad,
-      fill = NA,
-      color = "black",
-      linewidth = 0.9
-    ) +
+    {
+      if (!is.na(focal_x)) {
+        annotate(
+          "rect",
+          xmin = focal_x - 0.48,
+          xmax = focal_x + 0.48,
+          ymin = box_ymin,
+          ymax = box_ymax,
+          fill = NA,
+          color = "black",
+          linewidth = 0.4
+        )
+      }
+    } +
     scale_fill_manual(values = color_map, drop = FALSE) +
     scale_color_manual(values = color_map, drop = FALSE) +
     scale_x_discrete(
-      labels = setNames(label_df$label, label_df$plot_group),
+      limits = group_order,
+      labels = axis_labels,
       drop = FALSE
     ) +
     coord_cartesian(
       ylim = c(y_rng[1] - y_pad, y_rng[2] + y_pad),
       clip = "off"
     ) +
-    theme_transfer()
-
-  if (!show_x) {
-    p <- p +
-      theme(
-        axis.text.x = element_blank(),
-        axis.ticks.x = element_blank(),
-        axis.line.x = element_blank()
-      )
-  }
-
-  p
+    theme_transfer() +
+    {
+      if (!show_x) {
+        theme(
+          axis.text.x = element_blank(),
+          axis.ticks.x = element_blank(),
+          axis.line.x = element_blank()
+        )
+      }
+    }
 }
 
-df_h3k4me3 <- read_rankings(rankings_h3k4me3, metadata_file)
-df_h3k27me3 <- read_rankings(rankings_h3k27me3, metadata_file)
+df_h3k4me3_raw <- read_rankings(rankings_h3k4me3, metadata_file)
+df_h3k27me3_raw <- read_rankings(rankings_h3k27me3, metadata_file)
+
+cat("\nFiltering groups with fewer than", min_group_n, "tracks.\n")
+
+df_h3k4me3 <- filter_min_group_n(df_h3k4me3_raw, min_group_n)
+df_h3k27me3 <- filter_min_group_n(df_h3k27me3_raw, min_group_n)
+
+shared_group_order <- make_shared_group_order(
+  df_sort_source = df_h3k4me3,
+  df_other = df_h3k27me3
+)
+
+cat("\nShared x-axis order:\n")
+print(shared_group_order)
 
 summarize_and_test(df_h3k27me3, focal_h3k27me3, "A. lyrata H3K27me3 target")
 summarize_and_test(df_h3k4me3, focal_h3k4me3, "A. lyrata H3K4me3 target")
@@ -267,12 +369,14 @@ summarize_and_test(df_h3k4me3, focal_h3k4me3, "A. lyrata H3K4me3 target")
 p_top <- make_violin_panel(
   df = df_h3k27me3,
   focal_group = focal_h3k27me3,
+  group_order = shared_group_order,
   show_x = FALSE
 )
 
 p_bottom <- make_violin_panel(
   df = df_h3k4me3,
   focal_group = focal_h3k4me3,
+  group_order = shared_group_order,
   show_x = TRUE
 )
 
@@ -300,3 +404,4 @@ ggsave(out_pdf, combined, width = 8.8, height = 6.4, device = cairo_pdf)
 cat("\nSaved:\n")
 cat(out_png, "\n")
 cat(out_pdf, "\n")
+cat("\nNote: assay groups represented by fewer than", min_group_n, "tracks were excluded from violin plots.\n")
