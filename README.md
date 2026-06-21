@@ -61,4 +61,4 @@ git pull
 ### Annotation
 
 ### Run notes
-- Must have at least scaffolds >198kbp to use this tool.
+- Must have scaffolds >198kbp to use this tool.
