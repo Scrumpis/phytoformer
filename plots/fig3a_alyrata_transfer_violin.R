@@ -6,6 +6,28 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
+canonical_chip_label <- function(mark) {
+  mark <- toupper(as.character(mark))
+  mark <- str_replace_all(mark, "H2A\\.Z", "H2AZ")
+  mark <- str_replace_all(mark, "ATH2AZ", "H2AZ")
+
+  recode(
+    mark,
+    "H3K27AC"  = "ChIP:H3K27ac",
+    "H3K4ME3"  = "ChIP:H3K4me3",
+    "H3K36ME3" = "ChIP:H3K36me3",
+    "H3K27ME3" = "ChIP:H3K27me3",
+    "H3K4ME1"  = "ChIP:H3K4me1",
+    "H3K79ME2" = "ChIP:H3K79me2",
+    "H3K9AC"   = "ChIP:H3K9ac",
+    "H2AZ"     = "ChIP:H2A.Z",
+    "CTCF"     = "ChIP:CTCF",
+    "MYC2"     = "ChIP:MYC2",
+    "H3"       = "ChIP:H3",
+    .default = "ChIP:other"
+  )
+}
+
 extract_chip_mark <- function(description) {
   if (is.na(description)) return("ChIP:other")
 
@@ -20,7 +42,7 @@ extract_chip_mark <- function(description) {
   )
 
   for (pat in patterns) {
-    if (str_detect(desc, pat)) return(paste0("ChIP:", pat))
+    if (str_detect(desc, pat)) return(canonical_chip_label(pat))
   }
 
   "ChIP:other"
@@ -29,7 +51,24 @@ extract_chip_mark <- function(description) {
 normalize_group_label <- function(x) {
   x <- as.character(x)
   x <- str_replace(x, "^CHIP:", "ChIP:")
-  x
+  x <- str_replace(x, "^Chip:", "ChIP:")
+
+  case_when(
+    str_detect(toupper(x), "^CHIP:H3K27AC$")  ~ "ChIP:H3K27ac",
+    str_detect(toupper(x), "^CHIP:H3K4ME3$")  ~ "ChIP:H3K4me3",
+    str_detect(toupper(x), "^CHIP:H3K36ME3$") ~ "ChIP:H3K36me3",
+    str_detect(toupper(x), "^CHIP:H3K27ME3$") ~ "ChIP:H3K27me3",
+    str_detect(toupper(x), "^CHIP:H3K4ME1$")  ~ "ChIP:H3K4me1",
+    str_detect(toupper(x), "^CHIP:H3K79ME2$") ~ "ChIP:H3K79me2",
+    str_detect(toupper(x), "^CHIP:H3K9AC$")   ~ "ChIP:H3K9ac",
+    str_detect(toupper(x), "^CHIP:H2AZ$") |
+      str_detect(toupper(x), "^CHIP:H2A\\.Z$") ~ "ChIP:H2A.Z",
+    str_detect(toupper(x), "^CHIP:CTCF$")     ~ "ChIP:CTCF",
+    str_detect(toupper(x), "^CHIP:MYC2$")     ~ "ChIP:MYC2",
+    str_detect(toupper(x), "^CHIP:H3$")       ~ "ChIP:H3",
+    str_detect(toupper(x), "^CHIP:OTHER$")    ~ "ChIP:other",
+    TRUE ~ x
+  )
 }
 
 assign_datatype <- function(pred_dtype, meta_description) {
@@ -138,25 +177,25 @@ out_pdf <- get_arg("--out-pdf", "fig3a_alyrata_transfer_violin.pdf")
 
 min_group_n <- as.integer(get_arg("--min-group-n", "3"))
 
-focal_h3k4me3 <- normalize_group_label(get_arg("--focal-h3k4me3", "ChIP:H3K4ME3"))
-focal_h3k27me3 <- normalize_group_label(get_arg("--focal-h3k27me3", "ChIP:H3K27ME3"))
+focal_h3k4me3 <- normalize_group_label(get_arg("--focal-h3k4me3", "ChIP:H3K4me3"))
+focal_h3k27me3 <- normalize_group_label(get_arg("--focal-h3k27me3", "ChIP:H3K27me3"))
 
 if (is.null(metadata_file)) {
   stop("Please provide --metadata=tair10_targets.txt")
 }
 
 repressive_groups <- c(
-  "ChIP:H3K27ME3"
+  "ChIP:H3K27me3"
 )
 
 active_groups <- c(
-  "ChIP:H3K27AC",
-  "ChIP:H3K36ME3",
-  "ChIP:H3K4ME3",
-  "ChIP:H3K9AC",
-  "ChIP:H3K4ME1",
-  "ChIP:H3K79ME2",
-  "ChIP:H2AZ"
+  "ChIP:H3K27ac",
+  "ChIP:H3K36me3",
+  "ChIP:H3K4me3",
+  "ChIP:H3K9ac",
+  "ChIP:H3K4me1",
+  "ChIP:H3K79me2",
+  "ChIP:H2A.Z"
 )
 
 other_groups <- c(
@@ -219,16 +258,16 @@ color_map <- c(
   "CAGE" = "#6B8E23",
   "DNASE" = "#44AA99",
 
-  "ChIP:H3K27ME3" = "#7B3294",
+  "ChIP:H3K27me3" = "#7B3294",
 
-  "ChIP:H3K27AC" = "#66A61E",
-  "ChIP:H3K36ME3" = "#8DAA3B",
-  "ChIP:H3K4ME3" = "#2E8B57",
-  "ChIP:H3K9AC" = "#3CB371",
+  "ChIP:H3K27ac" = "#66A61E",
+  "ChIP:H3K36me3" = "#8DAA3B",
+  "ChIP:H3K4me3" = "#2E8B57",
+  "ChIP:H3K9ac" = "#3CB371",
 
-  "ChIP:H3K4ME1" = "#C9A227",
-  "ChIP:H3K79ME2" = "#BDBDBD",
-  "ChIP:H2AZ" = "#6FA8DC",
+  "ChIP:H3K4me1" = "#C9A227",
+  "ChIP:H3K79me2" = "#BDBDBD",
+  "ChIP:H2A.Z" = "#6FA8DC",
 
   "ChIP:H3" = "#969696",
   "ChIP:CTCF" = "#999999",
