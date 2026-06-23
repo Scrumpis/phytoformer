@@ -71,10 +71,10 @@ tracks <- data.frame(
     "H3K9ac",
     "H3K27ac",
     "H3K4me3",
-    "True H3K4me3",
+    "True\nH3K4me3",
     "H2A.Z",
     "H3K27me3",
-    "True H3K27me3"
+    "True\nH3K27me3"
   ),
   r_label = c(
     "R = 0.59",
@@ -185,10 +185,10 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
     ) +
     annotate(
       "text",
-      x = region_start - 0.020 * region_width,
+      x = region_start - 0.085 * region_width,
       y = ymax * 0.70,
       label = label,
-      hjust = 1,
+      hjust = 0.5,
       vjust = 0.5,
       size = TRACK_LABEL_SIZE,
       color = "black"
