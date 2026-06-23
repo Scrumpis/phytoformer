@@ -284,8 +284,7 @@ track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
 
 coord_plot <- make_region_label(region_start, region_end)
 
-spacer_small <- make_spacer_plot()
-spacer_big <- make_spacer_plot()
+spacer_h2az <- make_spacer_plot()
 
 plot_list <- list(
   track_plots[[1]],
@@ -293,9 +292,9 @@ plot_list <- list(
   track_plots[[3]],
   track_plots[[4]],
   track_plots[[5]],
-  spacer_small,
+  spacer_h2az,
   track_plots[[6]],
-  spacer_big,
+  spacer_h2az,
   track_plots[[7]],
   track_plots[[8]],
   coord_plot
@@ -303,7 +302,7 @@ plot_list <- list(
 
 height_vec <- c(
   rep(1.12, 5),
-  0.28,
+  0.34,
   1.12,
   0.34,
   rep(1.12, 2),
