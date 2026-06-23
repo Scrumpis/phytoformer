@@ -36,6 +36,11 @@ display_bin_bp <- 25
 scale_quantile <- 0.995
 show_scale_bar <- FALSE
 
+TRACK_LEFT_MARGIN <- 74
+TRACK_RIGHT_MARGIN <- 4
+TRACK_VERTICAL_MARGIN <- 4
+LABEL_X_OFFSET <- 0.085
+
 pred_bw_dir <- "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions"
 true_bw_dir <- "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws"
 fasta_path <- "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffs1-8.fa"
@@ -185,7 +190,7 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
     ) +
     annotate(
       "text",
-      x = region_start - 0.085 * region_width,
+      x = region_start - LABEL_X_OFFSET * region_width,
       y = ymax * 0.70,
       label = label,
       hjust = 0.5,
@@ -201,7 +206,14 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
       clip = "off"
     ) +
     theme_void() +
-    theme(plot.margin = margin(7, 10, 7, 92))
+    theme(
+      plot.margin = margin(
+        TRACK_VERTICAL_MARGIN,
+        TRACK_RIGHT_MARGIN,
+        TRACK_VERTICAL_MARGIN,
+        TRACK_LEFT_MARGIN
+      )
+    )
 
   if (!is.na(r_label) && r_label != "") {
     p <- p +
@@ -247,7 +259,7 @@ make_region_label <- function(region_start, region_end) {
     xlim(0, 1) +
     ylim(0, 1) +
     theme_void() +
-    theme(plot.margin = margin(8, 5, 16, 5))
+    theme(plot.margin = margin(2, 5, 6, 5))
 }
 
 make_scale_bar <- function(region_start, region_end) {
@@ -267,7 +279,7 @@ make_scale_bar <- function(region_start, region_end) {
     scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
     scale_y_continuous(limits = c(-0.05, 0.3), expand = c(0, 0)) +
     theme_void() +
-    theme(plot.margin = margin(0, 10, 0, 92))
+    theme(plot.margin = margin(0, TRACK_RIGHT_MARGIN, 0, TRACK_LEFT_MARGIN))
 }
 
 track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
@@ -301,18 +313,18 @@ plot_list <- list(
 )
 
 height_vec <- c(
-  rep(1.12, 5),
-  0.34,
-  1.12,
-  0.34,
-  rep(1.12, 2),
-  0.55
+  rep(1.24, 5),
+  0.22,
+  1.24,
+  0.22,
+  rep(1.24, 2),
+  0.34
 )
 
 if (show_scale_bar) {
   scale_plot <- make_scale_bar(region_start, region_end)
   plot_list <- c(list(scale_plot), plot_list)
-  height_vec <- c(0.30, height_vec)
+  height_vec <- c(0.24, height_vec)
 }
 
 fig <- wrap_plots(
