@@ -62,6 +62,7 @@ singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig
 ```
 **b. Genomic tracks**
 ```
+Rscript fig3b_genomic_tracks.R
 ```
 **c. Annotation**
 ```
