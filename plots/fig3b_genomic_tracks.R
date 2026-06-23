@@ -85,7 +85,7 @@ tracks <- data.frame(
     "R = 0.31 / 0.33",
     "R = 0.55",
     ""
-  )
+  ),
   path = c(
     file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"), # H3K36me3
     file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"), # H3K9ac
