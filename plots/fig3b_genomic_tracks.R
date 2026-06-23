@@ -5,6 +5,7 @@ suppressPackageStartupMessages({
   library(GenomicRanges)
   library(ggplot2)
   library(patchwork)
+  library(Rsamtools)
 })
 
 script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
@@ -34,15 +35,34 @@ display_bin_bp <- 25
 scale_quantile <- 0.995
 show_scale_bar <- FALSE
 
-pred_color <- "#3B6C8E"
-true_color <- "#f28e1c"
+pred_bw_dir <- "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions"
+true_bw_dir <- "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws"
+fasta_path <- "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffs1-8.fa"
 
-bw_dir <- "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions"
+region_chr <- "scaffold_4"
+region_start <- 21900000
+region_end <- 21950000
 
-# EDIT THESE TO MATCH THE IGV WINDOW
-region_chr <- "scaffold_1"
-region_start <- 1
-region_end <- 10000
+if (!file.exists(fasta_path)) {
+  stop("FASTA file was not found:\n", fasta_path)
+}
+
+fai_path <- paste0(fasta_path, ".fai")
+if (!file.exists(fai_path)) {
+  indexFa(fasta_path)
+}
+
+fai <- scanFaIndex(fasta_path)
+fai_seqnames <- as.character(seqnames(fai))
+
+if (!region_chr %in% fai_seqnames) {
+  stop(
+    "Region chromosome/scaffold was not found in FASTA index:\n",
+    region_chr,
+    "\nAvailable seqnames include:\n",
+    paste(head(fai_seqnames, 20), collapse = "\n")
+  )
+}
 
 tracks <- data.frame(
   label = c(
@@ -55,28 +75,25 @@ tracks <- data.frame(
     "H3K27me3",
     "True H3K27me3"
   ),
-  path = file.path(
-    bw_dir,
-    c(
-      "SRR17488650_avg2.pred.bin128.bw", # H3K36ME3
-      "SRR15853578_avg2.pred.bin128.bw", # H3K9AC
-      "SRR15853579_avg2.pred.bin128.bw", # H3K27AC
-      "SRR27927418_avg2.pred.bin128.bw", # H3K4ME3
-      "SRR1162929_avg2.dedup.bw",        # H3K4ME3 true data
-      "SRR11680167_avg2.pred.bin128.bw", # H2AZ
-      "SRR25249657_avg2.pred.bin128.bw", # H3K27ME3
-      "SRR1162931_avg2.dedup.bw"         # H3K27ME3 true data
-    )
+  path = c(
+    file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"), # H3K36me3
+    file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"), # H3K9ac
+    file.path(pred_bw_dir, "SRR15853579_avg2.pred.bin128.bw"), # H3K27ac
+    file.path(pred_bw_dir, "SRR27927418_avg2.pred.bin128.bw"), # H3K4me3
+    file.path(true_bw_dir, "SRR1162929_avg2.dedup.bw"),        # H3K4me3 true data
+    file.path(pred_bw_dir, "SRR11680167_avg2.pred.bin128.bw"), # H2A.Z
+    file.path(pred_bw_dir, "SRR25249657_avg2.pred.bin128.bw"), # H3K27me3
+    file.path(true_bw_dir, "SRR1162931_avg2.dedup.bw")         # H3K27me3 true data
   ),
   color = c(
-    "#8DAA3B", # H3K36ME3
-    "#3CB371", # H3K9AC
-    "#66A61E", # H3K27AC
-    "#2E8B57", # H3K4ME3
-    "#f28e1c", # true data
-    "#6FA8DC", # H2AZ
-    "#7B3294", # H3K27ME3
-    "#f28e1c"  # true data
+    "#8DAA3B",
+    "#3CB371",
+    "#66A61E",
+    "#2E8B57",
+    "#f28e1c",
+    "#6FA8DC",
+    "#7B3294",
+    "#f28e1c"
   ),
   stringsAsFactors = FALSE
 )
@@ -232,17 +249,22 @@ track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
   )
 })
 
-track_stack <- wrap_plots(track_plots, ncol = 1)
+coord_plot <- make_region_label(region_chr, region_start, region_end)
 
 if (show_scale_bar) {
-  fig <- make_scale_bar(region_start, region_end) /
-    track_stack /
-    make_region_label(region_chr, region_start, region_end) +
-    plot_layout(heights = c(0.25, 8, 0.25))
+  scale_plot <- make_scale_bar(region_start, region_end)
+
+  fig <- wrap_plots(
+    c(list(scale_plot), track_plots, list(coord_plot)),
+    ncol = 1,
+    heights = c(0.25, rep(1, length(track_plots)), 0.25)
+  )
 } else {
-  fig <- track_stack /
-    make_region_label(region_chr, region_start, region_end) +
-    plot_layout(heights = c(8, 0.25))
+  fig <- wrap_plots(
+    c(track_plots, list(coord_plot)),
+    ncol = 1,
+    heights = c(rep(1, length(track_plots)), 0.25)
+  )
 }
 
 save_fig1(
