@@ -23,8 +23,9 @@ axis_title_pt <- theme_fig1()$axis.title.x$size %||%
   10
 
 TEXT_SIZE <- axis_title_pt / .pt
-TRACK_LABEL_SIZE <- TEXT_SIZE * 0.75
-COORD_LABEL_SIZE <- TEXT_SIZE
+TRACK_LABEL_SIZE <- TEXT_SIZE * 0.78
+R_LABEL_SIZE <- TEXT_SIZE * 0.70
+COORD_LABEL_SIZE <- TEXT_SIZE * 0.90
 SCALE_LABEL_SIZE <- TEXT_SIZE * 0.85
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -75,6 +76,16 @@ tracks <- data.frame(
     "H3K27me3",
     "True H3K27me3"
   ),
+  r_label = c(
+    "R = XX",
+    "R = XX",
+    "R = XX",
+    "R = XX",
+    "",
+    "R = 0.31 / 0.33",
+    "R = 0.55",
+    ""
+  )
   path = c(
     file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"), # H3K36me3
     file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"), # H3K9ac
@@ -156,7 +167,7 @@ get_track_ymax <- function(dat, q = 0.995) {
   ymax
 }
 
-make_track_plot <- function(path, label, color, chr, region_start, region_end) {
+make_track_plot <- function(path, label, r_label, color, chr, region_start, region_end) {
   raw <- read_bw_region(path, chr, region_start, region_end)
   dat <- bin_signal_mean(raw, region_start, region_end, bin_bp = display_bin_bp)
 
@@ -165,7 +176,7 @@ make_track_plot <- function(path, label, color, chr, region_start, region_end) {
 
   region_width <- region_end - region_start + 1
 
-  ggplot(dat) +
+  p <- ggplot(dat) +
     geom_rect(
       aes(xmin = start, xmax = end + 1, ymin = 0, ymax = score_plot),
       fill = color,
@@ -174,29 +185,50 @@ make_track_plot <- function(path, label, color, chr, region_start, region_end) {
     ) +
     annotate(
       "text",
-      x = region_start - 0.018 * region_width,
-      y = ymax * 0.65,
+      x = region_start - 0.020 * region_width,
+      y = ymax * 0.70,
       label = label,
       hjust = 1,
       vjust = 0.5,
       size = TRACK_LABEL_SIZE,
-      color = "black",
-      fontface = "plain"
+      color = "black"
     ) +
     scale_x_continuous(expand = c(0, 0)) +
     scale_y_continuous(expand = c(0, 0)) +
     coord_cartesian(
       xlim = c(region_start, region_end),
-      ylim = c(0, ymax * 1.35),
+      ylim = c(0, ymax * 1.45),
       clip = "off"
     ) +
     theme_void() +
-    theme(plot.margin = margin(5, 8, 5, 80))
+    theme(plot.margin = margin(7, 10, 7, 92))
+
+  if (!is.na(r_label) && r_label != "") {
+    p <- p +
+      annotate(
+        "text",
+        x = region_end - 0.010 * region_width,
+        y = ymax * 1.30,
+        label = r_label,
+        hjust = 1,
+        vjust = 1,
+        size = R_LABEL_SIZE,
+        color = "black"
+      )
+  }
+
+  p
 }
 
-make_region_label <- function(chr, region_start, region_end) {
+make_spacer_plot <- function() {
+  ggplot() +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0))
+}
+
+make_region_label <- function(region_start, region_end) {
   region_label <- paste0(
-    chr, ":",
+    "Scaffold 4:",
     sprintf("%.2f", region_start / 1e6),
     "\u2013",
     sprintf("%.2f", region_end / 1e6),
@@ -207,14 +239,15 @@ make_region_label <- function(chr, region_start, region_end) {
     annotate(
       "text",
       x = 0.5,
-      y = 0.5,
+      y = 0.70,
       label = region_label,
       size = COORD_LABEL_SIZE,
-      color = "black",
-      fontface = "plain"
+      color = "black"
     ) +
+    xlim(0, 1) +
+    ylim(0, 1) +
     theme_void() +
-    theme(plot.margin = margin(0, 5, 0, 5))
+    theme(plot.margin = margin(8, 5, 16, 5))
 }
 
 make_scale_bar <- function(region_start, region_end) {
@@ -229,19 +262,19 @@ make_scale_bar <- function(region_start, region_end) {
       y = 0.15,
       label = paste0(round((region_end - region_start + 1) / 1000), " kb"),
       size = SCALE_LABEL_SIZE,
-      color = "black",
-      fontface = "plain"
+      color = "black"
     ) +
     scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
     scale_y_continuous(limits = c(-0.05, 0.3), expand = c(0, 0)) +
     theme_void() +
-    theme(plot.margin = margin(0, 8, 0, 80))
+    theme(plot.margin = margin(0, 10, 0, 92))
 }
 
 track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
   make_track_plot(
     path = tracks$path[i],
     label = tracks$label[i],
+    r_label = tracks$r_label[i],
     color = tracks$color[i],
     chr = region_chr,
     region_start = region_start,
@@ -249,30 +282,52 @@ track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
   )
 })
 
-coord_plot <- make_region_label(region_chr, region_start, region_end)
+coord_plot <- make_region_label(region_start, region_end)
+
+spacer_small <- make_spacer_plot()
+spacer_big <- make_spacer_plot()
+
+plot_list <- list(
+  track_plots[[1]],
+  track_plots[[2]],
+  track_plots[[3]],
+  track_plots[[4]],
+  track_plots[[5]],
+  spacer_small,
+  track_plots[[6]],
+  spacer_big,
+  track_plots[[7]],
+  track_plots[[8]],
+  coord_plot
+)
+
+height_vec <- c(
+  rep(1.12, 5),
+  0.28,
+  1.12,
+  0.34,
+  rep(1.12, 2),
+  0.55
+)
 
 if (show_scale_bar) {
   scale_plot <- make_scale_bar(region_start, region_end)
-
-  fig <- wrap_plots(
-    c(list(scale_plot), track_plots, list(coord_plot)),
-    ncol = 1,
-    heights = c(0.25, rep(1, length(track_plots)), 0.25)
-  )
-} else {
-  fig <- wrap_plots(
-    c(track_plots, list(coord_plot)),
-    ncol = 1,
-    heights = c(rep(1, length(track_plots)), 0.25)
-  )
+  plot_list <- c(list(scale_plot), plot_list)
+  height_vec <- c(0.30, height_vec)
 }
+
+fig <- wrap_plots(
+  plot_list,
+  ncol = 1,
+  heights = height_vec
+)
 
 save_fig1(
   fig,
   "fig3b_alyrata_zeroshot_tracks",
   outdir = outdir,
-  width = 10.8,
-  height = 4.2
+  width = 6.8,
+  height = 6.8
 )
 
 message("Wrote: ", file.path(outdir, "fig3b_alyrata_zeroshot_tracks.pdf"))
