@@ -6,7 +6,7 @@ An end-to-end Enformer workflow for predicting and analyzing cis-regulatory patt
   
 ## Repo Structure
 ```
-├── annotation/ - experimental, not ready for public use
+├── annotation/ - experimental analysis for paper
     ├── README.md
     ├── scripts
 ├── evaluation/ (move within finetuning)
