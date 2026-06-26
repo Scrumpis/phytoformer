@@ -41,10 +41,12 @@ if (length(summary_files) == 0) {
 TEXT_SIZE <- AXIS_TITLE_SIZE / .pt
 ANNOT_SIZE <- ANNOTATION_SIZE
 
+below_top10_col <- "#A8C8DA"
+
 threshold_cols <- c(
-  "Top 1%"  = "#3B6C8E",
-  "Top 5%"  = "#6F9DB8",
-  "Top 10%" = "#A8C8DA"
+  "Top 1%"  = "#244F73",
+  "Top 5%"  = "#4F86A8",
+  "Top 10%" = "#7FAFC8"
 )
 
 mark_cols <- c(
@@ -117,41 +119,48 @@ make_dummy_signal <- function(n = 900) {
 }
 
 make_threshold_df <- function(sig) {
-  cutoff_df <- tibble(
-    threshold = factor(
-      c("Top 10%", "Top 5%", "Top 1%"),
-      levels = c("Top 10%", "Top 5%", "Top 1%")
-    ),
-    cutoff = c(0.32, 0.48, 0.66)
-  )
+  cut10 <- 0.32
+  cut5  <- 0.48
+  cut1  <- 0.66
 
-  map_dfr(seq_len(nrow(cutoff_df)), function(i) {
-    this_threshold <- cutoff_df$threshold[i]
-    this_cutoff <- cutoff_df$cutoff[i]
+  bind_rows(
+    sig %>%
+      filter(signal >= cut10) %>%
+      mutate(
+        threshold = "Top 10%",
+        ymin = cut10,
+        ymax = pmin(signal, cut5)
+      ),
 
     sig %>%
+      filter(signal >= cut5) %>%
       mutate(
-        threshold = this_threshold,
-        cutoff = this_cutoff,
-        above = signal >= cutoff
-      ) %>%
+        threshold = "Top 5%",
+        ymin = cut5,
+        ymax = pmin(signal, cut1)
+      ),
+
+    sig %>%
+      filter(signal >= cut1) %>%
       mutate(
-        run_id = cumsum(above != lag(above, default = first(above)))
-      ) %>%
-      filter(above) %>%
-      mutate(
-        ymin = cutoff,
-        ymax = signal,
-        ribbon_group = paste(threshold, run_id, sep = "_")
+        threshold = "Top 1%",
+        ymin = cut1,
+        ymax = signal
       )
-  }) %>%
+  ) %>%
     mutate(
       threshold = factor(
         threshold,
         levels = c("Top 10%", "Top 5%", "Top 1%")
-      )
+      ),
+      above = ymax > ymin,
+      run_id = cumsum(
+        threshold != lag(threshold, default = first(threshold)) |
+          x - lag(x, default = first(x)) > 0.01
+      ),
+      ribbon_group = paste(threshold, run_id, sep = "_")
     ) %>%
-    arrange(threshold)
+    filter(above)
 }
 
 make_threshold_schematic <- function() {
@@ -171,7 +180,7 @@ make_threshold_schematic <- function() {
     geom_area(
       data = sig,
       aes(x = x, y = signal),
-      fill = "grey90",
+      fill = below_top10_col,
       color = "grey45",
       linewidth = 0.22
     ) +
