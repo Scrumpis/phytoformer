@@ -42,15 +42,14 @@ TEXT_SIZE <- AXIS_TITLE_SIZE / .pt
 ANNOT_SIZE <- ANNOTATION_SIZE
 
 threshold_cols <- c(
-  "Top 1%"  = "#244A63",
-  "Top 5%"  = "#3B6C8E",
-  "Top 10%" = "#6F9DB8",
-  "Top 20%" = "#A8C8DA"
+  "Top 1%"  = "#3B6C8E",
+  "Top 5%"  = "#6F9DB8",
+  "Top 10%" = "#A8C8DA"
 )
 
 mark_cols <- c(
-  "H3K27me3" = "#7B3294",
-  "H3K4me3" = "#2E8B57"
+  "H3K4me3" = "#2E8B57",
+  "H3K27me3" = "#7B3294"
 )
 
 parse_summary <- function(path) {
@@ -117,14 +116,23 @@ make_dummy_signal <- function(n = 900) {
   tibble(x = x, signal = signal)
 }
 
-make_threshold_df <- function(sig, thresholds = c(0.01, 0.05, 0.10, 0.20)) {
-  map_dfr(thresholds, function(q) {
-    cutoff <- quantile(sig$signal, probs = 1 - q, na.rm = TRUE)
+make_threshold_df <- function(sig) {
+  cutoff_df <- tibble(
+    threshold = factor(
+      c("Top 10%", "Top 5%", "Top 1%"),
+      levels = c("Top 10%", "Top 5%", "Top 1%")
+    ),
+    cutoff = c(0.32, 0.48, 0.66)
+  )
+
+  map_dfr(seq_len(nrow(cutoff_df)), function(i) {
+    this_threshold <- cutoff_df$threshold[i]
+    this_cutoff <- cutoff_df$cutoff[i]
 
     sig %>%
       mutate(
-        threshold = paste0("Top ", q * 100, "%"),
-        cutoff = as.numeric(cutoff),
+        threshold = this_threshold,
+        cutoff = this_cutoff,
         above = signal >= cutoff
       ) %>%
       mutate(
@@ -140,18 +148,24 @@ make_threshold_df <- function(sig, thresholds = c(0.01, 0.05, 0.10, 0.20)) {
     mutate(
       threshold = factor(
         threshold,
-        levels = c("Top 20%", "Top 10%", "Top 5%", "Top 1%")
+        levels = c("Top 10%", "Top 5%", "Top 1%")
       )
-    )
+    ) %>%
+    arrange(threshold)
 }
 
 make_threshold_schematic <- function() {
   sig <- make_dummy_signal()
   thr <- make_threshold_df(sig)
 
-  cutoff_df <- thr %>%
-    distinct(threshold, cutoff) %>%
-    mutate(label = as.character(threshold))
+  cutoff_df <- tibble(
+    threshold = factor(
+      c("Top 10%", "Top 5%", "Top 1%"),
+      levels = c("Top 10%", "Top 5%", "Top 1%")
+    ),
+    cutoff = c(0.32, 0.48, 0.66),
+    label = c("Top 10%", "Top 5%", "Top 1%")
+  )
 
   ggplot() +
     geom_area(
@@ -170,29 +184,35 @@ make_threshold_schematic <- function() {
         fill = threshold,
         group = ribbon_group
       ),
-      alpha = 0.98
+      alpha = 1
     ) +
-    geom_hline(
+    geom_segment(
       data = cutoff_df,
-      aes(yintercept = cutoff, color = threshold),
+      aes(
+        x = 0.155,
+        xend = 1.0,
+        y = cutoff,
+        yend = cutoff,
+        color = threshold
+      ),
       linewidth = 0.35,
       linetype = "22"
     ) +
     geom_text(
       data = cutoff_df,
       aes(
-        x = -0.025,
+        x = 0.018,
         y = cutoff,
         label = label,
         color = threshold
       ),
-      hjust = 1,
+      hjust = 0,
       vjust = 0.5,
       size = ANNOT_SIZE
     ) +
     scale_fill_manual(values = threshold_cols, guide = "none") +
     scale_color_manual(values = threshold_cols, guide = "none") +
-    scale_x_continuous(expand = c(0, 0), limits = c(-0.13, 1.0)) +
+    scale_x_continuous(expand = c(0, 0), limits = c(0, 1.0)) +
     scale_y_continuous(expand = expansion(mult = c(0.03, 0.08))) +
     coord_cartesian(clip = "off") +
     labs(x = NULL, y = NULL) +
@@ -203,20 +223,11 @@ make_threshold_schematic <- function() {
       axis.ticks = element_blank(),
       axis.title = element_blank(),
       panel.grid = element_blank(),
-      plot.margin = margin(4, 8, 1, 34)
+      plot.margin = margin(4, 8, 1, 4)
     )
 }
 
 make_auroc_plot <- function(plot_df) {
-  end_label_df <- plot_df %>%
-    group_by(mark) %>%
-    slice_max(order_by = peak_percent, n = 1, with_ties = FALSE) %>%
-    ungroup() %>%
-    mutate(
-      label = as.character(mark),
-      label_y = auroc
-    )
-
   x_breaks <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 10, 20, 30)
   x_labels <- c("0.1", "0.25", "0.5", "1", "2", "4", "8", "10", "20", "30")
   x_limits <- c(0.05, 32)
@@ -238,19 +249,10 @@ make_auroc_plot <- function(plot_df) {
     ) +
     geom_line(linewidth = 0.9, lineend = "round") +
     geom_point(size = 2.1, stroke = 0) +
-    geom_text(
-      data = end_label_df,
-      aes(
-        x = peak_percent,
-        y = label_y,
-        label = label,
-        color = mark
-      ),
-      hjust = -0.08,
-      size = 3.2,
-      show.legend = FALSE
+    scale_color_manual(
+      values = mark_cols,
+      name = NULL
     ) +
-    scale_color_manual(values = mark_cols, guide = "none") +
     scale_x_continuous(
       trans = scales::log2_trans(),
       breaks = x_breaks,
@@ -263,18 +265,30 @@ make_auroc_plot <- function(plot_df) {
       breaks = seq(0.5, 0.9, 0.1),
       expand = expansion(mult = c(0.01, 0.03))
     ) +
-    coord_cartesian(clip = "off") +
     labs(
       x = "Top-ranked genome-wide signal (%)",
       y = "AUROC"
     ) +
+    guides(
+      color = guide_legend(
+        ncol = 1,
+        byrow = TRUE,
+        override.aes = list(linewidth = 0.9, size = 2.1)
+      )
+    ) +
     theme_fig1() +
     theme(
       panel.grid = element_blank(),
-      legend.position = "none",
       axis.text = element_text(color = "black"),
       axis.text.x = element_text(size = AXIS_TEXT_SIZE),
-      plot.margin = margin(4, 42, 6, 8)
+      legend.position = c(0.70, 0.36),
+      legend.direction = "vertical",
+      legend.justification = "center",
+      legend.background = element_blank(),
+      legend.key = element_blank(),
+      legend.text = element_text(size = AXIS_TEXT_SIZE),
+      legend.spacing.y = unit(0.02, "in"),
+      plot.margin = margin(4, 8, 6, 8)
     )
 }
 
