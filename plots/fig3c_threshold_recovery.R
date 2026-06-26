@@ -1,0 +1,298 @@
+#!/usr/bin/env Rscript
+
+suppressPackageStartupMessages({
+  library(tidyverse)
+  library(ggplot2)
+  library(scales)
+  library(patchwork)
+})
+
+script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_file_arg) > 0) {
+  dirname(normalizePath(sub("^--file=", "", script_file_arg[1])))
+} else {
+  getwd()
+}
+
+source(file.path(script_dir, "fig1_theme.R"))
+
+args <- commandArgs(trailingOnly = TRUE)
+
+get_arg <- function(flag, default = NULL) {
+  hit <- grep(paste0("^", flag, "="), args, value = TRUE)
+  if (length(hit) == 0) return(default)
+  sub(paste0("^", flag, "="), "", hit[1])
+}
+
+input_dir <- get_arg("--input-dir", ".")
+out_png <- get_arg("--out-png", "fig3c_alyrata_threshold_auroc.png")
+out_pdf <- get_arg("--out-pdf", "fig3c_alyrata_threshold_auroc.pdf")
+
+summary_files <- list.files(
+  input_dir,
+  pattern = "H3K(4|27)me3_genome_top.*_retrieval\\.summary\\.tsv$",
+  full.names = TRUE
+)
+
+if (length(summary_files) == 0) {
+  stop("No matching summary files found in: ", input_dir)
+}
+
+TEXT_SIZE <- AXIS_TITLE_SIZE / .pt
+ANNOT_SIZE <- ANNOTATION_SIZE
+
+threshold_cols <- c(
+  "Top 1%"  = "#244A63",
+  "Top 5%"  = "#3B6C8E",
+  "Top 10%" = "#6F9DB8",
+  "Top 20%" = "#A8C8DA"
+)
+
+mark_cols <- c(
+  "H3K27me3" = "#7B3294",
+  "H3K4me3" = "#2E8B57"
+)
+
+parse_summary <- function(path) {
+  fname <- basename(path)
+
+  mark <- str_extract(fname, "H3K4me3|H3K27me3")
+
+  peak_percent_from_name <- str_match(
+    fname,
+    "genome_top(.+?)_retrieval\\.summary\\.tsv$"
+  )[, 2] %>%
+    as.numeric()
+
+  read_tsv(path, show_col_types = FALSE) %>%
+    mutate(
+      file = fname,
+      mark = case_when(
+        mark == "H3K4me3" ~ "H3K4me3",
+        mark == "H3K27me3" ~ "H3K27me3",
+        TRUE ~ mark
+      ),
+      peak_percent = if_else(
+        !is.na(peak_top_percent),
+        as.numeric(peak_top_percent),
+        peak_percent_from_name
+      ),
+      auroc = as.numeric(auroc)
+    )
+}
+
+plot_df <- map_dfr(summary_files, parse_summary) %>%
+  filter(
+    mark %in% c("H3K4me3", "H3K27me3"),
+    !is.na(peak_percent),
+    !is.na(auroc),
+    peak_percent > 0
+  ) %>%
+  mutate(
+    mark = factor(mark, levels = c("H3K4me3", "H3K27me3"))
+  ) %>%
+  arrange(mark, peak_percent)
+
+if (nrow(plot_df) == 0) {
+  stop("Summary files were found, but no valid AUROC rows were parsed.")
+}
+
+make_dummy_signal <- function(n = 900) {
+  x <- seq(0, 1, length.out = n)
+
+  gauss <- function(x, mu, sd, amp) {
+    amp * exp(-0.5 * ((x - mu) / sd)^2)
+  }
+
+  baseline <- 0.03
+
+  signal <-
+    baseline +
+    gauss(x, 0.22, 0.020, 2.30) +
+    gauss(x, 0.50, 0.028, 1.45) +
+    gauss(x, 0.76, 0.034, 0.95)
+
+  signal <- signal / max(signal)
+
+  tibble(x = x, signal = signal)
+}
+
+make_threshold_df <- function(sig, thresholds = c(0.01, 0.05, 0.10, 0.20)) {
+  map_dfr(thresholds, function(q) {
+    cutoff <- quantile(sig$signal, probs = 1 - q, na.rm = TRUE)
+
+    sig %>%
+      mutate(
+        threshold = paste0("Top ", q * 100, "%"),
+        cutoff = as.numeric(cutoff),
+        above = signal >= cutoff
+      ) %>%
+      mutate(
+        run_id = cumsum(above != lag(above, default = first(above)))
+      ) %>%
+      filter(above) %>%
+      mutate(
+        ymin = cutoff,
+        ymax = signal,
+        ribbon_group = paste(threshold, run_id, sep = "_")
+      )
+  }) %>%
+    mutate(
+      threshold = factor(
+        threshold,
+        levels = c("Top 20%", "Top 10%", "Top 5%", "Top 1%")
+      )
+    )
+}
+
+make_threshold_schematic <- function() {
+  sig <- make_dummy_signal()
+  thr <- make_threshold_df(sig)
+
+  cutoff_df <- thr %>%
+    distinct(threshold, cutoff) %>%
+    mutate(label = as.character(threshold))
+
+  ggplot() +
+    geom_area(
+      data = sig,
+      aes(x = x, y = signal),
+      fill = "grey90",
+      color = "grey45",
+      linewidth = 0.22
+    ) +
+    geom_ribbon(
+      data = thr,
+      aes(
+        x = x,
+        ymin = ymin,
+        ymax = ymax,
+        fill = threshold,
+        group = ribbon_group
+      ),
+      alpha = 0.98
+    ) +
+    geom_hline(
+      data = cutoff_df,
+      aes(yintercept = cutoff, color = threshold),
+      linewidth = 0.35,
+      linetype = "22"
+    ) +
+    geom_text(
+      data = cutoff_df,
+      aes(
+        x = -0.025,
+        y = cutoff,
+        label = label,
+        color = threshold
+      ),
+      hjust = 1,
+      vjust = 0.5,
+      size = ANNOT_SIZE
+    ) +
+    scale_fill_manual(values = threshold_cols, guide = "none") +
+    scale_color_manual(values = threshold_cols, guide = "none") +
+    scale_x_continuous(expand = c(0, 0), limits = c(-0.13, 1.0)) +
+    scale_y_continuous(expand = expansion(mult = c(0.03, 0.08))) +
+    coord_cartesian(clip = "off") +
+    labs(x = NULL, y = NULL) +
+    theme_fig1() +
+    theme(
+      axis.line = element_blank(),
+      axis.text = element_blank(),
+      axis.ticks = element_blank(),
+      axis.title = element_blank(),
+      panel.grid = element_blank(),
+      plot.margin = margin(4, 8, 1, 34)
+    )
+}
+
+make_auroc_plot <- function(plot_df) {
+  end_label_df <- plot_df %>%
+    group_by(mark) %>%
+    slice_max(order_by = peak_percent, n = 1, with_ties = FALSE) %>%
+    ungroup() %>%
+    mutate(
+      label = as.character(mark),
+      label_y = auroc
+    )
+
+  x_breaks <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 10, 20, 30)
+  x_labels <- c("0.1", "0.25", "0.5", "1", "2", "4", "8", "10", "20", "30")
+  x_limits <- c(0.05, 32)
+
+  ggplot(
+    plot_df,
+    aes(
+      x = peak_percent,
+      y = auroc,
+      color = mark,
+      group = mark
+    )
+  ) +
+    geom_hline(
+      yintercept = 0.5,
+      linewidth = 0.35,
+      linetype = "22",
+      color = "grey55"
+    ) +
+    geom_line(linewidth = 0.9, lineend = "round") +
+    geom_point(size = 2.1, stroke = 0) +
+    geom_text(
+      data = end_label_df,
+      aes(
+        x = peak_percent,
+        y = label_y,
+        label = label,
+        color = mark
+      ),
+      hjust = -0.08,
+      size = 3.2,
+      show.legend = FALSE
+    ) +
+    scale_color_manual(values = mark_cols, guide = "none") +
+    scale_x_continuous(
+      trans = scales::log2_trans(),
+      breaks = x_breaks,
+      labels = x_labels,
+      limits = x_limits,
+      expand = expansion(mult = c(0, 0))
+    ) +
+    scale_y_continuous(
+      limits = c(0.45, 0.92),
+      breaks = seq(0.5, 0.9, 0.1),
+      expand = expansion(mult = c(0.01, 0.03))
+    ) +
+    coord_cartesian(clip = "off") +
+    labs(
+      x = "Top-ranked genome-wide signal (%)",
+      y = "AUROC"
+    ) +
+    theme_fig1() +
+    theme(
+      panel.grid = element_blank(),
+      legend.position = "none",
+      axis.text = element_text(color = "black"),
+      axis.text.x = element_text(size = AXIS_TEXT_SIZE),
+      plot.margin = margin(4, 42, 6, 8)
+    )
+}
+
+schematic <- make_threshold_schematic()
+auroc_plot <- make_auroc_plot(plot_df)
+
+fig <- schematic / auroc_plot +
+  plot_layout(heights = c(1, 1.45))
+
+ggsave(out_png, fig, width = 4.8, height = 4.8, dpi = FIG1_DPI)
+ggsave(out_pdf, fig, width = 4.8, height = 4.8, device = cairo_pdf)
+
+write_tsv(
+  plot_df,
+  str_replace(out_png, "\\.png$", "_parsed_auroc.tsv")
+)
+
+cat("\nSaved:\n")
+cat(out_png, "\n")
+cat(out_pdf, "\n")
+cat(str_replace(out_png, "\\.png$", "_parsed_auroc.tsv"), "\n")
