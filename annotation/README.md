@@ -9,6 +9,7 @@ python regulatory_retrieval_metrics.py \
 --out-prefix H3K4me3_genome_top0.01_retrieval \
 --bin-size 128 --peak-quantile 0.0001 --scale rank --write-bed
 ```
+Run the wrapper for many comparisons, such as to build line plots of fold enrichment x peak threshold.
 
 ## Annotation Experimental
 ### Alyrata Track0
