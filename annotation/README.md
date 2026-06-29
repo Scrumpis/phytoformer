@@ -3,7 +3,11 @@
 
 ## True peak retreival from prediction statistics
 ```
-python regulatory_retrieval_metrics.py   --pred-bw /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR29564189_avg2.pred.bin128.bw   --true-bw /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw   --out-prefix H3K4me3_genome_top0.01_retrieval   --bin-size 128   --peak-quantile 0.0001   --scale rank   --write-bed
+python regulatory_retrieval_metrics.py \
+--pred-bw /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR29564189_avg2.pred.bin128.bw \
+--true-bw /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw \
+--out-prefix H3K4me3_genome_top0.01_retrieval \
+--bin-size 128 --peak-quantile 0.0001 --scale rank --write-bed
 ```
 
 ## Annotation Experimental
