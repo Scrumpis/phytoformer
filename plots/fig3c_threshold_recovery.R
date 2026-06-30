@@ -335,7 +335,7 @@ h3k4_plot <- make_single_fold_plot(
 y_axis_label <- make_y_axis_label()
 
 schematic_row <- plot_spacer() + schematic + plot_spacer() +
-  plot_layout(widths = c(0.28, 1, 0.08))
+  plot_layout(widths = c(0.27, 1, 0.08))
 
 line_plots <- h3k27_plot / h3k4_plot +
   plot_layout(heights = c(1, 1))
