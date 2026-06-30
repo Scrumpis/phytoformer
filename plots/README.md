@@ -66,4 +66,5 @@ Rscript fig3b_genomic_tracks.R
 ```
 **c. Annotation**
 ```
+singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig3c_threshold_recovery_foldenrich_v3.R --input-dir .
 ```
