@@ -287,7 +287,7 @@ theme_transfer <- function(base_size = 12) {
       axis.line.y = element_line(color = "black", linewidth = 0.35),
       panel.grid.major.y = element_line(linewidth = 0.25, color = "grey88"),
       panel.grid.minor.y = element_blank(),
-      plot.margin = margin(3, 8, 3, 8),
+      plot.margin = margin(0, 8, 0, 8),
       legend.position = "none"
     )
 }
@@ -450,8 +450,8 @@ combined <- (y_label | plot_stack) +
 
 #ggsave(out_png, combined, width = 8.8, height = 2.6, dpi = 600)
 #ggsave(out_pdf, combined, width = 8.8, height = 2.6, device = cairo_pdf)
-ggsave(out_png, combined, width = 8.8, height = 3.4, dpi = 600)
-ggsave(out_pdf, combined, width = 8.8, height = 3.4, device = cairo_pdf)
+ggsave(out_png, combined, width = 8.8, height = 4.1, dpi = 600)
+ggsave(out_pdf, combined, width = 8.8, height = 4.1, device = cairo_pdf)
 
 cat("\nSaved:\n")
 cat(out_png, "\n")
