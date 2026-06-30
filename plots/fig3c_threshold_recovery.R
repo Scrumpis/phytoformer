@@ -305,7 +305,7 @@ make_y_axis_label <- function() {
   ggplot() +
     annotate(
       "text",
-      x = 0.95,
+      x = 0.5,
       y = 0.5,
       label = "Fold enrichment over random",
       angle = 90,
@@ -313,8 +313,7 @@ make_y_axis_label <- function() {
       vjust = 0.5,
       size = TEXT_SIZE_GEOM
     ) +
-    xlim(0, 1) +
-    ylim(0, 1) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
     theme_void() +
     theme(plot.margin = margin(0, 0, 0, 0))
 }
@@ -335,37 +334,23 @@ h3k4_plot <- make_single_fold_plot(
 
 y_axis_label <- make_y_axis_label()
 
-schematic_row <- plot_spacer() + plot_spacer() + schematic + plot_spacer() +
-  plot_layout(widths = c(0.18, 0.45, 1, 0.25))
+schematic_row <- plot_spacer() + schematic + plot_spacer() +
+  plot_layout(widths = c(0.28, 1, 0.08))
 
-#line_plot_block <- y_axis_label + (h3k27_plot / h3k4_plot) +
-#  plot_layout(widths = c(0.18, 1))
+line_plots <- h3k27_plot / h3k4_plot +
+  plot_layout(heights = c(1, 1))
 
-#line_plot_block <- line_plot_block +
-#  inset_element(
-#y_axis_label,
- #   left = -0.3,
- #   right = 0.08,
- #   bottom = 0,
- #   top = 1,
- #   align_to = "panel"
- # )
-line_plot_block <- (h3k27_plot / h3k4_plot) +
-  inset_element(
-    y_axis_label,
-    left = -0.30,
-    right = 0.08,
-    bottom = 0,
-    top = 1,
-    align_to = "panel"
-  )
+line_plot_block <- y_axis_label + line_plots +
+  plot_layout(widths = c(0.12, 1, 0.08))
 
 fig <- schematic_row / line_plot_block +
   plot_layout(heights = c(0.48, 2.25)) &
   theme(plot.margin = margin(2, 2, 2, 2))
 
-ggsave(out_png, fig, width = 4.55, height = 6.55, dpi = FIG1_DPI)
-ggsave(out_pdf, fig, width = 4.55, height = 6.55, device = cairo_pdf)
+#ggsave(out_png, fig, width = 4.55, height = 6.55, dpi = FIG1_DPI)
+#ggsave(out_pdf, fig, width = 4.55, height = 6.55, device = cairo_pdf)
+ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
+ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
 
 write_tsv(
   plot_df,
