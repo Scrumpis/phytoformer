@@ -347,10 +347,10 @@ fig <- schematic_row / line_plot_block +
   plot_layout(heights = c(0.48, 2.25)) &
   theme(plot.margin = margin(2, 2, 2, 2))
 
-#ggsave(out_png, fig, width = 4.55, height = 6.55, dpi = FIG1_DPI)
-#ggsave(out_pdf, fig, width = 4.55, height = 6.55, device = cairo_pdf)
-ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
-ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
+#ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
+#ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
+ggsave(out_png, fig, width = 2.9, height = 5.1, dpi = FIG1_DPI)
+ggsave(out_pdf, fig, width = 2.9, height = 5.1, device = cairo_pdf)
 
 write_tsv(
   plot_df,
