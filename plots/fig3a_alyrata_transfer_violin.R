@@ -295,15 +295,26 @@ theme_transfer <- function(base_size = 12) {
 make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
   df <- df %>%
     mutate(plot_group = factor(plot_group, levels = group_order))
-
+  
   label_df <- df %>%
-    count(plot_group, name = "n") %>%
-    complete(plot_group = factor(group_order, levels = group_order), fill = list(n = 0)) %>%
-    mutate(label = if_else(
+  count(plot_group, name = "n") %>%
+  complete(plot_group = factor(group_order, levels = group_order), fill = list(n = 0)) %>%
+  mutate(
+    display_name = str_remove(as.character(plot_group), "^ChIP:"),
+    label = if_else(
       n > 0,
-      paste0(as.character(plot_group), "\n(n=", n, ")"),
-      as.character(plot_group)
-    ))
+      paste0(display_name, "\n(n=", n, ")"),
+      display_name
+    )
+  ) 
+  #label_df <- df %>%
+  #  count(plot_group, name = "n") %>%
+  #  complete(plot_group = factor(group_order, levels = group_order), fill = list(n = 0)) %>%
+  #  mutate(label = if_else(
+  #    n > 0,
+  #    paste0(as.character(plot_group), "\n(n=", n, ")"),
+  #    as.character(plot_group)
+  #  ))
 
   axis_labels <- setNames(label_df$label, as.character(label_df$plot_group))
 
@@ -437,8 +448,8 @@ plot_stack <- p_top / p_bottom +
 combined <- (y_label | plot_stack) +
   plot_layout(widths = c(0.035, 1))
 
-ggsave(out_png, combined, width = 8.8, height = 6.4, dpi = 600)
-ggsave(out_pdf, combined, width = 8.8, height = 6.4, device = cairo_pdf)
+ggsave(out_png, combined, width = 8.8, height = 2.6, dpi = 600)
+ggsave(out_pdf, combined, width = 8.8, height = 2.6, device = cairo_pdf)
 
 cat("\nSaved:\n")
 cat(out_png, "\n")
