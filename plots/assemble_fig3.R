@@ -38,11 +38,11 @@ out_width_in <- 8.8
 #top_height_in <- 3.3
 #bottom_height_in <- 5.1
 top_height_in <- 4.2
-bottom_height_in <- 5.4
+bottom_height_in <- 5.6
 
 gutter_in <- 0.16
 #row_gap_in <- 0.12
-row_gap_in <- 0.04
+row_gap_in <- 0.08
 label_pad_in <- 0.22
 label_offset_in <- 0.02
 
@@ -64,18 +64,14 @@ c_width_px <- bottom_panel_width_px - b_width_px
 
 label_pointsize <- round(22 * dpi / 72)
 
-#resize_exact <- function(img, width_px, height_px) {
-#  image_resize(img, paste0(width_px, "x", height_px, "!"))
-#}
-resize_exact <- function(img, width_px) {
-  image_resize(img, paste0(width_px, "x"))
+resize_exact <- function(img, width_px, height_px) {
+  image_resize(img, paste0(width_px, "x", height_px, "!"))
 }
 
 make_cell <- function(img, label, width_px, height_px) {
   panel_height_px <- height_px - label_pad_px
 
-  #panel <- resize_exact(img, width_px, panel_height_px)
-  panel <- resize_exact(img, width_px)
+  panel <- resize_exact(img, width_px, panel_height_px)
 
   cell <- image_blank(width_px, height_px, color = "white")
 
