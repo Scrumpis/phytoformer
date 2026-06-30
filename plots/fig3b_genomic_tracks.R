@@ -333,12 +333,20 @@ fig <- wrap_plots(
   heights = height_vec
 )
 
+#save_fig1(
+#  fig,
+#  "fig3b_alyrata_zeroshot_tracks",
+#  outdir = outdir,
+#  width = 6.8,
+#  height = 6.8
+#)
+# Fig3B genome browser
 save_fig1(
   fig,
   "fig3b_alyrata_zeroshot_tracks",
   outdir = outdir,
-  width = 6.8,
-  height = 6.8
+  width = 5.7,
+  height = 5.1
 )
 
 message("Wrote: ", file.path(outdir, "fig3b_alyrata_zeroshot_tracks.pdf"))
