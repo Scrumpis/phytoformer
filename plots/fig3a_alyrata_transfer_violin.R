@@ -448,8 +448,10 @@ plot_stack <- p_top / p_bottom +
 combined <- (y_label | plot_stack) +
   plot_layout(widths = c(0.035, 1))
 
-ggsave(out_png, combined, width = 8.8, height = 2.6, dpi = 600)
-ggsave(out_pdf, combined, width = 8.8, height = 2.6, device = cairo_pdf)
+#ggsave(out_png, combined, width = 8.8, height = 2.6, dpi = 600)
+#ggsave(out_pdf, combined, width = 8.8, height = 2.6, device = cairo_pdf)
+ggsave(out_png, combined, width = 8.8, height = 3.4, dpi = 600)
+ggsave(out_pdf, combined, width = 8.8, height = 3.4, device = cairo_pdf)
 
 cat("\nSaved:\n")
 cat(out_png, "\n")
