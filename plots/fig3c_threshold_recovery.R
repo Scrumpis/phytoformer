@@ -25,8 +25,8 @@ get_arg <- function(flag, default = NULL) {
 }
 
 input_dir <- get_arg("--input-dir", ".")
-out_png <- get_arg("--out-png", "fig3c_alyrata_threshold_auroc.png")
-out_pdf <- get_arg("--out-pdf", "fig3c_alyrata_threshold_auroc.pdf")
+out_png <- get_arg("--out-png", "fig3c_alyrata_threshold_fold_enrichment.png")
+out_pdf <- get_arg("--out-pdf", "fig3c_alyrata_threshold_fold_enrichment.pdf")
 
 summary_files <- list.files(
   input_dir,
@@ -38,14 +38,15 @@ if (length(summary_files) == 0) {
   stop("No matching summary files found in: ", input_dir)
 }
 
-TEXT_SIZE <- AXIS_TITLE_SIZE / .pt
-ANNOT_SIZE <- ANNOTATION_SIZE
+TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE / .pt
+AXIS_TEXT_SIZE_GEOM <- AXIS_TEXT_SIZE / .pt
+ANNOT_SIZE_GEOM <- AXIS_TEXT_SIZE / .pt
 
 below_top10_col <- "#A8C8DA"
 
 threshold_cols <- c(
-  "Top 1%"  = "#244F73",
-  "Top 5%"  = "#4F86A8",
+  "Top 1%" = "#244F73",
+  "Top 5%" = "#4F86A8",
   "Top 10%" = "#7FAFC8"
 )
 
@@ -78,7 +79,7 @@ parse_summary <- function(path) {
         as.numeric(peak_top_percent),
         peak_percent_from_name
       ),
-      auroc = as.numeric(auroc)
+      fold_enrichment_over_random = as.numeric(fold_enrichment_over_random)
     )
 }
 
@@ -86,33 +87,36 @@ plot_df <- map_dfr(summary_files, parse_summary) %>%
   filter(
     mark %in% c("H3K4me3", "H3K27me3"),
     !is.na(peak_percent),
-    !is.na(auroc),
+    !is.na(fold_enrichment_over_random),
     peak_percent > 0
   ) %>%
-  mutate(
-    mark = factor(mark, levels = c("H3K4me3", "H3K27me3"))
-  ) %>%
+  mutate(mark = factor(mark, levels = c("H3K27me3", "H3K4me3"))) %>%
   arrange(mark, peak_percent)
 
 if (nrow(plot_df) == 0) {
-  stop("Summary files were found, but no valid AUROC rows were parsed.")
+  stop("Summary files were found, but no valid fold-enrichment rows were parsed.")
 }
 
-make_dummy_signal <- function(n = 900) {
+make_dummy_signal <- function(n = 1200) {
   x <- seq(0, 1, length.out = n)
 
   gauss <- function(x, mu, sd, amp) {
     amp * exp(-0.5 * ((x - mu) / sd)^2)
   }
 
-  baseline <- 0.03
+  baseline <- 0.025
 
-  signal <-
-    baseline +
-    gauss(x, 0.22, 0.020, 2.30) +
-    gauss(x, 0.50, 0.028, 1.45) +
-    gauss(x, 0.76, 0.034, 0.95)
+  peak1 <- gauss(x, 0.220, 0.018, 2.20) +
+    gauss(x, 0.235, 0.028, 0.50)
 
+  peak2 <- gauss(x, 0.500, 0.027, 1.35) +
+    gauss(x, 0.485, 0.020, 0.28)
+
+  peak3 <- gauss(x, 0.760, 0.036, 0.88) +
+    gauss(x, 0.785, 0.050, 0.18)
+
+  signal <- baseline + peak1 + peak2 + peak3
+  signal <- pmax(signal, 0)
   signal <- signal / max(signal)
 
   tibble(x = x, signal = signal)
@@ -120,8 +124,8 @@ make_dummy_signal <- function(n = 900) {
 
 make_threshold_df <- function(sig) {
   cut10 <- 0.32
-  cut5  <- 0.48
-  cut1  <- 0.66
+  cut5 <- 0.48
+  cut1 <- 0.66
 
   bind_rows(
     sig %>%
@@ -131,7 +135,6 @@ make_threshold_df <- function(sig) {
         ymin = cut10,
         ymax = pmin(signal, cut5)
       ),
-
     sig %>%
       filter(signal >= cut5) %>%
       mutate(
@@ -139,7 +142,6 @@ make_threshold_df <- function(sig) {
         ymin = cut5,
         ymax = pmin(signal, cut1)
       ),
-
     sig %>%
       filter(signal >= cut1) %>%
       mutate(
@@ -149,10 +151,7 @@ make_threshold_df <- function(sig) {
       )
   ) %>%
     mutate(
-      threshold = factor(
-        threshold,
-        levels = c("Top 10%", "Top 5%", "Top 1%")
-      ),
+      threshold = factor(threshold, levels = c("Top 10%", "Top 5%", "Top 1%")),
       above = ymax > ymin,
       run_id = cumsum(
         threshold != lag(threshold, default = first(threshold)) |
@@ -198,32 +197,33 @@ make_threshold_schematic <- function() {
     geom_segment(
       data = cutoff_df,
       aes(
-        x = 0.155,
+        x = 0.12,
         xend = 1.0,
         y = cutoff,
         yend = cutoff,
         color = threshold
       ),
-      linewidth = 0.35,
+      linewidth = 0.50,
       linetype = "22"
     ) +
     geom_text(
       data = cutoff_df,
       aes(
-        x = 0.018,
+        x = -0.125,
         y = cutoff,
         label = label,
         color = threshold
       ),
       hjust = 0,
       vjust = 0.5,
-      size = ANNOT_SIZE
+      size = ANNOT_SIZE_GEOM
     ) +
     scale_fill_manual(values = threshold_cols, guide = "none") +
     scale_color_manual(values = threshold_cols, guide = "none") +
-    scale_x_continuous(expand = c(0, 0), limits = c(0, 1.0)) +
-    scale_y_continuous(expand = expansion(mult = c(0.03, 0.08))) +
-    coord_cartesian(clip = "off") +
+    scale_x_continuous(expand = c(0, 0)) + #, limits = c(0, 1)) +
+    scale_y_continuous(expand = expansion(mult = c(0.03, 0.07))) +
+    #coord_cartesian(clip = "off") +
+    coord_cartesian(xlim = c(0, 1), clip = "off") +
     labs(x = NULL, y = NULL) +
     theme_fig1() +
     theme(
@@ -232,92 +232,147 @@ make_threshold_schematic <- function() {
       axis.ticks = element_blank(),
       axis.title = element_blank(),
       panel.grid = element_blank(),
-      plot.margin = margin(4, 8, 1, 4)
+      plot.margin = margin(0, 2, 4, 30)
     )
 }
 
-make_auroc_plot <- function(plot_df) {
-  #x_breaks <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 10, 20, 30)
-  #x_labels <- c("0.1", "0.25", "0.5", "1", "2", "4", "8", "10", "20", "30")
+make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
   x_breaks <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 16, 32)
   x_labels <- c("0.1", "0.25", "0.5", "1", "2", "4", "8", "16", "32")
   x_limits <- c(0.075, 36)
 
-  ggplot(
-    plot_df,
-    aes(
-      x = peak_percent,
-      y = auroc,
-      color = mark,
-      group = mark
-    )
-  ) +
+  df_mark <- plot_df %>%
+    filter(mark == mark_name) %>%
+    arrange(peak_percent)
+
+  y_max <- max(df_mark$fold_enrichment_over_random, na.rm = TRUE)
+  y_upper <- ceiling(y_max * 1.12)
+
+  ggplot(df_mark, aes(x = peak_percent, y = fold_enrichment_over_random)) +
     geom_hline(
-      yintercept = 0.5,
+      yintercept = 1,
       linewidth = 0.35,
       linetype = "22",
       color = "grey55"
     ) +
-    geom_line(linewidth = 0.9, lineend = "round") +
-    geom_point(size = 2.1, stroke = 0) +
-    scale_color_manual(
-      values = mark_cols,
-      name = NULL
+    geom_line(
+      color = mark_cols[[mark_name]],
+      linewidth = 1.0,
+      lineend = "round",
+      linejoin = "round"
+    ) +
+    annotate(
+      "text",
+      x = 0.085,
+      y = y_upper,
+      label = mark_name,
+      hjust = 0,
+      vjust = 1.25,
+      size = AXIS_TEXT_SIZE_GEOM,
+      color = mark_cols[[mark_name]]
     ) +
     scale_x_continuous(
       trans = scales::log2_trans(),
       breaks = x_breaks,
-      labels = x_labels,
+      labels = if (show_x) x_labels else NULL,
       limits = x_limits,
       expand = expansion(mult = c(0, 0))
     ) +
     scale_y_continuous(
-      limits = c(0.45, 0.92),
-      breaks = seq(0.5, 0.9, 0.1),
+      limits = c(0, y_upper),
+      breaks = pretty_breaks(n = 4),
       expand = expansion(mult = c(0.01, 0.03))
     ) +
     labs(
-      x = "Top-ranked genome-wide signal (%)",
-      y = "AUROC"
+      x = if (show_x) "Top-ranked genome-wide signal (%)" else NULL,
+      y = NULL
     ) +
-    guides(
-      color = guide_legend(
-        ncol = 1,
-        byrow = TRUE,
-        override.aes = list(linewidth = 0.9, size = 2.1)
-      )
-    ) +
+    coord_cartesian(clip = "off") +
     theme_fig1() +
     theme(
+      aspect.ratio = 1,
       panel.grid = element_blank(),
       axis.text = element_text(color = "black"),
       axis.text.x = element_text(size = AXIS_TEXT_SIZE),
-      legend.position = c(0.70, 0.36),
-      legend.direction = "vertical",
-      legend.justification = "center",
-      legend.background = element_blank(),
-      legend.key = element_blank(),
-      legend.text = element_text(size = AXIS_TEXT_SIZE),
-      legend.spacing.y = unit(0.02, "in"),
-      plot.margin = margin(4, 8, 6, 8)
+      axis.title.y = element_blank(),
+      axis.title.y.left = element_blank(),
+      axis.ticks.x = if (show_x) element_line(color = "black") else element_blank(),
+      plot.margin = margin(1, 2, 1, 0)
     )
 }
 
+make_y_axis_label <- function() {
+  ggplot() +
+    annotate(
+      "text",
+      x = 0.95,
+      y = 0.5,
+      label = "Fold enrichment over random",
+      angle = 90,
+      hjust = 0.5,
+      vjust = 0.5,
+      size = TEXT_SIZE_GEOM
+    ) +
+    xlim(0, 1) +
+    ylim(0, 1) +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0))
+}
+
 schematic <- make_threshold_schematic()
-auroc_plot <- make_auroc_plot(plot_df)
 
-fig <- schematic / auroc_plot +
-  plot_layout(heights = c(1, 1.45))
+h3k27_plot <- make_single_fold_plot(
+  plot_df = plot_df,
+  mark_name = "H3K27me3",
+  show_x = FALSE
+)
 
-ggsave(out_png, fig, width = 4.8, height = 4.8, dpi = FIG1_DPI)
-ggsave(out_pdf, fig, width = 4.8, height = 4.8, device = cairo_pdf)
+h3k4_plot <- make_single_fold_plot(
+  plot_df = plot_df,
+  mark_name = "H3K4me3",
+  show_x = TRUE
+)
+
+y_axis_label <- make_y_axis_label()
+
+schematic_row <- plot_spacer() + plot_spacer() + schematic + plot_spacer() +
+  plot_layout(widths = c(0.18, 0.45, 1, 0.25))
+
+#line_plot_block <- y_axis_label + (h3k27_plot / h3k4_plot) +
+#  plot_layout(widths = c(0.18, 1))
+
+#line_plot_block <- line_plot_block +
+#  inset_element(
+#y_axis_label,
+ #   left = -0.3,
+ #   right = 0.08,
+ #   bottom = 0,
+ #   top = 1,
+ #   align_to = "panel"
+ # )
+line_plot_block <- (h3k27_plot / h3k4_plot) +
+  inset_element(
+    y_axis_label,
+    left = -0.30,
+    right = 0.08,
+    bottom = 0,
+    top = 1,
+    align_to = "panel"
+  )
+
+fig <- schematic_row / line_plot_block +
+  plot_layout(heights = c(0.48, 2.25)) &
+  theme(plot.margin = margin(2, 2, 2, 2))
+
+ggsave(out_png, fig, width = 4.55, height = 6.55, dpi = FIG1_DPI)
+ggsave(out_pdf, fig, width = 4.55, height = 6.55, device = cairo_pdf)
 
 write_tsv(
   plot_df,
-  str_replace(out_png, "\\.png$", "_parsed_auroc.tsv")
+  str_replace(out_png, "\\.png$", "_parsed_fold_enrichment.tsv")
 )
 
 cat("\nSaved:\n")
 cat(out_png, "\n")
 cat(out_pdf, "\n")
-cat(str_replace(out_png, "\\.png$", "_parsed_auroc.tsv"), "\n")
+cat(str_replace(out_png, "\\.png$", "_parsed_fold_enrichment.tsv"), "\n")
