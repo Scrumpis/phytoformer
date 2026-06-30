@@ -36,7 +36,7 @@ display_bin_bp <- 25
 scale_quantile <- 0.995
 show_scale_bar <- FALSE
 
-TRACK_LEFT_MARGIN <- 74
+TRACK_LEFT_MARGIN <- 60
 TRACK_RIGHT_MARGIN <- 4
 TRACK_VERTICAL_MARGIN <- 4
 LABEL_X_OFFSET <- 0.085
@@ -251,7 +251,7 @@ make_region_label <- function(region_start, region_end) {
     annotate(
       "text",
       x = 0.5,
-      y = 0.70,
+      y = 0.35,
       label = region_label,
       size = COORD_LABEL_SIZE,
       color = "black"
@@ -318,7 +318,7 @@ height_vec <- c(
   1.24,
   0.22,
   rep(1.24, 2),
-  0.34
+  0.55
 )
 
 if (show_scale_bar) {
@@ -346,7 +346,7 @@ save_fig1(
   "fig3b_alyrata_zeroshot_tracks",
   outdir = outdir,
   width = 5.7,
-  height = 5.1
+  height = 5.18
 )
 
 message("Wrote: ", file.path(outdir, "fig3b_alyrata_zeroshot_tracks.pdf"))
