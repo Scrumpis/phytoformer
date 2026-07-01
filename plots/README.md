@@ -36,12 +36,14 @@ Rscript assemble_fig1.R
 ## Figure 2: A. thaliana Fine-tuning
 **a. Histogram**
 ```
-singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig2a_track_correlation_histogram.R ../eval_out_finetuned/per_track_metrics.csv .
+singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+Rscript fig2a_track_correlation_histogram.R ../eval_out_finetuned/per_track_metrics.csv .
 ```
 
 **b. Dataset size line plot**
 ```
-singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig2b_subset_track_count_performance.R overall_compare_subsets.csv .
+singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+Rscript fig2b_subset_track_count_performance.R overall_compare_subsets.csv .
 ```
 
 **c. Genomic tracks**
@@ -56,7 +58,8 @@ Rscript assemble_fig2.R fig2 fig2
 ## Figure 3: A. lyrata Zero-shot and Annotation
 **a. Violin plot**
 ```
-singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig3a_alyrata_transfer_violin.R \
+singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+Rscript fig3a_alyrata_transfer_violin.R \
 --metadata=athaliana_tair10_targets.txt --rankings-h3k4me3=alyrata_h3k4me3_track1_rankings.tsv \
 --rankings-h3k27me3=alyrata_h3k27me3_track0_rankings.tsv --focal-h3k4me3=CHIP:H3K4ME3 --focal-h3k27me3=CHIP:H3K27ME3
 ```
@@ -66,7 +69,8 @@ Rscript fig3b_genomic_tracks.R
 ```
 **c. Annotation**
 ```
-singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig3c_threshold_recovery.R --input-dir .
+singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+Rscript fig3c_threshold_recovery.R --input-dir .
 ```
 **Assemble Figure 3**
 ```
