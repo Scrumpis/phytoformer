@@ -301,22 +301,6 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     )
 }
 
-#make_y_axis_label <- function() {
-#  ggplot() +
-#    annotate(
-#      "text",
-#      x = 0.5,
-#      y = 0.5,
-#      label = "Fold enrichment over random",
-#      angle = 90,
-#      hjust = 0.5,
-#      vjust = 0.5,
-#      size = TEXT_SIZE_GEOM
-#    ) +
-#    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
-#    theme_void() +
-#    theme(plot.margin = margin(0, 0, 0, 0))
-#}
 make_y_axis_label <- function() {
   ggplot() +
     annotate(
@@ -368,8 +352,8 @@ fig <- schematic_row / line_plot_block / plot_spacer() +
 
 #ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
 #ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
-ggsave(out_png, fig, width = 3.1, height = 5.1, dpi = FIG1_DPI) #2.9
-ggsave(out_pdf, fig, width = 3.1, height = 5.1, device = cairo_pdf)
+ggsave(out_png, fig, width = 3.4, height = 5.18, dpi = FIG1_DPI) #2.9
+ggsave(out_pdf, fig, width = 3.4, height = 5.18, device = cairo_pdf)
 
 write_tsv(
   plot_df,
