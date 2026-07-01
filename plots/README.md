@@ -68,3 +68,7 @@ Rscript fig3b_genomic_tracks.R
 ```
 singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif Rscript fig3c_threshold_recovery.R --input-dir .
 ```
+**Assemble Figure 3**
+```
+Rscript assemble_fig3.R fig3 fig3
+```
