@@ -237,8 +237,8 @@ make_threshold_schematic <- function() {
 }
 
 make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
-  x_breaks <- c(0.1, 0.25, 0.5, 1, 2, 4, 8, 16, 32)
-  x_labels <- c("0.1", "0.25", "0.5", "1", "2", "4", "8", "16", "32")
+  x_breaks <- c(0.1, 0.2, 0.5, 1, 2, 4, 8, 16, 32)
+  x_labels <- c("0.1", "0.2", "0.5", "1", "2", "4", "8", "16", "32")
   x_limits <- c(0.075, 36)
 
   df_mark <- plot_df %>%
@@ -284,7 +284,7 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
       expand = expansion(mult = c(0.01, 0.03))
     ) +
     labs(
-      x = if (show_x) "Top-ranked genome-wide signal (%)" else NULL,
+      x = if (show_x) "Signal threshold(%)" else NULL,
       y = NULL
     ) +
     coord_cartesian(clip = "off") +
@@ -301,13 +301,29 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     )
 }
 
+#make_y_axis_label <- function() {
+#  ggplot() +
+#    annotate(
+#      "text",
+#      x = 0.5,
+#      y = 0.5,
+#      label = "Fold enrichment over random",
+#      angle = 90,
+#      hjust = 0.5,
+#      vjust = 0.5,
+#      size = TEXT_SIZE_GEOM
+#    ) +
+#    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
+#    theme_void() +
+#    theme(plot.margin = margin(0, 0, 0, 0))
+#}
 make_y_axis_label <- function() {
   ggplot() +
     annotate(
       "text",
-      x = 0.5,
+      x = 0.95,   # larger = shifted right, closer to plots
       y = 0.5,
-      label = "Fold enrichment over random",
+      label = "Fold enrichment",
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
@@ -343,14 +359,17 @@ line_plots <- h3k27_plot / h3k4_plot +
 line_plot_block <- y_axis_label + line_plots +
   plot_layout(widths = c(0.12, 1, 0.08))
 
-fig <- schematic_row / line_plot_block +
-  plot_layout(heights = c(0.48, 2.25)) &
+#fig <- schematic_row / line_plot_block +
+#  plot_layout(heights = c(0.48, 2.25)) &
+#  theme(plot.margin = margin(2, 2, 2, 2))
+fig <- schematic_row / line_plot_block / plot_spacer() +
+  plot_layout(heights = c(0.48, 2.25, 0.01)) &
   theme(plot.margin = margin(2, 2, 2, 2))
 
 #ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
 #ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
-ggsave(out_png, fig, width = 2.9, height = 5.1, dpi = FIG1_DPI)
-ggsave(out_pdf, fig, width = 2.9, height = 5.1, device = cairo_pdf)
+ggsave(out_png, fig, width = 3.1, height = 5.1, dpi = FIG1_DPI) #2.9
+ggsave(out_pdf, fig, width = 3.1, height = 5.1, device = cairo_pdf)
 
 write_tsv(
   plot_df,
