@@ -290,7 +290,7 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     coord_cartesian(clip = "off") +
     theme_fig1() +
     theme(
-      aspect.ratio = 1,
+      #aspect.ratio = 0.75,
       panel.grid = element_blank(),
       axis.text = element_text(color = "black"),
       axis.text.x = element_text(size = AXIS_TEXT_SIZE),
@@ -305,8 +305,8 @@ make_y_axis_label <- function() {
   ggplot() +
     annotate(
       "text",
-      x = 0.95,   # larger = shifted right, closer to plots
-      y = 0.5,
+      x = 0.85,   # larger = shifted right, closer to plots
+      y = 0.52,
       label = "Fold enrichment",
       angle = 90,
       hjust = 0.5,
@@ -335,13 +335,13 @@ h3k4_plot <- make_single_fold_plot(
 y_axis_label <- make_y_axis_label()
 
 schematic_row <- plot_spacer() + schematic + plot_spacer() +
-  plot_layout(widths = c(0.27, 1, 0.08))
+  plot_layout(widths = c(0.27, 1, 0.08)) #0.08
 
 line_plots <- h3k27_plot / h3k4_plot +
   plot_layout(heights = c(1, 1))
 
 line_plot_block <- y_axis_label + line_plots +
-  plot_layout(widths = c(0.12, 1, 0.08))
+  plot_layout(widths = c(0.12, 1)) #0.08
 
 #fig <- schematic_row / line_plot_block +
 #  plot_layout(heights = c(0.48, 2.25)) &
@@ -352,8 +352,8 @@ fig <- schematic_row / line_plot_block / plot_spacer() +
 
 #ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
 #ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
-ggsave(out_png, fig, width = 3.4, height = 5.18, dpi = FIG1_DPI) #2.9
-ggsave(out_pdf, fig, width = 3.4, height = 5.18, device = cairo_pdf)
+ggsave(out_png, fig, width = 2.94, height = 5.38, dpi = FIG1_DPI) #2.9
+ggsave(out_pdf, fig, width = 2.94, height = 5.38, device = cairo_pdf)
 
 write_tsv(
   plot_df,
