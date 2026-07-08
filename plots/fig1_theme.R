@@ -2,39 +2,53 @@ AXIS_TITLE_SIZE <- 12
 AXIS_TEXT_SIZE <- 9
 LEGEND_TITLE_SIZE <- 10
 LEGEND_TEXT_SIZE <- 9
-ANNOTATION_SIZE <- 2.7
+ANNOTATION_SIZE <- 18
 HEATMAP_CELL_SIZE <- 2.9
-TRACK_LABEL_SIZE <- 3.0
-REGION_LABEL_SIZE <- 3.6
+TRACK_LABEL_SIZE <- 22
+REGION_LABEL_SIZE <- 26
 FIG1_DPI <- 600
+FONT_FAMILY <- "Arial"
 
-theme_fig1 <- function(base_size = AXIS_TITLE_SIZE) {
-  ggplot2::theme_classic(base_size = base_size) +
+suppressPackageStartupMessages({
+  library(showtext)
+  library(sysfonts)
+})
+
+font_add(
+  family = FONT_FAMILY,
+  regular = "./arial.ttf"
+)
+
+showtext_auto()
+
+theme_fig1 <- function(base_size = AXIS_TITLE_SIZE, base_family = FONT_FAMILY) {
+  ggplot2::theme_classic(base_size = base_size, base_family = base_family) +
     ggplot2::theme(
+      text = ggplot2::element_text(family = base_family),
       axis.title = ggplot2::element_text(
         face = "plain",
         color = "black",
-        size = AXIS_TITLE_SIZE
+        size = AXIS_TITLE_SIZE,
+        family = base_family
       ),
       axis.text = ggplot2::element_text(
         face = "plain",
         color = "black",
-        size = AXIS_TEXT_SIZE
+        size = AXIS_TEXT_SIZE,
+        family = base_family
       ),
       legend.title = ggplot2::element_text(
         face = "plain",
         color = "black",
-        size = LEGEND_TITLE_SIZE
+        size = LEGEND_TITLE_SIZE,
+        family = base_family
       ),
       legend.text = ggplot2::element_text(
         face = "plain",
         color = "black",
-        size = LEGEND_TEXT_SIZE
-      ),
-      strip.background = ggplot2::element_blank(),
-      strip.text = ggplot2::element_text(face = "plain", color = "black"),
-      plot.title = ggplot2::element_text(face = "plain", color = "black", hjust = 0),
-      plot.subtitle = ggplot2::element_text(face = "plain", color = "black")
+        size = LEGEND_TEXT_SIZE,
+        family = base_family
+      )
     )
 }
 
