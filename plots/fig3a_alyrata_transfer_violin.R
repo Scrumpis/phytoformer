@@ -355,7 +355,7 @@ make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
           ymax = box_ymax,
           fill = NA,
           color = "black",
-          linewidth = 0.4
+          linewidth = 0.2
         )
       }
     } +
@@ -408,24 +408,37 @@ p_top <- make_violin_panel(
   show_x = FALSE
 )
 
+make_y_axis_label <- function() {
+  ggplot() +
+    annotate(
+      "text",
+      x = 0.85,
+      y = 0.50,
+      label = "Pearson's R",
+      angle = 90,
+      hjust = 0.5,
+      vjust = 0.5,
+      size = 12 / .pt
+    ) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0))
+}
+
 p_bottom <- make_violin_panel(
   df = df_h3k4me3,
   focal_group = focal_h3k4me3,
   group_order = shared_group_order,
   show_x = TRUE
-) +
-  labs(y = "Pearson's R") +
-  theme(
-    axis.title.y = element_text(
-      angle = 90,
-      size = 12,
-      color = "black",
-      margin = margin(r = 2)
-    )
-  )
+)
 
-combined <- p_top / p_bottom +
-  plot_layout(heights = c(1, 1)) &
+y_axis_label <- make_y_axis_label()
+
+violin_plots <- p_top / p_bottom +
+  plot_layout(heights = c(1, 1))
+
+combined <- y_axis_label + violin_plots +
+  plot_layout(widths = c(0.025, 1)) &
   theme(plot.margin = margin(2, 2, 2, 2))
 
 ggsave(out_png, combined, width = 8.8, height = 4.1, dpi = 600)
