@@ -39,9 +39,9 @@ if (length(summary_files) == 0) {
   stop("No matching summary files found in: ", input_dir)
 }
 
-TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE / .pt
-AXIS_TEXT_SIZE_GEOM <- AXIS_TEXT_SIZE / .pt
-ANNOT_SIZE_GEOM <- AXIS_TEXT_SIZE / .pt
+TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE #/ .pt
+AXIS_TEXT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
+ANNOT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
 
 below_top10_col <- "#A8C8DA"
 
@@ -285,7 +285,7 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
       expand = expansion(mult = c(0.01, 0.03))
     ) +
     labs(
-      x = if (show_x) "Signal threshold(%)" else NULL,
+      x = if (show_x) "Signal threshold (%)" else NULL,
       y = NULL
     ) +
     coord_cartesian(clip = "off") +
@@ -293,8 +293,9 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     theme(
       #aspect.ratio = 0.75,
       panel.grid = element_blank(),
+      axis.title.x = element_text(size = AXIS_TITLE_SIZE),
       axis.text = element_text(color = "black"),
-      axis.text.x = element_text(size = AXIS_TEXT_SIZE),
+      axis.text.x = element_text(size = AXIS_TEXT_SIZE_GEOM),
       axis.title.y = element_blank(),
       axis.title.y.left = element_blank(),
       axis.ticks.x = if (show_x) element_line(color = "black") else element_blank(),
