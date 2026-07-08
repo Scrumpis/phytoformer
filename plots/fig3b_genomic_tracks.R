@@ -18,15 +18,10 @@ source(file.path(script_dir, "fig1_theme.R"))
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
-axis_title_pt <- theme_fig1()$axis.title.x$size %||%
-  theme_fig1()$axis.title$size %||%
-  10
-
-TEXT_SIZE <- axis_title_pt / .pt
-TRACK_LABEL_SIZE <- TEXT_SIZE * 0.78
-R_LABEL_SIZE <- TEXT_SIZE * 0.70
-COORD_LABEL_SIZE <- TEXT_SIZE * 0.90
-SCALE_LABEL_SIZE <- TEXT_SIZE * 0.85
+TRACK_LABEL_SIZE_MM <- TRACK_LABEL_SIZE # / .pt
+R_LABEL_SIZE_MM <- ANNOTATION_SIZE # / .pt
+COORD_LABEL_SIZE_MM <- REGION_LABEL_SIZE #/ .pt
+SCALE_LABEL_SIZE_MM <- AXIS_TEXT_SIZE #/ .pt
 
 args <- commandArgs(trailingOnly = TRUE)
 outdir <- ifelse(length(args) >= 1, args[1], ".")
@@ -92,14 +87,14 @@ tracks <- data.frame(
     ""
   ),
   path = c(
-    file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"), # H3K36me3
-    file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"), # H3K9ac
-    file.path(pred_bw_dir, "SRR15853579_avg2.pred.bin128.bw"), # H3K27ac
-    file.path(pred_bw_dir, "SRR27927418_avg2.pred.bin128.bw"), # H3K4me3
-    file.path(true_bw_dir, "SRR1162929_avg2.dedup.bw"),        # H3K4me3 true data
-    file.path(pred_bw_dir, "SRR11680167_avg2.pred.bin128.bw"), # H2A.Z
-    file.path(pred_bw_dir, "SRR25249657_avg2.pred.bin128.bw"), # H3K27me3
-    file.path(true_bw_dir, "SRR1162931_avg2.dedup.bw")         # H3K27me3 true data
+    file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"),
+    file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"),
+    file.path(pred_bw_dir, "SRR15853579_avg2.pred.bin128.bw"),
+    file.path(pred_bw_dir, "SRR27927418_avg2.pred.bin128.bw"),
+    file.path(true_bw_dir, "SRR1162929_avg2.dedup.bw"),
+    file.path(pred_bw_dir, "SRR11680167_avg2.pred.bin128.bw"),
+    file.path(pred_bw_dir, "SRR25249657_avg2.pred.bin128.bw"),
+    file.path(true_bw_dir, "SRR1162931_avg2.dedup.bw")
   ),
   color = c(
     "#8DAA3B",
@@ -181,6 +176,8 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
 
   region_width <- region_end - region_start + 1
 
+  label_y <- ifelse(grepl("\n", label), ymax * 0.58, ymax * 0.70)
+
   p <- ggplot(dat) +
     geom_rect(
       aes(xmin = start, xmax = end + 1, ymin = 0, ymax = score_plot),
@@ -191,11 +188,13 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
     annotate(
       "text",
       x = region_start - LABEL_X_OFFSET * region_width,
-      y = ymax * 0.70,
+      y = label_y,
       label = label,
       hjust = 0.5,
       vjust = 0.5,
-      size = TRACK_LABEL_SIZE,
+      size = TRACK_LABEL_SIZE_MM,
+      family = FONT_FAMILY,
+      lineheight = 0.175,
       color = "black"
     ) +
     scale_x_continuous(expand = c(0, 0)) +
@@ -205,8 +204,9 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
       ylim = c(0, ymax * 1.45),
       clip = "off"
     ) +
-    theme_void() +
+    theme_void(base_family = FONT_FAMILY) +
     theme(
+      text = element_text(family = FONT_FAMILY),
       plot.margin = margin(
         TRACK_VERTICAL_MARGIN,
         TRACK_RIGHT_MARGIN,
@@ -224,7 +224,8 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
         label = r_label,
         hjust = 1,
         vjust = 1,
-        size = R_LABEL_SIZE,
+        size = R_LABEL_SIZE_MM,
+        family = FONT_FAMILY,
         color = "black"
       )
   }
@@ -234,7 +235,7 @@ make_track_plot <- function(path, label, r_label, color, chr, region_start, regi
 
 make_spacer_plot <- function() {
   ggplot() +
-    theme_void() +
+    theme_void(base_family = FONT_FAMILY) +
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
@@ -253,13 +254,17 @@ make_region_label <- function(region_start, region_end) {
       x = 0.5,
       y = 0.35,
       label = region_label,
-      size = COORD_LABEL_SIZE,
+      size = COORD_LABEL_SIZE_MM,
+      family = FONT_FAMILY,
       color = "black"
     ) +
     xlim(0, 1) +
     ylim(0, 1) +
-    theme_void() +
-    theme(plot.margin = margin(2, 5, 6, 5))
+    theme_void(base_family = FONT_FAMILY) +
+    theme(
+      text = element_text(family = FONT_FAMILY),
+      plot.margin = margin(2, 5, 6, 5)
+    )
 }
 
 make_scale_bar <- function(region_start, region_end) {
@@ -273,13 +278,17 @@ make_scale_bar <- function(region_start, region_end) {
       x = mean(c(region_start, region_end)),
       y = 0.15,
       label = paste0(round((region_end - region_start + 1) / 1000), " kb"),
-      size = SCALE_LABEL_SIZE,
+      size = SCALE_LABEL_SIZE_MM,
+      family = FONT_FAMILY,
       color = "black"
     ) +
     scale_x_continuous(limits = c(region_start, region_end), expand = c(0, 0)) +
     scale_y_continuous(limits = c(-0.05, 0.3), expand = c(0, 0)) +
-    theme_void() +
-    theme(plot.margin = margin(0, TRACK_RIGHT_MARGIN, 0, TRACK_LEFT_MARGIN))
+    theme_void(base_family = FONT_FAMILY) +
+    theme(
+      text = element_text(family = FONT_FAMILY),
+      plot.margin = margin(0, TRACK_RIGHT_MARGIN, 0, TRACK_LEFT_MARGIN)
+    )
 }
 
 track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
@@ -295,7 +304,6 @@ track_plots <- lapply(seq_len(nrow(tracks)), function(i) {
 })
 
 coord_plot <- make_region_label(region_start, region_end)
-
 spacer_h2az <- make_spacer_plot()
 
 plot_list <- list(
@@ -333,14 +341,6 @@ fig <- wrap_plots(
   heights = height_vec
 )
 
-#save_fig1(
-#  fig,
-#  "fig3b_alyrata_zeroshot_tracks",
-#  outdir = outdir,
-#  width = 6.8,
-#  height = 6.8
-#)
-# Fig3B genome browser
 save_fig1(
   fig,
   "fig3b_alyrata_zeroshot_tracks",
