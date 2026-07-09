@@ -63,7 +63,7 @@ resize_exact <- function(img, width_px, height_px) {
   image_resize(img, paste0(width_px, "x", height_px, "!"))
 }
 
-render_label_img <- function(label, dpi = FIG1_DPI, pointsize = 22,
+render_label_img <- function(label, dpi = FIG1_DPI, pointsize = PANEL_LABEL_SIZE * .pt,
                              width_in = 0.5, height_in = 0.4) {
   tmp <- tempfile(fileext = ".png")
 
@@ -109,7 +109,7 @@ make_cell <- function(img, label, width_px, height_px, panel_y_offset_px = 0) {
     offset = paste0("+0+", label_pad_px + panel_y_offset_px)
   )
 
-  label_img <- render_label_img(label, dpi = dpi, pointsize = 22)
+  label_img <- render_label_img(label, dpi = dpi)
 
   image_composite(
     cell,
