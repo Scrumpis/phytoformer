@@ -25,6 +25,17 @@ theme_fig1 <- function(base_size = AXIS_TITLE_SIZE, base_family = FONT_FAMILY) {
   ggplot2::theme_classic(base_size = base_size, base_family = base_family) +
     ggplot2::theme(
       text = ggplot2::element_text(family = base_family),
+
+      axis.line = ggplot2::element_line(
+        color = "black",
+        linewidth = 0.35
+      ),
+      axis.ticks = ggplot2::element_line(
+        color = "black",
+        linewidth = 0.5
+      ),
+      axis.ticks.length = grid::unit(3, "pt"),
+
       axis.title = ggplot2::element_text(
         face = "plain",
         color = "black",
