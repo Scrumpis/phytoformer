@@ -18,7 +18,8 @@ suppressPackageStartupMessages({
 
 font_add(
   family = FONT_FAMILY,
-  regular = "./arial.ttf"
+  regular = "./arial.ttf",
+  bold = "./ArialBold.ttf"
 )
 
 showtext_auto()
