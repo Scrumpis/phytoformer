@@ -7,6 +7,15 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
+script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
+script_dir <- if (length(script_file_arg) > 0) {
+  dirname(normalizePath(sub("^--file=", "", script_file_arg[1])))
+} else {
+  getwd()
+}
+
+source(file.path(script_dir, "fig1_theme.R"))
+
 canonical_chip_label <- function(mark) {
   mark <- toupper(as.character(mark))
   mark <- str_replace_all(mark, "H2A\\.Z", "H2AZ")
@@ -271,12 +280,23 @@ color_map <- c(
   "OTHER" = "#525252"
 )
 
-theme_transfer <- function(base_size = 12) {
-  theme_classic(base_size = base_size) +
+theme_transfer <- function() {
+  theme_fig1() +
     theme(
       axis.title = element_blank(),
-      axis.text = element_text(color = "black"),
-      axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1, size = 9),
+      axis.text = element_text(
+        color = "black",
+        size = AXIS_TEXT_SIZE * .pt,
+        family = FONT_FAMILY
+      ),
+      axis.text.x = element_text(
+        angle = 45,
+        hjust = 1,
+        vjust = 1,
+        size = AXIS_TEXT_SIZE * .pt,
+        family = FONT_FAMILY,
+        lineheight = 0.175
+      ),
       axis.ticks.x = element_blank(),
       axis.line.x = element_blank(),
       axis.line.y = element_line(color = "black", linewidth = 0.35),
@@ -419,10 +439,11 @@ make_y_axis_label <- function() {
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
-      size = 12 / .pt
+      size = AXIS_TITLE_SIZE,
+      family = FONT_FAMILY
     ) +
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
-    theme_void() +
+    theme_void(base_family = FONT_FAMILY) +
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
@@ -442,7 +463,7 @@ combined <- y_axis_label + violin_plots +
   plot_layout(widths = c(0.025, 1)) &
   theme(plot.margin = margin(2, 2, 2, 2))
 
-ggsave(out_png, combined, width = 8.8, height = 4.1, dpi = 600)
+ggsave(out_png, combined, width = 8.8, height = 4.1, dpi = FIG1_DPI)
 ggsave(out_pdf, combined, width = 8.8, height = 4.1, device = cairo_pdf)
 
 cat("\nSaved:\n")
