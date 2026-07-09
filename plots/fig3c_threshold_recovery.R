@@ -39,10 +39,6 @@ if (length(summary_files) == 0) {
   stop("No matching summary files found in: ", input_dir)
 }
 
-#TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE #/ .pt
-#AXIS_TEXT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
-#ANNOT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
-
 below_top10_col <- "#A8C8DA"
 
 threshold_cols <- c(
@@ -98,14 +94,16 @@ if (nrow(plot_df) == 0) {
   stop("Summary files were found, but no valid fold-enrichment rows were parsed.")
 }
 
-make_dummy_signal <- function(n = 1200) {
+make_dummy_signal <- function(n = 1200, seed = 3) {
+  set.seed(seed)
+
   x <- seq(0, 1, length.out = n)
 
   gauss <- function(x, mu, sd, amp) {
     amp * exp(-0.5 * ((x - mu) / sd)^2)
   }
 
-  baseline <- 0.025
+  baseline <- 0.04
 
   peak1 <- gauss(x, 0.220, 0.018, 2.20) +
     gauss(x, 0.235, 0.028, 0.50)
@@ -116,8 +114,29 @@ make_dummy_signal <- function(n = 1200) {
   peak3 <- gauss(x, 0.760, 0.036, 0.88) +
     gauss(x, 0.785, 0.050, 0.18)
 
-  signal <- baseline + peak1 + peak2 + peak3
+  # Low background bumps below the top-10% threshold.
+  # These are intentionally small and smooth so the schematic stays rounded/clean.
+  noise_centers <- runif(34, 0.03, 0.97)
+  noise_sds <- runif(34, 0.0035, 0.012)
+  noise_amps <- runif(34, 0.04, 0.18)
+
+  background_noise <- purrr::map2_dfc(
+    noise_centers,
+    seq_along(noise_centers),
+    ~ gauss(x, .x, noise_sds[.y], noise_amps[.y])
+  ) %>%
+    rowSums()
+
+  signal <- baseline + background_noise + peak1 + peak2 + peak3
   signal <- pmax(signal, 0)
+
+  # Add gentle smooth texture so peaks are less perfect but still clean
+  texture <- rnorm(n, mean = 0, sd = 0.045)
+  texture <- as.numeric(stats::filter(texture, rep(1 / 31, 31), sides = 2))
+  texture[is.na(texture)] <- 0
+
+  signal <- signal * pmax(0.85, 1 + texture)
+
   signal <- signal / max(signal)
 
   tibble(x = x, signal = signal)
@@ -180,9 +199,7 @@ make_threshold_schematic <- function() {
     geom_area(
       data = sig,
       aes(x = x, y = signal),
-      fill = below_top10_col,
-      color = "grey45",
-      linewidth = 0.22
+      fill = below_top10_col
     ) +
     geom_ribbon(
       data = thr,
@@ -195,6 +212,8 @@ make_threshold_schematic <- function() {
       ),
       alpha = 1
     ) +
+
+    # Colored dashed line
     geom_segment(
       data = cutoff_df,
       aes(
