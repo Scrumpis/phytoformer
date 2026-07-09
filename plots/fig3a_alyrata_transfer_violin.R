@@ -221,56 +221,31 @@ make_shared_group_order <- function(df_sort_source, df_other = NULL) {
     as.character(df_other$plot_group)
   ))
 
-  sort_stats <- df_sort_source %>%
-    group_by(plot_group) %>%
-    summarise(
-      median_r = median(pearson_raw, na.rm = TRUE),
-      .groups = "drop"
-    )
-
-  atac_order <- intersect("ATAC", all_groups)
-  cage_order <- intersect("CAGE", all_groups)
-
-  repressive_order <- sort_stats %>%
-    filter(plot_group %in% repressive_groups) %>%
-    arrange(desc(median_r), plot_group) %>%
-    pull(plot_group)
-
-  active_order <- sort_stats %>%
-    filter(plot_group %in% active_groups) %>%
-    arrange(desc(median_r), plot_group) %>%
-    pull(plot_group)
-
-  other_order <- sort_stats %>%
-    filter(plot_group %in% other_groups) %>%
-    arrange(desc(median_r), plot_group) %>%
-    pull(plot_group)
-
-  missing_from_sort_source <- setdiff(
-    all_groups,
-    c(atac_order, cage_order, repressive_order, active_order, other_order)
+  genome_browser_order <- c(
+    "ChIP:H3K36me3",
+    "ChIP:H3K9ac",
+    "ChIP:H3K27ac",
+    "ChIP:H3K4me3",
+    "ChIP:H2A.Z",
+    "ChIP:H3K27me3",
+    "ChIP:H3K4me1",
+    "CAGE",
+    "ATAC"
   )
 
-  c(
-    atac_order,
-    cage_order,
-    repressive_order,
-    active_order,
-    other_order,
-    sort(missing_from_sort_source)
-  )
+  intersect(genome_browser_order, all_groups)
 }
 
 color_map <- c(
-  "ATAC" = "#D98989",
-  "CAGE" = "#6B8E23",
+  "ATAC" = "#B83238",
+  "CAGE" = "#D98989",
   "DNASE" = "#44AA99",
   "ChIP:H3K27me3" = "#7B3294",
   "ChIP:H3K27ac" = "#66A61E",
   "ChIP:H3K36me3" = "#8DAA3B",
   "ChIP:H3K4me3" = "#2E8B57",
   "ChIP:H3K9ac" = "#3CB371",
-  "ChIP:H3K4me1" = "#C9A227",
+  "ChIP:H3K4me1" = "#D7B84A",
   "ChIP:H3K79me2" = "#BDBDBD",
   "ChIP:H2A.Z" = "#6FA8DC",
   "ChIP:H3" = "#969696",
@@ -423,8 +398,8 @@ summarize_and_test(df_h3k27me3, focal_h3k27me3, "A. lyrata H3K27me3 target")
 summarize_and_test(df_h3k4me3, focal_h3k4me3, "A. lyrata H3K4me3 target")
 
 p_top <- make_violin_panel(
-  df = df_h3k27me3,
-  focal_group = focal_h3k27me3,
+  df = df_h3k4me3,
+  focal_group = focal_h3k4me3,
   group_order = shared_group_order,
   show_x = FALSE
 )
@@ -448,16 +423,18 @@ make_y_axis_label <- function() {
 }
 
 p_bottom <- make_violin_panel(
-  df = df_h3k4me3,
-  focal_group = focal_h3k4me3,
+  df = df_h3k27me3,
+  focal_group = focal_h3k27me3,
   group_order = shared_group_order,
   show_x = TRUE
 )
 
 y_axis_label <- make_y_axis_label()
 
-violin_plots <- p_top / p_bottom +
-  plot_layout(heights = c(1, 1))
+violin_plots <- p_top /
+  plot_spacer() /
+  p_bottom +
+  plot_layout(heights = c(1, 0.12, 1))
 
 combined <- y_axis_label + violin_plots +
   plot_layout(widths = c(0.025, 1)) &
