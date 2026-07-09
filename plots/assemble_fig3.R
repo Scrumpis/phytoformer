@@ -2,6 +2,7 @@
 
 suppressPackageStartupMessages({
   library(magick)
+  library(ggplot2)
 })
 
 script_file_arg <- grep("^--file=", commandArgs(FALSE), value = TRUE)
@@ -10,6 +11,7 @@ script_dir <- if (length(script_file_arg) > 0) {
 } else {
   getwd()
 }
+
 source(file.path(script_dir, "fig1_theme.R"))
 
 args <- commandArgs(trailingOnly = TRUE)
@@ -30,18 +32,17 @@ find_panel_file <- function(filename) {
   hit[1]
 }
 
-read_panel <- function(filename) image_read(find_panel_file(filename))
+read_panel <- function(filename) {
+  image_read(find_panel_file(filename))
+}
 
 dpi <- FIG1_DPI
 
 out_width_in <- 8.8
-#top_height_in <- 3.3
-#bottom_height_in <- 5.1
 top_height_in <- 4.2
 bottom_height_in <- 5.6
 
 gutter_in <- 0.16
-#row_gap_in <- 0.12
 row_gap_in <- 0.08
 label_pad_in <- 0.22
 label_offset_in <- 0.02
@@ -58,19 +59,46 @@ row_gap_px <- round(row_gap_in * dpi)
 label_pad_px <- round(label_pad_in * dpi)
 label_offset_px <- round(label_offset_in * dpi)
 
-bottom_panel_width_px <- full_width_px - gutter_px
-b_width_px <- round(bottom_panel_width_px * b_frac)
-c_width_px <- bottom_panel_width_px - b_width_px
-
-label_pointsize <- round(22 * dpi / 72)
-
 resize_exact <- function(img, width_px, height_px) {
   image_resize(img, paste0(width_px, "x", height_px, "!"))
 }
 
-make_cell <- function(img, label, width_px, height_px) {
-  panel_height_px <- height_px - label_pad_px
+render_label_img <- function(label, dpi = FIG1_DPI, pointsize = 22,
+                             width_in = 0.5, height_in = 0.4) {
+  tmp <- tempfile(fileext = ".png")
 
+  p <- ggplot() +
+    annotate(
+      "text",
+      x = 0.03,
+      y = 0.88,
+      label = label,
+      family = FONT_FAMILY,
+      fontface = "bold",
+      color = "black",
+      size = pointsize / .pt,
+      hjust = 0,
+      vjust = 1
+    ) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
+    theme_void() +
+    theme(plot.margin = margin(0, 0, 0, 0))
+
+  ggsave(
+    tmp,
+    p,
+    width = width_in,
+    height = height_in,
+    units = "in",
+    dpi = dpi,
+    bg = "white"
+  )
+
+  image_read(tmp)
+}
+
+make_cell <- function(img, label, width_px, height_px, panel_y_offset_px = 0) {
+  panel_height_px <- height_px - label_pad_px
   panel <- resize_exact(img, width_px, panel_height_px)
 
   cell <- image_blank(width_px, height_px, color = "white")
@@ -78,21 +106,23 @@ make_cell <- function(img, label, width_px, height_px) {
   cell <- image_composite(
     cell,
     panel,
-    offset = paste0("+0+", label_pad_px)
+    offset = paste0("+0+", label_pad_px + panel_y_offset_px)
   )
 
-  image_annotate(
+  label_img <- render_label_img(label, dpi = dpi, pointsize = 22)
+
+  image_composite(
     cell,
-    label,
-    size = label_pointsize,
-    weight = 700,
-    font = "DejaVu Sans",
-    color = "black",
-    location = paste0("+0+", label_offset_px)
+    label_img,
+    offset = paste0("+0+", label_offset_px)
   )
 }
 
 panels <- lapply(panel_files, read_panel)
+
+bottom_panel_width_px <- full_width_px - gutter_px
+b_width_px <- round(bottom_panel_width_px * b_frac)
+c_width_px <- bottom_panel_width_px - b_width_px
 
 top_row <- make_cell(
   panels$A,
@@ -112,7 +142,8 @@ bottom_c <- make_cell(
   panels$C,
   "C",
   c_width_px,
-  bottom_height_px
+  bottom_height_px,
+  panel_y_offset_px = -10
 )
 
 bottom_gutter <- image_blank(gutter_px, bottom_height_px, color = "white")
