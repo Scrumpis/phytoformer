@@ -91,7 +91,7 @@ render_label_img <- function(label, dpi = FIG1_DPI, pointsize = PANEL_LABEL_SIZE
     height = height_in,
     units = "in",
     dpi = dpi,
-    bg = "white"
+    bg = "transparent"
   )
 
   image_read(tmp)
