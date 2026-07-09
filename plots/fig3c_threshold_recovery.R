@@ -39,9 +39,9 @@ if (length(summary_files) == 0) {
   stop("No matching summary files found in: ", input_dir)
 }
 
-TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE #/ .pt
-AXIS_TEXT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
-ANNOT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
+#TEXT_SIZE_GEOM <- AXIS_TITLE_SIZE #/ .pt
+#AXIS_TEXT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
+#ANNOT_SIZE_GEOM <- ANNOTATION_SIZE #/ .pt
 
 below_top10_col <- "#A8C8DA"
 
@@ -217,7 +217,7 @@ make_threshold_schematic <- function() {
       ),
       hjust = 0,
       vjust = 0.5,
-      size = ANNOT_SIZE_GEOM
+      size = ANNOTATION_SIZE
     ) +
     scale_fill_manual(values = threshold_cols, guide = "none") +
     scale_color_manual(values = threshold_cols, guide = "none") +
@@ -269,7 +269,7 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
       label = mark_name,
       hjust = 0,
       vjust = 1.25,
-      size = AXIS_TEXT_SIZE_GEOM,
+      size = ANNOTATION_SIZE,
       color = mark_cols[[mark_name]]
     ) +
     scale_x_continuous(
@@ -293,12 +293,14 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     theme(
       #aspect.ratio = 0.75,
       panel.grid = element_blank(),
-      axis.title.x = element_text(size = AXIS_TITLE_SIZE),
+      axis.line = element_line(color = "black", linewidth = 0.35),
+      axis.title.x = element_text(size = AXIS_TITLE_SIZE * .pt),
       axis.text = element_text(color = "black"),
-      axis.text.x = element_text(size = AXIS_TEXT_SIZE_GEOM),
+      axis.text.x = element_text(size = AXIS_TEXT_SIZE * .pt),
       axis.title.y = element_blank(),
       axis.title.y.left = element_blank(),
-      axis.ticks.x = if (show_x) element_line(color = "black") else element_blank(),
+      axis.ticks.x = if (show_x) element_line() else element_blank(),
+      axis.text.y = element_text(size = AXIS_TEXT_SIZE * .pt),
       plot.margin = margin(1, 2, 1, 0)
     )
 }
@@ -313,7 +315,7 @@ make_y_axis_label <- function() {
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
-      size = TEXT_SIZE_GEOM
+      size = AXIS_TITLE_SIZE
     ) +
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
     theme_void() +
