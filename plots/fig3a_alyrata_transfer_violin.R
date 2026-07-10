@@ -237,7 +237,7 @@ make_shared_group_order <- function(df_sort_source, df_other = NULL) {
 }
 
 color_map <- c(
-  "ATAC" = "#B83238",
+  "ATAC" = "#CF5A5F",
   "CAGE" = "#D98989",
   "DNASE" = "#44AA99",
   "ChIP:H3K27me3" = "#7B3294",
