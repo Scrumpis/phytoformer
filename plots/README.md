@@ -2,6 +2,7 @@
 **Pull container image:**
 ```
 singularity pull tidyverse_4.3.3.sif dockerhub://rocker/tidyverse:4.3.3
+singularity pull phytoformer-plots.sif dockerhub://scrumpis/phytoformer-plots:0.0.1
 ```
 
 ## Figure 1: Human and mouse zero-shot into A. thaliana
