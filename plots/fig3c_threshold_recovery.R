@@ -192,7 +192,7 @@ make_threshold_schematic <- function() {
       levels = c("Top 10%", "Top 5%", "Top 1%")
     ),
     cutoff = c(0.32, 0.48, 0.66),
-    label = c("Top 10%", "Top 5%", "Top 1%")
+    label = c("Top 2%", "Top 1%", "Top 0.5%")
   )
 
   ggplot() +
@@ -229,7 +229,7 @@ make_threshold_schematic <- function() {
     geom_text(
       data = cutoff_df,
       aes(
-        x = -0.125,
+        x = -0.15,
         y = cutoff,
         label = label,
         color = threshold
@@ -343,15 +343,15 @@ make_y_axis_label <- function() {
 
 schematic <- make_threshold_schematic()
 
-h3k27_plot <- make_single_fold_plot(
-  plot_df = plot_df,
-  mark_name = "H3K27me3",
-  show_x = FALSE
-)
-
 h3k4_plot <- make_single_fold_plot(
   plot_df = plot_df,
   mark_name = "H3K4me3",
+  show_x = FALSE
+)
+
+h3k27_plot <- make_single_fold_plot(
+  plot_df = plot_df,
+  mark_name = "H3K27me3",
   show_x = TRUE
 )
 
@@ -360,7 +360,7 @@ y_axis_label <- make_y_axis_label()
 schematic_row <- plot_spacer() + schematic + plot_spacer() +
   plot_layout(widths = c(0.27, 1, 0.08)) #0.08
 
-line_plots <- h3k27_plot / h3k4_plot +
+line_plots <- h3k4_plot / h3k27_plot +
   plot_layout(heights = c(1, 1))
 
 line_plot_block <- y_axis_label + line_plots +
