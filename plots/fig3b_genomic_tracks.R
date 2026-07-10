@@ -1,4 +1,5 @@
 #!/usr/bin/env Rscript
+#Fig3b_genomic_tracks.R
 
 suppressPackageStartupMessages({
   library(rtracklayer)
