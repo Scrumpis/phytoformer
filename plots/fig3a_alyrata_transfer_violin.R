@@ -170,30 +170,6 @@ summarize_and_test <- function(df, focal_group, label = "") {
   }
 }
 
-args <- commandArgs(trailingOnly = TRUE)
-
-get_arg <- function(flag, default = NULL) {
-  hit <- grep(paste0("^", flag, "="), args, value = TRUE)
-  if (length(hit) == 0) return(default)
-  sub(paste0("^", flag, "="), "", hit[1])
-}
-
-rankings_h3k4me3 <- get_arg("--rankings-h3k4me3", "h3k4me3_rankings.tsv")
-rankings_h3k27me3 <- get_arg("--rankings-h3k27me3", "h3k27me3_rankings.tsv")
-metadata_file <- get_arg("--metadata", NULL)
-
-out_png <- get_arg("--out-png", "fig3a_alyrata_transfer_violin.png")
-out_pdf <- get_arg("--out-pdf", "fig3a_alyrata_transfer_violin.pdf")
-
-min_group_n <- as.integer(get_arg("--min-group-n", "3"))
-
-focal_h3k4me3 <- normalize_group_label(get_arg("--focal-h3k4me3", "ChIP:H3K4me3"))
-focal_h3k27me3 <- normalize_group_label(get_arg("--focal-h3k27me3", "ChIP:H3K27me3"))
-
-if (is.null(metadata_file)) {
-  stop("Please provide --metadata=tair10_targets.txt")
-}
-
 repressive_groups <- c("ChIP:H3K27me3")
 
 active_groups <- c(
@@ -378,32 +354,6 @@ make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
     }
 }
 
-df_h3k4me3_raw <- read_rankings(rankings_h3k4me3, metadata_file)
-df_h3k27me3_raw <- read_rankings(rankings_h3k27me3, metadata_file)
-
-cat("\nFiltering groups with fewer than", min_group_n, "tracks.\n")
-
-df_h3k4me3 <- filter_min_group_n(df_h3k4me3_raw, min_group_n)
-df_h3k27me3 <- filter_min_group_n(df_h3k27me3_raw, min_group_n)
-
-shared_group_order <- make_shared_group_order(
-  df_sort_source = df_h3k4me3,
-  df_other = df_h3k27me3
-)
-
-cat("\nShared x-axis order:\n")
-print(shared_group_order)
-
-summarize_and_test(df_h3k27me3, focal_h3k27me3, "A. lyrata H3K27me3 target")
-summarize_and_test(df_h3k4me3, focal_h3k4me3, "A. lyrata H3K4me3 target")
-
-p_top <- make_violin_panel(
-  df = df_h3k4me3,
-  focal_group = focal_h3k4me3,
-  group_order = shared_group_order,
-  show_x = FALSE
-)
-
 make_y_axis_label <- function() {
   ggplot() +
     annotate(
@@ -422,28 +372,130 @@ make_y_axis_label <- function() {
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
-p_bottom <- make_violin_panel(
-  df = df_h3k27me3,
-  focal_group = focal_h3k27me3,
-  group_order = shared_group_order,
-  show_x = TRUE
-)
+make_fig3a <- function(
+    rankings_h3k4me3 = "h3k4me3_rankings.tsv",
+    rankings_h3k27me3 = "h3k27me3_rankings.tsv",
+    metadata_file = NULL,
+    min_group_n = 3,
+    focal_h3k4me3 = "ChIP:H3K4me3",
+    focal_h3k27me3 = "ChIP:H3K27me3",
+    verbose = TRUE
+) {
+  focal_h3k4me3 <- normalize_group_label(focal_h3k4me3)
+  focal_h3k27me3 <- normalize_group_label(focal_h3k27me3)
 
-y_axis_label <- make_y_axis_label()
+  if (is.null(metadata_file)) {
+    stop("Please provide metadata_file, e.g. metadata_file = 'tair10_targets.txt'", call. = FALSE)
+  }
 
-violin_plots <- p_top /
-  plot_spacer() /
-  p_bottom +
-  plot_layout(heights = c(1, 0.12, 1))
+  df_h3k4me3_raw <- read_rankings(rankings_h3k4me3, metadata_file)
+  df_h3k27me3_raw <- read_rankings(rankings_h3k27me3, metadata_file)
 
-combined <- y_axis_label + violin_plots +
-  plot_layout(widths = c(0.025, 1)) &
-  theme(plot.margin = margin(2, 2, 2, 2))
+  if (verbose) {
+    cat("\nFiltering groups with fewer than", min_group_n, "tracks.\n")
+  }
 
-ggsave(out_png, combined, width = 8.8, height = 4.1, dpi = FIG1_DPI)
-ggsave(out_pdf, combined, width = 8.8, height = 4.1, device = cairo_pdf)
+  df_h3k4me3 <- filter_min_group_n(df_h3k4me3_raw, min_group_n)
+  df_h3k27me3 <- filter_min_group_n(df_h3k27me3_raw, min_group_n)
 
-cat("\nSaved:\n")
-cat(out_png, "\n")
-cat(out_pdf, "\n")
-cat("\nNote: assay groups represented by fewer than", min_group_n, "tracks were excluded from violin plots.\n")
+  shared_group_order <- make_shared_group_order(
+    df_sort_source = df_h3k4me3,
+    df_other = df_h3k27me3
+  )
+
+  if (verbose) {
+    cat("\nShared x-axis order:\n")
+    print(shared_group_order)
+
+    summarize_and_test(df_h3k27me3, focal_h3k27me3, "A. lyrata H3K27me3 target")
+    summarize_and_test(df_h3k4me3, focal_h3k4me3, "A. lyrata H3K4me3 target")
+  }
+
+  p_top <- make_violin_panel(
+    df = df_h3k4me3,
+    focal_group = focal_h3k4me3,
+    group_order = shared_group_order,
+    show_x = FALSE
+  )
+
+  p_bottom <- make_violin_panel(
+    df = df_h3k27me3,
+    focal_group = focal_h3k27me3,
+    group_order = shared_group_order,
+    show_x = TRUE
+  )
+
+  y_axis_label <- make_y_axis_label()
+
+  violin_plots <- p_top /
+    plot_spacer() /
+    p_bottom +
+    plot_layout(heights = c(1, 0.12, 1))
+
+  combined <- y_axis_label + violin_plots +
+    plot_layout(widths = c(0.025, 1)) &
+    theme(plot.margin = margin(2, 2, 2, 2))
+
+  combined
+}
+
+run_fig3a_cli <- function() {
+  args <- commandArgs(trailingOnly = TRUE)
+
+  get_arg <- function(flag, default = NULL) {
+    hit <- grep(paste0("^", flag, "="), args, value = TRUE)
+    if (length(hit) == 0) return(default)
+    sub(paste0("^", flag, "="), "", hit[1])
+  }
+
+  rankings_h3k4me3 <- get_arg("--rankings-h3k4me3", "h3k4me3_rankings.tsv")
+  rankings_h3k27me3 <- get_arg("--rankings-h3k27me3", "h3k27me3_rankings.tsv")
+  metadata_file <- get_arg("--metadata", NULL)
+
+  out_png <- get_arg("--out-png", "fig3a_alyrata_transfer_violin.png")
+  out_pdf <- get_arg("--out-pdf", "fig3a_alyrata_transfer_violin.pdf")
+
+  min_group_n <- as.integer(get_arg("--min-group-n", "3"))
+
+  focal_h3k4me3 <- get_arg("--focal-h3k4me3", "ChIP:H3K4me3")
+  focal_h3k27me3 <- get_arg("--focal-h3k27me3", "ChIP:H3K27me3")
+
+  combined <- make_fig3a(
+    rankings_h3k4me3 = rankings_h3k4me3,
+    rankings_h3k27me3 = rankings_h3k27me3,
+    metadata_file = metadata_file,
+    min_group_n = min_group_n,
+    focal_h3k4me3 = focal_h3k4me3,
+    focal_h3k27me3 = focal_h3k27me3,
+    verbose = TRUE
+  )
+
+  ggsave(
+    out_png,
+    combined,
+    width = 8.8,
+    height = 4.1,
+    units = "in",
+    dpi = FIG1_DPI
+  )
+
+  ggsave(
+    out_pdf,
+    combined,
+    width = 8.8,
+    height = 4.1,
+    units = "in",
+    device = cairo_pdf
+  )
+
+  cat("\nSaved:\n")
+  cat(out_png, "\n")
+  cat(out_pdf, "\n")
+  cat("\nNote: assay groups represented by fewer than", min_group_n, "tracks were excluded from violin plots.\n")
+
+  invisible(combined)
+}
+
+if (sys.nframe() == 0) {
+  run_fig3a_cli()
+}
