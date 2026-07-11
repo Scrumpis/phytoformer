@@ -1,7 +1,6 @@
 # Scripts for plots used in the paper
 **Pull container image:**
 ```
-singularity pull tidyverse_4.3.3.sif docker://rocker/tidyverse:4.3.3
 singularity pull phytoformer-plots.sif docker://scrumpis/phytoformer-plots:0.0.1
 ```
 
@@ -59,21 +58,21 @@ Rscript assemble_fig2.R fig2 fig2
 ## Figure 3: A. lyrata Zero-shot and Annotation
 **a. Violin plot**
 ```
-singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+singularity exec phytoformer-plots.sif \
 Rscript fig3a_alyrata_transfer_violin.R \
 --metadata=athaliana_tair10_targets.txt --rankings-h3k4me3=alyrata_h3k4me3_track1_rankings.tsv \
 --rankings-h3k27me3=alyrata_h3k27me3_track0_rankings.tsv --focal-h3k4me3=CHIP:H3K4ME3 --focal-h3k27me3=CHIP:H3K27ME3
 ```
 **b. Genomic tracks**
 ```
-Rscript fig3b_genomic_tracks.R
+singularity exec phytoformer-plots.sif Rscript fig3b_genomic_tracks.R
 ```
 **c. Annotation**
 ```
-singularity exec ../../../../../Chenopod_repeats/tidyverse_4.3.3.sif \
+singularity exec phytoformer-plots.sif \
 Rscript fig3c_threshold_recovery.R --input-dir .
 ```
 **Assemble Figure 3**
 ```
-Rscript assemble_fig3.R fig3 fig3
+singularity exec phytoformer-plots.sif Rscript assemble_fig3_vector.R --input-dir=. --outdir=fig3
 ```
