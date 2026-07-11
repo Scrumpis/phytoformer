@@ -69,8 +69,7 @@ singularity exec phytoformer-plots.sif Rscript fig3b_genomic_tracks.R
 ```
 **c. Annotation**
 ```
-singularity exec phytoformer-plots.sif \
-Rscript fig3c_threshold_recovery.R --input-dir .
+singularity exec phytoformer-plots.sif Rscript fig3c_threshold_recovery.R --input-dir .
 ```
 **Assemble Figure 3**
 ```
