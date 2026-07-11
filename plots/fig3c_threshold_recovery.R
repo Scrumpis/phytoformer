@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Fig3c Annotation
+# Fig3c Annotation alyrata
 
 suppressPackageStartupMessages({
   library(tidyverse)
@@ -16,28 +16,6 @@ script_dir <- if (length(script_file_arg) > 0) {
 }
 
 source(file.path(script_dir, "fig1_theme.R"))
-
-args <- commandArgs(trailingOnly = TRUE)
-
-get_arg <- function(flag, default = NULL) {
-  hit <- grep(paste0("^", flag, "="), args, value = TRUE)
-  if (length(hit) == 0) return(default)
-  sub(paste0("^", flag, "="), "", hit[1])
-}
-
-input_dir <- get_arg("--input-dir", ".")
-out_png <- get_arg("--out-png", "fig3c_alyrata_threshold_fold_enrichment.png")
-out_pdf <- get_arg("--out-pdf", "fig3c_alyrata_threshold_fold_enrichment.pdf")
-
-summary_files <- list.files(
-  input_dir,
-  pattern = "H3K(4|27)me3_genome_top.*_retrieval\\.summary\\.tsv$",
-  full.names = TRUE
-)
-
-if (length(summary_files) == 0) {
-  stop("No matching summary files found in: ", input_dir)
-}
 
 below_top10_col <- "#A8C8DA"
 
@@ -80,18 +58,32 @@ parse_summary <- function(path) {
     )
 }
 
-plot_df <- map_dfr(summary_files, parse_summary) %>%
-  filter(
-    mark %in% c("H3K4me3", "H3K27me3"),
-    !is.na(peak_percent),
-    !is.na(fold_enrichment_over_random),
-    peak_percent > 0
-  ) %>%
-  mutate(mark = factor(mark, levels = c("H3K27me3", "H3K4me3"))) %>%
-  arrange(mark, peak_percent)
+read_fold_enrichment_summaries <- function(input_dir = ".") {
+  summary_files <- list.files(
+    input_dir,
+    pattern = "H3K(4|27)me3_genome_top.*_retrieval\\.summary\\.tsv$",
+    full.names = TRUE
+  )
 
-if (nrow(plot_df) == 0) {
-  stop("Summary files were found, but no valid fold-enrichment rows were parsed.")
+  if (length(summary_files) == 0) {
+    stop("No matching summary files found in: ", input_dir, call. = FALSE)
+  }
+
+  plot_df <- map_dfr(summary_files, parse_summary) %>%
+    filter(
+      mark %in% c("H3K4me3", "H3K27me3"),
+      !is.na(peak_percent),
+      !is.na(fold_enrichment_over_random),
+      peak_percent > 0
+    ) %>%
+    mutate(mark = factor(mark, levels = c("H3K27me3", "H3K4me3"))) %>%
+    arrange(mark, peak_percent)
+
+  if (nrow(plot_df) == 0) {
+    stop("Summary files were found, but no valid fold-enrichment rows were parsed.", call. = FALSE)
+  }
+
+  plot_df
 }
 
 make_dummy_signal <- function(n = 1200, seed = 3) {
@@ -174,8 +166,8 @@ make_threshold_df <- function(sig) {
       threshold = factor(threshold, levels = c("Top 10%", "Top 5%", "Top 1%")),
       above = ymax > ymin,
       run_id = cumsum(
-        threshold != lag(threshold, default = first(threshold)) |
-          x - lag(x, default = first(x)) > 0.01
+        threshold != dplyr::lag(threshold, default = threshold[1]) |
+          x - dplyr::lag(x, default = x[1]) > 0.01
       ),
       ribbon_group = paste(threshold, run_id, sep = "_")
     ) %>%
@@ -240,9 +232,8 @@ make_threshold_schematic <- function() {
     ) +
     scale_fill_manual(values = threshold_cols, guide = "none") +
     scale_color_manual(values = threshold_cols, guide = "none") +
-    scale_x_continuous(expand = c(0, 0)) + #, limits = c(0, 1)) +
+    scale_x_continuous(expand = c(0, 0)) +
     scale_y_continuous(expand = expansion(mult = c(0.03, 0.07))) +
-    #coord_cartesian(clip = "off") +
     coord_cartesian(xlim = c(0, 1), clip = "off") +
     labs(x = NULL, y = NULL) +
     theme_fig1() +
@@ -310,7 +301,6 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     coord_cartesian(clip = "off") +
     theme_fig1() +
     theme(
-      #aspect.ratio = 0.75,
       panel.grid = element_blank(),
       axis.line = element_line(color = "black", linewidth = 0.35),
       axis.title.x = element_text(size = AXIS_TITLE_SIZE * .pt),
@@ -341,49 +331,106 @@ make_y_axis_label <- function() {
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
-schematic <- make_threshold_schematic()
+make_fig3c <- function(
+    input_dir = ".",
+    verbose = TRUE
+) {
+  plot_df <- read_fold_enrichment_summaries(input_dir = input_dir)
 
-h3k4_plot <- make_single_fold_plot(
-  plot_df = plot_df,
-  mark_name = "H3K4me3",
-  show_x = FALSE
-)
+  if (verbose) {
+    cat("\nParsed fold-enrichment rows:\n")
+    print(
+      plot_df %>%
+        count(mark, name = "n") %>%
+        arrange(mark)
+    )
+  }
 
-h3k27_plot <- make_single_fold_plot(
-  plot_df = plot_df,
-  mark_name = "H3K27me3",
-  show_x = TRUE
-)
+  schematic <- make_threshold_schematic()
 
-y_axis_label <- make_y_axis_label()
+  h3k4_plot <- make_single_fold_plot(
+    plot_df = plot_df,
+    mark_name = "H3K4me3",
+    show_x = FALSE
+  )
 
-schematic_row <- plot_spacer() + schematic + plot_spacer() +
-  plot_layout(widths = c(0.27, 1, 0.08)) #0.08
+  h3k27_plot <- make_single_fold_plot(
+    plot_df = plot_df,
+    mark_name = "H3K27me3",
+    show_x = TRUE
+  )
 
-line_plots <- h3k4_plot / h3k27_plot +
-  plot_layout(heights = c(1, 1))
+  y_axis_label <- make_y_axis_label()
 
-line_plot_block <- y_axis_label + line_plots +
-  plot_layout(widths = c(0.12, 1)) #0.08
+  schematic_row <- plot_spacer() + schematic + plot_spacer() +
+    plot_layout(widths = c(0.27, 1, 0.08))
 
-#fig <- schematic_row / line_plot_block +
-#  plot_layout(heights = c(0.48, 2.25)) &
-#  theme(plot.margin = margin(2, 2, 2, 2))
-fig <- schematic_row / line_plot_block / plot_spacer() +
-  plot_layout(heights = c(0.48, 2.25, 0.01)) &
-  theme(plot.margin = margin(2, 2, 2, 2))
+  line_plots <- h3k4_plot / h3k27_plot +
+    plot_layout(heights = c(1, 1))
 
-#ggsave(out_png, fig, width = 3.35, height = 6.55, dpi = FIG1_DPI)
-#ggsave(out_pdf, fig, width = 3.35, height = 6.55, device = cairo_pdf)
-ggsave(out_png, fig, width = 2.94, height = 5.38, dpi = FIG1_DPI) #2.9
-ggsave(out_pdf, fig, width = 2.94, height = 5.38, device = cairo_pdf)
+  line_plot_block <- y_axis_label + line_plots +
+    plot_layout(widths = c(0.12, 1))
 
-write_tsv(
-  plot_df,
-  str_replace(out_png, "\\.png$", "_parsed_fold_enrichment.tsv")
-)
+  fig <- schematic_row / line_plot_block / plot_spacer() +
+    plot_layout(heights = c(0.48, 2.25, 0.01)) &
+    theme(plot.margin = margin(2, 2, 2, 2))
 
-cat("\nSaved:\n")
-cat(out_png, "\n")
-cat(out_pdf, "\n")
-cat(str_replace(out_png, "\\.png$", "_parsed_fold_enrichment.tsv"), "\n")
+  attr(fig, "parsed_fold_enrichment") <- plot_df
+
+  fig
+}
+
+run_fig3c_cli <- function() {
+  args <- commandArgs(trailingOnly = TRUE)
+
+  get_arg <- function(flag, default = NULL) {
+    hit <- grep(paste0("^", flag, "="), args, value = TRUE)
+    if (length(hit) == 0) return(default)
+    sub(paste0("^", flag, "="), "", hit[1])
+  }
+
+  input_dir <- get_arg("--input-dir", ".")
+  out_png <- get_arg("--out-png", "fig3c_alyrata_threshold_fold_enrichment.png")
+  out_pdf <- get_arg("--out-pdf", "fig3c_alyrata_threshold_fold_enrichment.pdf")
+
+  fig <- make_fig3c(
+    input_dir = input_dir,
+    verbose = TRUE
+  )
+
+  parsed_tsv <- str_replace(out_png, "\\.png$", "_parsed_fold_enrichment.tsv")
+
+  ggsave(
+    out_png,
+    fig,
+    width = 2.94,
+    height = 5.38,
+    units = "in",
+    dpi = FIG1_DPI
+  )
+
+  ggsave(
+    out_pdf,
+    fig,
+    width = 2.94,
+    height = 5.38,
+    units = "in",
+    device = cairo_pdf
+  )
+
+  write_tsv(
+    attr(fig, "parsed_fold_enrichment"),
+    parsed_tsv
+  )
+
+  cat("\nSaved:\n")
+  cat(out_png, "\n")
+  cat(out_pdf, "\n")
+  cat(parsed_tsv, "\n")
+
+  invisible(fig)
+}
+
+if (sys.nframe() == 0) {
+  run_fig3c_cli()
+}
