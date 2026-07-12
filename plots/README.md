@@ -48,7 +48,7 @@ Rscript fig2b_subset_track_count_performance.R overall_compare_subsets.csv .
 
 **c. Genomic tracks**
 ```
-Rscript fig2c_genomic_tracks.R
+singularity exec phytoformer-plots.sif Rscript fig2c_genomic_tracks.R
 ```
 **Assemble Figure 2**
 ```
