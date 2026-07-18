@@ -1,0 +1,31 @@
+target_index	identifier	assay	full_description	inferred_genotype_ecotype	inferred_treatment	triggered_flags	exact_triggering_text	confidence	recommended_preliminary_classification	human_decision	human_notes
+4	SRR27441436_avg2	ATAC	ATAC:seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1		cold_white_light_120umolm_2s_1	perturbation	cold	medium	ambiguous_environmental_condition		
+44	SRR30678077_avg4	CHIP	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant	H1866K		mutant	mutant;H1866K	high	likely_non_reference_genotype		
+48	SRR27927418_avg2	CHIP	CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C		coldtreatment_21d_20C_then_3d_4C	perturbation	coldtreatment	high	deliberate_experimental_perturbation		
+49	SRR27927417_avg2	CHIP	CHIP:H3K27me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C		coldtreatment_21d_20C_then_3d_4C	perturbation	coldtreatment	high	deliberate_experimental_perturbation		
+52	SRR27927421_avg2	CHIP	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C		coldtreatment_3h_4C	perturbation	coldtreatment	high	deliberate_experimental_perturbation		
+53	SRR27927420_avg2	CHIP	CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C		coldtreatment_3h_4C	perturbation	coldtreatment	high	deliberate_experimental_perturbation		
+70	SRR26098090_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light		ABA_4h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+71	SRR26098088_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light		ABA_24h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+72	SRR26098095_avg4	ATAC	ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light		ABA_4h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+75	SRR26098115_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light		ABA_2h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+76	SRR26098113_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light		ABA_4h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+78	SRR26098119_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light		ABA_45min 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+80	SRR26098124_avg2	ATAC	ATAC:seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light		ABA_4h 100umol_m2_light	perturbation	ABA	high	deliberate_experimental_perturbation		
+85	SRR23719447_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_9h		avrRpm1_infected_9h	perturbation	infected;avrRpm1	high	deliberate_experimental_perturbation		
+86	SRR23719451_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h		avrRpm1_infected_24h	perturbation	infected;avrRpm1	high	deliberate_experimental_perturbation		
+88	SRR23719439_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_4h		avrRpm1_infected_4h	perturbation	infected;avrRpm1	high	deliberate_experimental_perturbation		
+89	SRR23719443_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_6h		avrRpm1_infected_6h	perturbation	infected;avrRpm1	high	deliberate_experimental_perturbation		
+90	SRR23719427_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_6h		DC3000_infected_6h	perturbation	infected;DC3000	high	deliberate_experimental_perturbation		
+91	SRR23719431_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_9h		DC3000_infected_9h	perturbation	infected;DC3000	high	deliberate_experimental_perturbation		
+92	SRR23719435_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_24h		DC3000_infected_24h	perturbation	infected;DC3000	high	deliberate_experimental_perturbation		
+93	SRR23719416_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_24h		AvrRpt2_infected_24h	perturbation	infected;AvrRpt2	high	deliberate_experimental_perturbation		
+94	SRR23719423_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_4h		DC3000_infected_4h	perturbation	infected;DC3000	high	deliberate_experimental_perturbation		
+95	SRR23719404_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_4h		AvrRpt2_infected_4h	perturbation	infected;AvrRpt2	high	deliberate_experimental_perturbation		
+96	SRR23719408_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_6h		AvrRpt2_infected_6h	perturbation	infected;AvrRpt2	high	deliberate_experimental_perturbation		
+97	SRR23719412_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_9h		AvrRpt2_infected_9h	perturbation	infected;AvrRpt2	high	deliberate_experimental_perturbation		
+100	SRR22306264_avg2	ATAC	ATAC:seedling (12d) 16_8h 22C ddm1	ddm1		mutant	ddm1	high	likely_non_reference_genotype		
+102	SRR22306274_avg2	CHIP	CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712	hta6712		mutant	hta6712	high	likely_non_reference_genotype		
+103	SRR22306278_avg2	CHIP	CHIP:H2AZ:seedling (12d) 16_8h 22C ddm1	ddm1		mutant	ddm1	high	likely_non_reference_genotype		
+104	SRR22123979_avg2	CHIP	CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF			transgenic	EYFP	high	likely_non_reference_genotype		
+155	SRR7242010_avg2	CHIP	CHIP:H2AZ:seedling (7d) 22C 35S_SUC2			transgenic	35S	high	likely_non_reference_genotype		

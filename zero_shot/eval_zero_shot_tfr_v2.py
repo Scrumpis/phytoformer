@@ -607,7 +607,9 @@ def main():
     # build model (Fix option A)
     print("[INFO] Loading Enformer trunk…")
     enformer_core = from_pretrained("EleutherAI/enformer-official-rough")
-    model = HeadAdapterWrapper(enformer=enformer_core, num_tracks=args.num_tracks, post_transformer_embed=False).to(dev)
+    model = HeadAdapterWrapper(enformer=enformer_core, num_tracks=args.num_tracks,
+                               post_transformer_embed=False,
+                               output_activation=nn.Softplus()).to(dev)
     load_base_ckpt_compat(model, args.base_ckpt)
     model.eval()
 
@@ -647,8 +649,7 @@ def main():
             if pred_all.ndim != 3 or pred_all.shape[-1] != args.num_tracks:
                 raise SystemExit(f"[ERR] Unexpected model output shape: {tuple(pred_all.shape)} (expected (B,bins,{args.num_tracks}))")
 
-            raw = pred_all[..., args.ath_track_idx].float()         # (B,bins)
-            rate = F.softplus(raw) + float(args.min_rate)           # (B,bins), >0
+            rate = pred_all[..., args.ath_track_idx].float()        # wrapper-activated (B,bins)
 
             # --- align target binning to prediction binning (handles 3584 vs 896, etc.) ---
             rate, target = align_pred_target_bins(rate, target, mode="mean")

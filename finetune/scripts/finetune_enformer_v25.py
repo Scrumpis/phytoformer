@@ -94,6 +94,7 @@ model = HeadAdapterWrapper(
     enformer=enformer,
     num_tracks=num_tracks,
     post_transformer_embed=False,
+    output_activation=nn.Softplus(),
 ).to(dev)
 
 toggled = enable_grad_checkpointing(model)

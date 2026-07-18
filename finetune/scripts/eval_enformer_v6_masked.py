@@ -52,6 +52,7 @@ from torch.utils.data import DataLoader, IterableDataset
 from enformer_pytorch import from_pretrained
 from enformer_pytorch.finetune import HeadAdapterWrapper
 from tfrecord.torch.dataset import TFRecordDataset as TFRecordTorchDataset
+from sequence_filter import read_sequence_bed, resolve_selection
 
 # Matplotlib
 import matplotlib
@@ -66,7 +67,7 @@ torch.backends.cudnn.allow_tf32 = True
 
 # ---------------- Dataset ----------------
 
-def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
+def make_datasets(split_paths: List[str], num_tracks: int, sequence_plan=None) -> IterableDataset:
     desc = {"sequence": "byte", "target": "byte"}
 
     class TFR(IterableDataset):
@@ -74,6 +75,9 @@ def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
             self.paths = paths
 
         def __iter__(self):
+            seen = 0
+            expected_ids = sequence_plan["all_ids"] if sequence_plan else None
+            included_ids = set(sequence_plan["included_ids"]) if sequence_plan else None
             for p in self.paths:
                 ds = TFRecordTorchDataset(
                     p,
@@ -82,6 +86,13 @@ def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
                     compression_type="gzip"
                 )
                 for ex in ds:
+                    if expected_ids is not None:
+                        if seen >= len(expected_ids):
+                            raise RuntimeError("TFRecord contains more examples than the selected sequences.bed split")
+                        sequence_id = expected_ids[seen]
+                        seen += 1
+                        if sequence_id not in included_ids:
+                            continue
                     # sequence -> one-hot (A,C,G,T,N) -> slice to A,C,G,T
                     seq_codes = np.frombuffer(ex["sequence"], dtype=np.uint8)
                     seq = torch.from_numpy(seq_codes.astype(np.int64))
@@ -101,6 +112,10 @@ def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
 
                     target = torch.from_numpy(tgt.reshape(bins, num_tracks))
                     yield seq_oh, target
+            if expected_ids is not None and seen != len(expected_ids):
+                raise RuntimeError(
+                    f"TFRecord/BED count mismatch: observed {seen} records, expected {len(expected_ids)}"
+                )
 
     return TFR(split_paths)
 
@@ -358,8 +373,7 @@ def train_linear_probe(model, loader, steps, lr, wd, dev):
 
         opt.zero_grad(set_to_none=True)
 
-        raw = model(seq)
-        rate = F.softplus(raw) + 1e-8
+        rate = model(seq)  # HeadAdapterWrapper applies the single Softplus.
 
         loss_el = loss_fn(rate, target)
         loss = loss_el[mask].mean()
@@ -445,6 +459,13 @@ def main():
     ap.add_argument("--train-glob", type=str, required=True, help="Glob for training TFRecords.")
     ap.add_argument("--valid-glob", type=str, required=True, help="Glob for validation TFRecords.")
     ap.add_argument("--test-glob", type=str, required=True, help="Glob for test TFRecords.")
+    ap.add_argument("--sequences-bed", type=str, default="",
+                    help="Global sequences.bed used to resolve coordinate-derived sequence IDs.")
+    selection = ap.add_mutually_exclusive_group()
+    selection.add_argument("--include-sequence-ids", type=str, default="",
+                           help="TSV/text sequence IDs to include in the evaluated split.")
+    selection.add_argument("--exclude-sequence-ids", type=str, default="",
+                           help="TSV/text sequence IDs to exclude from the evaluated split.")
 
     # Which split to evaluate
     ap.add_argument(
@@ -524,6 +545,24 @@ def main():
     else:
         paths = test_paths
 
+    sequence_plan = None
+    if args.include_sequence_ids or args.exclude_sequence_ids:
+        if not args.sequences_bed:
+            raise SystemExit("[ERR] --sequences-bed is required with sequence inclusion/exclusion")
+        try:
+            sequence_plan = resolve_selection(
+                read_sequence_bed(args.sequences_bed), args.eval_split,
+                include_path=args.include_sequence_ids or None,
+                exclude_path=args.exclude_sequence_ids or None,
+            )
+        except ValueError as exc:
+            raise SystemExit(f"[ERR] {exc}") from exc
+    else:
+        sequence_plan = {
+            "split": args.eval_split, "all_ids": [], "included_ids": [], "excluded_ids": [],
+            "include_path": None, "exclude_path": None, "list_sha256": None,
+        }
+
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"[INFO] Device: {dev}")
     print(f"[INFO] Eval split: {args.eval_split} | files={len(paths)}")
@@ -535,7 +574,8 @@ def main():
     model = HeadAdapterWrapper(
         enformer=enformer,
         num_tracks=args.num_tracks,
-        post_transformer_embed=False
+        post_transformer_embed=False,
+        output_activation=nn.Softplus(),
     ).to(dev)
     model.eval()
 
@@ -615,7 +655,8 @@ def main():
     amp_ctx = autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()
 
     # Dataset/loader for eval
-    dataset = make_datasets(paths, args.num_tracks)
+    filtered_plan = sequence_plan if (args.include_sequence_ids or args.exclude_sequence_ids) else None
+    dataset = make_datasets(paths, args.num_tracks, sequence_plan=filtered_plan)
     loader = DataLoader(dataset, batch_size=args.batch_size, pin_memory=True)
 
     with torch.no_grad():
@@ -633,7 +674,7 @@ def main():
                     f"Ensure you're using the adapter head sized for your targets."
                 )
 
-            pred = F.softplus(pred).float() + 1e-8
+            pred = pred.float()
 
             mask = torch.isfinite(target) & (target >= 0)
             batch_valid_frac = mask.float().mean().item()
@@ -724,7 +765,7 @@ def main():
             f"[INFO] Computing Spearman (batches={'all' if args.spearman_batches == -1 else args.spearman_batches}, "
             f"subset_bins={args.spearman_subset_bins or 'none'})..."
         )
-        loader2 = DataLoader(make_datasets(paths, args.num_tracks), batch_size=args.batch_size, pin_memory=True)
+        loader2 = DataLoader(make_datasets(paths, args.num_tracks, sequence_plan=filtered_plan), batch_size=args.batch_size, pin_memory=True)
 
         seen = 0
         running = None
@@ -735,7 +776,7 @@ def main():
                 target = target.to(dev, non_blocking=True).float()
 
                 pred = apply_tta(model, seq, amp_ctx, rc=args.rc_tta, shift_K=args.shift_tta)
-                pred = F.softplus(pred).float() + 1e-8
+                pred = pred.float()
 
                 mask = torch.isfinite(target) & (target >= 0)
                 if not mask.any():
@@ -821,12 +862,34 @@ def main():
         "batch_size": int(args.batch_size),
         "baseline": args.baseline
     }
+    if filtered_plan:
+        summary["sequence_counts"] = {
+            "total": len(filtered_plan["all_ids"]),
+            "included": len(filtered_plan["included_ids"]),
+            "excluded": len(filtered_plan["excluded_ids"]),
+        }
 
     summary_path = os.path.join(args.outdir, args.summary_json)
     with open(summary_path, "w") as f:
         json.dump(summary, f, indent=2)
 
     print(f"[INFO] Summary -> {summary_path}")
+
+    selection_manifest = {
+        "default_unfiltered_behavior": filtered_plan is None,
+        "sequences_bed": os.path.abspath(args.sequences_bed) if args.sequences_bed else None,
+        "evaluated_split": args.eval_split,
+        "include_sequence_ids": os.path.abspath(args.include_sequence_ids) if args.include_sequence_ids else None,
+        "exclude_sequence_ids": os.path.abspath(args.exclude_sequence_ids) if args.exclude_sequence_ids else None,
+        "selection_list_sha256": sequence_plan["list_sha256"],
+        "total_sequences": len(sequence_plan["all_ids"]) if filtered_plan else None,
+        "included_sequences": len(sequence_plan["included_ids"]) if filtered_plan else None,
+        "excluded_sequences": len(sequence_plan["excluded_ids"]) if filtered_plan else None,
+        "included_ids": sequence_plan["included_ids"] if filtered_plan else None,
+        "excluded_ids": sequence_plan["excluded_ids"] if filtered_plan else None,
+    }
+    with open(os.path.join(args.outdir, "sequence_selection.json"), "w") as handle:
+        json.dump(selection_manifest, handle, indent=2)
 
     # Save plot pairs
     if len(pair_x) > 0:

@@ -38,7 +38,8 @@
 #      --outdir eval_out_finetuned_8
 #
 # Notes:
-# - Uses softplus for λ>0 both in probe training and eval (consistent Poisson).
+# - HeadAdapterWrapper applies the single Softplus activation. Callers must not
+#   reactivate its already nonnegative output.
 # - Spearman is heavy; control memory via --spearman-batches and --spearman-subset-bins.
 # - --num-tracks must match the channel count inside the TFRecords you point to.
 
@@ -265,7 +266,8 @@ def freeze_trunk(adapter_model):
     print(f"[INFO] Frozen trunk. Trainable params (head only): {trainable:,}")
 
 def train_linear_probe(model, loader, steps, lr, wd, dev):
-    # Numerically robust head-only training (FP32, softplus λ, masked loss, grad clip)
+    # Numerically robust head-only training (FP32, masked loss, grad clip).
+    # The wrapper output is already a nonnegative Poisson rate.
     model.train()
     freeze_trunk(model)
     opt = torch.optim.AdamW((p for p in model.parameters() if p.requires_grad), lr=lr, weight_decay=wd)
@@ -284,8 +286,7 @@ def train_linear_probe(model, loader, steps, lr, wd, dev):
             raise RuntimeError("All targets invalid in this batch.")
 
         opt.zero_grad(set_to_none=True)
-        raw = model(seq)                 # [B, L, T]
-        rate = F.softplus(raw) + 1e-8    # λ > 0
+        rate = model(seq)                # [B, L, T], activated by HeadAdapterWrapper
 
         loss_el = loss_fn(rate, target)  # [B, L, T]
         loss = loss_el[mask].mean()
@@ -397,7 +398,12 @@ def main():
     # Model + baseline
     print("[INFO] Loading Enformer + head…")
     enformer = from_pretrained("EleutherAI/enformer-official-rough")
-    model = HeadAdapterWrapper(enformer=enformer, num_tracks=args.num_tracks, post_transformer_embed=False).to(dev)
+    model = HeadAdapterWrapper(
+        enformer=enformer,
+        num_tracks=args.num_tracks,
+        post_transformer_embed=False,
+        output_activation=nn.Softplus(),
+    ).to(dev)
     model.eval()
 
     if args.baseline == "finetuned":
@@ -497,8 +503,8 @@ def main():
                     f"Ensure you're using the adapter head sized for your targets."
                 )
 
-            # Positive rate for Poisson, consistent with probe training
-            pred = F.softplus(pred).float() + 1e-8
+            # HeadAdapterWrapper has already produced the nonnegative rate.
+            pred = pred.float()
 
             # --- Streaming metrics ---
             loss = poisson(pred, target).item()
@@ -584,7 +590,7 @@ def main():
                 seq = seq.to(dev, non_blocking=True).float()
                 target = target.to(dev, non_blocking=True).float()
                 pred = apply_tta(model, seq, amp_ctx, rc=args.rc_tta, shift_K=args.shift_tta)
-                pred = F.softplus(pred).float() + 1e-8
+                pred = pred.float()
                 rho = _spearman_rho(pred.float().cpu(), target.float().cpu(),
                                     subset_bins=args.spearman_subset_bins)
                 running = rho.double() if running is None else (running + rho.double())

@@ -228,8 +228,8 @@ class DualHeadModel(torch.nn.Module):
     def __init__(self, enformer, num_tracks_base: int, num_tracks_new: int):
         super().__init__()
         self.trunk = enformer
-        self.base = HeadAdapterWrapper(enformer=self.trunk, num_tracks=num_tracks_base, post_transformer_embed=False)
-        self.new  = HeadAdapterWrapper(enformer=self.trunk, num_tracks=num_tracks_new,  post_transformer_embed=False)
+        self.base = HeadAdapterWrapper(enformer=self.trunk, num_tracks=num_tracks_base, post_transformer_embed=False, output_activation=torch.nn.Softplus())
+        self.new  = HeadAdapterWrapper(enformer=self.trunk, num_tracks=num_tracks_new,  post_transformer_embed=False, output_activation=torch.nn.Softplus())
     def forward(self, x, head: str = "base"):
         return self.base(x) if head == "base" else self.new(x)
 
@@ -239,7 +239,7 @@ class MultiHeadModel(torch.nn.Module):
         super().__init__()
         self.trunk = enformer
         self.heads = torch.nn.ModuleDict({
-            name: HeadAdapterWrapper(enformer=self.trunk, num_tracks=chs, post_transformer_embed=False)
+            name: HeadAdapterWrapper(enformer=self.trunk, num_tracks=chs, post_transformer_embed=False, output_activation=torch.nn.Softplus())
             for name, chs in head_specs.items()
         })
     def forward(self, x, head: str):
@@ -307,7 +307,8 @@ def load_model_finetuned(num_tracks_from_targets: int,
     if style == "single":
         model = HeadAdapterWrapper(enformer=enformer,
                                    num_tracks=num_tracks_from_targets,
-                                   post_transformer_embed=False).to(device)
+                                   post_transformer_embed=False,
+                                   output_activation=torch.nn.Softplus()).to(device)
         missing, unexpected = model.load_state_dict(sd, strict=False)
         print(f"[INFO] Loaded SINGLE-HEAD ckpt (missing={len(missing)}, unexpected={len(unexpected)}).")
         if finetuned_head_flag:

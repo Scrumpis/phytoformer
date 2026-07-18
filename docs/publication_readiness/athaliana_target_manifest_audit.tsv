@@ -1,0 +1,177 @@
+target_index	identifier	assay_class	description	accession	inferred_genotype	inferred_treatment	mutant_flag	transgenic_flag	perturbation_flag	control_flag	mutant_triggers	transgenic_triggers	perturbation_triggers	control_triggers	review_class
+0	SRR31357441_avg2	CHIP	CHIP:H3K36me3:seedling (14d)	SRR31357441			False	False	False	False					no_keyword_evidence
+1	SRR31357461_avg2	CHIP	CHIP:H3K27ac:seedling (14d)	SRR31357461			False	False	False	False					no_keyword_evidence
+2	SRR31357470_avg2	CHIP	CHIP:H3K36me3:seedling	SRR31357470			False	False	False	False					no_keyword_evidence
+3	SRR28566021_avg2	CHIP	CHIP:H2AZ:rosette_leaf (3rd-4th pair) 16_8h 20C	SRR28566021			False	False	False	False					no_keyword_evidence
+4	SRR27441436_avg2	ATAC	ATAC:seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1	SRR27441436		cold_white_light_120umolm_2s_1	False	False	True	False			cold		perturbed_or_ambiguous
+5	SRR24717967_avg3	CHIP	CHIP:H3K27me3:seedling (7d) 8_16h 22C ZT0	SRR24717967			False	False	False	False					no_keyword_evidence
+6	SRR23350414_avg2	CHIP	CHIP:H3K9ac:endosperm	SRR23350414			False	False	False	False					no_keyword_evidence
+7	SRR22253154_avg2	CHIP	CHIP:H2AZ:seedling	SRR22253154			False	False	False	False					no_keyword_evidence
+8	SRR21449906_avg3	CHIP	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C	SRR21449906			False	False	False	False					no_keyword_evidence
+9	SRR21449910_avg3	CHIP	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C	SRR21449910			False	False	False	False					no_keyword_evidence
+10	SRR21449916_avg3	CHIP	CHIP:H3K4me3:leaf (14d) 21C	SRR21449916			False	False	False	False					no_keyword_evidence
+11	SRR19784279_avg5	CHIP	CHIP:H3K4me3:seedling 16_8h	SRR19784279			False	False	False	False					no_keyword_evidence
+12	SRR16770536_avg2	CHIP	CHIP:H3K4me3:seedling (12d) 16_8h 23C	SRR16770536			False	False	False	False					no_keyword_evidence
+13	SRR16134571_avg3	CHIP	CHIP:H3K4me3:seedling (5d)	SRR16134571			False	False	False	False					no_keyword_evidence
+14	SRR16134565_avg3	CHIP	CHIP:H3K27me3:seedling (5d)	SRR16134565			False	False	False	False					no_keyword_evidence
+15	SRR15853573_avg2	CHIP	CHIP:H3K27me3:leaf (35d) 16_8h 22C	SRR15853573			False	False	False	False					no_keyword_evidence
+16	SRR15853525_avg2	CHIP	CHIP:H3K27me3:shoot (14d) 16_8h 22C	SRR15853525			False	False	False	False					no_keyword_evidence
+17	SRR15525949_avg3	CHIP	CHIP:H3K27me3:seedling (10d)	SRR15525949			False	False	False	False					no_keyword_evidence
+18	SRR13520467_avg2	CHIP	CHIP:H3K27me3:seedling 16_8h	SRR13520467			False	False	False	False					no_keyword_evidence
+19	SRR13169678_avg2	CHIP	CHIP:H3K4me3:seedling (14d) 8_16h	SRR13169678			False	False	False	False					no_keyword_evidence
+20	SRR13169673_avg3	CHIP	CHIP:H3K4me3:seedling (11d) 16_8h	SRR13169673			False	False	False	False					no_keyword_evidence
+21	SRR12362023_avg4	ATAC	ATAC:flower (28d) 16_8h 22C	SRR12362023			False	False	False	False					no_keyword_evidence
+22	SRR12265344_avg2	ATAC	ATAC:seedling (10d)	SRR12265344			False	False	False	False					no_keyword_evidence
+23	SRR12265325_avg2	CHIP	CHIP:H3K27me3:seedling (10d)	SRR12265325			False	False	False	False					no_keyword_evidence
+24	SRR11685306_avg2	CHIP	CHIP:H2AZ:seedling (14d) 0.75_alcohol_20min	SRR11685306			False	False	False	False					no_keyword_evidence
+25	SRR11095969_avg2	CHIP	CHIP:H3K27me3:seedling (14d) 3d_strat_4C	SRR11095969			False	False	False	False					no_keyword_evidence
+26	SRR9119436_avg2	CHIP	CHIP:H3K27me3:rosette_leaf (33d)	SRR9119436			False	False	False	False					no_keyword_evidence
+27	SRR9119433_avg2	CHIP	CHIP:H3:rosette_leaf (33d)	SRR9119433			False	False	False	False					no_keyword_evidence
+28	SRR29487817_avg2	ATAC	ATAC:seedling (11d) 16_8h 22C	SRR29487817			False	False	False	False					no_keyword_evidence
+29	SRR28124855_avg4	ATAC	ATAC:seedling (12d) 16_8h 22C	SRR28124855			False	False	False	False					no_keyword_evidence
+30	SRR29042753_avg2	CHIP	CHIP:H3K4me3:seedling (14d) 22C	SRR29042753			False	False	False	False					no_keyword_evidence
+31	SRR29042759_avg2	CHIP	CHIP:H3K27me3:seedling (5d) 22C	SRR29042759			False	False	False	False					no_keyword_evidence
+32	SRR18908786_avg2	CHIP	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C	SRR18908786			False	False	False	False					no_keyword_evidence
+33	SRR18908798_avg2	CHIP	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C K27	SRR18908798			False	False	False	False					no_keyword_evidence
+34	SRR18901373_avg5	ATAC	ATAC:seedling (14d) 22C	SRR18901373			False	False	False	False					no_keyword_evidence
+35	SRR15737004_avg2	CHIP	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.6_humidity	SRR15737004			False	False	False	False					no_keyword_evidence
+36	SRR15737012_avg2	CHIP	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.95_humidity	SRR15737012			False	False	False	False					no_keyword_evidence
+37	SRR31537757_avg2	CHIP	CHIP:H3K36me3:seedling (14d) 16_8h 22C	SRR31537757			False	False	False	False					no_keyword_evidence
+38	SRR31537811_avg2	CHIP	CHIP:H2AZ:seedling (14d) 16_8h 22C	SRR31537811			False	False	False	False					no_keyword_evidence
+39	SRR32962267_avg2	ATAC	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C	SRR32962267			False	False	False	False					no_keyword_evidence
+40	SRR32962274_avg2	ATAC	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C	SRR32962274			False	False	False	False					no_keyword_evidence
+41	SRR32962271_avg2	ATAC	ATAC:seedling (12d) 16_8h 23C 2d_strat_4C	SRR32962271			False	False	False	False					no_keyword_evidence
+42	SRR31283454_avg2	CHIP	CHIP:H3K4me3:seedling (11d) 16_8h 22C	SRR31283454			False	False	False	False					no_keyword_evidence
+43	SRR30853441_avg2	CHIP	CHIP:H3K27me3:leaf (21d) 16_8h 22C	SRR30853441			False	False	False	False					no_keyword_evidence
+44	SRR30678077_avg4	CHIP	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant	SRR30678077	H1866K		True	False	False	False	mutant;H1866K				likely_non_reference
+45	SRR30678084_avg2	CHIP	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C	SRR30678084			False	False	False	False					no_keyword_evidence
+46	SRR28352223_avg2	CHIP	CHIP:H3K27me3:seed aChIP dry_seed_cells	SRR28352223			False	False	False	False					no_keyword_evidence
+47	SRR28352221_avg2	CHIP	CHIP:H3K4me3: seed aChIP dry_seed_cells	SRR28352221			False	False	False	False					no_keyword_evidence
+48	SRR27927418_avg2	CHIP	CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C	SRR27927418		coldtreatment_21d_20C_then_3d_4C	False	False	True	False			coldtreatment		perturbed_or_ambiguous
+49	SRR27927417_avg2	CHIP	CHIP:H3K27me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C	SRR27927417		coldtreatment_21d_20C_then_3d_4C	False	False	True	False			coldtreatment		perturbed_or_ambiguous
+50	SRR27927424_avg2	CHIP	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C	SRR27927424			False	False	False	False					no_keyword_evidence
+51	SRR27927423_avg2	CHIP	CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C	SRR27927423			False	False	False	False					no_keyword_evidence
+52	SRR27927421_avg2	CHIP	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C	SRR27927421		coldtreatment_3h_4C	False	False	True	False			coldtreatment		perturbed_or_ambiguous
+53	SRR27927420_avg2	CHIP	CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C	SRR27927420		coldtreatment_3h_4C	False	False	True	False			coldtreatment		perturbed_or_ambiguous
+54	SRR27227496_avg2	ATAC	ATAC:seedling 57h_light	SRR27227496			False	False	False	False					no_keyword_evidence
+55	SRR27227501_avg2	ATAC	ATAC:seed dry	SRR27227501			False	False	False	False					no_keyword_evidence
+56	SRR27227500_avg2	ATAC	ATAC:germinating_seed 6h_light	SRR27227500			False	False	False	False					no_keyword_evidence
+57	SRR27227498_avg2	ATAC	ATAC:germinating_seed 26h_light	SRR27227498			False	False	False	False					no_keyword_evidence
+58	SRR26666725_avg2	CHIP	CHIP:H3K27me3:seedling (3d_after_imbibition)	SRR26666725			False	False	False	False					no_keyword_evidence
+59	SRR26666726_avg2	CHIP	CHIP:H3K27me3:seedling (1d_after_imbibition)	SRR26666726			False	False	False	False					no_keyword_evidence
+60	SRR26589612_avg2	CHIP	CHIP:H3K4me1:seedling (14d) 16_8h 22C	SRR26589612			False	False	False	False					no_keyword_evidence
+61	SRR26589633_avg2	CHIP	CHIP:H3K36me3:seedling (14d) 16_8h 22C	SRR26589633			False	False	False	False					no_keyword_evidence
+62	SRR26589629_avg2	CHIP	CHIP:H3K4me1:seedling (14d) 16_8h 22C	SRR26589629			False	False	False	False					no_keyword_evidence
+63	SRR26589402_avg2	CHIP	CHIP:H3K4me1:seedling (14d) 16_8h 22C	SRR26589402			False	False	False	False					no_keyword_evidence
+64	SRR26589412_avg2	CHIP	CHIP:H3K36me3:seedling (14d) 16_8h 22C	SRR26589412			False	False	False	False					no_keyword_evidence
+65	SRR26589464_avg2	CHIP	CHIP:H3K36me3:seedling (14d) 16_8h 22C	SRR26589464			False	False	False	False					no_keyword_evidence
+66	SRR26589516_avg2	CHIP	CHIP:H3K36me3:seedling (14d) 16_8h 22C	SRR26589516			False	False	False	False					no_keyword_evidence
+67	SRR26589532_avg2	CHIP	CHIP:H3K4me1:seedling (14d) 16_8h 22C	SRR26589532			False	False	False	False					no_keyword_evidence
+68	SRR26098075_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light	SRR26098075			False	False	False	False					no_keyword_evidence
+69	SRR26098079_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light	SRR26098079			False	False	False	False					no_keyword_evidence
+70	SRR26098090_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	SRR26098090		ABA_4h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+71	SRR26098088_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light	SRR26098088		ABA_24h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+72	SRR26098095_avg4	ATAC	ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	SRR26098095		ABA_4h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+73	SRR26098094_avg3	ATAC	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light	SRR26098094			False	False	False	False					no_keyword_evidence
+74	SRR26098100_avg4	ATAC	ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light	SRR26098100			False	False	False	False					no_keyword_evidence
+75	SRR26098115_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light	SRR26098115		ABA_2h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+76	SRR26098113_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	SRR26098113		ABA_4h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+77	SRR26098120_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light	SRR26098120			False	False	False	False					no_keyword_evidence
+78	SRR26098119_avg3	ATAC	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light	SRR26098119		ABA_45min 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+79	SRR26098125_avg2	ATAC	ATAC:seedling 12_12h 22C 0.65_humidity 100umol_m2_light	SRR26098125			False	False	False	False					no_keyword_evidence
+80	SRR26098124_avg2	ATAC	ATAC:seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	SRR26098124		ABA_4h 100umol_m2_light	False	False	True	False			ABA		perturbed_or_ambiguous
+81	SRR25249657_avg2	CHIP	CHIP:H3K27me3:seedling (7d) 16_8h 23C 2d_strat_4C	SRR25249657			False	False	False	False					no_keyword_evidence
+82	SRR24877655_avg2	CHIP	CHIP:H3K27me3:seedling (7d)	SRR24877655			False	False	False	False					no_keyword_evidence
+83	SRR24744704_avg2	ATAC	ATAC:shoots (14d) 16_8h 22C	SRR24744704			False	False	False	False					no_keyword_evidence
+84	SRR24636308_avg2	CHIP	CHIP:H3K27me3:seedling (12d) 16_8h 22C	SRR24636308			False	False	False	False					no_keyword_evidence
+85	SRR23719447_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_9h	SRR23719447		avrRpm1_infected_9h	False	False	True	False			infected;avrRpm1		perturbed_or_ambiguous
+86	SRR23719451_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h	SRR23719451		avrRpm1_infected_24h	False	False	True	False			infected;avrRpm1		perturbed_or_ambiguous
+87	SRR23719420_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C	SRR23719420			False	False	False	False					no_keyword_evidence
+88	SRR23719439_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_4h	SRR23719439		avrRpm1_infected_4h	False	False	True	False			infected;avrRpm1		perturbed_or_ambiguous
+89	SRR23719443_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_6h	SRR23719443		avrRpm1_infected_6h	False	False	True	False			infected;avrRpm1		perturbed_or_ambiguous
+90	SRR23719427_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_6h	SRR23719427		DC3000_infected_6h	False	False	True	False			infected;DC3000		perturbed_or_ambiguous
+91	SRR23719431_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_9h	SRR23719431		DC3000_infected_9h	False	False	True	False			infected;DC3000		perturbed_or_ambiguous
+92	SRR23719435_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_24h	SRR23719435		DC3000_infected_24h	False	False	True	False			infected;DC3000		perturbed_or_ambiguous
+93	SRR23719416_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_24h	SRR23719416		AvrRpt2_infected_24h	False	False	True	False			infected;AvrRpt2		perturbed_or_ambiguous
+94	SRR23719423_avg2	ATAC	ATAC:leaf (30d) 12_12h 22C DC3000_infected_4h	SRR23719423		DC3000_infected_4h	False	False	True	False			infected;DC3000		perturbed_or_ambiguous
+95	SRR23719404_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_4h	SRR23719404		AvrRpt2_infected_4h	False	False	True	False			infected;AvrRpt2		perturbed_or_ambiguous
+96	SRR23719408_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_6h	SRR23719408		AvrRpt2_infected_6h	False	False	True	False			infected;AvrRpt2		perturbed_or_ambiguous
+97	SRR23719412_avg3	ATAC	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_9h	SRR23719412		AvrRpt2_infected_9h	False	False	True	False			infected;AvrRpt2		perturbed_or_ambiguous
+98	SRR22881553_avg2	ATAC	ATAC:flower (28d) 16_8h unopened_buds	SRR22881553			False	False	False	False					no_keyword_evidence
+99	SRR22306265_avg2	CHIP	CHIP:H2AZ:seedling (12d) 16_8h 22C	SRR22306265			False	False	False	False					no_keyword_evidence
+100	SRR22306264_avg2	ATAC	ATAC:seedling (12d) 16_8h 22C ddm1	SRR22306264	ddm1		True	False	False	False	ddm1				likely_non_reference
+101	SRR22306262_avg2	ATAC	ATAC:seedling (12d) 16_8h 22C	SRR22306262			False	False	False	False					no_keyword_evidence
+102	SRR22306274_avg2	CHIP	CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712	SRR22306274	hta6712		True	False	False	False	hta6712				likely_non_reference
+103	SRR22306278_avg2	CHIP	CHIP:H2AZ:seedling (12d) 16_8h 22C ddm1	SRR22306278	ddm1		True	False	False	False	ddm1				likely_non_reference
+104	SRR22123979_avg2	CHIP	CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF	SRR22123979			False	True	False	False		EYFP			likely_non_reference
+105	SRR21456840_avg2	ATAC	ATAC:flower (35d-42d) 16_8h 22C	SRR21456840			False	False	False	False					no_keyword_evidence
+106	SRR19375287_avg2	CHIP	CHIP:H3K27me3: seedling (14-21d) 16_8h 22C	SRR19375287			False	False	False	False					no_keyword_evidence
+107	SRR19375310_avg2	CHIP	CHIP:H3K4me3: seedling (14-21d) 16_8h 22C	SRR19375310			False	False	False	False					no_keyword_evidence
+108	SRR18534270_avg2	CHIP	CHIP:H3K9ac:seedling (12d) 16_8h 22C	SRR18534270			False	False	False	False					no_keyword_evidence
+109	SRR17535797_avg2	ATAC	ATAC:seedling (12d) 16_8h 22C 3d_strat_4C	SRR17535797			False	False	False	False					no_keyword_evidence
+110	SRR17488636_avg2	CHIP	CHIP:H3K27me3:seedling (10d) 16_8h 23C	SRR17488636			False	False	False	False					no_keyword_evidence
+111	SRR17488650_avg2	CHIP	CHIP:H3K36me3:seedling (10d) 16_8h 23C	SRR17488650			False	False	False	False					no_keyword_evidence
+112	SRR17488663_avg2	CHIP	CHIP:H3K4me3:seedling (10d) 16_8h 23C	SRR17488663			False	False	False	False					no_keyword_evidence
+113	SRR16892891_avg2	ATAC	ATAC:flower (35-42d) 16_8h 22C	SRR16892891			False	False	False	False					no_keyword_evidence
+114	SRR16131156_avg2	CHIP	CHIP:H3K27me3:seedling (14d) 22C 2d_strat_4C	SRR16131156			False	False	False	False					no_keyword_evidence
+115	SRR15853578_avg2	CHIP	CHIP:H3K9ac:leaf (35d) 16_8h 22C	SRR15853578			False	False	False	False					no_keyword_evidence
+116	SRR15853579_avg2	CHIP	CHIP:H3K27ac:leaf (35d) 16_8h 22C	SRR15853579			False	False	False	False					no_keyword_evidence
+117	SRR15853575_avg2	CHIP	CHIP:H3K4me1:leaf (35d) 16_8h 22C	SRR15853575			False	False	False	False					no_keyword_evidence
+118	SRR15853571_avg2	CHIP	CHIP:H3K4me3:leaf (35d) 16_8h 22C	SRR15853571			False	False	False	False					no_keyword_evidence
+119	SRR15853528_avg2	CHIP	CHIP:H3K4me1:shoot (14d) 16_8h 22C	SRR15853528			False	False	False	False					no_keyword_evidence
+120	SRR15853529_avg2	CHIP	CHIP:H3K9ac:shoot (14d) 16_8h 22C	SRR15853529			False	False	False	False					no_keyword_evidence
+121	SRR15853531_avg2	CHIP	CHIP:H3K27ac:shoot (14d) 16_8h 22C	SRR15853531			False	False	False	False					no_keyword_evidence
+122	SRR15853523_avg2	CHIP	CHIP:H3K4me3:shoot (14d) 16_8h 22C	SRR15853523			False	False	False	False					no_keyword_evidence
+123	SRR15376079_avg2	ATAC	ATAC:leaf (28d) 12_12h 21C 0.45_humidity	SRR15376079			False	False	False	False					no_keyword_evidence
+124	SRR15322708_avg2	CHIP	CHIP:H3K27me3:seedling (6d) 16_8h 22C 3d_strat_4C	SRR15322708			False	False	False	False					no_keyword_evidence
+125	SRR14368901_avg2	CHIP	CHIP:H3K27me3:seedling (11d) 16_8h 23C	SRR14368901			False	False	False	False					no_keyword_evidence
+126	SRR13866939_avg3	ATAC	ATAC:root (7d) 130um_root_tip	SRR13866939			False	False	False	False					no_keyword_evidence
+127	SRR13700608_avg2	ATAC	ATAC:seedling (10d) 16_8h 23C 0.5_humidity	SRR13700608			False	False	False	False					no_keyword_evidence
+128	SRR13344685_avg4	ATAC	ATAC:leaf 22C	SRR13344685			False	False	False	False					no_keyword_evidence
+129	SRR13344631_avg4	ATAC	ATAC:leaf 22C	SRR13344631			False	False	False	False					no_keyword_evidence
+130	SRR13195596_avg2	ATAC	ATAC:pollen_sperm_cell (mature) pollinated_styles_PGM_6h	SRR13195596			False	False	False	False					no_keyword_evidence
+131	SRR13195594_avg2	ATAC	ATAC:pollen vegetative cell (mature) pollinated_styles_PGM_6h	SRR13195594			False	False	False	False					no_keyword_evidence
+132	SRR13085090_avg3	CHIP	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C	SRR13085090			False	False	False	False					no_keyword_evidence
+133	SRR13085083_avg3	CHIP	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C	SRR13085083			False	False	False	False					no_keyword_evidence
+134	SRR13067375_avg2	CHIP	CHIP:H3K9ac:seedling 16_8h 22C	SRR13067375			False	False	False	False					no_keyword_evidence
+135	SRR12343565_avg3	ATAC	ATAC:microspore	SRR12343565			False	False	False	False					no_keyword_evidence
+136	SRR12340627_avg4	ATAC	ATAC:root (7d) 16_8h 25C	SRR12340627			False	False	False	False					no_keyword_evidence
+137	SRR12207910_avg4	CHIP	CHIP:H3K4me1:seedling (14d) 16_8h 22C	SRR12207910			False	False	False	False					no_keyword_evidence
+138	SRR11680171_avg2	CHIP	CHIP:H2AZ:seedling (14d) 27C	SRR11680171			False	False	False	False					no_keyword_evidence
+139	SRR11680167_avg2	CHIP	CHIP:H2AZ:seedling (14d) 22C	SRR11680167			False	False	False	False					no_keyword_evidence
+140	SRR11206337_avg2	CHIP	CHIP:H3K27ac:leaf (21d) 16_8h	SRR11206337			False	False	False	False					no_keyword_evidence
+141	SRR10881986_avg3	CAGE	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_30min	SRR10881986			False	False	False	False					no_keyword_evidence
+142	SRR10881981_avg3	CAGE	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_10min	SRR10881981			False	False	False	False					no_keyword_evidence
+143	SRR10423069_avg2	CHIP	CHIP:H3K27me3:seedling (14d) 16_8h 22C	SRR10423069			False	False	False	False					no_keyword_evidence
+144	SRR10423065_avg2	CHIP	CHIP:H3K4me3:seedling (14d) 16_8h 22C	SRR10423065			False	False	False	False					no_keyword_evidence
+145	SRR10376691_avg2	CHIP	CHIP:H3K4me3:seedling (10d) 16_8h 23C	SRR10376691			False	False	False	False					no_keyword_evidence
+146	SRR10045005_avg3	CAGE	CAGE:seedling (14d) 16_8h 21C 3d_strat_4C	SRR10045005			False	False	False	False					no_keyword_evidence
+147	SRR8955910_avg2	CHIP	CHIP:H3K27me3:seedling (10d) vernalization_40d_of_8_16h_4C_then_10d_of_16_8h_22C	SRR8955910			False	False	False	False					no_keyword_evidence
+148	SRR8955908_avg2	CHIP	CHIP:H3K27me3:seedling (7d) 16_8h 22C	SRR8955908			False	False	False	False					no_keyword_evidence
+149	SRR8955909_avg2	CHIP	CHIP:H3K27me3:seedling (47d) vernalization_7d_of_16_8h_22C_then_40d_of_8_16h_4C	SRR8955909			False	False	False	False					no_keyword_evidence
+150	SRR8742423_avg2	ATAC	ATAC:leaf (7d) 24_0h 25C	SRR8742423			False	False	False	False					no_keyword_evidence
+151	SRR8367101_avg2	CHIP	CHIP:H3K4me3:seedling (6d) 16_8h 23C 8ZT	SRR8367101			False	False	False	False					no_keyword_evidence
+152	SRR7945262_avg3	CHIP	CHIP:H3K4me3:sperm_cell_nuclei	SRR7945262			False	False	False	False					no_keyword_evidence
+153	SRR7945259_avg2	CHIP	CHIP:H3K27me3:sperm_cell_nuclei	SRR7945259			False	False	False	False					no_keyword_evidence
+154	SRR7945248_avg3	CHIP	CHIP:H3K27ac:sperm_cell_nuclei	SRR7945248			False	False	False	False					no_keyword_evidence
+155	SRR7242010_avg2	CHIP	CHIP:H2AZ:seedling (7d) 22C 35S_SUC2	SRR7242010			False	True	False	False		35S			likely_non_reference
+156	SRR7224597_avg2	CHIP	CHIP:H3K27me3:seedling (10d) 16_8h 23C	SRR7224597			False	False	False	False					no_keyword_evidence
+157	SRR6410823_avg2	ATAC	ATAC:seedling (12-14d) constant_light	SRR6410823			False	False	False	False					no_keyword_evidence
+158	SRR5996715_avg2	CHIP	CHIP:H3K27me3:shoot (3w) 18_6h 23C	SRR5996715			False	False	False	False					no_keyword_evidence
+159	SRR5829242_avg2	ATAC	ATAC:root_hair (7d)	SRR5829242			False	False	False	False					no_keyword_evidence
+160	SRR5829231_avg2	ATAC	ATAC:root_tip (7d) 16_8h 20C	SRR5829231			False	False	False	False					no_keyword_evidence
+161	SRR5829232_avg2	ATAC	ATAC:root_tip (7d) 16_8h 20C crude	SRR5829232			False	False	False	False					no_keyword_evidence
+162	SRR5829240_avg2	ATAC	ATAC:root (7d) non_hair	SRR5829240			False	False	False	False					no_keyword_evidence
+163	SRR30420603_avg2	CHIP	CHIP:H3K27me3:whole_rossette (21d) 16_8h 22C	SRR30420603			False	False	False	False					no_keyword_evidence
+164	SRR29564189_avg2	CHIP	CHIP:H3K4me3:seedling (15d) 16_8h 22C	SRR29564189			False	False	False	False					no_keyword_evidence
+165	SRR29564191_avg2	CHIP	CHIP:H2AZ:seedling (15d) 16_8h 22C	SRR29564191			False	False	False	False					no_keyword_evidence
+166	SRR29487847_avg2	CHIP	CHIP:H3K27me3:seedling (11d) 16_8h 22C	SRR29487847			False	False	False	False					no_keyword_evidence
+167	SRR28617214_avg2	ATAC	ATAC:seedling	SRR28617214			False	False	False	False					no_keyword_evidence
+168	SRR28617233_avg4	CHIP	CHIP:H3K4me1:seedling	SRR28617233			False	False	False	False					no_keyword_evidence
+169	SRR28617243_avg4	CHIP	CHIP:H3K27me3:seedling	SRR28617243			False	False	False	False					no_keyword_evidence
+170	SRR28617275_avg2	CHIP	CHIP:H3K36me3:germination	SRR28617275			False	False	False	False					no_keyword_evidence
+171	SRR28617280_avg2	CHIP	CHIP:H3K36me3:cauline leaf 	SRR28617280			False	False	False	False					no_keyword_evidence
+172	SRR28617284_avg2	CHIP	CHIP:H3K36me3:pollen	SRR28617284			False	False	False	False					no_keyword_evidence
+173	SRR27793028_avg2	ATAC	ATAC:flower (28d) 2d_strat_4C 16_8h 23C	SRR27793028			False	False	False	False					no_keyword_evidence
+174	SRR26457584_avg2	CHIP	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C	SRR26457584			False	False	False	False					no_keyword_evidence
+175	SRR22081695_avg2	ATAC	ATAC:seedling (14d) 12_12h 22C	SRR22081695			False	False	False	False					no_keyword_evidence

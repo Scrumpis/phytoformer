@@ -1,0 +1,4 @@
+description	kept_index	kept_identifier	removed_index	removed_identifier
+ATAC:seedling (12d) 16_8h 22C	29	SRR28124855_avg4	101	SRR22306262_avg2
+ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C	39	SRR32962267_avg2	40	SRR32962274_avg2
+ATAC:leaf 22C	128	SRR13344685_avg4	129	SRR13344631_avg4

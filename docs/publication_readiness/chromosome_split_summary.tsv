@@ -1,0 +1,7 @@
+candidate	split	chromosomes	central_examples	central_target_bp	target_channels_per_example	assay_composition	chromosome_lengths	gap_intervals	gap_bp	input_cross_split_boundary
+primary	train	Chr1,Chr2,Chr4	332	38076416	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr1:30427671;Chr2:19698289;Chr4:18585056	10	168040	false_chromosomes_are_disjoint
+primary	valid	Chr5	135	15482880	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr5:26975502	3	7316	false_chromosomes_are_disjoint
+primary	test	Chr3	118	13533184	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr3:23459830	3	2997	false_chromosomes_are_disjoint
+sensitivity	train	Chr1,Chr2,Chr4	332	38076416	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr1:30427671;Chr2:19698289;Chr4:18585056	10	168040	false_chromosomes_are_disjoint
+sensitivity	valid	Chr3	118	13533184	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr3:23459830	3	2997	false_chromosomes_are_disjoint
+sensitivity	test	Chr5	135	15482880	176	109 CHIP;64 ATAC;3 CAGE (constant for every example)	Chr5:26975502	3	7316	false_chromosomes_are_disjoint
