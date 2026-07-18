@@ -227,3 +227,4 @@ Keep correctness findings separate from optional style, architecture, performanc
 
 During an audit-only task, do not modify production code, configurations, environments, checkpoints, result tables, or figures unless explicitly instructed.
 
+Treat all code under `experimental/`, `legacy/`, `archive/`, or `dev/` as non-authoritative unless explicitly promoted into the manifest.

@@ -1,1 +1,17 @@
 PUBLICATION_PATHS.local.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Slurm
+*.out
+*.err
+
+# Local logs
+logs/
+revalidation/logs/
+
+# Misc
+*.log
