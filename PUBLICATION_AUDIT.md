@@ -23,7 +23,7 @@ Line references below describe the audited commit. The manuscript and captions w
 2. **The nominal largest minimal-track subsets are internally inconsistent.** With the committed Arabidopsis metadata, the current selector can choose only 61 unique ATAC descriptions, so each nominal `64 ATAC + 64 ChIP` subset has 125 tracks. Its manifest claims 128, training counts 125, and evaluation derives 128 from the filename.
 3. **Fine-tuning evaluation likely applies Softplus twice.** Training consumes `HeadAdapterWrapper` output directly, while `eval_enformer_v6.py` applies `F.softplus` again. The repository pins `enformer-pytorch==0.8.10`, and the upstream wrapper documents/defaults to a Softplus output activation. The exact installed 0.8.10 source is unavailable locally, so this must be confirmed inside the publication container and the metrics recomputed.
 4. **The A. lyrata “zero-shot” artifact identity is ambiguous.** The same zero-shot README documents both a pure A. thaliana checkpoint and checkpoints trained with one A. lyrata track to predict the other. The prediction manifest does not record checkpoint hash, selected head, or training lineage, and the result artifacts are absent.
-5. **Dataset separation is not demonstrated.** Arabidopsis preprocessing randomly assigns subchromosomal contigs to splits, then expands each model input by 40,960 bp on both sides. This permits overlapping input context across adjacent contigs assigned to different splits. The actual `contigs.bed` and `sequences.bed` needed to determine whether this occurred are absent.
+5. **Dataset separation in the archived preprocessing output is violated by input context.** Subsequent HPC artifact recovery established that the 114,688-bp target regions do not overlap across splits, but their 196,608-bp inputs contain 18 cross-split overlaps after adding 40,960 bp of context per side: 9 train–validation, 8 train–test, and 1 validation–test pair. A deterministic filtered-manifest correction is now provided, but publication fine-tuning and evaluation must be regenerated from that corrected manifest.
 
 These findings do **not** by themselves prove that the biological conclusions are false. They mean that the current repository cannot establish which exact computations support them, and at least the minimal-track maximum point is inconsistent under the committed workflow.
 
@@ -112,9 +112,39 @@ The promoted full-data configuration is `preprocess/scripts/slurm/basenji_data.s
 
 **V:** The proportional split path recursively breaks long contigs, randomly assigns the resulting pieces to train/valid/test, and rejoins only adjacent pieces assigned to the same fold. It is not a chromosome holdout.
 
-**I/high risk:** If adjacent pieces enter different folds, DNA input extension can overlap across the boundary even though their central targets do not. The optional overlap checker clips expanded windows back to their assigned contigs, so it can miss this exact context-overlap mechanism.
+**V:** Recovered `sequences.bed` contains 492 train, 47 validation, and 46
+test target windows. There are no target-region overlaps across splits.
+Expanding each interval by 40,960 bp per side and clipping only to FASTA
+chromosome boundaries identifies 9 train–validation, 8 train–test, and 1
+validation–test full-input overlap pairs. Implementation validation on
+2026-07-23 also identified two train–train full-input overlap pairs, on Chr2
+and Chr4. This contradicts the earlier premise that within-split full inputs
+were disjoint.
 
-**U:** Actual cross-fold overlap, chromosome composition, duplicate sequence, and minimum genomic separation cannot be measured without the missing split artifacts.
+The correction in
+`preprocess/scripts/filter_split_input_overlaps.py` applies fixed priority
+`test > valid > train`: it removes all 17 implicated training windows and the
+one validation window that overlaps test, while preserving all 46 test windows.
+After cross-split filtering, the correction applies maximum-cardinality greedy
+interval scheduling independently within each split and chromosome, ordered by
+full-input end, full-input start, and original source-line number. This removes
+two additional training windows. A within-test overlap is a hard failure rather
+than permission to remove test data. Final expected counts are 473 train, 46
+validation, and 46 test. Cross-split and within-split removals are written to
+separate BED files, and `sequences.bed` is written only after all six overlap
+checks pass. Lightweight validation against the recovered FASTA and manifest on
+2026-07-23 confirmed 17 cross-split train removals, 1 cross-split validation
+removal, 2 within-train removals, final counts of 473/46/46, and zero overlap
+pairs in all six categories. Basenji preprocessing was not run.
+
+`preprocess/scripts/slurm/basenji_data_no_split_overlap.sb` then invokes the
+unmodified container `basenji_data.py` with `--restart`, which reads the
+filtered manifest from the new output directory. Validation requires retaining
+the filter report, confirming all six overlap counts are zero, generating all
+coverage/TFRecord/statistics outputs in the new directory, and rerunning
+fine-tuning and evaluation with provenance hashes for the corrected manifest
+and outputs. The expensive preprocessing and downstream scientific
+recomputation were not run during this code change.
 
 ### Shared model identity
 
@@ -353,7 +383,7 @@ The ranks below follow the requested materiality scale. A higher-ranked item is 
 | S1 | Figures 1 and 3 | **V:** committed zero-shot evaluator has a syntax error; **U:** exact executed replacement and equivalence | Both cross-species quantitative tables necessarily came from another code state. Coordinate, binning, missing-value, or ranking differences could change the conclusions. |
 | S2 | Figure 2B | **V:** nominal 128-track subsets are 125 tracks with current metadata; training and evaluation derive conflicting channel counts | The largest minimal-data point can fail, disappear, or be mislabeled. A published size-128 result is not reproducible from this workflow. |
 | S3 | Figure 3 | **U/high risk:** pure A. thaliana checkpoint versus A. lyrata-target-informed checkpoint cannot be distinguished from outputs | Use of either target-informed checkpoint would invalidate a strict A. thaliana-to-A. lyrata zero-shot claim. |
-| S4 | Fine-tuning and minimal tracks | **I/high risk:** random adjacent subcontigs in different splits can share 40,960-bp input context; **U:** actual overlap | Leakage or very local genomic holdout can inflate apparent generalization. |
+| S4 | Fine-tuning and minimal tracks | **V:** the recovered archived split has 18 cross-split and 2 within-train full-input overlap pairs; the deterministic correction removes 19 train and 1 validation windows while preserving test | Published metrics from the original TFRecords remain affected until preprocessing, training, and evaluation are rerun from the corrected manifest. |
 | S5 | Figures 2A/2B | **V code + external-version check required:** likely double Softplus in evaluation, with different training/evaluation contracts | Nonlinear post-processing changes Pearson and can change the ordering/gap between fine-tuning and the linear-probe baseline. |
 | S6 | All model conclusions | **V:** target order is assumed from row/index order; checkpoint/prediction loading is permissive; no target/checkpoint hashes | A wrong head or reordered manifest can retain plausible aggregate correlations while assigning results to the wrong assays/tracks. |
 | S7 | Figure 2B | **V design:** every size is evaluated on a changing track set | Track difficulty/composition is confounded with number of tracks. A curve alone does not isolate a sample-size effect. |

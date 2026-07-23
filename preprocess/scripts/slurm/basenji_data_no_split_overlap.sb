@@ -1,0 +1,64 @@
+#!/bin/bash --login
+#SBATCH --time=157:00:00
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=80
+#SBATCH --mem=300G
+#SBATCH --job-name=basenji_data_no_split_overlap
+#SBATCH --mail-type=END
+#SBATCH --mail-user=john7932@msu.edu
+#SBATCH -o "stdout.%x.%j.%N"
+#SBATCH -e "stderr.%x.%j.%N"
+
+set -euo pipefail
+
+FASTA="/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"
+TARGETS="/mnt/gs21/scratch/john7932/enformer/athaliana/data/tair10_targets.txt"
+GAPS="/mnt/gs21/scratch/john7932/enformer/athaliana/data/gaps_tair10_clean.bed"
+OLD_OUTDIR="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets"
+NEW_OUTDIR="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
+SIF="/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif"
+LOG="${NEW_OUTDIR}_log.txt"
+
+[[ -s "${OLD_OUTDIR}/sequences.bed" ]] || {
+  echo "Missing original manifest: ${OLD_OUTDIR}/sequences.bed" >&2
+  exit 1
+}
+[[ -s "${NEW_OUTDIR}/sequences.bed" ]] || {
+  echo "Missing filtered manifest: ${NEW_OUTDIR}/sequences.bed" >&2
+  echo "Run preprocess/scripts/filter_split_input_overlaps.py first." >&2
+  exit 1
+}
+
+# --restart skips existing coverage and TFRecord files. A new correction must
+# therefore begin with only the filter outputs, never partial Basenji artifacts.
+for path in "${NEW_OUTDIR}/seqs_cov" "${NEW_OUTDIR}/tfrecords" \
+            "${NEW_OUTDIR}/statistics.json" "${NEW_OUTDIR}/targets.txt"; do
+  [[ ! -e "${path}" ]] || {
+    echo "Refusing to reuse existing Basenji artifact: ${path}" >&2
+    exit 1
+  }
+done
+
+echo "Starting filtered Basenji preprocessing: $(date)" | tee "${LOG}"
+singularity exec \
+  --env PATH="/opt/basenji_minimal:${PATH}" \
+  "${SIF}" \
+  python3 /opt/basenji_minimal/basenji_data.py \
+    --restart \
+    -g "${GAPS}" \
+    -l 196608 \
+    --snap 128 \
+    --stride_train 196608 \
+    --stride_test 196608 \
+    --crop 40960 \
+    --local \
+    -o "${NEW_OUTDIR}" \
+    -p 80 \
+    -t .1 \
+    -v .1 \
+    -w 128 \
+    "${FASTA}" \
+    "${TARGETS}" | tee -a "${LOG}"
+
+echo "Finished filtered Basenji preprocessing: $(date)" | tee -a "${LOG}"

@@ -171,6 +171,48 @@ singularity exec basenji-preprocess.sif python3 phytoformer/preprocess/scripts/m
 sbatch phytoformer/preprocess/scripts/basenji_data.sb
 ```
 
+### Corrected A. thaliana split inputs
+
+The archived `tair10_targets/sequences.bed` has disjoint 114,688-bp target
+regions, but 18 cross-split overlaps after adding the 40,960-bp context on each
+side of the 196,608-bp model input. Generate a corrected manifest with fixed
+priority `test > valid > train`:
+
+```bash
+python3 phytoformer/preprocess/scripts/filter_split_input_overlaps.py \
+  --sequences /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/sequences.bed \
+  --fasta /mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa \
+  --outdir /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap
+```
+
+The script first applies cross-split priority, then selects a
+maximum-cardinality non-overlapping set within each split and chromosome using
+greedy interval scheduling ordered by full-input end, full-input start, and
+original source-line number. A within-test overlap is a hard error; test
+windows are never silently removed. If validation passes, it writes:
+
+- `sequences.bed`: filtered manifest (expected train/valid/test counts:
+  473/46/46);
+- `removed_train_cross_split_windows.bed`: 17 training windows;
+- `removed_valid_cross_split_windows.bed`: one validation window;
+- `removed_train_within_split_windows.bed`: two additional training windows;
+- `removed_valid_within_split_windows.bed`: empty for the recovered manifest.
+
+The script reports original and final counts and exits nonzero without writing
+outputs if any cross-split or within-split full-input overlap remains.
+
+Inspect and retain the filter's count/validation output. Then submit the
+preprocessing job:
+
+```bash
+sbatch phytoformer/preprocess/scripts/slurm/basenji_data_no_split_overlap.sb
+```
+
+The Slurm wrapper runs the unmodified container
+`/opt/basenji_minimal/basenji_data.py` with `--restart`, causing it to consume
+the prewritten filtered `sequences.bed` in the new output directory. It refuses
+partial prior Basenji outputs because restart would otherwise skip them.
+
 ### Other notes:
 - basenji_data_read.py - applied very small patch so that during clipping, values are converted first to float 32 instead of float16 to avoid np.percentiles unable to handle large values.
 - Make sure if using scaffolds that they have good coverage. Scaffs 1-15 Alyrata, 9-15 no alignments, used 1-8. Use scaffs which are close to chr level.
