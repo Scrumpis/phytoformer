@@ -1,0 +1,148 @@
+#!/usr/bin/bash --login
+# Authoritative publication fine-tuning run. Submit from the repository root:
+# sbatch revalidation/slurm/finetune_full_176_no_overlap.sb
+#SBATCH --job-name=phyto_ft_no_overlap
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --time=72:00:00
+#SBATCH --output=/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/publication_no_overlap.%j.out
+#SBATCH --error=/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/publication_no_overlap.%j.err
+
+set -euo pipefail
+
+REPO_ROOT="/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
+DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
+TRAIN_GLOB="${DATA_ROOT}/tfrecords/train-*.tfr"
+VALID_GLOB="${DATA_ROOT}/tfrecords/valid-*.tfr"
+TRAINER="${REPO_ROOT}/finetune/finetune_enformer_v25.py"
+CHECKPOINT="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth"
+
+BASE_MODEL_REVISION="affe5713ae9017460706a44108289b13c5fee16c"
+BASE_MODEL_DIR="/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/${BASE_MODEL_REVISION}"
+BASE_MODEL_WEIGHTS="${BASE_MODEL_DIR}/pytorch_model.bin"
+BASE_MODEL_SHA256="99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c"
+
+JOB_ID="${SLURM_JOB_ID:?This script must run as a Slurm job}"
+RUN_STEM="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/publication_no_overlap.${JOB_ID}"
+PROVENANCE="${RUN_STEM}.provenance.txt"
+TRAINING_LOG="${RUN_STEM}.training.log"
+
+for path in "${DATA_ROOT}/sequences.bed" "${DATA_ROOT}/targets.txt" \
+            "${DATA_ROOT}/statistics.json" "${TRAINER}" "${BASE_MODEL_WEIGHTS}"; do
+  [[ -r "${path}" && -s "${path}" ]] || {
+    echo "Required nonempty readable input is missing: ${path}" >&2
+    exit 2
+  }
+done
+compgen -G "${TRAIN_GLOB}" >/dev/null || {
+  echo "No training TFRecords match ${TRAIN_GLOB}" >&2
+  exit 2
+}
+compgen -G "${VALID_GLOB}" >/dev/null || {
+  echo "No validation TFRecords match ${VALID_GLOB}" >&2
+  exit 2
+}
+for path in "${CHECKPOINT}" "${PROVENANCE}" "${TRAINING_LOG}"; do
+  [[ ! -e "${path}" ]] || {
+    echo "Refusing to overwrite existing output: ${path}" >&2
+    exit 3
+  }
+done
+printf '%s  %s\n' "${BASE_MODEL_SHA256}" "${BASE_MODEL_WEIGHTS}" | sha256sum --check --status || {
+  echo "Base-model checksum mismatch: ${BASE_MODEL_WEIGHTS}" >&2
+  exit 4
+}
+
+module purge
+module load Conda/3
+eval "$(conda shell.bash hook)"
+conda activate enformer
+
+# Pin cache-only loading to the resolved immutable snapshot.
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export PYTHONHASHSEED=42
+
+TRAINING_COMMAND=(
+  python -u "${TRAINER}"
+  --base_model "${BASE_MODEL_DIR}"
+  --train_glob "${TRAIN_GLOB}"
+  --valid_glob "${VALID_GLOB}"
+  --save_path "${CHECKPOINT}"
+  --num_tracks 176
+  --batch_size 2
+  --accum_steps 8
+  --epochs 60
+  --patience 8
+  --min_delta 0.001
+  --warmup_steps 5000
+  --jitter_bp 3
+  --seed 42
+)
+printf -v COMMAND_TEXT '%q ' "${TRAINING_COMMAND[@]}"
+
+{
+  echo "record_type=publication_finetuning_pre_run"
+  echo "recorded_at=$(date --iso-8601=seconds)"
+  echo "hostname=$(hostname --fqdn 2>/dev/null || hostname)"
+  echo "slurm_job_id=${JOB_ID}"
+  echo "slurm_job_name=${SLURM_JOB_NAME:-unknown}"
+  echo "slurm_node_list=${SLURM_JOB_NODELIST:-unknown}"
+  echo "repository_path=${REPO_ROOT}"
+  echo "git_branch=$(git -C "${REPO_ROOT}" branch --show-current)"
+  echo "git_commit=$(git -C "${REPO_ROOT}" rev-parse HEAD)"
+  echo "git_status_begin"
+  git -C "${REPO_ROOT}" status --short
+  echo "git_status_end"
+  echo "training_command=${COMMAND_TEXT}"
+  echo "dataset_root=${DATA_ROOT}"
+  sha256sum "${DATA_ROOT}/sequences.bed" "${DATA_ROOT}/targets.txt"
+  echo "statistics_json_begin"
+  cat "${DATA_ROOT}/statistics.json"
+  echo
+  echo "statistics_json_end"
+  echo "base_model_identifier=EleutherAI/enformer-official-rough"
+  echo "base_model_revision=${BASE_MODEL_REVISION}"
+  echo "base_model_path=${BASE_MODEL_WEIGHTS}"
+  sha256sum "${BASE_MODEL_WEIGHTS}"
+  echo "python_version=$(python --version 2>&1)"
+  python - <<'PY'
+import torch
+print(f"pytorch_version={torch.__version__}")
+print(f"torch_cuda_version={torch.version.cuda}")
+print(f"cudnn_version={torch.backends.cudnn.version()}")
+PY
+  echo "gpu_information_begin"
+  nvidia-smi
+  echo "gpu_information_end"
+  echo "conda_environment=${CONDA_DEFAULT_ENV:-unknown}"
+  echo "conda_list_begin"
+  conda list
+  echo "conda_list_end"
+} > "${PROVENANCE}"
+
+finalize() {
+  status=$?
+  trap - EXIT
+  {
+    echo "final_exit_status=${status}"
+    echo "completion_date=$(date --iso-8601=seconds)"
+    echo "checkpoint_path=${CHECKPOINT}"
+    if (( status == 0 )); then
+      if [[ -r "${CHECKPOINT}" && -s "${CHECKPOINT}" ]]; then
+        sha256sum "${CHECKPOINT}"
+      else
+        echo "checkpoint_error=training exited zero but checkpoint is missing or empty"
+        status=5
+        echo "adjusted_final_exit_status=${status}"
+      fi
+    fi
+  } >> "${PROVENANCE}"
+  exit "${status}"
+}
+trap finalize EXIT
+
+srun "${TRAINING_COMMAND[@]}" 2>&1 | tee "${TRAINING_LOG}"

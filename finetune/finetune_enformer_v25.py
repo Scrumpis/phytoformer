@@ -16,7 +16,7 @@ from torch.amp import autocast, GradScaler
 from torch.utils.data import DataLoader, IterableDataset
 
 # --- minimal CLI (extended) ---
-def get_args():
+def get_args(argv=None):
     p = argparse.ArgumentParser(description="Fine-tune Enformer on prebuilt per-subset TFRecords")
     p.add_argument("--train_glob", type=str, required=False,
                    default="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/train-*.tfr")
@@ -25,6 +25,13 @@ def get_args():
     p.add_argument("--num_tracks", type=int, default=176,
                    help="Number of target columns baked into these TFRecords")
     p.add_argument("--save_path", type=str, default="fine_tuned_enformer.pth")
+    p.add_argument(
+        "--base_model",
+        type=str,
+        default="EleutherAI/enformer-official-rough",
+        help="Hugging Face model identifier or pinned local snapshot directory",
+    )
+    p.add_argument("--seed", type=int, default=42, help="Python/NumPy/PyTorch RNG seed")
     # ---- added knobs ----
     p.add_argument("--batch_size", type=int, default=2)
     p.add_argument("--accum_steps", type=int, default=8)
@@ -34,10 +41,21 @@ def get_args():
     p.add_argument("--warmup_steps", type=int, default=5000)
     p.add_argument("--reverse_complement", action="store_true", default=True)
     p.add_argument("--jitter_bp", type=int, default=3)
-    return p.parse_args()
+    return p.parse_args(argv)
 
 args = get_args()
 # ---------------------------
+
+random.seed(args.seed)
+np.random.seed(args.seed)
+torch.manual_seed(args.seed)
+if torch.cuda.is_available():
+    torch.cuda.manual_seed_all(args.seed)
+print(f"[INFO] RNG seed: {args.seed}")
+print(
+    "[INFO] Deterministic algorithms are not forced; CUDA kernels and TF32 "
+    "may remain nondeterministic."
+)
 
 # Mixed-precision + cuDNN/TF32 stability/perf toggles
 torch.backends.cuda.matmul.allow_tf32 = True
@@ -75,7 +93,8 @@ else:
 
 # === Load Enformer ===
 print("[INFO] Loading Enformer model...")
-enformer = from_pretrained("EleutherAI/enformer-official-rough")
+print(f"[INFO] Base model: {args.base_model}")
+enformer = from_pretrained(args.base_model)
 
 # --- Robust gradient checkpointing enable (best-effort) ---
 def enable_grad_checkpointing(module) -> int:
@@ -198,12 +217,14 @@ train_loader = DataLoader(
     train_dataset,
     batch_size=batch_size,
     pin_memory=True,
+    num_workers=0,
 )
 
 valid_loader = DataLoader(
     valid_dataset,
     batch_size=batch_size,
     pin_memory=True,
+    num_workers=0,
 )
 
 # === Sanity check one batch; free tensors to avoid silent OOMs ===

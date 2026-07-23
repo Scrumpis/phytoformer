@@ -32,7 +32,7 @@ These findings do **not** by themselves prove that the biological conclusions ar
 | Conclusion | Directly traceable source path | Publication artifact status | Readiness judgment |
 |---|---|---|---|
 | Mammal-to-A. thaliana zero-shot | Base Enformer human head → Arabidopsis sequence → all-pairs BigWig evaluation → Figure 1 | No FASTA/BED/BigWigs/tables/panels; evaluator has a syntax error | **Blocked.** Human-head path is traceable, but values and exact evaluator version are not. Separate mouse evidence is not present. |
-| A. thaliana fine-tuning | Averaged Arabidopsis tracks → Basenji TFRecords → 176-track adapter training/evaluation → Figure 2A/2C | No split manifests/TFRecords/checkpoint/metrics/predictions/panels | **Blocked pending artifact recovery and recomputation**, especially output activation, split separation, checkpoint identity, and hard-coded panel values. |
+| A. thaliana fine-tuning | Averaged Arabidopsis tracks → Basenji TFRecords → 176-track adapter training/evaluation → Figure 2A/2C | Corrected split manifest, coverage HDF5, metadata, and TFRecords recovered and validated externally; no corrected checkpoint/metrics/predictions/panels yet | **Corrected training prepared; blocked pending execution and downstream recomputation**, including checkpoint identity and hard-coded panel-value replacement. |
 | Minimal-track fine-tuning | Target subset construction → per-subset TFRecords → fine-tuned and linear-probe evaluations → Figure 2B | No subsets/runs/summaries/table/panel; verified 125-versus-128 inconsistency | **Not valid under the current top-size workflow.** All points require completeness/provenance checks; the largest point must be reconstructed or relabelled. |
 | A. thaliana-to-A. lyrata zero-shot | 176-track A. thaliana checkpoint → A. lyrata sequence → two observed A. lyrata ChIP tracks → Figure 3 | No checkpoint/predictions/rankings/retrieval tables/panels; evaluator has a syntax error; checkpoint lineage ambiguous | **Blocked.** Pure zero-shot status and all displayed values are unresolved. |
 
@@ -135,20 +135,44 @@ separate BED files, and `sequences.bed` is written only after all six overlap
 checks pass. Lightweight validation against the recovered FASTA and manifest on
 2026-07-23 confirmed 17 cross-split train removals, 1 cross-split validation
 removal, 2 within-train removals, final counts of 473/46/46, and zero overlap
-pairs in all six categories. Basenji preprocessing was not run.
+pairs in all six categories.
 
 `preprocess/scripts/slurm/basenji_data_no_split_overlap.sb` then invokes the
 unmodified container `basenji_data.py` with `--restart`, which reads the
-filtered manifest from the new output directory. Validation requires retaining
-the filter report, confirming all six overlap counts are zero, generating all
-coverage/TFRecord/statistics outputs in the new directory, and rerunning
-fine-tuning and evaluation with provenance hashes for the corrected manifest
-and outputs. The expensive preprocessing and downstream scientific
-recomputation were not run during this code change.
+filtered manifest from the new output directory. Corrected preprocessing
+completed on 2026-07-23. Independent validation confirmed:
+
+- 473 train, 46 validation, and 46 test examples agree exactly among
+  `sequences.bed`, TFRecord framing, and `statistics.json`;
+- zero train–train, validation–validation, test–test, train–validation,
+  train–test, and validation–test full-input overlap pairs;
+- zero duplicate target intervals and zero duplicate full-input intervals;
+- all 565 target intervals are 114,688 bp;
+- every TFRecord sequence is 196,608 bytes and every target is 315,392 bytes,
+  corresponding to 896 × 176 float16 values;
+- all expected coverage files `seqs_cov/0.h5` through `175.h5` exist, are
+  readable, nonempty, and total 176;
+- corrected `targets.txt` has SHA-256
+  `c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543`,
+  identical to the supplied runtime target manifest;
+- no target interval intersects `gaps_tair10_clean.bed`; 10 distinct
+  full-input windows intersect assembly gaps in their flanking context (12
+  window–gap pairs), consistent with the existing target-exclusion behavior.
+
+The corrected dataset is structurally ready, but the original checkpoint is
+not valid evidence for it. A new 176-track checkpoint must be trained from the
+corrected TFRecords and bound to the corrected manifest and run provenance.
 
 ### Shared model identity
 
-Prediction and fine-tuning load `from_pretrained("EleutherAI/enformer-official-rough")` without a pinned Hugging Face revision or weight checksum. The base architecture exposes human and mouse heads with 5,313 and 1,643 outputs in the [upstream Enformer-PyTorch documentation](https://github.com/lucidrains/enformer-pytorch). The repository provides the 5,313-row human metadata but no 1,643-row mouse metadata or mouse channel map.
+Historical prediction and fine-tuning load
+`from_pretrained("EleutherAI/enformer-official-rough")` without a pinned
+revision. The publication fine-tuning wrapper pins the resolved cached revision
+`affe5713ae9017460706a44108289b13c5fee16c` and its
+`pytorch_model.bin` SHA-256
+`99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c`,
+and requires offline loading from that snapshot. The base architecture exposes
+human and mouse heads with 5,313 and 1,643 outputs in the [upstream Enformer-PyTorch documentation](https://github.com/lucidrains/enformer-pytorch). The repository provides the 5,313-row human metadata but no 1,643-row mouse metadata or mouse channel map.
 
 The fine-tuned model is constructed with `HeadAdapterWrapper(enformer=..., num_tracks=T, post_transformer_embed=False)`. Training saves only `model.state_dict()`. The checkpoint therefore does not self-describe:
 
@@ -209,8 +233,8 @@ The prediction manifest records only index, copied genome value, identifier, out
 | Stage | Script | Inputs/configuration | Expected intermediates/outputs | Evidence and gaps |
 |---|---|---|---|---|
 | Signal/manifest creation | preprocessing scripts described above | curated A. thaliana SRRs and TAIR10; 176-track runtime target table | averaged BigWigs and target manifest | V committed candidate manifest; U source/grouping data and equality to runtime `/data/tair10_targets.txt` |
-| Split/TFRecord construction | `preprocess/scripts/slurm/basenji_data.sb` → `preprocess/docker/basenji_minimal/basenji_data.py`, `_read.py`, `_write.py` | geometry/splits in shared table above | `targets.txt`, `contigs.bed`, `sequences.bed`, `seqs_cov/*.h5`, `statistics.json`, train/valid/test TFRecords | V code; U all artifacts and overlap |
-| Training | `finetune/scripts/finetune_enformer_v25.py` | base model; 176 outputs; train glob; only `valid-0.tfr` by default; batch 2; accumulation 8; Poisson NLL; 60 epochs default; patience 8; warmup 5,000; RC; ±3-bp sequence-only jitter | best raw `state_dict` checkpoint, usually `fine_tuned_enformer.pth`; stdout logs | V code; I publication trainer; U command/checkpoint/log/seed |
+| Split/TFRecord construction | `preprocess/scripts/slurm/basenji_data_no_split_overlap.sb` → unmodified container `basenji_data.py`, `_read.py`, `_write.py` | filtered manifest and geometry above | corrected `targets.txt`, `sequences.bed`, 176 HDF5 files, `statistics.json`, 565 TFRecord examples | V code and independently validated artifacts |
+| Training | `revalidation/slurm/finetune_full_176_no_overlap.sb` → `finetune/finetune_enformer_v25.py` | pinned base snapshot; corrected TFRecords; 176 outputs; seed 42; batch 2; accumulation 8; Poisson NLL; 60 epochs; patience 8; warmup 5,000; RC; ±3-bp sequence-only jitter | job-specific logs/provenance and corrected-data checkpoint | V prepared code; U execution/checkpoint |
 | Evaluation | `finetune/scripts/eval_enformer_v6.py` | train/valid/test globs; default test; checkpoint; optional RC TTA | `per_track_metrics.csv`, `summary.json`, `plot_pairs.npz`, diagnostic plots | V code; I Figure 2A generator; U command/results |
 | Genome-wide/track prediction | `zero_shot/run_zero_shot.py --checkpoint ...` | fine-tuned checkpoint; A. thaliana target manifest; TAIR10 FASTA | 176 prediction BigWigs and `preds_list.tsv` | I likely Figure 2C generator; U command/manifest/checkpoint |
 | Figure panels | Figure 2A and 2C scripts, then `assemble_fig2.R` | metric CSV and selected BigWigs | plotted TSVs/panels/assembled figure | V plotting logic; U artifacts |
@@ -222,7 +246,13 @@ The fine-tuning README mainly documents later A. lyrata development workflows an
 **V:**
 
 - All parameters returned by `model.parameters()` are optimized with Adam; this is full fine-tuning plus a new 176-track head, not a frozen-backbone adapter.
-- No Python, NumPy, or PyTorch training seed is set. Head initialization, RC choices, jitter, and GPU execution are not reproducible from the checkpoint.
+- The publication trainer now accepts `--seed` (default 42) and seeds Python,
+  NumPy, PyTorch CPU, and all visible PyTorch CUDA generators before model
+  construction. DataLoaders are iterable, unshuffled, and explicitly use
+  `num_workers=0`, so no worker seeding is required. Deterministic algorithms
+  are not forced: CUDA kernels, mixed precision, and enabled TF32 may retain
+  platform-dependent nondeterminism, which the wrapper records rather than
+  silently changing performance behavior.
 - `--reverse_complement` is declared as `store_true` with `default=True`, so the command line cannot disable it.
 - RC reverses/complements DNA and reverses target bins without permuting track channels.
 - Jitter shifts and zero-pads only the input sequence by up to ±3 bp while leaving targets fixed. This may be intentional regularization, but its alignment contract is not independently tested.
