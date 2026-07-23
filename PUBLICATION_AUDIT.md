@@ -234,7 +234,7 @@ The prediction manifest records only index, copied genome value, identifier, out
 |---|---|---|---|---|
 | Signal/manifest creation | preprocessing scripts described above | curated A. thaliana SRRs and TAIR10; 176-track runtime target table | averaged BigWigs and target manifest | V committed candidate manifest; U source/grouping data and equality to runtime `/data/tair10_targets.txt` |
 | Split/TFRecord construction | `preprocess/scripts/slurm/basenji_data_no_split_overlap.sb` → unmodified container `basenji_data.py`, `_read.py`, `_write.py` | filtered manifest and geometry above | corrected `targets.txt`, `sequences.bed`, 176 HDF5 files, `statistics.json`, 565 TFRecord examples | V code and independently validated artifacts |
-| Training | `revalidation/slurm/finetune_full_176_no_overlap.sb` → `finetune/finetune_enformer.py` | pinned base snapshot; corrected TFRecords; 176 outputs; seed 42; batch 2; accumulation 8; Poisson NLL; 60 epochs; patience 8; warmup 5,000; RC; ±3-bp sequence-only jitter | job-specific logs/provenance and corrected-data checkpoint | V prepared code; U execution/checkpoint |
+| Training | `revalidation/slurm/finetune_full_176_no_overlap.sb` → `finetune/finetune_enformer.py` | pinned base snapshot; corrected TFRecords; 176 outputs; seed 42; batch 2; accumulation 8; Poisson NLL; 60 epochs; patience 8; warmup 625 optimizer updates; RC; ±3-bp sequence-only jitter | job-specific logs/provenance and corrected-data checkpoint | V prepared code; U execution/checkpoint |
 | Evaluation | `finetune/eval_enformer.py` | train/valid/test globs; default test; checkpoint; optional RC TTA | `per_track_metrics.csv`, `summary.json`, `plot_pairs.npz`, diagnostic plots | V canonical code; I Figure 2A generator; U command/results |
 | Genome-wide/track prediction | `zero_shot/run_zero_shot.py --checkpoint ...` | fine-tuned checkpoint; A. thaliana target manifest; TAIR10 FASTA | 176 prediction BigWigs and `preds_list.tsv` | I likely Figure 2C generator; U command/manifest/checkpoint |
 | Figure panels | Figure 2A and 2C scripts, then `assemble_fig2.R` | metric CSV and selected BigWigs | plotted TSVs/panels/assembled figure | V plotting logic; U artifacts |
@@ -259,7 +259,17 @@ implementations under `finetune/dev/` are not canonical publication workflows.
 - RC reverses/complements DNA and reverses target bins without permuting track channels.
 - Jitter shifts and zero-pads only the input sequence by up to ±3 bp while leaving targets fixed. This may be intentional regularization, but its alignment contract is not independently tested.
 - NaN/Inf and CUDA-OOM batches are skipped. Counts are not placed in a run summary; the README recommends restarting if skips become common.
-- Optimizer steps occur only when the raw loop index is divisible by `accum_steps`. A final partial accumulation is discarded, and skipped batches alter the intended accumulation count.
+- Gradient accumulation counts only batches that successfully contribute
+  gradients. Full groups step after eight batches; a final partial group is
+  rescaled by `8 / actual_batches` before stepping, so all 473 training
+  examples can contribute. NaN/Inf skips do not increment the accumulation
+  count, and CUDA OOM clears both gradients and accumulation state.
+- Publication warmup is 625 accumulation-adjusted optimizer updates,
+  approximately the prior 5,000-batch intent divided by eight. With 473
+  examples and batch size 2, each epoch has 237 batches and 30 optimizer
+  updates, for at most 1,800 updates over 60 epochs.
+- The canonical trainer requires CUDA and fails rather than silently falling
+  back to CPU.
 - Validation can skip invalid batches; if all are skipped, the divisor fallback produces an apparent zero loss. Only `valid-0.tfr` is used by the default/wrapper even if more validation shards exist.
 
 ### Evaluation and metric behavior
@@ -433,7 +443,7 @@ The ranks below follow the requested materiality scale. A higher-ranked item is 
 | Q3 | All metrics | Missing coverage becomes zero; constant tracks become `r≈0`; promoted fine-tune evaluator has no finite mask and summaries drop NaNs | Missingness/coverage can alter means and medians without a valid-bin/exclusion count. |
 | Q4 | Fine-tuning metrics | EV/R² formulas are not standard global definitions; Spearman lacks tie correction and averages batches | Any non-Pearson reported value can be materially wrong. |
 | Q5 | Zero-shot regional analysis | Regional-header/start-1 handling, forced final windows, lattice seams, crop margins, and undocumented `.fixed.bw` transformation are unvalidated | One-base, bin-phase, or half-chromosome offsets can change correlations and shown loci. |
-| Q6 | Training | No seed; skipped NaN/Inf/OOM batches; partial gradient accumulation discarded; default validation uses one shard | Checkpoint selection and results can vary, especially after undocumented restarts. |
+| Q6 | Training | NaN/Inf/OOM batches are reported but not summarized in a machine-readable run result; GPU deterministic algorithms are not forced | The seed and accumulation contract are now explicit, but hardware-level variation or extensive skipped data can still affect a run and must be reviewed from its log. |
 | Q7 | Target preprocessing | Replicate groups are manual; `nanmean` and first-row metadata are used; source file resolution can depend on mtime | Wrong group membership/metadata or source choice changes targets and all downstream values. |
 | Q8 | Figures 1B/C | Undocumented `pairwise_metrics_updated_targets.csv`; category parsing/exclusions and pair-weighted aggregation | Metadata edits or aggregation unit choices can change category summaries and best matches. |
 | Q9 | Figures 1D, 2C, 3B | Correlations are hard-coded strings, not generated from a checked table | Displayed values can be stale, use a different region/metric, or refer to different artifacts. |

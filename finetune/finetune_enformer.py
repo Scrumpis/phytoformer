@@ -14,6 +14,7 @@ from enformer_pytorch.finetune import HeadAdapterWrapper
 from tfrecord.torch.dataset import TFRecordDataset as TFRecordTorchDataset
 from torch.amp import autocast, GradScaler
 from torch.utils.data import DataLoader, IterableDataset
+from training_utils import AccumulationState, require_cuda, rescale_gradients
 
 # --- minimal CLI (extended) ---
 def get_args(argv=None):
@@ -80,16 +81,14 @@ warmup_steps = args.warmup_steps                  # <-- from args
 save_path = args.save_path
 
 # === Device check ===
-dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-if not torch.cuda.is_available():
-    print("[ERROR] CUDA is not available. Check GPU visibility and environment.")
-else:
-    print("[INFO] CUDA is available.")
-    print(f"[INFO] Using device: {dev}")
-    print(f"[INFO] Device count: {torch.cuda.device_count()}")
-    print(f"[INFO] Device name: {torch.cuda.get_device_name(0)}")
-    print(f"[INFO] Micro-batch size: {batch_size}, Accum steps: {accum_steps}, "
-          f"Effective batch: {batch_size * accum_steps}")
+require_cuda(torch.cuda.is_available())
+dev = torch.device("cuda")
+print("[INFO] CUDA is available.")
+print(f"[INFO] Using device: {dev}")
+print(f"[INFO] Device count: {torch.cuda.device_count()}")
+print(f"[INFO] Device name: {torch.cuda.get_device_name(0)}")
+print(f"[INFO] Micro-batch size: {batch_size}, Accum steps: {accum_steps}, "
+      f"Effective batch: {batch_size * accum_steps}")
 
 # === Load Enformer ===
 print("[INFO] Loading Enformer model...")
@@ -261,15 +260,35 @@ print("[INFO] Starting training loop...")
 best_val_loss = float("inf")
 early_stop_counter = 0
 
+def perform_optimizer_update(accumulation):
+    """Step once using the mean gradient of the successful accumulated batches."""
+    if not accumulation.has_gradients:
+        return
+    if scaler is not None:
+        scaler.unscale_(optimizer)
+    correction = accumulation.gradient_scale_correction
+    if correction != 1:
+        rescale_gradients(model.parameters(), correction)
+    torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=0.2)
+    if scaler is None:
+        optimizer.step()
+    else:
+        scaler.step(optimizer)
+        scaler.update()
+    optimizer.zero_grad(set_to_none=True)
+    accumulation.reset()
+
+
 for epoch in range(epochs):
     # -------- Train --------
     model.train()
     train_loss = 0.0
     step_count = 0
+    accumulation = AccumulationState(args.accum_steps)
 
     optimizer.zero_grad(set_to_none=True)
 
-    for step, (seq, target) in enumerate(train_loader, start=1):
+    for seq, target in train_loader:
         seq = seq.to(dev, non_blocking=True)
         target = target.to(dev, non_blocking=True)
 
@@ -289,19 +308,9 @@ for epoch in range(epochs):
             else:
                 scaler.scale(loss / args.accum_steps).backward()
 
-            # update every accum_steps
-            if step % args.accum_steps == 0:
-                if scaler is not None:
-                    scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=0.2)
-                if scaler is None:
-                    optimizer.step()
-                else:
-                    scaler.step(optimizer)
-                    scaler.update()
-                optimizer.zero_grad(set_to_none=True)
-
-                # step warmup on each *optimizer* step
+            # Count only batches that successfully contributed gradients.
+            if accumulation.add(seq.shape[0]):
+                perform_optimizer_update(accumulation)
                 global_step += 1
                 if global_step <= args.warmup_steps:
                     warmup.step()
@@ -312,6 +321,7 @@ for epoch in range(epochs):
                 if dev.type == "cuda":
                     torch.cuda.empty_cache()
                 optimizer.zero_grad(set_to_none=True)
+                accumulation.reset()
                 continue
             else:
                 raise
@@ -321,6 +331,15 @@ for epoch in range(epochs):
 
         if step_count % 10 == 0:
             print(f"[Train] Epoch {epoch + 1}, Step {step_count}, Batch Loss: {loss.item():.4f}")
+
+    # Do not discard a final partial group. Its gradients were accumulated as
+    # loss/accum_steps, so perform_optimizer_update rescales them to their
+    # actual mean using accum_steps/accumulated_batches before stepping.
+    if accumulation.has_gradients:
+        perform_optimizer_update(accumulation)
+        global_step += 1
+        if global_step <= args.warmup_steps:
+            warmup.step()
 
     avg_train_loss = train_loss / max(1, step_count)
     print(f"[Train] Epoch {epoch + 1} - Avg Loss: {avg_train_loss:.4f}")

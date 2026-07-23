@@ -96,3 +96,5 @@ def test_publication_wrapper_pins_corrected_data_and_base_snapshot():
         in source
     )
     assert "--seed 42" in source
+    assert "--warmup_steps 625" in source
+    assert "--warmup_steps 5000" not in source
