@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from finetune.scripts.sequence_filter import filter_pairs, read_sequence_bed, resolve_selection
+from finetune.sequence_filter import filter_pairs, read_sequence_bed, resolve_selection
 
 
 class SequenceFilterTest(unittest.TestCase):

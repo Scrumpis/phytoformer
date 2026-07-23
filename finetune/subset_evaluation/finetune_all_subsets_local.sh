@@ -4,7 +4,7 @@ set -euo pipefail
 
 # === Paths ===
 SUBSETS_DIR="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
-FT_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets/finetune_enformer_v25.py"
+FT_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets/finetune_enformer.py"
 
 # Optional: show GPU; harmless if no GPU
 command -v nvidia-smi >/dev/null && nvidia-smi || true

@@ -1,4 +1,34 @@
 # Finetune Enformer
+
+## Canonical publication entry points
+
+- Training: `finetune/finetune_enformer.py`
+- Evaluation: `finetune/eval_enformer.py`
+- Corrected full-data Slurm wrapper:
+  `revalidation/slurm/finetune_full_176_no_overlap.sb`
+
+The publication training submission command is:
+
+```bash
+sbatch revalidation/slurm/finetune_full_176_no_overlap.sb
+```
+
+After that run produces its checkpoint, the canonical full-data test evaluation
+command is:
+
+```bash
+python -u finetune/eval_enformer.py \
+  --baseline finetuned \
+  --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth \
+  --num-tracks 176 \
+  --train-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-*.tfr" \
+  --valid-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/valid-*.tfr" \
+  --test-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr" \
+  --eval-split test \
+  --rc-tta \
+  --outdir /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_no_overlap
+```
+
 ### Run finetune
 ```
 python ../../finetune_enformer.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-0.tfr --num_tracks 1 --save_path alyrata_track0.pth
@@ -52,7 +82,7 @@ python eval_enformer_cross_tracks.py \
 
 #### In-domain fine-tuned Alyrata Track 0
 ```
-python eval_enformer_v6.py \
+python eval_enformer.py \
       --baseline finetuned --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
       --num-tracks 176 \
       --train-glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/train-*.tfr" \

@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 TRAINER = (
-    Path(__file__).resolve().parents[2] / "finetune" / "finetune_enformer_v25.py"
+    Path(__file__).resolve().parents[2] / "finetune" / "finetune_enformer.py"
 )
 SLURM = (
     Path(__file__).resolve().parents[2]

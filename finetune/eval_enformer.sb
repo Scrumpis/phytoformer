@@ -28,16 +28,21 @@ nvidia-smi
 
 date
 
-# Run your training
-#python finetune_enformer_v18.py
-# validate on the same valid-0 split
-srun python -u eval_enformer.py --ckpt fine_tuned_enformer.pth --out-csv eval_valid.csv
+REPO_ROOT="/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
+DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
+CHECKPOINT="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth"
+OUTDIR="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_no_overlap.${SLURM_JOB_ID}"
 
-# if you have test TFRecords that match test-*.tfr
-srun python -u eval_enformer.py --ckpt fine_tuned_enformer.pth --split test --out-csv eval_test.csv
-
-# add Spearman (costlier; does ~10 batches)
-srun python -u eval_enformer.py --ckpt fine_tuned_enformer.pth --compute-spearman
+srun python -u "${REPO_ROOT}/finetune/eval_enformer.py" \
+  --baseline finetuned \
+  --ckpt "${CHECKPOINT}" \
+  --num-tracks 176 \
+  --train-glob "${DATA_ROOT}/tfrecords/train-*.tfr" \
+  --valid-glob "${DATA_ROOT}/tfrecords/valid-*.tfr" \
+  --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr" \
+  --eval-split test \
+  --rc-tta \
+  --outdir "${OUTDIR}"
 
 
 date

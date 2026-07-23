@@ -26,7 +26,7 @@ eval "$(conda shell.bash hook)"
 conda activate enformer
 
 # --- Paths ---
-EVAL_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_enformer_v6.py"
+EVAL_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_enformer.py"
 
 STEM="${TARGET_FILE%.txt}"
 OUTDIR="${STEM}"

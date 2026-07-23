@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# eval_enformer_v6.py
+# eval_enformer.py
 #
 # Evaluate Enformer on TFRecords with:
 #   - baseline finetuned (loads --ckpt)
@@ -13,7 +13,7 @@
 #
 # Example runs (REQUIRED globs):
 # 1) Linear probe on subset (e.g., 8 tracks)
-#    python eval_enformer_v6.py \
+#    python eval_enformer.py \
 #      --baseline linear_probe \
 #      --num-tracks 8 \
 #      --train-glob /path/to/subset8/tfrecords/train-*.tfr \
@@ -26,7 +26,7 @@
 #      --outdir eval_out_probe_8
 #
 # 2) Fine-tuned checkpoint (head trained for 8 tracks)
-#    python eval_enformer_v6.py \
+#    python eval_enformer.py \
 #      --baseline finetuned --ckpt /path/to/fine_tuned_enformer_8.pth \
 #      --num-tracks 8 \
 #      --train-glob /path/to/subset8/tfrecords/train-*.tfr \

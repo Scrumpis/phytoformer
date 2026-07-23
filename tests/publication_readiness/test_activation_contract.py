@@ -6,12 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PROMOTED = [
-    ROOT / "finetune/scripts/eval_enformer_v6.py",
-    ROOT / "finetune/scripts/eval_enformer_v6_masked.py",
-    ROOT / "finetune/scripts/finetune_enformer_v25.py",
+    ROOT / "finetune/eval_enformer.py",
+    ROOT / "finetune/finetune_enformer.py",
     ROOT / "zero_shot/run_zero_shot.py",
-    ROOT / "zero_shot/eval_zero_shot_tfr.py",
-    ROOT / "zero_shot/eval_zero_shot_tfr_v2.py",
 ]
 
 
@@ -48,7 +45,7 @@ class ActivationContractTest(unittest.TestCase):
                     self.assertEqual(value.func.attr, "Softplus")
 
     def test_training_loss_consumes_wrapper_output_directly(self):
-        source = (ROOT / "finetune/scripts/finetune_enformer_v25.py").read_text()
+        source = (ROOT / "finetune/finetune_enformer.py").read_text()
         self.assertIn("pred = model(seq)", source)
         self.assertIn("loss = poisson(pred.float().clamp_min(1e-8), target.float())", source)
 

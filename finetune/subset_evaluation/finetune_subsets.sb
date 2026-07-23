@@ -24,7 +24,7 @@ conda activate enformer || { echo "Failed to activate 'enformer'"; exit 1; }
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 command -v nvidia-smi >/dev/null && nvidia-smi || true
 
-FT_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune_enformer_v25.py"
+FT_PY="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune_enformer.py"
 
 STEM="${TARGET_FILE%.txt}"
 OUTDIR="${STEM}"

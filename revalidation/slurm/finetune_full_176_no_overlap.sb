@@ -17,7 +17,7 @@ REPO_ROOT="/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
 DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
 TRAIN_GLOB="${DATA_ROOT}/tfrecords/train-*.tfr"
 VALID_GLOB="${DATA_ROOT}/tfrecords/valid-*.tfr"
-TRAINER="${REPO_ROOT}/finetune/finetune_enformer_v25.py"
+TRAINER="${REPO_ROOT}/finetune/finetune_enformer.py"
 CHECKPOINT="/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth"
 
 BASE_MODEL_REVISION="affe5713ae9017460706a44108289b13c5fee16c"

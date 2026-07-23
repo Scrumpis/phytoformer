@@ -19,8 +19,8 @@ The installed publication environment contains `enformer-pytorch==0.8.10`. Its `
 
 The following promoted files now construct every wrapper with explicit `output_activation=nn.Softplus()` (or `torch.nn.Softplus()`) and do not apply a functional Softplus afterward:
 
-- `finetune/scripts/finetune_enformer_v25.py`
-- `finetune/scripts/eval_enformer_v6.py`
+- `finetune/finetune_enformer.py`
+- `finetune/eval_enformer.py`
 - `finetune/scripts/eval_enformer_v6_masked.py`
 - `zero_shot/run_zero_shot.py`
 - `zero_shot/eval_zero_shot_tfr.py`
