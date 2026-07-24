@@ -1,0 +1,517 @@
+# Phytoformer publication-readiness status
+
+Last updated: 2026-07-24
+
+Branch: `publication-audit-hpc`
+
+Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
+
+## Approved final subset-grid workflow, 2026-07-24
+
+Task-1 seed-42 fine-tuning at base learning rate `1e-4` completed cleanly
+without an unrecoverable nonfinite event. Validation selected epoch 19 at
+Poisson NLL `1.466862212056699`; the stored checkpoint is finite and strictly
+loadable; normal early stopping occurred at epoch 27. This is the approved
+global subset fine-tuning configuration.
+
+The top-level user entry point is:
+
+```bash
+./run_subset_grid_lr1e-4_final.sh
+```
+
+Its immutable default output root is:
+
+```text
+/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724
+```
+
+Fine-tuned tasks 0–20 use base LR `1e-4`, global gradient clipping `0.2`,
+625-step warmup, batch 2, accumulation 8, 60 maximum epochs, patience 8, and
+`min_delta=0.001` only for early stopping. Checkpoint selection remains the
+lowest finite validation Poisson NLL. Seeds `42,43,44` remain the ordered
+retry protocol for genuine early numerical failures. Linear-probe tasks
+21–41 retain their existing seed-42, 5,000-step, LR `3e-4`, weight-decay
+`1e-4` protocol.
+
+The final runner is scheduler-independent, runs all 42 tasks sequentially,
+trains and evaluates each cell, archives interrupted attempts/evaluations
+before clean retries, skips only verified complete stages, preserves rejected
+attempts, and produces a root-relative completion manifest. Aggregate plotting
+tables are emitted only when all 21 fine-tuned and all 21 linear-probe cells
+are complete and valid. No older audit root is read automatically.
+
+Historical root inspection is recorded in
+`revalidation/HISTORICAL_SUBSET_ROOTS_20260724.md`. No historical checkpoint,
+log, metadata, or evaluation output was deleted: the new root and strict
+root-relative finalizer make them non-contaminating. In particular, the
+successful `1e-4` task-1 pilot and prior `2e-4` task-0 evidence are preserved
+but cannot satisfy final-grid completion.
+
+CPU-safe validation performed:
+
+- shell syntax checks for the top-level, sequential, and task runners;
+- Python compilation for the trainer, retry classifier, and finalizer;
+- full `--plan` expansion: exactly 42 unique tasks, 21 per model type;
+- 63 predeclared fine-tune attempt commands all contained LR `1e-4` and clip
+  `0.2`;
+- linear-probe commands retained probe LR `3e-4`, weight decay `1e-4`, and
+  5,000 steps, without fine-tune LR arguments;
+- focused tests covering complete and partial mock roots, strict final-root
+  isolation, both model types in aggregation, resume/archive and validated
+  skip contracts, retry behavior, checkpoint selection, and accumulation.
+
+No full-grid GPU training was launched.
+
+## Task-1 numerical-instability diagnosis, 2026-07-24
+
+This diagnosis used only training and validation data. No test metric was read,
+computed, or used, and no experiment cell beyond task 1 and task 0 as its
+control was evaluated.
+
+All three predeclared task-1 attempts (`101,102`) first became nonfinite in
+model outputs while inputs, targets, stored model parameters, and Adam state
+were finite:
+
+- seed 42: epoch 5, raw batch 211, optimizer step 146, LR `4.672e-5`;
+- seed 43: epoch 3, raw batch 88, optimizer step 70, LR `2.24e-5`;
+- seed 44: epoch 5, raw batch 211, optimizer step 146, LR `4.672e-5`.
+
+The failing output tensors each contained 1,792 nonfinite values out of 3,584.
+The loss and gradients were not reached for those batches. The last ten finite
+pre-clipping gradient norms were:
+
+- seed 42: `0.889,0.353,0.324,0.596,1.422,0.748,0.340,0.643,21.979,0.384`;
+- seed 43: `5.042,6.465,3.186,4.406,3.769,3.631,4.296,3.382,2.954,3.272`;
+- seed 44: `0.323,0.828,0.245,0.403,1.910,1.014,0.788,0.692,19.956,0.929`.
+
+The fixed global norm clip of `0.2` was already active in these attempts and
+in the proven trainer. Therefore clipping alone at the proven predeclared
+threshold is empirically unstable for task 1.
+
+Across corrected train plus validation records, each track has 465,024 target
+values. Population summaries `(mean, variance, maximum, zero fraction)` are:
+
+- task-0 track 105: `(12.043115,135.218939,64,0.00390517)`;
+- task-0 track 32: `(0.281955,0.344065,32,0.00185582)`;
+- task-1 track 101: `(2.806268,29.389200,64,0.07244572)`;
+- task-1 track 102: `(0.500783,0.471718,32,0.00017203)`.
+
+In the short task-1 pilot, track 101 contributed 85.5% of the summed
+per-track Poisson NLL over the last microbatch at each of 196 finite optimizer
+updates and exceeded track 102 at every update. This is loss-scale dominance,
+but task 0 was more imbalanced (track 105 contributed 95.6%) and remained
+finite in the matched control, so dominance alone does not explain the
+task-specific failure.
+
+Two isolated H200 pilots retained seed 42, FP16, the dynamic scaler, Adam,
+Poisson NLL, architecture/activation, batch size 2, accumulation 8, warmup
+625, jitter 3, data split, and fixed clip `0.2`. The only optimization change
+was base LR `2e-4 -> 1e-4`. Both were capped at 200 optimizer steps:
+
+- task 1 (`101,102`) completed diagnostically at epoch 7/raw batch 160 with
+  six finite validation epochs (`2.3296,2.0386,1.7264,1.6926,1.6582,1.6086`);
+- task 0 (`105,32`) completed diagnostically at the same boundary with six
+  finite validation epochs (`13.4457,11.3924,8.0883,4.3488,3.5013,3.1815`).
+
+Both crossed the task-1 historical failure steps 70 and 146 without an
+unrecoverable nonfinite event. Each experienced four ordinary GradScaler
+overflow/backoff events and ended at scale 4096; these were handled by the
+proven skip-and-backoff path. Task-1 finite output maxima across 196 updates
+had median 3.2261, p99 6.6021, and maximum 7.1024; task 0 had median 3.6287,
+p99 16.9406, and maximum 17.2656. Task-1 gradient norms before clipping had
+median 3.6135, p99 23.8921, maximum 29.0017; task 0 had median 30.4654,
+p99 83.3455, maximum 87.4582.
+
+Proposed global stabilization configuration for user review: base learning
+rate `1e-4` and global gradient-norm clipping `max_norm=0.2`, identically for
+every fine-tuned subset; retain the existing 625-step linear warmup and all
+other settings. This is supported only through 200 optimizer steps, not a full
+training completion. The full grid was not restarted.
+
+Temporary reproducible pilot paths:
+
+- `/tmp/phytoformer_task1_lr1e4_clip02_seed42_20260724`
+- `/tmp/phytoformer_task0_lr1e4_clip02_seed42_20260724`
+
+Production workflow behavior was not switched to the proposed LR pending user
+review. The trainer gained explicit, default-preserving
+`--learning-rate`/`--gradient-clip-max-norm` controls and diagnostic-only
+output/target quantiles plus per-track loss reporting.
+
+Commands actually executed for this diagnosis included read-only artifact and
+configuration inspection; a CPU train+validation-only TFRecord target scan;
+Python compilation; `pytest -q
+tests/publication_readiness/test_training_accumulation.py` (7 passed); the two
+200-step GPU commands recorded in the temporary stdout/diagnostic artifacts;
+and `git diff --check`. The smallest next action, after user approval, is to
+make `1e-4` and `0.2` explicit in the canonical subset runner and run one
+normal task-1/task-0 gate before any grid resume.
+
+## Predeclared numerical retry protocol
+
+The sequential epoch-based fine-tuning workflow now predeclares ordered seeds
+`42,43,44`, isolates every attempt, and rejects any nonfinite termination
+before epoch 10 as `failed_early_nonfinite`. Rejected checkpoints are preserved
+but cannot feed evaluation or accepted plotting outputs. A nonfinite event at
+epoch 10 or later is `recovered_pass` only with a finite, strictly loadable
+validation-selected checkpoint. Normal completion is `clean_pass`. At most
+three attempts are made, without test metrics in retry, acceptance, or
+checkpoint selection.
+
+The audit identifies force-reruns for task 1 (`tair10_targets_1_rep2`,
+termination/checkpoint epochs 5/4), task 3 (`2_rep1`, 7/6), task 4 (`2_rep2`,
+3/2), and task 5 (`2_rep3`, 8/7). Task 0 (`1_rep1`, 26/23) remains eligible;
+task 2 (`1_rep3`) completed cleanly. The killed task-6 output was moved intact
+to `tair10_targets_4_rep1/interrupted_attempt_seed42_legacy_layout`. Nothing
+was deleted; no trainer process remained; the only Slurm entry was the current
+interactive allocation `13518600`.
+
+Exact resume command:
+
+```bash
+./revalidation/run_subsets_no_overlap_sequential.sh \
+  --start-task 1 --end-task 20 \
+  --output-root /mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/manual_subset_grid_v1
+```
+
+Commands executed for this change: shell syntax checks; Python compilation of
+the retry auditor; targeted workflow tests (12 passed); the audit command
+against the current accepted root; plan-only expansion for seeds 42, 43, and
+44; local process inspection; and read-only Slurm queue inspection. GPU
+training and evaluation were not run.
+
+Pilot status: **recovered_pass**. The corrected instrumented rerun preserved
+and canonically evaluated its validation-selected epoch-23 checkpoint after a
+later unrecoverable nonfinite model-output event. The first local rerun remains
+correctly classified as `failure`; it has not been relabelled.
+
+The subsequent direct comparison with successful full-width job `13425368`
+showed that the first-boundary event was an ordinary AMP overflow at scale
+65536 that the proven trainer would have passed to `GradScaler.step` and
+`GradScaler.update`. The failed pilot's added diagnostic check instead
+terminated before those calls. The audit trainer now preserves the proven
+skip-and-backoff control flow while retaining per-parameter and
+per-micro-batch diagnostics. This correction has not yet been validated by a
+GPU pilot; the later rerun described below supplied that validation.
+
+The corrected local pilot subsequently produced `recovered_pass`: epoch 23
+was the run's lowest finite validation Poisson NLL (2.0602524850679482), its
+finite strictly loadable checkpoint was preserved after epoch-26 model outputs
+became nonfinite, and canonical evaluation completed. Before broader execution,
+checkpoint saving was tightened so every fine-tuned cell saves the strictly
+lowest finite validation loss observed, while the unchanged
+`min_delta=0.001` applies only to early stopping. This avoids fixing any cell
+to epoch 23 or omitting a smaller validation improvement below `min_delta`.
+
+## Current pilot: two tracks, replicate 1
+
+- Corrected no-input-overlap dataset:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap`
+- Selected parent target indices: `105,32` (one ATAC and one ChIP track).
+- Original run: seed 42, batch size 2, accumulation 8, 60 maximum epochs,
+  validation-only early stopping with patience 8 and `min_delta=0.001`.
+- Epoch 23 had the lowest logged validation Poisson loss, 2.0603. The
+  training command contained only train and validation TFRecord globs and the
+  training log contains no test reference. Epochs 24, 25, and 26 had validation
+  losses 2.1425, 2.1044, and 2.1016.
+- A nonfinite batch was skipped during epoch 26 after 100 successful batches.
+  The original log did not identify whether the first nonfinite value was in
+  model output or loss and did not retain example or optimizer diagnostics.
+- Because this was the first skipped batch and successful-batch counting did
+  not advance on a skip, the failed raw batch was batch 101: zero-based records
+  200 and 201 of `train-0.tfr`. The independently validated TFRecord/BED order
+  maps these to `Chr5:6094848-6209536` and
+  `Chr5:24669440-24784128` (zero-based half-open target intervals).
+  Their sequence SHA-256 values are
+  `eb78cfc38776afaa9247ebbbb928c5ca2b78a0a388ec7c85501149d9f7401cbc`
+  and
+  `e3762f28d58a7fcf906233fe59de42b862684542d09d1554205e564798d4fc22`;
+  target-buffer SHA-256 values are
+  `242605ad0bb584de5dd68d7ea547877546dda2d1ee05c217b2e17bd076fc9c34`
+  and
+  `03c45521a2e7b09600b026bc264ebcbe71115ad37319c9b042d75fc5f828565e`.
+  Direct inspection confirms finite selected targets for both records. Thus
+  the original evidence rules out stored inputs and targets, but cannot
+  distinguish model-output nonfiniteness from loss computation.
+- The original run was interrupted later and has exit status 130. It must not
+  be treated as a completed pilot.
+
+## Preserved epoch-23 checkpoint
+
+- Preserved path:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_epoch23_preserved_20260724/tair10_targets_1_rep1_finetuned_epoch23.pth`
+- SHA-256:
+  `450ebcff1e64d1e7b4cb598f3df23cc6932098713103196bb844a6ffb3a89ee0`
+- Structural inspection: an ordered state dictionary with 572 tensors,
+  481,132,362 parameters, a two-output adapter, and no nonfinite floating
+  tensors.
+- Canonical evaluation Slurm job: `13511679`, completed with exit status 0.
+- Strict load: succeeded with zero missing and zero unexpected keys against
+  pinned base revision `affe5713ae9017460706a44108289b13c5fee16c`.
+- Evaluation inputs: only corrected `test-0.tfr`, 46 examples, 896 bins, two
+  selected tracks, reverse-complement test-time averaging, one internal
+  Softplus activation.
+- Results: mean Pearson 0.6341124624; mean Spearman 0.6943158559; mean full
+  Poisson NLL 2.0323755820. ATAC Pearson 0.7685212493; ChIP Pearson
+  0.4997036755. No correlation was undefined.
+- Evaluation/provenance:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_epoch23_preserved_20260724/publication_eval`
+
+These test results were produced only after the epoch-23 checkpoint was fixed
+from validation history. They were not used for checkpoint selection.
+
+## Numerical diagnostics and manual rerun
+
+### Failed local pilot, 2026-07-24
+
+The local task-0 pilot under
+`/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_rerun_seed42_20260724`
+terminated at epoch 1, raw batch 8, before global optimizer step 1. Inputs,
+targets, model outputs, and FP32 Poisson loss were finite. The accumulated
+gradient norm was nonfinite after AMP unscaling. The initial GradScaler scale
+was 65536. No validation-selected checkpoint existed, recovery verification
+therefore failed closed, and the run returned exit 22 with status `failure`.
+There is no checkpoint and no evaluation or pilot classification. It must not
+be relabelled `recovered_pass`.
+
+Raw batch 8 contained `train-0.tfr` records 14 and 15, mapping in the verified
+TFRecord/BED order to zero-based half-open target intervals
+`Chr3:5724928-5839616` and `Chr2:4985216-5099904`. Their selected two-track
+targets are finite. The existing artifact did not record individual gradient
+names and inspected only at the accumulation boundary, so it cannot establish
+which of micro-batches 1–8 first introduced overflow.
+
+Code audit of the executed version established:
+
+- every micro-batch used `scaler.scale(loss / 8).backward()`;
+- the first eight micro-batches all had size 2, so the accumulated gradient is
+  the mean over the effective batch of 16;
+- `scaler.unscale_(optimizer)` occurred once at the boundary;
+- the reported scalar norm was based on unscaled gradients;
+- however, `clip_grad_norm_` both computed and applied clipping before the code
+  checked whether that norm was finite;
+- no individual gradient or per-micro-batch gradient state was recorded;
+- `scaler.step`, `scaler.update`, and `zero_grad` were not reached after the
+  detected failure.
+
+The first failure is now attributed to the audit policy intercepting AMP's
+normal recovery path. The affected parameters and exact first offending
+micro-batch remain unknown until the corrected GPU pilot records the enhanced
+diagnostics.
+
+The trainer now supports FP16/BF16/off autocast modes, explicit scaler
+parameters, per-micro-batch gradient inspection, controlled TFRecord-file
+ordering, and diagnostic truncation by optimizer step. Individual affected
+gradients are inspected without mutation and report parameter name, shape,
+dtype, NaN/+Inf/-Inf counts, finite maximum absolute value, scaling state, and
+first observed accumulation micro-batch. Boundary order is now unscale,
+inspect, then either normal clipping/update or the proven overflow path:
+`scaler.step` skips Adam, `scaler.update` backs off, gradients are cleared, and
+training continues. The full set of micro-batch identities in the accumulation
+group is recorded.
+
+An isolated AMP overflow is not a training failure. The fixed audit policy
+fails after eight consecutive overflowed boundaries or if the post-backoff
+scale reaches 1.0. A finite update resets the consecutive count. Nonfinite
+outputs/loss, nonfinite gradients without AMP, inconsistent scaler/gradient
+state, and other unrecoverable numerical conditions remain terminal. The
+existing `fail` and `recover-last-good` policies apply only after such an
+unrecoverable event.
+
+The first manual diagnostic command is:
+
+```bash
+./revalidation/run_amp_pilot_diagnostic.sh --variant fp16-current-reproduce
+```
+
+Its output directory is:
+
+```text
+/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_amp_diagnostics_20260724/fp16-current-reproduce
+```
+
+This short run reproduces the same first eight sequential micro-batches and
+does not create or approve a scientific checkpoint. Lower-scale FP16,
+short dynamic FP16, FP32, BF16, and reversed-file-order variants are prepared
+in `revalidation/run_amp_pilot_diagnostic.sh`.
+
+`finetune/finetune_enformer.py` fails explicitly at the first nonfinite stage
+among inputs, targets, model outputs, loss, gradients, or validation analogues.
+Its JSONL record includes the TFRecord path and zero-based record index for each
+example, sequence and target SHA-256 hashes, tensor summaries, epoch and raw
+batch, learning rate, accumulation state, global optimizer step, unscaled
+gradient norm, clipping threshold, AMP scaler state, and model/optimizer state
+inspection when output or loss first becomes nonfinite.
+
+Explicit policies are available:
+
+- `fail`: no recovery; terminal status is nonzero.
+- `recover-last-good`: stop immediately, perform no further optimizer step,
+  verify the most recent validation-selected pre-event checkpoint by strict
+  load, finite stored tensors, metadata, and SHA-256, then return distinct
+  status 20 and mark `recovered_from_nonfinite`.
+
+The publication subset workflow uses `recover-last-good`. Recovery never
+creates an ordinary clean completion marker. It may be canonically evaluated,
+and is classified `recovered_pass` only after evaluation succeeds. A run with
+no nonfinite event is `clean_pass` only after both training and canonical
+evaluation succeed.
+
+At the single read-only scheduler inspection on 2026-07-24:
+
+- `13511681_0` was `PENDING (Priority)`;
+- `13511683_0` was `PENDING (Dependency)`.
+
+Codex did not cancel, submit, or wait for another job in the manual-workflow
+task. If the user elects to cancel both old jobs, the exact command is:
+
+```bash
+scancel 13511681 13511683
+```
+
+The manual pilot command from the repository root is:
+
+```bash
+./revalidation/run_local_two_track_pilot.sh
+```
+
+Its stable output root is:
+
+```text
+/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_rerun_seed42_amp_recovery_20260724
+```
+
+The runner requires the corrected dataset and pinned base model, checks CUDA
+directly, and does not require Slurm variables. Optional Slurm identifiers are
+recorded only when already present. It retains separate stdout/stderr, resolved
+commands, Git/environment/GPU provenance, input hashes, split validation,
+selected metadata, epoch metrics, diagnostics, checkpoint metadata/hash,
+canonical evaluator outputs, final status, and machine-readable markers.
+
+The local grid launcher is
+`revalidation/run_subsets_no_overlap_sequential.sh`. It supports one task, an
+inclusive range, or all tasks 0–41; has plan-only mode; isolates model types and
+cells; acquires per-stage locks; verifies completion before skipping; refuses
+partial output reuse; requires usable checkpoints; and invokes the canonical
+strict evaluator. Full-grid execution remains prohibited until the manual
+pilot output has been inspected and approved.
+
+## Commands actually executed
+
+- Before the remaining-grid launch attempt, inspected the trainer and local
+  orchestration gates, confirmed 82 planned train/evaluate stages for tasks
+  1–41, and ran the targeted CPU-safe suite (34 passed, 3
+  dependency/CUDA-disabled warnings). CUDA visibility was checked directly:
+  `torch.cuda.is_available()` was false and the device count was zero.
+  Therefore no remaining training/evaluation process was launched and no
+  partial experiment directory was created. The smallest next action is to run
+  the prepared tasks 1–41 command from an interactive GPU allocation.
+- For the AMP-control-flow correction: Python and shell syntax checks;
+  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q
+  tests/publication_readiness/test_training_accumulation.py
+  tests/publication_readiness/test_publication_evaluator.py
+  tests/publication_readiness/test_subset_dataset_validation.py
+  tests/publication_readiness/test_manual_subset_workflow.py` (33 passed,
+  3 dependency/CUDA-disabled warnings);
+  task-0 train/evaluate plan mode using an output path containing spaces; and
+  `git diff --check`. No GPU training or scheduler command was run.
+- Repository/status/path and run-artifact inspection with `rg`, `find`, `sed`,
+  `tail`, `git status`, and `git rev-parse`.
+- `sha256sum` on the original and preserved checkpoint.
+- CPU `torch.load(..., weights_only=True)` structural and finite-value
+  inspection of the checkpoint.
+- `python3 -m py_compile finetune/finetune_enformer.py
+  revalidation/evaluate_publication_checkpoint.py`
+- `bash -n revalidation/run_subset_task.sh
+  revalidation/slurm/eval_preserved_epoch23_pilot.sb
+  revalidation/slurm/train_subsets_no_overlap_array.sb`
+- `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q
+  tests/publication_readiness/test_training_accumulation.py
+  tests/publication_readiness/test_publication_evaluator.py`:
+  18 passed, 3 warnings.
+- Dry runs of task 0 training and evaluation through
+  `revalidation/run_subset_task.sh`.
+- Submitted only jobs `13511679`, `13511681_0`, and `13511683_0`.
+- Read the current state of the two pre-existing pending jobs once; no job was
+  submitted, cancelled, or waited on during the manual-workflow update.
+- Ran shell and Python syntax checks for the manual runner, grid launcher,
+  pilot wrapper, trainer, probe trainer/evaluator, and canonical evaluator.
+- Ran task-0 and full-grid plan modes without GPU execution. The full plan
+  resolved exactly 84 stage commands (train plus evaluate for 42 tasks),
+  including an output-root path containing spaces.
+- Final targeted test command:
+  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q
+  tests/publication_readiness/test_training_accumulation.py
+  tests/publication_readiness/test_publication_evaluator.py
+  tests/publication_readiness/test_subset_dataset_validation.py
+  tests/publication_readiness/test_manual_subset_workflow.py`: 28 passed, 3
+  dependency/CUDA-disabled warnings.
+- Final `bash -n`, `python3 -m py_compile`, task-0 plan, and
+  `git diff --check` all completed successfully.
+- Repository hygiene inspection found no staged files, no generated file over
+  10 MB under `revalidation/` or `tests/publication_readiness/`, and no
+  checkpoint, log, dataset, or secret staged. `AGENTS.md` remains a pre-existing
+  user modification and is not part of the proposed audit commit.
+
+## Manual-workflow changed files
+
+- `finetune/training_utils.py`: explicit, CPU-testable consecutive-overflow and
+  minimum-scale failure state.
+- `finetune/finetune_enformer.py`: stage-specific diagnostics, atomic
+  validation-selected checkpoints, explicit fail/recover policies, strict and
+  finite checkpoint verification, proven GradScaler skip/backoff behavior,
+  per-micro-batch overflow attribution, epoch metrics, and terminal JSON
+  status.
+- `finetune/eval_enformer.py`: pinned base-model support and fail-closed,
+  finite, strictly reloaded linear-probe training.
+- `revalidation/evaluate_publication_checkpoint.py`: caller-supplied auditable
+  checkpoint-selection statement instead of an incorrect hard-coded epoch.
+- `revalidation/run_subset_task.sh`: scheduler-independent single-cell
+  train/evaluate runner, locks, provenance, hashes, logs, markers, checkpoint
+  gates, and canonical evaluation.
+- `revalidation/run_subsets_no_overlap_sequential.sh`: one-cell, range, full,
+  and plan modes with clean/recovered/failure classification.
+- `revalidation/run_local_two_track_pilot.sh`: fixed task-0 manual GPU pilot
+  wrapper and stable output handoff.
+- `revalidation/MANUAL_GPU_WORKFLOW.md`: user commands, recovery policy,
+  outputs, and pilot gate.
+- `tests/publication_readiness/test_manual_subset_workflow.py`: static
+  publication-workflow contract tests.
+- `revalidation/slurm/eval_preserved_epoch23_pilot.sb`: retained provenance for
+  the already completed epoch-23 canonical evaluation; it is not used by the
+  manual pilot.
+- `PUBLICATION_STATUS.md`: publication state, preserved epoch-23 result,
+  pending-job state, manual workflow, validation, and next action.
+- `revalidation/run_amp_pilot_diagnostic.sh`: GPU-user-run, one-update/short
+  numerical matrix with exact reproduction, lower-scale FP16, short dynamic
+  FP16, FP32, BF16, and reordered-input variants.
+
+### Validation after failed-pilot investigation
+
+- Inspected the failed pilot diagnostics, separate stdout/stderr, resolved
+  command, provenance, training summary, and failure marker read-only.
+- Verified raw batch-8 TFRecord identities, BED coordinates, hashes, and finite
+  selected-target statistics using CPU-only reads.
+- Planned all six AMP diagnostic variants using `--plan`; no GPU execution or
+  output directory creation occurred.
+- `bash -n` passed for the AMP diagnostic runner and all local publication
+  launchers.
+- `python3 -m py_compile` passed for the fine-tuner, probe/evaluator, and
+  canonical evaluator.
+- Targeted CPU-safe tests: 30 passed, 3 dependency/CUDA-disabled warnings.
+- A CPU GradScaler construction confirmed the expected scaler state keys for
+  scale, growth/backoff factors, growth interval, and growth tracker.
+- Final `git diff --check` passed. No file is staged and no generated file over
+  10 MB was found under `revalidation/` or `tests/publication_readiness/`.
+
+## Unresolved and next action
+
+In a usable interactive GPU allocation, the user should first run only
+`./revalidation/run_amp_pilot_diagnostic.sh --variant
+fp16-current-reproduce`, then provide Codex its output directory. Codex must
+identify the first affected parameter and micro-batch before selecting the
+next numerical-only diagnostic. Do not rerun the full pilot, approve the pilot,
+or run any other experiment cell until the numerical failure is understood.
+Do not mark the pilot passed solely because epoch 23 or any recovered
+checkpoint evaluates well.

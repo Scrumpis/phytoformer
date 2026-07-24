@@ -34,6 +34,34 @@ class AccumulationState:
         self.examples = 0
 
 
+class AmpOverflowState:
+    """Classify isolated AMP overflows separately from persistent overflow."""
+
+    def __init__(self, max_consecutive, minimum_scale):
+        if max_consecutive < 2:
+            raise ValueError("max_consecutive must be at least 2")
+        if minimum_scale <= 0:
+            raise ValueError("minimum_scale must be positive")
+        self.max_consecutive = int(max_consecutive)
+        self.minimum_scale = float(minimum_scale)
+        self.consecutive = 0
+        self.total = 0
+
+    def record(self, overflow, scale_after=None):
+        if not overflow:
+            self.consecutive = 0
+            return None
+        if scale_after is None:
+            raise ValueError("AMP overflow requires a post-update scaler value")
+        self.consecutive += 1
+        self.total += 1
+        if scale_after <= self.minimum_scale:
+            return "amp_scale_reached_minimum"
+        if self.consecutive >= self.max_consecutive:
+            return "persistent_amp_overflow"
+        return None
+
+
 def require_cuda(cuda_available):
     """Fail instead of silently running the publication trainer on CPU."""
     if not cuda_available:

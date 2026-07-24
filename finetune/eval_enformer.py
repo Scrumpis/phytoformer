@@ -280,7 +280,7 @@ def freeze_trunk(adapter_model):
     print(f"[INFO] Frozen trunk. Trainable params (head only): {trainable:,}")
 
 def train_linear_probe(model, loader, steps, lr, wd, dev):
-    # Numerically robust head-only training (FP32, masked loss, grad clip).
+    # Numerically robust head-only training (FP32, fail-closed loss, grad clip).
     # The wrapper output is already a nonnegative Poisson rate.
     model.train()
     freeze_trunk(model)
@@ -294,20 +294,50 @@ def train_linear_probe(model, loader, steps, lr, wd, dev):
         seq = seq.to(dev, non_blocking=True).float()
         target = target.to(dev, non_blocking=True).float()
 
-        mask = torch.isfinite(target) & (target >= 0)
-        valid_frac = mask.float().mean().item()
-        if valid_frac <= 0:
-            raise RuntimeError("All targets invalid in this batch.")
+        if not torch.isfinite(seq).all():
+            raise FloatingPointError(
+                f"Nonfinite value first detected in probe inputs at step {step}"
+            )
+        if not torch.isfinite(target).all():
+            raise FloatingPointError(
+                f"Nonfinite value first detected in probe targets at step {step}"
+            )
+        if (target < 0).any():
+            raise ValueError(f"Negative probe target at step {step}")
+        valid_frac = 1.0
 
         opt.zero_grad(set_to_none=True)
         rate = model(seq)                # [B, L, T], activated by HeadAdapterWrapper
+        if not torch.isfinite(rate).all():
+            raise FloatingPointError(
+                f"Nonfinite value first detected in probe model outputs at step {step}"
+            )
 
         loss_el = loss_fn(rate, target)  # [B, L, T]
-        loss = loss_el[mask].mean()
+        loss = loss_el.mean()
+        if not torch.isfinite(loss):
+            raise FloatingPointError(
+                f"Nonfinite value first detected in probe loss at step {step}"
+            )
 
         loss.backward()
-        torch.nn.utils.clip_grad_norm_((p for p in model.parameters() if p.requires_grad), 1.0)
+        grad_norm = torch.nn.utils.clip_grad_norm_(
+            (p for p in model.parameters() if p.requires_grad),
+            1.0,
+            error_if_nonfinite=False,
+        )
+        if not torch.isfinite(grad_norm):
+            opt.zero_grad(set_to_none=True)
+            raise FloatingPointError(
+                f"Nonfinite value first detected in probe gradients at step {step}"
+            )
         opt.step()
+        for name, parameter in model.named_parameters():
+            if parameter.requires_grad and not torch.isfinite(parameter).all():
+                raise FloatingPointError(
+                    "Nonfinite value first detected in probe parameters after "
+                    f"optimizer step {step}: {name}"
+                )
 
         with torch.no_grad():
             v = float(loss.detach().item())
@@ -327,6 +357,11 @@ def main():
                     help="Evaluate fine-tuned ckpt, train a linear probe (frozen trunk), or random head.")
     ap.add_argument("--ckpt", type=str, default="fine_tuned_enformer.pth",
                     help="Checkpoint for finetuned mode.")
+    ap.add_argument(
+        "--base-model",
+        default="EleutherAI/enformer-official-rough",
+        help="Pinned local base-model directory for publication workflows.",
+    )
 
     # Core
     ap.add_argument("--num-tracks", type=int, default=176)
@@ -431,7 +466,7 @@ def main():
 
     # Model + baseline
     print("[INFO] Loading Enformer + head…")
-    enformer = from_pretrained("EleutherAI/enformer-official-rough")
+    enformer = from_pretrained(args.base_model)
     model = HeadAdapterWrapper(
         enformer=enformer,
         num_tracks=args.num_tracks,
@@ -493,7 +528,21 @@ def main():
         train_loader = DataLoader(train_ds, batch_size=args.batch_size, pin_memory=True)
         train_linear_probe(model, train_loader, args.probe_steps, args.probe_lr, args.probe_weight_decay, dev)
         if args.save_probe_ckpt:
-            torch.save(model.state_dict(), args.save_probe_ckpt)
+            temporary = args.save_probe_ckpt + f".tmp.{os.getpid()}"
+            torch.save(model.state_dict(), temporary)
+            os.replace(temporary, args.save_probe_ckpt)
+            state = torch.load(
+                args.save_probe_ckpt, map_location="cpu", weights_only=True
+            )
+            nonfinite = [
+                name for name, value in state.items()
+                if value.is_floating_point() and not torch.isfinite(value).all()
+            ]
+            if nonfinite:
+                raise FloatingPointError(
+                    f"Saved probe checkpoint has nonfinite tensors: {nonfinite}"
+                )
+            model.load_state_dict(state, strict=True)
             print(f"[INFO] Saved probe checkpoint to {args.save_probe_ckpt}")
         if args.probe_only:
             if not args.save_probe_ckpt:

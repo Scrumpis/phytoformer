@@ -229,6 +229,11 @@ def parse_args(argv=None):
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--rc-tta", action="store_true")
+    parser.add_argument(
+        "--model-selection-statement",
+        required=True,
+        help="Auditable statement of how the checkpoint was fixed before test use.",
+    )
     return parser.parse_args(argv)
 
 
@@ -443,11 +448,7 @@ def main(argv=None):
             "maximum_spearman": float(np.nanmax(spearman)),
             "assay_groups": groups,
             "rc_tta": bool(args.rc_tta),
-            "model_selection_statement": (
-                "Checkpoint fixed before test evaluation from validation epoch 26; "
-                "test metrics were not used for selection, tuning, early stopping, "
-                "or training."
-            ),
+            "model_selection_statement": args.model_selection_statement,
         }
         with open(outdir / "summary.json", "w") as handle:
             json.dump(summary, handle, indent=2, allow_nan=False)

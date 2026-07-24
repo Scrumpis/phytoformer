@@ -5,6 +5,7 @@ import pytest
 
 from finetune.training_utils import (
     AccumulationState,
+    AmpOverflowState,
     require_cuda,
     rescale_gradients,
 )
@@ -101,3 +102,24 @@ def test_cuda_unavailable_fails():
     with pytest.raises(RuntimeError, match="CUDA is required"):
         require_cuda(False)
     require_cuda(True)
+
+
+def test_isolated_amp_overflow_is_not_a_failure_and_finite_step_resets_streak():
+    state = AmpOverflowState(max_consecutive=3, minimum_scale=1.0)
+
+    assert state.record(True, scale_after=32768) is None
+    assert state.consecutive == 1
+    assert state.total == 1
+    assert state.record(False) is None
+    assert state.consecutive == 0
+    assert state.total == 1
+
+
+def test_repeated_amp_overflow_and_scale_floor_are_explicit_failures():
+    persistent = AmpOverflowState(max_consecutive=3, minimum_scale=1.0)
+    assert persistent.record(True, scale_after=32768) is None
+    assert persistent.record(True, scale_after=16384) is None
+    assert persistent.record(True, scale_after=8192) == "persistent_amp_overflow"
+
+    floor = AmpOverflowState(max_consecutive=8, minimum_scale=1.0)
+    assert floor.record(True, scale_after=1.0) == "amp_scale_reached_minimum"
