@@ -15,60 +15,6 @@
 
 set -euo pipefail
 : "${SLURM_ARRAY_TASK_ID:?Submit as an array}"
-
-REPO_ROOT="/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
-DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
-SUBSET_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
-OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subsets_no_overlap_20260723}"
-BASE_MODEL="/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c"
-SIZES=(1 2 4 8 16 32 64)
-cell=$((SLURM_ARRAY_TASK_ID % 21))
-size="${SIZES[$((cell / 3))]}"
-rep=$((cell % 3 + 1))
-name="tair10_targets_${size}_rep${rep}"
-selected="${SUBSET_ROOT}/${name}.txt"
-tracks=$((size * 2))
-run_dir="${OUTPUT_ROOT}/${name}"
-mkdir -p "${run_dir}" "${OUTPUT_ROOT}/logs"
-
-module purge
-module load Conda/3
-eval "$(conda shell.bash hook)"
-conda activate enformer
-export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONHASHSEED=42
-
-indices="$(python "${REPO_ROOT}/revalidation/resolve_target_indices.py" \
-  --parent "${DATA_ROOT}/targets.txt" --selected "${selected}")"
-if (( SLURM_ARRAY_TASK_ID < 21 )); then
-  checkpoint="${run_dir}/${name}_finetuned.pth"
-  log="${run_dir}/finetuned_training.log"
-  [[ ! -e "${checkpoint}" && ! -e "${log}" ]] || {
-    echo "Refusing existing fine-tuned output for ${name}" >&2; exit 3;
-  }
-  python -u "${REPO_ROOT}/finetune/finetune_enformer.py" \
-    --base_model "${BASE_MODEL}" \
-    --train_glob "${DATA_ROOT}/tfrecords/train-*.tfr" \
-    --valid_glob "${DATA_ROOT}/tfrecords/valid-*.tfr" \
-    --save_path "${checkpoint}" --input_num_tracks 176 \
-    --num_tracks "${tracks}" --target_indices "${indices}" \
-    --batch_size 2 --accum_steps 8 --epochs 60 --patience 8 \
-    --min_delta 0.001 --warmup_steps 625 --jitter_bp 3 --seed 42 \
-    2>&1 | tee "${log}"
-else
-  checkpoint="${run_dir}/${name}_linear_probe.pth"
-  log="${run_dir}/linear_probe_training.log"
-  [[ ! -e "${checkpoint}" && ! -e "${log}" ]] || {
-    echo "Refusing existing linear-probe output for ${name}" >&2; exit 3;
-  }
-  python -u "${REPO_ROOT}/finetune/eval_enformer.py" \
-    --baseline linear_probe --probe-only --save-probe-ckpt "${checkpoint}" \
-    --num-tracks "${tracks}" --input-num-tracks 176 \
-    --target-indices "${indices}" --batch-size 2 \
-    --train-glob "${DATA_ROOT}/tfrecords/train-*.tfr" \
-    --valid-glob "${DATA_ROOT}/tfrecords/valid-*.tfr" \
-    --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr" \
-    --probe-steps 5000 --probe-lr 3e-4 --probe-weight-decay 1e-4 \
-    --seed 42 --outdir "${run_dir}/probe_training_scratch" \
-    2>&1 | tee "${log}"
-fi
-sha256sum "${checkpoint}" > "${checkpoint}.sha256"
+exec /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/run_subset_task.sh \
+  --stage train --task-id "${SLURM_ARRAY_TASK_ID}" \
+  --runtime "${SUBSET_RUNTIME:-conda}"
