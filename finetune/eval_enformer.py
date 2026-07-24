@@ -76,7 +76,15 @@ torch.backends.cudnn.allow_tf32 = True
 
 # ---------------- Dataset ----------------
 
-def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
+def make_datasets(
+    split_paths: List[str],
+    num_tracks: int,
+    input_num_tracks=None,
+    target_indices=None,
+) -> IterableDataset:
+    input_num_tracks = input_num_tracks or num_tracks
+    if target_indices is not None and len(target_indices) != num_tracks:
+        raise ValueError("target_indices count must equal num_tracks")
     desc = {"sequence": "byte", "target": "byte"}
 
     class TFR(IterableDataset):
@@ -95,15 +103,21 @@ def make_datasets(split_paths: List[str], num_tracks: int) -> IterableDataset:
                     # targets: float16 or float32
                     buf = ex["target"]
                     nbytes = len(buf)
-                    if nbytes % (2 * num_tracks) == 0:
-                        bins = nbytes // (2 * num_tracks)
+                    if nbytes % (2 * input_num_tracks) == 0:
+                        bins = nbytes // (2 * input_num_tracks)
                         tgt = np.frombuffer(buf, dtype=np.float16).astype(np.float32, copy=False)
-                    elif nbytes % (4 * num_tracks) == 0:
-                        bins = nbytes // (4 * num_tracks)
+                    elif nbytes % (4 * input_num_tracks) == 0:
+                        bins = nbytes // (4 * input_num_tracks)
                         tgt = np.frombuffer(buf, dtype=np.float32)
                     else:
-                        raise ValueError(f"Bad target buffer size {nbytes} for {num_tracks} tracks")
-                    target = torch.from_numpy(tgt.reshape(bins, num_tracks))
+                        raise ValueError(
+                            f"Bad target buffer size {nbytes} for "
+                            f"{input_num_tracks} source tracks"
+                        )
+                    target_array = tgt.reshape(bins, input_num_tracks)
+                    if target_indices is not None:
+                        target_array = target_array[:, target_indices]
+                    target = torch.from_numpy(target_array.copy())
                     yield seq_oh, target
 
     return TFR(split_paths)
@@ -316,6 +330,8 @@ def main():
 
     # Core
     ap.add_argument("--num-tracks", type=int, default=176)
+    ap.add_argument("--input-num-tracks", type=int, default=None)
+    ap.add_argument("--target-indices", default="")
     ap.add_argument("--batch-size", type=int, default=2)
 
     # REQUIRED dataset globs (no defaults)
@@ -351,6 +367,10 @@ def main():
     ap.add_argument("--probe-lr", type=float, default=3e-4)
     ap.add_argument("--probe-weight-decay", type=float, default=1e-4)
     ap.add_argument("--save-probe-ckpt", type=str, default="")
+    ap.add_argument(
+        "--probe-only", action="store_true",
+        help="Train and save a probe checkpoint without opening an evaluation loader.",
+    )
 
     # Plot/collection controls
     ap.add_argument("--sample-scatter", type=int, default=200000, help="Points to sample for global scatter")
@@ -362,6 +382,20 @@ def main():
     ap.add_argument("--deterministic", action="store_true", help="Force deterministic ops (slower)")
 
     args = ap.parse_args()
+    target_indices = (
+        [int(value) for value in args.target_indices.split(",") if value != ""]
+        if args.target_indices else None
+    )
+    input_num_tracks = args.input_num_tracks or args.num_tracks
+    if target_indices is not None:
+        if len(target_indices) != args.num_tracks:
+            raise ValueError("--target-indices count must equal --num-tracks")
+        if len(set(target_indices)) != len(target_indices):
+            raise ValueError("--target-indices contains duplicates")
+        if min(target_indices) < 0 or max(target_indices) >= input_num_tracks:
+            raise ValueError("--target-indices outside --input-num-tracks")
+    elif input_num_tracks != args.num_tracks:
+        raise ValueError("Different input/output widths require --target-indices")
     os.makedirs(args.outdir, exist_ok=True)
 
     # Seeding
@@ -453,12 +487,18 @@ def main():
 
     elif args.baseline == "linear_probe":
         print("[INFO] Baseline = linear_probe (frozen trunk, train head only)")
-        train_ds = make_datasets(train_paths, args.num_tracks)
+        train_ds = make_datasets(
+            train_paths, args.num_tracks, input_num_tracks, target_indices
+        )
         train_loader = DataLoader(train_ds, batch_size=args.batch_size, pin_memory=True)
         train_linear_probe(model, train_loader, args.probe_steps, args.probe_lr, args.probe_weight_decay, dev)
         if args.save_probe_ckpt:
             torch.save(model.state_dict(), args.save_probe_ckpt)
             print(f"[INFO] Saved probe checkpoint to {args.save_probe_ckpt}")
+        if args.probe_only:
+            if not args.save_probe_ckpt:
+                raise ValueError("--probe-only requires --save-probe-ckpt")
+            return
 
     elif args.baseline == "zero_shot_adapter":
         print("[INFO] Baseline = zero_shot_adapter (random head; no training).")
@@ -486,7 +526,9 @@ def main():
     amp_ctx = autocast(device_type="cuda") if dev.type == "cuda" else nullcontext()
 
     # Dataset/loader for EVAL
-    dataset = make_datasets(paths, args.num_tracks)
+    dataset = make_datasets(
+        paths, args.num_tracks, input_num_tracks, target_indices
+    )
     loader = DataLoader(dataset, batch_size=args.batch_size, pin_memory=True)
 
     with torch.no_grad():
@@ -583,7 +625,13 @@ def main():
     if args.compute_spearman:
         print(f"[INFO] Computing Spearman (batches={'all' if args.spearman_batches==-1 else args.spearman_batches}, "
               f"subset_bins={args.spearman_subset_bins or 'none'})…")
-        loader2 = DataLoader(make_datasets(paths, args.num_tracks), batch_size=args.batch_size, pin_memory=True)
+        loader2 = DataLoader(
+            make_datasets(
+                paths, args.num_tracks, input_num_tracks, target_indices
+            ),
+            batch_size=args.batch_size,
+            pin_memory=True,
+        )
         seen = 0; running = None
         with torch.no_grad():
             for seq, target in loader2:

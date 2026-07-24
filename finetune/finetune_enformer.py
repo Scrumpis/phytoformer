@@ -25,6 +25,14 @@ def get_args(argv=None):
                    default="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets/tfrecords/valid-0.tfr")
     p.add_argument("--num_tracks", type=int, default=176,
                    help="Number of target columns baked into these TFRecords")
+    p.add_argument(
+        "--input_num_tracks", type=int, default=None,
+        help="Source TFRecord width; defaults to --num_tracks.",
+    )
+    p.add_argument(
+        "--target_indices", default="",
+        help="Ordered zero-based source columns to train; required when widths differ.",
+    )
     p.add_argument("--save_path", type=str, default="fine_tuned_enformer.pth")
     p.add_argument(
         "--base_model",
@@ -66,6 +74,20 @@ torch.backends.cudnn.allow_tf32 = True
 sequence_length = 196_608
 target_length = 896
 num_tracks = args.num_tracks  # <-- was 176
+input_num_tracks = args.input_num_tracks or num_tracks
+target_indices = (
+    [int(value) for value in args.target_indices.split(",") if value != ""]
+    if args.target_indices else None
+)
+if target_indices is not None:
+    if len(target_indices) != num_tracks:
+        raise ValueError("--target_indices count must equal --num_tracks")
+    if len(set(target_indices)) != len(target_indices):
+        raise ValueError("--target_indices contains duplicates")
+    if min(target_indices) < 0 or max(target_indices) >= input_num_tracks:
+        raise ValueError("--target_indices is outside --input_num_tracks")
+elif input_num_tracks != num_tracks:
+    raise ValueError("Different input/output widths require --target_indices")
 
 # Micro-batch and accumulation → effective batch = batch_size * accum_steps
 batch_size = args.batch_size          # <-- from args
@@ -153,17 +175,21 @@ class EnformerTFRecordDataset(IterableDataset):
 
                 buf = ex["target"]
                 nbytes = len(buf)
-                if nbytes % (2 * num_tracks) == 0:
-                    bins = nbytes // (2 * num_tracks)
+                if nbytes % (2 * input_num_tracks) == 0:
+                    bins = nbytes // (2 * input_num_tracks)
                     tgt = np.frombuffer(buf, dtype=np.float16).astype(np.float32, copy=False)
-                elif nbytes % (4 * num_tracks) == 0:
-                    bins = nbytes // (4 * num_tracks)
+                elif nbytes % (4 * input_num_tracks) == 0:
+                    bins = nbytes // (4 * input_num_tracks)
                     tgt = np.frombuffer(buf, dtype=np.float32)
                 else:
                     raise ValueError(
-                        f"Unrecognized target buffer size: {nbytes} bytes for {num_tracks} tracks"
+                        f"Unrecognized target buffer size: {nbytes} bytes for "
+                        f"{input_num_tracks} source tracks"
                     )
-                target = torch.from_numpy(tgt.reshape(bins, num_tracks))
+                target_array = tgt.reshape(bins, input_num_tracks)
+                if target_indices is not None:
+                    target_array = target_array[:, target_indices]
+                target = torch.from_numpy(target_array.copy())
 
                 # reverse complement augmentation
                 if self.reverse_complement and random.random() < 0.5:

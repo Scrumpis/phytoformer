@@ -1,0 +1,50 @@
+#!/usr/bin/bash --login
+# Submit after all training tasks succeed:
+# sbatch --array=0-41 revalidation/slurm/evaluate_subsets_no_overlap_array.sb
+#SBATCH --job-name=phyto_subset_eval
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --time=02:00:00
+#SBATCH --output=/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/logs/subset_eval.%A_%a.out
+#SBATCH --error=/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/logs/subset_eval.%A_%a.err
+
+set -euo pipefail
+: "${SLURM_ARRAY_TASK_ID:?Submit as an array}"
+REPO_ROOT="/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
+DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
+SUBSET_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
+OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subsets_no_overlap_20260723}"
+BASE_MODEL="/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c"
+BASE_SHA256="99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c"
+SIZES=(1 2 4 8 16 32 64)
+cell=$((SLURM_ARRAY_TASK_ID % 21))
+size="${SIZES[$((cell / 3))]}"
+rep=$((cell % 3 + 1))
+name="tair10_targets_${size}_rep${rep}"
+if (( SLURM_ARRAY_TASK_ID < 21 )); then
+  model_type=finetuned
+else
+  model_type=linear_probe
+fi
+checkpoint="${OUTPUT_ROOT}/${name}/${name}_${model_type}.pth"
+checkpoint_hash="$(sha256sum "${checkpoint}" | cut -d' ' -f1)"
+timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
+outdir="${OUTPUT_ROOT}/${name}/publication_eval_${model_type}_${timestamp}"
+module purge
+module load Conda/3
+eval "$(conda shell.bash hook)"
+conda activate enformer
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+python -u "${REPO_ROOT}/revalidation/evaluate_publication_checkpoint.py" \
+  --checkpoint "${checkpoint}" --checkpoint-sha256 "${checkpoint_hash}" \
+  --base-model-dir "${BASE_MODEL}" --base-model-sha256 "${BASE_SHA256}" \
+  --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr" \
+  --statistics "${DATA_ROOT}/statistics.json" \
+  --sequences-bed "${DATA_ROOT}/sequences.bed" \
+  --targets "${DATA_ROOT}/targets.txt" \
+  --selected-targets "${SUBSET_ROOT}/${name}.txt" \
+  --model-type "${model_type}" --outdir "${outdir}" \
+  --repo-root "${REPO_ROOT}" --batch-size 2 --seed 42 --rc-tta

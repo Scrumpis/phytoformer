@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from revalidation.subset_targets_by_identifier import generate, make_ladders
+from revalidation.resolve_target_indices import resolve
 
 
 FIELDS = ["index", "genome", "identifier", "file", "clip", "scale", "sum_stat", "description"]
@@ -47,6 +48,26 @@ class IdentifierSubsetTest(unittest.TestCase):
     def test_insufficient_tracks_fails(self):
         with self.assertRaisesRegex(ValueError, "Need 64 ATAC"):
             make_ladders(rows(n_atac=63), [64], 1, 1)
+
+    def test_resolver_preserves_subset_order_as_parent_indices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            parent = root / "parent.tsv"
+            selected = root / "selected.tsv"
+            source = rows(n_atac=2, n_chip=1)
+            with parent.open("w", newline="") as handle:
+                writer = csv.DictWriter(
+                    handle, FIELDS, delimiter="\t", lineterminator="\n"
+                )
+                writer.writeheader()
+                writer.writerows(source)
+            with selected.open("w", newline="") as handle:
+                writer = csv.DictWriter(
+                    handle, FIELDS, delimiter="\t", lineterminator="\n"
+                )
+                writer.writeheader()
+                writer.writerows([source[2], source[0]])
+            self.assertEqual(resolve(parent, selected), [2, 0])
 
 
 if __name__ == "__main__": unittest.main()
