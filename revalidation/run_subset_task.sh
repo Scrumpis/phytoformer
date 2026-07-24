@@ -38,6 +38,7 @@ SIF_SHA256="3a254569d46feb279a6f644aadfd2c5aec44904f10da51b24c3af3b9bf0ed948"
 # intentionally mandatory: the current image fails its tfrecord/protobuf import
 # and must not be used for publication runs until it is rebuilt.
 CONDA_PYTHON="/mnt/home/john7932/anaconda3/envs/enformer/bin/python"
+DATA_PREFLIGHT="${REPO_ROOT}/revalidation/validate_subset_dataset.py"
 SIZES=(1 2 4 8 16 32 64)
 
 cell=$((TASK_ID % 21))
@@ -58,9 +59,14 @@ provenance="${status_dir}/${task_stem}.provenance.tsv"
 complete="${status_dir}/${task_stem}.complete"
 
 for path in "${selected}" "${DATA_ROOT}/targets.txt" "${DATA_ROOT}/statistics.json" \
-            "${DATA_ROOT}/sequences.bed" "${BASE_MODEL_WEIGHTS}"; do
+            "${DATA_ROOT}/sequences.bed" "${BASE_MODEL_WEIGHTS}" "${DATA_PREFLIGHT}"; do
   [[ -r "${path}" && -s "${path}" ]] || { echo "Missing input: ${path}" >&2; exit 3; }
 done
+if ((!DRY_RUN)); then
+  "${CONDA_PYTHON}" "${DATA_PREFLIGHT}" \
+    --data-root "${DATA_ROOT}" --subset-root "${SUBSET_ROOT}" \
+    --expected-data-root "${DATA_ROOT}"
+fi
 if ((!DRY_RUN)); then
   printf '%s  %s\n' "${BASE_MODEL_SHA256}" "${BASE_MODEL_WEIGHTS}" |
     sha256sum --check --status || { echo "Base-model hash mismatch" >&2; exit 4; }
