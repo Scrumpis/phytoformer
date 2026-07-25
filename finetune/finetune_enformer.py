@@ -672,6 +672,7 @@ def save_best_checkpoint(epoch, validation_loss):
         ),
         "selected_target_indices_zero_based": target_indices,
         "seed": args.seed,
+        "amp_mode": args.amp_mode,
         "created_at_utc": utc_now(),
         "checkpoint": str(destination.resolve()),
         "checkpoint_sha256": sha256(destination),
@@ -687,6 +688,7 @@ def terminate_nonfinite(event):
         "status": "failure",
         "reason": "nonfinite_detected",
         "nonfinite_policy": args.nonfinite_policy,
+        "amp": {"mode": args.amp_mode},
         "event": event,
         "checkpoint": None,
         "exit_status": 21,
@@ -701,6 +703,8 @@ def terminate_nonfinite(event):
             checkpoint_metadata = json.loads(
                 checkpoint_metadata_path.read_text()
             )
+            if checkpoint_metadata.get("amp_mode") != args.amp_mode:
+                raise ValueError("Checkpoint AMP mode differs from current run")
             verified = verify_checkpoint(save_path)
             if verified["sha256"] != checkpoint_metadata["checkpoint_sha256"]:
                 raise ValueError("Checkpoint hash differs from checkpoint metadata")
@@ -1189,6 +1193,8 @@ for epoch in range(epochs):
 
 verified_checkpoint = verify_checkpoint(save_path)
 checkpoint_metadata = json.loads(checkpoint_metadata_path.read_text())
+if checkpoint_metadata.get("amp_mode") != args.amp_mode:
+    raise ValueError("Final checkpoint AMP mode differs from current run")
 if verified_checkpoint["sha256"] != checkpoint_metadata["checkpoint_sha256"]:
     raise ValueError("Final checkpoint hash differs from checkpoint metadata")
 write_json_atomic(training_summary_path, {
@@ -1199,6 +1205,10 @@ write_json_atomic(training_summary_path, {
     ),
     "termination_epoch_one_based": epoch + 1,
     "nonfinite_policy": args.nonfinite_policy,
+    "amp": {
+        "mode": args.amp_mode,
+        "initial_scale": args.amp_init_scale,
+    },
     "amp_overflow_summary": {
         "total_recovered_overflows": amp_overflow_state.total,
         "consecutive_overflows_at_completion": amp_overflow_state.consecutive,

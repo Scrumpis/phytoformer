@@ -14,6 +14,7 @@ Options:
   --output-root PATH
   --nonfinite-policy fail|recover-last-good
   --seed-list CSV  Ordered numerical-retry seeds (default: 42,43,44).
+  --amp-mode fp16|bf16|off  Fine-tuning precision only (default: fp16).
   --plan        Display resolved train/evaluate commands without running.
 EOF
 }
@@ -28,6 +29,7 @@ NONFINITE_POLICY="recover-last-good"
 SEED_LIST="42,43,44"
 FINETUNE_LEARNING_RATE="0.0001"
 FINETUNE_GRADIENT_CLIP_MAX_NORM="0.2"
+FINETUNE_AMP_MODE="fp16"
 while (($#)); do
   case "$1" in
     --task) START="$2"; END="$2"; shift 2 ;;
@@ -38,6 +40,7 @@ while (($#)); do
     --output-root) OUTPUT_ROOT="$2"; shift 2 ;;
     --nonfinite-policy) NONFINITE_POLICY="$2"; shift 2 ;;
     --seed-list) SEED_LIST="$2"; shift 2 ;;
+    --amp-mode) FINETUNE_AMP_MODE="$2"; shift 2 ;;
     --plan|--dry-run) PLAN=1; shift ;;
     *) usage; exit 2 ;;
   esac
@@ -56,6 +59,9 @@ END="${END:-${START}}"
   { usage; exit 2; }
 [[ "${SEED_LIST}" == "42,43,44" ]] ||
   { echo "Publication retry seed list must be predeclared as 42,43,44" >&2; exit 2; }
+[[ "${FINETUNE_AMP_MODE}" == fp16 || "${FINETUNE_AMP_MODE}" == bf16 ||
+   "${FINETUNE_AMP_MODE}" == off ]] ||
+  { echo "Invalid AMP mode: ${FINETUNE_AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TASK_RUNNER="${REPO_ROOT}/revalidation/run_subset_task.sh"
@@ -73,6 +79,7 @@ run_stage() {
     --seed "${seed}" --attempt-number "${attempt}"
     --learning-rate "${FINETUNE_LEARNING_RATE}"
     --gradient-clip-max-norm "${FINETUNE_GRADIENT_CLIP_MAX_NORM}"
+    --amp-mode "${FINETUNE_AMP_MODE}"
   )
   ((PLAN)) && args+=(--dry-run)
   "${TASK_RUNNER}" "${args[@]}"
@@ -88,7 +95,8 @@ resolve_train_paths() {
     --nonfinite-policy "${NONFINITE_POLICY}" --seed "${seed}" \
     --attempt-number "${attempt}" \
     --learning-rate "${FINETUNE_LEARNING_RATE}" \
-    --gradient-clip-max-norm "${FINETUNE_GRADIENT_CLIP_MAX_NORM}" --dry-run)"
+    --gradient-clip-max-norm "${FINETUNE_GRADIENT_CLIP_MAX_NORM}" \
+    --amp-mode "${FINETUNE_AMP_MODE}" --dry-run)"
   RESOLVED_RUN_DIR="$(printf '%s\n' "${task_plan}" | awk -F '\t' \
     'NR==1 {for (i=1; i<=NF; i++) if ($i ~ /^output=/) {sub(/^output=/, "", $i); print $i}}')"
   RESOLVED_CELL_DIR="$(printf '%s\n' "${task_plan}" | awk -F '\t' \
@@ -111,17 +119,22 @@ verified_finetune_terminal() {
   local run_dir="$1"
   local summary="${run_dir}/training_summary.json"
   local marker=""
+  local provenance="${run_dir}/train/provenance.tsv"
   [[ -s "${summary}" ]] || return 1
+  [[ -s "${provenance}" ]] &&
+    grep -qx $'amp_mode\t'"${FINETUNE_AMP_MODE}" "${provenance}" || return 1
   if grep -q '"status": "clean_complete"' "${summary}"; then
     marker="${run_dir}/train/complete.tsv"
     [[ -s "${marker}" ]] &&
       grep -qx $'status\tcomplete' "${marker}" &&
-      grep -qx $'final_exit_status\t0' "${marker}" || return 1
+      grep -qx $'final_exit_status\t0' "${marker}" &&
+      grep -qx $'amp_mode\t'"${FINETUNE_AMP_MODE}" "${marker}" || return 1
   elif grep -q '"status": "recovered_from_nonfinite"' "${summary}"; then
     marker="${run_dir}/train/recovered_from_nonfinite.tsv"
     [[ -s "${marker}" ]] &&
       grep -qx $'status\trecovered_from_nonfinite' "${marker}" &&
-      grep -qx $'final_exit_status\t20' "${marker}" || return 1
+      grep -qx $'final_exit_status\t20' "${marker}" &&
+      grep -qx $'amp_mode\t'"${FINETUNE_AMP_MODE}" "${marker}" || return 1
   elif grep -q '"status": "failure"' "${summary}"; then
     marker="${run_dir}/train/failure.tsv"
     [[ -s "${marker}" ]] &&
@@ -142,9 +155,17 @@ prepare_evaluation_resume() {
   local stage_dir="${run_dir}/evaluate"
   local eval_dir="${cell_dir}/accepted_plotting_outputs"
   local archive_root stamp archive_dir
+  local expected_amp_mode="${FINETUNE_AMP_MODE}"
+  ((task >= 21)) && expected_amp_mode="not_applicable"
+  local amp_matches=1
+  if ((task < 21)); then
+    grep -qx $'amp_mode\t'"${expected_amp_mode}" \
+      "${stage_dir}/complete.tsv" 2>/dev/null || amp_matches=0
+  fi
   if [[ -s "${stage_dir}/complete.tsv" ]] &&
      grep -qx $'status\tcomplete' "${stage_dir}/complete.tsv" &&
      grep -qx $'final_exit_status\t0' "${stage_dir}/complete.tsv" &&
+     ((amp_matches)) &&
      [[ -s "${eval_dir}/summary.json" && -s "${eval_dir}/provenance.json" ]]; then
     return 0
   fi
@@ -193,6 +214,7 @@ for ((task=START; task<=END; task++)); do
     {
       printf 'attempt_number\t1\nseed\t42\nattempt_dir\t%s\n' "${run_dir}"
       printf 'classification\tclean_pass\n'
+      printf 'amp_mode\tnot_applicable\n'
       printf 'test_used_for_retry_acceptance_or_selection\tfalse\n'
     } > "${cell_dir}/accepted_attempt.tsv"
     seed=42
@@ -251,6 +273,7 @@ for ((task=START; task<=END; task++)); do
       printf 'attempt_number\t%s\nseed\t%s\ntraining_exit_status\t%s\n' \
         "${attempt}" "${seed}" "${train_status}"
       printf 'attempt_status\t%s\naccepted\t%s\n' "${attempt_status}" "${acceptable}"
+      printf 'amp_mode\t%s\n' "${FINETUNE_AMP_MODE}"
     } > "${run_dir}/attempt_status.tsv"
     if [[ "${acceptable}" == true ]]; then
       mkdir -p "${cell_dir}"
@@ -259,6 +282,7 @@ for ((task=START; task<=END; task++)); do
           "${attempt}" "${seed}" "${run_dir}"
         printf 'classification\t%s\naccepted_at\t%s\n' \
           "${attempt_status}" "$(date --iso-8601=seconds)"
+        printf 'amp_mode\t%s\n' "${FINETUNE_AMP_MODE}"
         printf 'test_used_for_retry_acceptance_or_selection\tfalse\n'
       } > "${cell_dir}/accepted_attempt.tsv"
       accepted=1
@@ -293,6 +317,11 @@ for ((task=START; task<=END; task++)); do
     printf 'test_used_for_checkpoint_selection\tfalse\n'
     printf 'accepted_seed\t%s\n' "${seed}"
     printf 'accepted_attempt\t%s\n' "${attempt}"
+    if ((task < 21)); then
+      printf 'amp_mode\t%s\n' "${FINETUNE_AMP_MODE}"
+    else
+      printf 'amp_mode\tnot_applicable\n'
+    fi
   } > "${cell_dir}/pilot_or_cell_classification.tsv"
   echo "Task ${task}: ${classification}; output=${cell_dir}"
   if ((final_status == 20)); then

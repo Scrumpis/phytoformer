@@ -18,6 +18,9 @@ Tasks 0–20 use base learning rate `1e-4`, gradient clipping `0.2`, 625
 optimizer-step warmup, batch size 2, accumulation 8, 60 maximum epochs,
 patience 8, and validation-selected lowest finite Poisson NLL checkpoints.
 Tasks 21–41 retain the existing fixed linear-probe protocol.
+Fine-tuning defaults to FP16 for backward compatibility. Select BF16 or
+full-precision autocast-off execution explicitly with `--amp-mode bf16` or
+`--amp-mode off`. The option does not change linear-probe training.
 
 Running the same command resumes. Fully validated stages are skipped; partial
 attempts and evaluations are moved under the same cell's
@@ -32,10 +35,16 @@ Useful modes:
 ./run_subset_grid_lr1e-4_final.sh --linear-probes-only
 ./run_subset_grid_lr1e-4_final.sh --task 7
 ./run_subset_grid_lr1e-4_final.sh --force-rerun 7
+./run_subset_grid_lr1e-4_final.sh --force-rerun 3 --amp-mode bf16
+./run_subset_grid_lr1e-4_final.sh --force-rerun 3 --amp-mode bf16 --plan
 ```
 
 `--force-rerun` archives the selected final-root cell under `rerun_archive/`
 before starting it again. It does not delete the prior attempt.
+Completion reuse is precision-specific: a fine-tuned cell is skipped only
+when its accepted attempt, classification, stage marker, and provenance all
+record the requested AMP mode. Older results without that identity field are
+not silently reused.
 
 After successful runs, completion and plotting outputs are regenerated under:
 
@@ -211,6 +220,11 @@ Each stage preserves:
 - canonical evaluator results and provenance;
 - exactly one clean, recovered, or failure stage marker;
 - `pilot_or_cell_classification.tsv` after successful evaluation.
+
+Fine-tuning provenance, attempt status, accepted-attempt metadata, stage
+markers, cell classification, and the final completion manifest record AMP
+mode. Linear probes record `not_applicable` and retain their established
+trainer command.
 
 The pilot wrapper prints its exact audit output root before returning. Exit 0
 means `clean_pass`; exit 20 means an evaluated `recovered_pass`; any other

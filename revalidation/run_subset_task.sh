@@ -10,6 +10,7 @@ Usage: revalidation/run_subset_task.sh
   [--nonfinite-policy fail|recover-last-good]
   [--seed N] [--attempt-number 1..3] [--dry-run]
   [--learning-rate FLOAT] [--gradient-clip-max-norm FLOAT]
+  [--amp-mode fp16|bf16|off]
   [--gradient-diagnostics boundary|every-microbatch]
 EOF
 }
@@ -25,6 +26,7 @@ ATTEMPT_NUMBER=1
 LEARNING_RATE="0.0001"
 GRADIENT_CLIP_MAX_NORM="0.2"
 GRADIENT_DIAGNOSTICS="every-microbatch"
+AMP_MODE="fp16"
 while (($#)); do
   case "$1" in
     --stage) STAGE="$2"; shift 2 ;;
@@ -37,6 +39,7 @@ while (($#)); do
     --learning-rate) LEARNING_RATE="$2"; shift 2 ;;
     --gradient-clip-max-norm) GRADIENT_CLIP_MAX_NORM="$2"; shift 2 ;;
     --gradient-diagnostics) GRADIENT_DIAGNOSTICS="$2"; shift 2 ;;
+    --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     *) usage; exit 2 ;;
   esac
@@ -55,6 +58,8 @@ done
 [[ "${GRADIENT_DIAGNOSTICS}" == boundary ||
    "${GRADIENT_DIAGNOSTICS}" == every-microbatch ]] ||
   { echo "Invalid gradient diagnostics mode: ${GRADIENT_DIAGNOSTICS}" >&2; exit 2; }
+[[ "${AMP_MODE}" == fp16 || "${AMP_MODE}" == bf16 || "${AMP_MODE}" == off ]] ||
+  { echo "Invalid AMP mode: ${AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASELINE_COMMIT="4677389e85fa81c9e790501621a7f16509819c28"
@@ -145,7 +150,7 @@ if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" ]]; then
     --min_delta 0.001 --warmup_steps 625 --jitter_bp 3 --seed "${SEED}"
     --learning-rate "${LEARNING_RATE}"
     --gradient-clip-max-norm "${GRADIENT_CLIP_MAX_NORM}"
-    --amp-mode fp16 --amp-init-scale 65536 --amp-growth-factor 2
+    --amp-mode "${AMP_MODE}" --amp-init-scale 65536 --amp-growth-factor 2
     --amp-backoff-factor 0.5 --amp-growth-interval 2000
     --amp-min-scale 1 --amp-max-consecutive-overflows 8
     --gradient-diagnostics "${GRADIENT_DIAGNOSTICS}"
@@ -190,19 +195,27 @@ else
 fi
 
 printf -v command_text '%q ' "${COMMAND[@]}"
+effective_amp_mode="${AMP_MODE}"
+[[ "${model_type}" == linear_probe ]] && effective_amp_mode="not_applicable"
+amp_identity_matches() {
+  local marker="$1"
+  [[ "${model_type}" == linear_probe ]] ||
+    grep -qx $'amp_mode\t'"${effective_amp_mode}" "${marker}"
+}
 if ((DRY_RUN)); then
-  printf 'task_id=%s\tstage=%s\tmodel_type=%s\ttracks=%s\treplicate=%s\tseed=%s\tattempt=%s\tindices=%s\toutput=%s\tcell_output=%s\truntime=%s\tnonfinite_policy=%s\tlearning_rate=%s\tgradient_clip_max_norm=%s\n' \
+  printf 'task_id=%s\tstage=%s\tmodel_type=%s\ttracks=%s\treplicate=%s\tseed=%s\tattempt=%s\tindices=%s\toutput=%s\tcell_output=%s\toutput_root=%s\truntime=%s\tnonfinite_policy=%s\tlearning_rate=%s\tgradient_clip_max_norm=%s\tamp_mode=%s\n' \
     "${TASK_ID}" "${STAGE}" "${model_type}" "${tracks}" "${replicate}" \
     "${SEED}" "${ATTEMPT_NUMBER}" "${indices}" "${run_dir}" "${cell_dir}" \
-    "${RUNTIME}" "${NONFINITE_POLICY}" "${LEARNING_RATE}" \
-    "${GRADIENT_CLIP_MAX_NORM}"
+    "${OUTPUT_ROOT}" "${RUNTIME}" "${NONFINITE_POLICY}" "${LEARNING_RATE}" \
+    "${GRADIENT_CLIP_MAX_NORM}" "${effective_amp_mode}"
   printf 'command=%s\n' "${command_text}"
   exit 0
 fi
 
 if [[ -s "${complete}" ]] &&
    grep -qx $'status\tcomplete' "${complete}" &&
-   grep -qx $'final_exit_status\t0' "${complete}"; then
+   grep -qx $'final_exit_status\t0' "${complete}" &&
+   amp_identity_matches "${complete}"; then
   if [[ "${STAGE}" == "train" ]]; then
     [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] &&
       sha256sum --check --status "${checkpoint_hash}" ||
@@ -217,6 +230,7 @@ fi
 if [[ "${STAGE}" == "train" && -s "${recovered}" ]] &&
    grep -qx $'status\trecovered_from_nonfinite' "${recovered}" &&
    grep -qx $'final_exit_status\t20' "${recovered}" &&
+   grep -qx $'amp_mode\t'"${effective_amp_mode}" "${recovered}" &&
    [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] &&
    sha256sum --check --status "${checkpoint_hash}"; then
   echo "Verified recovered training task; preserving and returning status 20."
@@ -241,6 +255,7 @@ finalize_unexpected_exit() {
       printf 'final_exit_status\t%s\n' "${status}"
       printf 'completed_at\t%s\n' "$(date --iso-8601=seconds)"
       printf 'reason\tunexpected_exit_before_terminal_classification\n'
+      printf 'amp_mode\t%s\n' "${effective_amp_mode}"
     } > "${failed}"
     if [[ -e "${provenance}" ]]; then
       {
@@ -302,6 +317,7 @@ fi
   printf 'learning_rate\t%s\n' "${LEARNING_RATE}"
   printf 'gradient_clip_max_norm\t%s\n' "${GRADIENT_CLIP_MAX_NORM}"
   printf 'gradient_diagnostics\t%s\n' "${GRADIENT_DIAGNOSTICS}"
+  printf 'amp_mode\t%s\n' "${effective_amp_mode}"
   printf 'start_time\t%s\n' "$(date --iso-8601=seconds)"
   printf 'checkpoint\t%s\n' "${checkpoint}"
   printf 'resolved_command_file\t%s\n' "${command_file}"
@@ -356,6 +372,7 @@ if ((status == 0)); then
     printf 'status\tcomplete\n'
     printf 'final_exit_status\t0\n'
     printf 'completed_at\t%s\n' "$(date --iso-8601=seconds)"
+    printf 'amp_mode\t%s\n' "${effective_amp_mode}"
   } > "${complete}"
 elif [[ "${STAGE}" == "train" && "${status}" -eq 20 &&
         -s "${training_summary}" ]] &&
@@ -364,12 +381,14 @@ elif [[ "${STAGE}" == "train" && "${status}" -eq 20 &&
     printf 'status\trecovered_from_nonfinite\n'
     printf 'final_exit_status\t20\n'
     printf 'completed_at\t%s\n' "$(date --iso-8601=seconds)"
+    printf 'amp_mode\t%s\n' "${effective_amp_mode}"
   } > "${recovered}"
 else
   {
     printf 'status\tfailure\n'
     printf 'final_exit_status\t%s\n' "${status}"
     printf 'completed_at\t%s\n' "$(date --iso-8601=seconds)"
+    printf 'amp_mode\t%s\n' "${effective_amp_mode}"
   } > "${failed}"
 fi
 

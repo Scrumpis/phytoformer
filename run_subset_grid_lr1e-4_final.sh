@@ -5,13 +5,15 @@ set -euo pipefail
 usage() {
   cat >&2 <<'EOF'
 Usage:
-  ./run_subset_grid_lr1e-4_final.sh [--full] [--plan]
-  ./run_subset_grid_lr1e-4_final.sh --finetuned-only [--plan]
-  ./run_subset_grid_lr1e-4_final.sh --linear-probes-only [--plan]
-  ./run_subset_grid_lr1e-4_final.sh --task N [--plan]
-  ./run_subset_grid_lr1e-4_final.sh --force-rerun N [--plan]
+  ./run_subset_grid_lr1e-4_final.sh [--full] [--amp-mode MODE] [--plan]
+  ./run_subset_grid_lr1e-4_final.sh --finetuned-only [--amp-mode MODE] [--plan]
+  ./run_subset_grid_lr1e-4_final.sh --linear-probes-only [--amp-mode MODE] [--plan]
+  ./run_subset_grid_lr1e-4_final.sh --task N [--amp-mode MODE] [--plan]
+  ./run_subset_grid_lr1e-4_final.sh --force-rerun N [--amp-mode MODE] [--plan]
 
 The output root is fixed and cannot import or reuse older audit roots.
+Fine-tuning AMP MODE is exactly one of fp16, bf16, or off (default: fp16).
+Linear-probe settings are unchanged; --amp-mode does not alter them.
 EOF
 }
 
@@ -25,6 +27,7 @@ MODE="full"
 TASK=""
 FORCE_TASK=""
 PLAN=0
+AMP_MODE="fp16"
 while (($#)); do
   case "$1" in
     --full) MODE="full"; shift ;;
@@ -32,11 +35,14 @@ while (($#)); do
     --linear-probes-only) MODE="linear_probe"; shift ;;
     --task) MODE="task"; TASK="$2"; shift 2 ;;
     --force-rerun) MODE="task"; TASK="$2"; FORCE_TASK="$2"; shift 2 ;;
+    --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --plan|--dry-run) PLAN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) usage; exit 2 ;;
   esac
 done
+[[ "${AMP_MODE}" == fp16 || "${AMP_MODE}" == bf16 || "${AMP_MODE}" == off ]] ||
+  { echo "Invalid AMP mode: ${AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
 [[ -x "${LAUNCHER}" && -r "${FINALIZER}" && -x "${PYTHON}" ]] ||
   { echo "Missing required workflow component" >&2; exit 3; }
 
@@ -53,15 +59,17 @@ esac
 for ((task=START; task<=END; task++)); do
   model_type="finetuned"
   ((task >= 21)) && model_type="linear_probe"
-  printf 'planned_task=%s\tmodel_type=%s\toutput_root=%s\n' \
-    "${task}" "${model_type}" "${OUTPUT_ROOT}"
+  task_amp_mode="${AMP_MODE}"
+  [[ "${model_type}" == linear_probe ]] && task_amp_mode="not_applicable"
+  printf 'planned_task=%s\tmodel_type=%s\toutput_root=%s\tamp_mode=%s\n' \
+    "${task}" "${model_type}" "${OUTPUT_ROOT}" "${task_amp_mode}"
 done
 
 if [[ -n "${FORCE_TASK}" ]]; then
   plan="$("${REPO_ROOT}/revalidation/run_subset_task.sh" \
     --stage train --task-id "${FORCE_TASK}" --output-root "${OUTPUT_ROOT}" \
     --seed 42 --attempt-number 1 --learning-rate 0.0001 \
-    --gradient-clip-max-norm 0.2 --dry-run)"
+    --gradient-clip-max-norm 0.2 --amp-mode "${AMP_MODE}" --dry-run)"
   cell_dir="$(printf '%s\n' "${plan}" | awk -F '\t' \
     'NR==1 {for (i=1; i<=NF; i++) if ($i ~ /^cell_output=/) {sub(/^cell_output=/, "", $i); print $i}}')"
   expected_prefix="${OUTPUT_ROOT}/"
@@ -83,6 +91,7 @@ launcher_args=(
   --output-root "${OUTPUT_ROOT}"
   --nonfinite-policy recover-last-good
   --seed-list 42,43,44
+  --amp-mode "${AMP_MODE}"
 )
 ((PLAN)) && launcher_args+=(--plan)
 
@@ -94,10 +103,12 @@ if ((PLAN)); then
   exit "${status}"
 fi
 
-"${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" --allow-incomplete
+"${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
+  --fine-tune-amp-mode "${AMP_MODE}" --allow-incomplete
 if ((status != 0)); then
   exit "${status}"
 fi
 if [[ "${MODE}" == "full" ]]; then
-  "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}"
+  "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
+    --fine-tune-amp-mode "${AMP_MODE}"
 fi

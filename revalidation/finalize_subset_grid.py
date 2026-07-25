@@ -41,7 +41,7 @@ def expected_cells():
     return cells
 
 
-def validate_cell(root, spec):
+def validate_cell(root, spec, fine_tune_amp_mode):
     cell_dir = root / spec["subset_name"] / spec["model_type"]
     accepted_path = cell_dir / "accepted_attempt.tsv"
     classification_path = cell_dir / "pilot_or_cell_classification.tsv"
@@ -72,6 +72,15 @@ def validate_cell(root, spec):
         errors.append("retry acceptance provenance does not exclude test use")
     if classification.get("test_used_for_checkpoint_selection") != "false":
         errors.append("checkpoint-selection provenance does not exclude test use")
+    expected_amp_mode = (
+        fine_tune_amp_mode if spec["model_type"] == "finetuned"
+        else "not_applicable"
+    )
+    if spec["model_type"] == "finetuned":
+        if accepted.get("amp_mode") != expected_amp_mode:
+            errors.append("accepted attempt AMP mode mismatch")
+        if classification.get("amp_mode") != expected_amp_mode:
+            errors.append("cell classification AMP mode mismatch")
 
     eval_complete = attempt_dir / "evaluate" / "complete.tsv"
     if not eval_complete.is_file():
@@ -113,6 +122,9 @@ def validate_cell(root, spec):
                 errors.append("fine-tuning learning rate is not 1e-4")
             if train_provenance.get("gradient_clip_max_norm") != EXPECTED_CLIP:
                 errors.append("fine-tuning gradient clip is not 0.2")
+        if (spec["model_type"] == "finetuned" and
+                train_provenance.get("amp_mode") != expected_amp_mode):
+            errors.append("training provenance AMP mode mismatch")
 
     return {
         **spec,
@@ -121,6 +133,7 @@ def validate_cell(root, spec):
         "classification": final_class,
         "accepted_attempt": accepted.get("attempt_number"),
         "accepted_seed": accepted.get("seed"),
+        "amp_mode": expected_amp_mode,
         "attempt_dir": str(attempt_dir),
         "evaluation_provenance": str(provenance_path),
         "selected_parent_indices_zero_based":
@@ -173,16 +186,20 @@ def write_tsv(path, rows, fields):
         writer.writerows(rows)
 
 
-def finalize(root, allow_incomplete):
+def finalize(root, allow_incomplete, fine_tune_amp_mode="fp16"):
     output_dir = root / "final_plotting_tables"
     output_dir.mkdir(parents=True, exist_ok=True)
-    rows = [validate_cell(root, spec) for spec in expected_cells()]
+    rows = [
+        validate_cell(root, spec, fine_tune_amp_mode)
+        for spec in expected_cells()
+    ]
     complete = [row for row in rows if row["status"] == "complete"]
     invalid = [row for row in rows if row["status"] == "invalid"]
     manifest = {
         "record_type": "publication_subset_grid_completion_manifest",
         "output_root": str(root.resolve()),
         "expected_task_count": 42,
+        "fine_tune_amp_mode": fine_tune_amp_mode,
         "complete_task_count": len(complete),
         "all_tasks_complete": len(complete) == 42 and not invalid,
         "fine_tuned_complete": sum(
@@ -202,7 +219,7 @@ def finalize(root, allow_incomplete):
         } for row in rows],
         ["task_id", "subset_name", "model_type", "subset_size", "replicate",
          "status", "classification", "accepted_attempt", "accepted_seed",
-         "errors"],
+         "amp_mode", "errors"],
     )
     if manifest["all_tasks_complete"]:
         write_json(output_dir / "subset_cell_metrics.json", complete)
@@ -210,7 +227,7 @@ def finalize(root, allow_incomplete):
             output_dir / "subset_cell_metrics.tsv", complete,
             ["task_id", "subset_name", "model_type", "subset_size",
              "replicate", "classification", "accepted_attempt",
-             "accepted_seed", "mean_pearson", "median_pearson",
+             "accepted_seed", "amp_mode", "mean_pearson", "median_pearson",
              "mean_spearman", "median_spearman",
              "evaluation_provenance"],
         )
@@ -245,8 +262,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--allow-incomplete", action="store_true")
+    parser.add_argument(
+        "--fine-tune-amp-mode",
+        choices=("fp16", "bf16", "off"),
+        default="fp16",
+    )
     args = parser.parse_args()
-    manifest = finalize(args.root, args.allow_incomplete)
+    manifest = finalize(
+        args.root, args.allow_incomplete, args.fine_tune_amp_mode
+    )
     print(json.dumps({
         key: manifest[key] for key in (
             "output_root", "expected_task_count", "complete_task_count",

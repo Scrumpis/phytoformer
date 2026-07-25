@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from revalidation.finalize_subset_grid import expected_cells, finalize
@@ -18,25 +20,30 @@ def write_pairs(path, values):
 def complete_cell(root, spec):
     cell = root / spec["subset_name"] / spec["model_type"]
     attempt = cell / "attempts" / "attempt_1_seed42"
+    amp_mode = "fp16" if spec["model_type"] == "finetuned" else "not_applicable"
     write_pairs(cell / "accepted_attempt.tsv", {
         "attempt_number": "1",
         "seed": "42",
         "attempt_dir": str(attempt),
         "classification": "clean_pass",
+        "amp_mode": amp_mode,
         "test_used_for_retry_acceptance_or_selection": "false",
     })
     write_pairs(cell / "pilot_or_cell_classification.tsv", {
         "classification": "clean_pass",
+        "amp_mode": amp_mode,
         "test_used_for_checkpoint_selection": "false",
     })
     write_pairs(attempt / "evaluate" / "complete.tsv", {
         "status": "complete",
         "final_exit_status": "0",
+        "amp_mode": amp_mode,
     })
     train_provenance = {
         "output_root": str(root),
         "learning_rate": "0.0001",
         "gradient_clip_max_norm": "0.2",
+        "amp_mode": amp_mode,
     }
     write_pairs(attempt / "train" / "provenance.tsv", train_provenance)
     out = cell / "accepted_plotting_outputs"
@@ -58,6 +65,104 @@ def complete_cell(root, spec):
             "identifiers": [f"track_{i}" for i in range(spec["subset_size"])],
         }},
     }))
+
+
+def run_task_plan(tmp_path, task_id, amp_mode=None):
+    root = tmp_path / "task_repo"
+    (root / "revalidation").mkdir(parents=True)
+    (root / "finetune").mkdir()
+    data_root = tmp_path / "data"
+    subset_root = tmp_path / "subsets"
+    base_model = tmp_path / "base_model"
+    (data_root / "tfrecords").mkdir(parents=True)
+    subset_root.mkdir()
+    base_model.mkdir()
+    for path in (
+        data_root / "targets.txt",
+        data_root / "statistics.json",
+        data_root / "sequences.bed",
+        base_model / "pytorch_model.bin",
+    ):
+        path.write_text("fixture\n")
+    (subset_root / "tair10_targets_2_rep1.txt").write_text(
+        "header\nrow1\nrow2\nrow3\nrow4\n"
+    )
+    preflight = root / "revalidation" / "validate_subset_dataset.py"
+    preflight.write_text("raise SystemExit(0)\n")
+    resolver = root / "revalidation" / "resolve_target_indices.py"
+    resolver.write_text("print('105,70,32,165')\n")
+    for name in ("finetune_enformer.py", "eval_enformer.py"):
+        (root / "finetune" / name).write_text("raise SystemExit(0)\n")
+    (root / "revalidation" / "evaluate_publication_checkpoint.py").write_text(
+        "raise SystemExit(0)\n"
+    )
+    text = TASK.read_text()
+    text = text.replace(
+        'DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/'
+        'preprocess/tair10_targets_no_overlap"',
+        f'DATA_ROOT="{data_root}"',
+    ).replace(
+        'SUBSET_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/'
+        'evaluation/subsets"',
+        f'SUBSET_ROOT="{subset_root}"',
+    ).replace(
+        'BASE_MODEL="/mnt/home/john7932/.cache/huggingface/hub/'
+        'models--EleutherAI--enformer-official-rough/snapshots/'
+        'affe5713ae9017460706a44108289b13c5fee16c"',
+        f'BASE_MODEL="{base_model}"',
+    ).replace(
+        'CONDA_PYTHON="/mnt/home/john7932/anaconda3/envs/enformer/bin/python"',
+        f'CONDA_PYTHON="{sys.executable}"',
+    )
+    runner = root / "revalidation" / "run_subset_task.sh"
+    runner.write_text(text)
+    runner.chmod(0o755)
+    command = [
+        str(runner), "--stage", "train", "--task-id", str(task_id), "--dry-run",
+        "--output-root", str(tmp_path / "output"),
+    ]
+    if amp_mode is not None:
+        command.extend(["--amp-mode", amp_mode])
+    return subprocess.run(command, text=True, capture_output=True)
+
+
+def make_top_runner_harness(tmp_path):
+    root = tmp_path / "repo"
+    (root / "revalidation").mkdir(parents=True)
+    output_root = tmp_path / "output"
+    text = TOP_RUNNER.read_text().replace(
+        "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/"
+        "subset_grid_lr1e-4_final_20260724",
+        str(output_root),
+    )
+    runner = root / TOP_RUNNER.name
+    runner.write_text(text)
+    runner.chmod(0o755)
+    task_stub = root / "revalidation" / "run_subset_task.sh"
+    task_stub.write_text(
+        "#!/usr/bin/env bash\n"
+        "task=''; amp='fp16'\n"
+        "while (($#)); do case \"$1\" in\n"
+        "  --task-id) task=\"$2\"; shift 2;;\n"
+        "  --amp-mode) amp=\"$2\"; shift 2;;\n"
+        "  *) shift;; esac; done\n"
+        f"cell='{output_root}/tair10_targets_2_rep1/finetuned'\n"
+        "printf 'task_id=%s\\tmodel_type=finetuned\\t"
+        f"output_root={output_root}\\tamp_mode=%s\\toutput=x\\t"
+        "cell_output=%s\\n' \"$task\" \"$amp\" \"$cell\"\n"
+        "printf 'command=python finetune_enformer.py --amp-mode %s\\n' \"$amp\"\n"
+    )
+    task_stub.chmod(0o755)
+    launcher = root / "revalidation" / "run_subsets_no_overlap_sequential.sh"
+    launcher.write_text(
+        "#!/usr/bin/env bash\n"
+        "printf '%s\\n' \"$*\"\n"
+        "exit 0\n"
+    )
+    launcher.chmod(0o755)
+    finalizer = root / "revalidation" / "finalize_subset_grid.py"
+    finalizer.write_text("raise SystemExit(0)\n")
+    return runner, output_root
 
 
 def test_final_user_runner_is_fixed_to_new_root_and_all_42_tasks():
@@ -84,6 +189,90 @@ def test_finetunes_are_fixed_lr_and_probe_command_is_unchanged():
     assert "--gradient-clip-max-norm" in fine_block
     assert "--probe-lr 3e-4" in probe_block
     assert "--learning-rate" not in probe_block
+    assert "--amp-mode" not in probe_block
+
+
+def test_default_amp_mode_is_fp16_in_resolved_trainer_command(tmp_path):
+    result = run_task_plan(tmp_path, 3)
+    assert result.returncode == 0, result.stderr
+    assert "amp_mode=fp16" in result.stdout
+    assert "--amp-mode fp16" in result.stdout
+
+
+def test_bf16_and_off_reach_resolved_trainer_command(tmp_path):
+    for mode in ("bf16", "off"):
+        result = run_task_plan(tmp_path / mode, 3, mode)
+        assert result.returncode == 0, result.stderr
+        assert f"amp_mode={mode}" in result.stdout
+        assert f"--amp-mode {mode}" in result.stdout
+
+
+def test_invalid_amp_mode_fails_clearly(tmp_path):
+    result = run_task_plan(tmp_path, 3, "invalid")
+    assert result.returncode == 2
+    assert "Invalid AMP mode: invalid" in result.stderr
+
+
+def test_linear_probe_command_ignores_fine_tune_amp_mode(tmp_path):
+    result = run_task_plan(tmp_path, 24, "bf16")
+    assert result.returncode == 0, result.stderr
+    assert "model_type=linear_probe" in result.stdout
+    assert "amp_mode=not_applicable" in result.stdout
+    command = result.stdout.split("command=", 1)[1]
+    assert "--probe-lr 3e-4" in command
+    assert "--amp-mode" not in command
+
+
+def test_bf16_finalization_rejects_fp16_completion(tmp_path):
+    root = tmp_path / "grid"
+    spec = expected_cells()[3]
+    complete_cell(root, spec)
+    row = finalize(root, allow_incomplete=True, fine_tune_amp_mode="bf16")[
+        "cells"
+    ][3]
+    assert row["status"] == "invalid"
+    assert any("AMP mode mismatch" in error for error in row["errors"])
+
+
+def test_force_rerun_archives_previous_cell(tmp_path):
+    runner, output_root = make_top_runner_harness(tmp_path)
+    cell = output_root / "tair10_targets_2_rep1" / "finetuned"
+    cell.mkdir(parents=True)
+    (cell / "preserved.txt").write_text("historical\n")
+    result = subprocess.run(
+        [str(runner), "--force-rerun", "3", "--amp-mode", "bf16"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    archives = list((output_root / "rerun_archive").glob(
+        "tair10_targets_2_rep1_finetuned.*"
+    ))
+    assert len(archives) == 1
+    assert (archives[0] / "preserved.txt").read_text() == "historical\n"
+    assert not cell.exists()
+
+
+def test_force_rerun_plan_has_no_filesystem_side_effects(tmp_path):
+    runner, output_root = make_top_runner_harness(tmp_path)
+    cell = output_root / "tair10_targets_2_rep1" / "finetuned"
+    cell.mkdir(parents=True)
+    preserved = cell / "preserved.txt"
+    preserved.write_text("historical\n")
+    before = sorted(
+        str(path.relative_to(output_root)) for path in output_root.rglob("*")
+    )
+    result = subprocess.run(
+        [str(runner), "--force-rerun", "3", "--amp-mode", "bf16", "--plan"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    after = sorted(
+        str(path.relative_to(output_root)) for path in output_root.rglob("*")
+    )
+    assert before == after
+    assert preserved.read_text() == "historical\n"
+    assert "would_archive=" in result.stdout
+    assert "--amp-mode bf16" in result.stdout
 
 
 def test_resume_archives_partial_work_and_skip_requires_validated_markers():

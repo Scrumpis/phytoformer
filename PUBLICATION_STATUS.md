@@ -6,6 +6,115 @@ Branch: `publication-audit-hpc`
 
 Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
 
+## User-selectable fine-tuning AMP workflow, 2026-07-25
+
+The user-run final subset workflow now accepts `--amp-mode fp16|bf16|off`
+at the top level and propagates it through the sequential launcher and task
+runner to the resolved `finetune_enformer.py` command. FP16 remains the
+default. Linear-probe trainer commands are unchanged and record AMP mode as
+not applicable when newly generated.
+
+Implementation began on branch `publication-audit-hpc` at commit
+`4bd6b2e6749395be60036597db3220e7bf422cbb`.
+
+Fine-tuning AMP mode is now part of artifact identity. It is recorded in
+trainer checkpoint metadata and terminal summaries; task provenance and stage
+markers; attempt status and accepted-attempt metadata; cell classification;
+and final completion manifests. Fine-tuned training and evaluation stages are
+skipped only when the recorded mode matches the requested mode. The finalizer
+validates every fine-tuned cell against the requested grid mode. Existing
+linear-probe completions remain reusable because fine-tuning AMP mode does not
+apply to their established protocol.
+
+`--force-rerun` retains its prior behavior: outside plan mode it moves the
+selected cell intact under the fixed root's `rerun_archive/` before execution.
+Plan mode performs no moves or writes and prints task ID, model type, output
+root, effective AMP mode, and fully resolved command.
+
+Validation actually executed:
+
+- `bash -n` on the top-level, sequential, and task runners: passed;
+- `python -m py_compile` on the trainer, finalizer, and focused test module:
+  passed;
+- `python -m pytest -q
+  tests/publication_readiness/test_final_subset_grid.py
+  tests/publication_readiness/test_manual_subset_workflow.py`: 24 passed;
+- real top-level task-3 BF16 and off plans: passed, with each fine-tuning
+  command containing the requested `--amp-mode`;
+- real task-24 BF16-requested plan: its linear-probe command retained
+  `--probe-lr 3e-4`, `--probe-weight-decay 1e-4`, and no `--amp-mode`;
+- `git diff --check`: passed.
+
+The first `pytest` executable invocation failed at collection because that
+entry point did not put the repository on its import path. A subsequent
+`PYTHONPATH=.` invocation used an environment lacking the `pytest` module.
+The successful, exact validation command was `python -m pytest` as recorded
+above. No training was launched and the production output root was not
+modified.
+
+## Task-3 exhausted-seed numerical audit, 2026-07-24
+
+Audit-only inspection of the final fixed-`1e-4` root established that task 3
+is `tair10_targets_2_rep1`: four selected targets (two ATAC and two ChIP),
+with parent indices `105,70,32,165` and identifiers
+`SRR21456840_avg2, SRR26098090_avg3, SRR18908786_avg2,
+SRR29564191_avg2`.
+
+All three predeclared attempts first became nonfinite in model outputs while
+the input and target tensors, stored model parameters, and Adam state were
+finite. Loss and backward were not reached on the failing microbatch:
+
+- seed 42: epoch 4, optimizer step 100, raw batch 88, records 174–175 of
+  `train-0.tfr`;
+- seed 43: epoch 3, optimizer step 84, raw batch 195, records 132–133 of
+  `train-1.tfr`;
+- seed 44: epoch 9, optimizer step 251, raw batch 93, records 184–185 of
+  `train-0.tfr`.
+
+Each output had exactly 3,584 nonfinite values of 7,168, equivalent to one
+example's complete 896-by-4 output, but the diagnostics do not record which
+batch slot was affected. The three failing record pairs and raw batch
+positions differ. This rules against a single recurrent corrupt record and
+supports task-specific FP16 optimization/activation instability more strongly
+than a data-specific defect. It does not establish a deterministic
+implementation defect.
+
+The three attempts ran inside Slurm job `13541300`. Slurm accounting reports
+`MaxRSS=5,386,484 KiB` (reported by `seff` as 5.14 GB) against 300 GB
+requested RAM. Each trainer exited intentionally with status 20 after writing
+`recovered_from_nonfinite`; the enclosing workflow exited 23 only because all
+predeclared retries were rejected. There is no OOM, SIGKILL, or CUDA-OOM
+evidence. Peak GPU allocation was not recorded by the trainer, Slurm
+accounting, or preserved `nvidia-smi` snapshots, so it cannot be reported
+retrospectively.
+
+The diagnostics preserve shard path, shard-local record indices, sequence and
+target SHA-256 values, seed, epoch, batch, optimizer-step count, augmentation
+configuration, and summaries of the failing tensors. They do not preserve the
+exact jitter/RC decisions, RNG state at failure, the augmented tensor, the
+affected batch slot, or the immediate pre-failure model and optimizer state;
+only an earlier validation-selected model checkpoint is retained. They are
+therefore sufficient to locate and verify the raw examples, but not to
+bit-for-bit reproduce the offending forward pass.
+
+The smallest publication-defensible next action is one controlled task-3
+diagnostic using BF16 (supported by the allocated H200) with the same seed,
+data, LR, clipping, warmup, batch, accumulation, and stopping settings,
+alongside a successful task-0 or task-1 control. If BF16 removes the failures,
+make BF16 a single global fine-tuning protocol and rerun every fine-tuned cell,
+including the three already completed final-root cells, for protocol
+consistency. Do not add a seed, accept the rejected epoch-8 checkpoint, or
+alter LR/clipping/warmup/retry count before that diagnostic. No GPU run or
+production change was made in this audit.
+
+Commands actually executed: read-only inspection with `rg`, `find`, `sed`,
+`jq`, and `git`; `sacct -j 13541300 ...`; and `seff 13541300`. The attempted
+read-only `jobstats 13541300` command was unavailable. Current branch is
+`publication-audit-hpc` at `4bd6b2e6749395be60036597db3220e7bf422cbb`;
+pre-existing worktree changes (`AGENTS.md`, `run_subset_grid.sb`) were not
+modified. The preserved task-3 root is
+`/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/tair10_targets_2_rep1`.
+
 ## Approved final subset-grid workflow, 2026-07-24
 
 Task-1 seed-42 fine-tuning at base learning rate `1e-4` completed cleanly
