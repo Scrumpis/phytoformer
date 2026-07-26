@@ -15,6 +15,7 @@ Options:
   --nonfinite-policy fail|recover-last-good
   --seed-list CSV  Ordered numerical-retry seeds (default: 42,43,44).
   --amp-mode fp16|bf16|off  Fine-tuning precision only (default: fp16).
+  --force-reevaluate  Evaluate accepted checkpoints only; never train.
   --plan        Display resolved train/evaluate commands without running.
 EOF
 }
@@ -23,6 +24,7 @@ START=""
 END=""
 FULL=0
 PLAN=0
+FORCE_REEVALUATE=0
 RUNTIME="conda"
 OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724}"
 NONFINITE_POLICY="recover-last-good"
@@ -41,6 +43,7 @@ while (($#)); do
     --nonfinite-policy) NONFINITE_POLICY="$2"; shift 2 ;;
     --seed-list) SEED_LIST="$2"; shift 2 ;;
     --amp-mode) FINETUNE_AMP_MODE="$2"; shift 2 ;;
+    --force-reevaluate) FORCE_REEVALUATE=1; shift ;;
     --plan|--dry-run) PLAN=1; shift ;;
     *) usage; exit 2 ;;
   esac
@@ -73,13 +76,14 @@ run_stage() {
   local task="$2"
   local seed="${3:-42}"
   local attempt="${4:-1}"
+  local amp_mode="${5:-${FINETUNE_AMP_MODE}}"
   local args=(
     --stage "${stage}" --task-id "${task}" --runtime "${RUNTIME}"
     --output-root "${OUTPUT_ROOT}" --nonfinite-policy "${NONFINITE_POLICY}"
     --seed "${seed}" --attempt-number "${attempt}"
     --learning-rate "${FINETUNE_LEARNING_RATE}"
     --gradient-clip-max-norm "${FINETUNE_GRADIENT_CLIP_MAX_NORM}"
-    --amp-mode "${FINETUNE_AMP_MODE}"
+    --amp-mode "${amp_mode}"
   )
   ((PLAN)) && args+=(--dry-run)
   "${TASK_RUNNER}" "${args[@]}"
@@ -179,6 +183,208 @@ prepare_evaluation_resume() {
     [[ -e "${eval_dir}" ]] && mv "${eval_dir}" "${archive_dir}/outputs"
   fi
 }
+
+resolve_cell_identity() {
+  local task="$1"
+  local sizes=(1 2 4 8 16 32 64)
+  local cell=$((task % 21))
+  local per_assay="${sizes[$((cell / 3))]}"
+  local replicate=$((cell % 3 + 1))
+  REEVAL_MODEL_TYPE="finetuned"
+  ((task >= 21)) && REEVAL_MODEL_TYPE="linear_probe"
+  REEVAL_NAME="tair10_targets_${per_assay}_rep${replicate}"
+  REEVAL_CELL_DIR="${OUTPUT_ROOT}/${REEVAL_NAME}/${REEVAL_MODEL_TYPE}"
+}
+
+read_accepted_reevaluation() {
+  local task="$1"
+  local manifest checkpoint_name expected_run expected_status marker
+  local training_provenance recorded_checkpoint_hash
+  resolve_cell_identity "${task}"
+  manifest="${REEVAL_CELL_DIR}/accepted_attempt.tsv"
+  if [[ ! -s "${manifest}" ]]; then
+    REEVAL_SKIP_REASON="missing accepted_attempt.tsv"
+    return 1
+  fi
+  REEVAL_ATTEMPT="$(awk -F '\t' '$1=="attempt_number"{print $2}' "${manifest}")"
+  REEVAL_SEED="$(awk -F '\t' '$1=="seed"{print $2}' "${manifest}")"
+  REEVAL_RUN_DIR="$(awk -F '\t' '$1=="attempt_dir"{print $2}' "${manifest}")"
+  REEVAL_CLASSIFICATION="$(awk -F '\t' '$1=="classification"{print $2}' \
+    "${manifest}")"
+  REEVAL_AMP_MODE="$(awk -F '\t' '$1=="amp_mode"{print $2}' "${manifest}")"
+  if [[ ! "${REEVAL_ATTEMPT}" =~ ^[1-3]$ ||
+        ! "${REEVAL_SEED}" =~ ^[0-9]+$ ]]; then
+    REEVAL_SKIP_REASON="accepted manifest has invalid attempt or seed"
+    return 1
+  fi
+  expected_run="${REEVAL_CELL_DIR}/attempts/attempt_${REEVAL_ATTEMPT}_seed${REEVAL_SEED}"
+  if [[ "${REEVAL_RUN_DIR}" != "${expected_run}" || ! -d "${REEVAL_RUN_DIR}" ]]; then
+    REEVAL_SKIP_REASON="accepted attempt directory is missing or inconsistent"
+    return 1
+  fi
+  if [[ "$(awk -F '\t' '$1=="test_used_for_retry_acceptance_or_selection"{print $2}' \
+      "${manifest}")" != false ]]; then
+    REEVAL_SKIP_REASON="accepted manifest does not exclude test-based selection"
+    return 1
+  fi
+  case "${REEVAL_CLASSIFICATION}" in
+    clean_pass)
+      marker="${REEVAL_RUN_DIR}/train/complete.tsv"
+      expected_status=0
+      ;;
+    recovered_pass)
+      marker="${REEVAL_RUN_DIR}/train/recovered_from_nonfinite.tsv"
+      expected_status=20
+      ;;
+    *)
+      REEVAL_SKIP_REASON="accepted classification is not clean_pass or recovered_pass"
+      return 1
+      ;;
+  esac
+  if [[ ! -s "${marker}" ]] ||
+     ! grep -qx $'final_exit_status\t'"${expected_status}" "${marker}"; then
+    REEVAL_SKIP_REASON="accepted training terminal marker is missing or invalid"
+    return 1
+  fi
+  if [[ "${REEVAL_MODEL_TYPE}" == finetuned ]]; then
+    if [[ "${REEVAL_AMP_MODE}" != fp16 && "${REEVAL_AMP_MODE}" != bf16 &&
+          "${REEVAL_AMP_MODE}" != off ]]; then
+      REEVAL_SKIP_REASON="accepted fine-tuning AMP mode is missing or invalid"
+      return 1
+    fi
+    if ! "${CONDA_PYTHON:-/mnt/home/john7932/anaconda3/envs/enformer/bin/python}" - \
+      "${REEVAL_RUN_DIR}/training_summary.json" "${REEVAL_CLASSIFICATION}" <<'PY'
+import json
+import math
+import sys
+from pathlib import Path
+
+path, classification = Path(sys.argv[1]), sys.argv[2]
+if not path.is_file():
+    raise SystemExit(1)
+summary = json.loads(path.read_text())
+expected = "clean_complete" if classification == "clean_pass" else "recovered_from_nonfinite"
+checkpoint = summary.get("checkpoint") or {}
+valid = (
+    summary.get("status") == expected
+    and checkpoint.get("strict_load", {}).get("succeeded") is True
+    and checkpoint.get("stored_state", {}).get("nonfinite_tensor_count") == 0
+    and isinstance(checkpoint.get("sha256"), str)
+    and math.isfinite(checkpoint.get("validation_poisson_nll", float("nan")))
+)
+raise SystemExit(0 if valid else 1)
+PY
+    then
+      REEVAL_SKIP_REASON="training summary does not prove a finite strict checkpoint"
+      return 1
+    fi
+  else
+    REEVAL_AMP_MODE="not_applicable"
+  fi
+  checkpoint_name="${REEVAL_NAME}_${REEVAL_MODEL_TYPE}.pth"
+  REEVAL_CHECKPOINT="${REEVAL_RUN_DIR}/${checkpoint_name}"
+  REEVAL_CHECKPOINT_HASH_FILE="${REEVAL_CHECKPOINT}.sha256"
+  if [[ ! -s "${REEVAL_CHECKPOINT}" ||
+        ! -s "${REEVAL_CHECKPOINT_HASH_FILE}" ]]; then
+    REEVAL_SKIP_REASON="checkpoint or checkpoint SHA-256 file is missing"
+    return 1
+  fi
+  if ! sha256sum --check --status "${REEVAL_CHECKPOINT_HASH_FILE}"; then
+    REEVAL_SKIP_REASON="checkpoint SHA-256 verification failed"
+    return 1
+  fi
+  REEVAL_CHECKPOINT_SHA256="$(cut -d' ' -f1 "${REEVAL_CHECKPOINT_HASH_FILE}")"
+  training_provenance="${REEVAL_RUN_DIR}/train/provenance.tsv"
+  recorded_checkpoint_hash="$(awk -F '\t' \
+    '$1=="checkpoint_sha256"{value=$2} END{print value}' \
+    "${training_provenance}" 2>/dev/null || true)"
+  if [[ ! "${recorded_checkpoint_hash}" =~ ^[0-9a-f]{64}$ ]]; then
+    REEVAL_SKIP_REASON="training provenance has no valid checkpoint SHA-256"
+    return 1
+  fi
+  if [[ "${recorded_checkpoint_hash}" != "${REEVAL_CHECKPOINT_SHA256}" ]]; then
+    REEVAL_SKIP_REASON="checkpoint hash differs from training provenance"
+    return 1
+  fi
+  if [[ "${REEVAL_MODEL_TYPE}" == finetuned ]] &&
+     ! "${CONDA_PYTHON:-/mnt/home/john7932/anaconda3/envs/enformer/bin/python}" - \
+       "${REEVAL_RUN_DIR}/training_summary.json" \
+       "${REEVAL_CHECKPOINT_SHA256}" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+summary = json.loads(Path(sys.argv[1]).read_text())
+raise SystemExit(0 if summary["checkpoint"]["sha256"] == sys.argv[2] else 1)
+PY
+  then
+    REEVAL_SKIP_REASON="checkpoint hash differs from training summary"
+    return 1
+  fi
+  REEVAL_STAGE_DIR="${REEVAL_RUN_DIR}/evaluate"
+  REEVAL_OUTPUT_DIR="${REEVAL_CELL_DIR}/accepted_plotting_outputs"
+  return 0
+}
+
+archive_forced_evaluation() {
+  local stamp archive_root
+  stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+  archive_root="${REEVAL_CELL_DIR}/interrupted_evaluations"
+  REEVAL_ARCHIVE_DIR="${archive_root}/evaluation.interrupted.${stamp}.$$"
+  if [[ -e "${REEVAL_STAGE_DIR}" || -e "${REEVAL_STAGE_DIR}.lock" ||
+        -e "${REEVAL_OUTPUT_DIR}" ]]; then
+    mkdir -p "${REEVAL_ARCHIVE_DIR}"
+    [[ -e "${REEVAL_STAGE_DIR}" ]] &&
+      mv "${REEVAL_STAGE_DIR}" "${REEVAL_ARCHIVE_DIR}/stage"
+    [[ -e "${REEVAL_STAGE_DIR}.lock" ]] &&
+      mv "${REEVAL_STAGE_DIR}.lock" "${REEVAL_ARCHIVE_DIR}/stage.lock"
+    [[ -e "${REEVAL_OUTPUT_DIR}" ]] &&
+      mv "${REEVAL_OUTPUT_DIR}" "${REEVAL_ARCHIVE_DIR}/outputs"
+  fi
+}
+
+if ((FORCE_REEVALUATE)); then
+  reevaluation_failures=0
+  reevaluation_eligible=0
+  reevaluation_skipped=0
+  for ((task=START; task<=END; task++)); do
+    if ! read_accepted_reevaluation "${task}"; then
+      printf 'force_reevaluate_task=%s\tstatus=skipped\treason=%s\n' \
+        "${task}" "${REEVAL_SKIP_REASON}"
+      reevaluation_skipped=$((reevaluation_skipped + 1))
+      continue
+    fi
+    reevaluation_eligible=$((reevaluation_eligible + 1))
+    if ((PLAN)); then
+      printf 'force_reevaluate_task=%s\tstatus=eligible\tmodel_type=%s\taccepted_seed=%s\taccepted_attempt=%s\taccepted_run_dir=%s\tcheckpoint=%s\tcheckpoint_sha256=%s\tarchive_stage=%s\tarchive_outputs=%s\n' \
+        "${task}" "${REEVAL_MODEL_TYPE}" "${REEVAL_SEED}" \
+        "${REEVAL_ATTEMPT}" "${REEVAL_RUN_DIR}" "${REEVAL_CHECKPOINT}" \
+        "${REEVAL_CHECKPOINT_SHA256}" "${REEVAL_STAGE_DIR}" \
+        "${REEVAL_OUTPUT_DIR}"
+      run_stage evaluate "${task}" "${REEVAL_SEED}" "${REEVAL_ATTEMPT}" \
+        "${REEVAL_AMP_MODE}"
+      continue
+    fi
+    archive_forced_evaluation
+    set +e
+    run_stage evaluate "${task}" "${REEVAL_SEED}" "${REEVAL_ATTEMPT}" \
+      "${REEVAL_AMP_MODE}"
+    reevaluation_status=$?
+    set -e
+    if ((reevaluation_status != 0)); then
+      reevaluation_failures=$((reevaluation_failures + 1))
+      printf 'force_reevaluate_task=%s\tstatus=failed\texit_status=%s\n' \
+        "${task}" "${reevaluation_status}" >&2
+    else
+      printf 'force_reevaluate_task=%s\tstatus=complete\n' "${task}"
+    fi
+  done
+  printf 'force_reevaluate_summary\teligible=%s\tskipped=%s\tfailed=%s\n' \
+    "${reevaluation_eligible}" "${reevaluation_skipped}" \
+    "${reevaluation_failures}"
+  ((reevaluation_failures == 0)) || exit 24
+  exit 0
+fi
 
 overall_status=0
 IFS=',' read -r -a retry_seeds <<< "${SEED_LIST}"

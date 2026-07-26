@@ -146,7 +146,7 @@ def reverse_complement(sequence):
 
 
 def predict(model, sequence, use_rc_tta):
-    with autocast(device_type="cuda"):
+    with autocast(device_type="cuda", dtype=torch.bfloat16):
         forward = model(sequence)
         if not use_rc_tta:
             return forward.float()
@@ -229,6 +229,15 @@ def parse_args(argv=None):
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--rc-tta", action="store_true")
+    parser.add_argument(
+        "--training-amp-mode",
+        choices=("fp16", "bf16", "off", "not_applicable"),
+        required=True,
+        help=(
+            "Training precision provenance only; evaluation always uses "
+            "explicit CUDA BF16 autocast and FP32 metric tensors."
+        ),
+    )
     parser.add_argument(
         "--model-selection-statement",
         required=True,
@@ -328,6 +337,22 @@ def main(argv=None):
         print(f"[INFO] Base-model SHA-256 verified: {base_hash}", flush=True)
         print(f"[INFO] Test files only: {[str(path) for path in test_paths]}", flush=True)
         print(f"[INFO] CUDA device: {device_name}", flush=True)
+        print(
+            "[INFO] Evaluation autocast: enabled=true device_type=cuda "
+            "dtype=bfloat16",
+            flush=True,
+        )
+        print(
+            "[INFO] Evaluation predictions: converted to float32 before "
+            "validation, Poisson NLL accumulation, NumPy storage, and "
+            "correlation calculations",
+            flush=True,
+        )
+        print(
+            f"[INFO] Precision settings are distinct: training_amp_mode="
+            f"{args.training_amp_mode}; evaluation_autocast_dtype=bfloat16",
+            flush=True,
+        )
         print("[INFO] Constructing the training-matched 176-track adapter", flush=True)
         enformer = from_pretrained(str(base_model_dir), local_files_only=True)
         model = HeadAdapterWrapper(
@@ -364,6 +389,10 @@ def main(argv=None):
                 sequence = sequence.to("cuda", non_blocking=True)
                 target = target.to("cuda", non_blocking=True).float()
                 prediction = predict(model, sequence, args.rc_tta)
+                if prediction.dtype != torch.float32:
+                    raise ValueError(
+                        f"Prediction dtype {prediction.dtype} != torch.float32"
+                    )
                 if prediction.shape != target.shape:
                     raise ValueError(
                         f"Prediction shape {tuple(prediction.shape)} != "
@@ -389,6 +418,10 @@ def main(argv=None):
 
         predictions = np.concatenate(all_predictions)
         targets = np.concatenate(all_targets)
+        if predictions.dtype != np.float32 or targets.dtype != np.float32:
+            raise ValueError(
+                "Saved and aggregated predictions/targets must be float32"
+            )
         expected_shape = (
             EXPECTED_TEST_EXAMPLES, EXPECTED_TARGET_LENGTH, num_tracks
         )
@@ -525,6 +558,17 @@ def main(argv=None):
                 "target_length": EXPECTED_TARGET_LENGTH,
             },
             "evaluation": summary,
+            "numerical_precision": {
+                "training_amp_mode": args.training_amp_mode,
+                "evaluation_autocast_enabled": True,
+                "evaluation_autocast_device_type": "cuda",
+                "evaluation_autocast_dtype": "bfloat16",
+                "prediction_tensor_dtype_after_autocast": "float32",
+                "poisson_nll_accumulation_input_dtype": "float32",
+                "numpy_storage_dtype": "float32",
+                "correlation_input_dtype": "float32",
+                "training_and_evaluation_precision_are_distinct": True,
+            },
             "activation_contract": {
                 "model_type": args.model_type,
                 "wrapper": "HeadAdapterWrapper",

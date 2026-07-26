@@ -209,6 +209,31 @@ When production changes are explicitly requested:
 * Preserve backward compatibility where doing so does not preserve an error.
 * Update relevant documentation when inputs, outputs, assumptions, or behavior change.
 
+## Required project context
+
+At the beginning of every task, inspect the following files when present:
+
+1. `PUBLICATION_STATUS.md`
+2. `PUBLICATION_AUDIT.md`
+3. `PUBLICATION_PATHS.local.yaml`
+4. Any task-specific Markdown file explicitly referenced by the user
+
+Use `PUBLICATION_STATUS.md` to determine the current state, completed work,
+open blockers, and next expected action. Do not repeat completed investigations
+unless the repository state or evidence has materially changed.
+
+Before finishing substantive publication-readiness work, update
+`PUBLICATION_STATUS.md` with:
+
+- the current branch and commit;
+- work completed;
+- commands actually executed;
+- validation results;
+- unresolved issues;
+- preserved output and provenance paths;
+- the smallest next action;
+- any action requiring the user or an HPC job.
+
 ## Audit output expectations
 
 For publication-readiness audits, report:

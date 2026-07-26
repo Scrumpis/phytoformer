@@ -117,6 +117,14 @@ class PublicationEvaluatorTests(unittest.TestCase):
         source = inspect.getsource(MODULE.predict)
         self.assertNotIn("softplus", source.lower())
 
+    def test_cuda_evaluator_uses_explicit_bfloat16_autocast(self):
+        """Protect against evaluation precision changing with implicit defaults."""
+        source = inspect.getsource(MODULE.predict)
+        self.assertIn(
+            'autocast(device_type="cuda", dtype=torch.bfloat16)', source
+        )
+        self.assertIn("return forward.float()", source)
+
     def test_reverse_complement_prediction_is_bin_realigned(self):
         torch = MODULE.torch
 

@@ -6,6 +6,72 @@ Branch: `publication-audit-hpc`
 
 Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
 
+## BF16 evaluation and forced reevaluation recovery, 2026-07-25
+
+Work resumed after an interrupted Codex session on branch
+`publication-audit-hpc` at commit
+`8cf4e01d1d01b22d02d05e1a54641085d541a2ab`. The interrupted session had
+already partially implemented explicit CUDA BF16 evaluator autocast,
+precision provenance, accepted-attempt identity checks, and a
+`--force-reevaluate` path. Those changes were retained and repaired rather
+than discarded.
+
+Evaluation now uses explicit `torch.bfloat16` CUDA autocast and converts model
+predictions to FP32 before validation, Poisson NLL accumulation, NumPy
+storage, correlations, and saved outputs. Runtime logging and output
+provenance distinguish training AMP mode from the fixed evaluation precision.
+
+Forced reevaluation resolves the accepted seed, attempt, run directory, AMP
+provenance, checkpoint, and checkpoint hash from the existing accepted
+attempt and training records. It requires a valid accepted terminal state,
+finite strict checkpoint evidence for fine-tuned models, a checkpoint hash
+matching both the hash sidecar and training provenance, and an explicit
+record that test results were not used for selection. It archives existing
+evaluation stage/output paths under `interrupted_evaluations`, continues
+after individual failures, and never calls training. Plan mode is read-only
+and prints eligibility, identity, archive targets, and the exact resolved
+evaluation command.
+
+CPU-safe validation actually executed:
+
+- `bash -n revalidation/run_subsets_no_overlap_sequential.sh
+  revalidation/run_subset_task.sh run_subset_grid_lr1e-4_final.sh`: passed;
+- `python -m py_compile` on the evaluator and two focused test modules:
+  passed;
+- `python -m pytest -q
+  tests/publication_readiness/test_force_reevaluate.py`: 6 passed;
+- canonical Enformer Python `-m pytest -q
+  tests/publication_readiness/test_publication_evaluator.py`: 14 passed
+  with three non-failing environment/deprecation warnings;
+- canonical Enformer Python `-m pytest -q
+  tests/publication_readiness/test_final_subset_grid.py
+  tests/publication_readiness/test_manual_subset_workflow.py`: 24 passed;
+- `git diff --check`: passed;
+- real production-root `--task 13 --force-reevaluate --plan`: task 13 was
+  eligible, seed 42/attempt 1 and checkpoint SHA-256
+  `2ed0efc52d4208c9876099f2edf13be9fda55a90cd4df3d73b52125d4464c36c`
+  were recovered and verified, and no output was changed.
+
+The default Python lacks NumPy, so the first combined focused pytest command
+failed during evaluator-test collection; the evaluator suite was then run
+successfully with the canonical Enformer environment. No fine-tuning, GPU
+evaluation, Slurm job, checkpoint mutation, or production-output mutation was
+performed.
+
+The recovery audit found no active prior evaluator/subset workflow process and
+no temporary `.tmp`, `.temp`, `.part`, or `.nfs` files. Two `train.lock`
+directories remain inside already archived interrupted-attempt directories;
+they were preserved because they are historical archive contents, not active
+stage locks. Existing interrupted-attempt/evaluation archives were also
+preserved.
+
+Smallest next action requiring the user is review of this implementation,
+followed—only if approved—by:
+
+```bash
+./revalidation/run_subsets_no_overlap_sequential.sh --task 13 --force-reevaluate
+```
+
 ## User-selectable fine-tuning AMP workflow, 2026-07-25
 
 The user-run final subset workflow now accepts `--amp-mode fp16|bf16|off`

@@ -87,14 +87,23 @@ if [[ "${STAGE}" == "train" ]]; then
   run_dir="${cell_dir}/attempts/attempt_${ATTEMPT_NUMBER}_seed${SEED}"
 else
   accepted_manifest="${cell_dir}/accepted_attempt.tsv"
-  if ((DRY_RUN)); then
+  if ((DRY_RUN)) && [[ ! -s "${accepted_manifest}" ]]; then
     run_dir="${cell_dir}/attempts/ACCEPTED_ATTEMPT"
   else
     [[ -s "${accepted_manifest}" ]] ||
       { echo "No accepted attempt manifest: ${accepted_manifest}" >&2; exit 7; }
     run_dir="$(awk -F '\t' '$1=="attempt_dir"{print $2}' "${accepted_manifest}")"
+    accepted_seed="$(awk -F '\t' '$1=="seed"{print $2}' "${accepted_manifest}")"
+    accepted_attempt="$(awk -F '\t' '$1=="attempt_number"{print $2}' \
+      "${accepted_manifest}")"
     [[ "${run_dir}" == "${cell_dir}/attempts/"* && -d "${run_dir}" ]] ||
       { echo "Invalid accepted attempt directory: ${run_dir}" >&2; exit 7; }
+    [[ "${accepted_seed}" =~ ^[0-9]+$ &&
+       "${accepted_attempt}" =~ ^[1-3]$ ]] ||
+      { echo "Invalid accepted seed or attempt: ${accepted_manifest}" >&2; exit 7; }
+    [[ "${SEED}" == "${accepted_seed}" &&
+       "${ATTEMPT_NUMBER}" == "${accepted_attempt}" ]] ||
+      { echo "Requested evaluation identity differs from accepted attempt" >&2; exit 7; }
   fi
 fi
 checkpoint="${run_dir}/${name}_${model_type}.pth"
@@ -139,6 +148,9 @@ else
     "${SIF}" python3)
 fi
 
+effective_amp_mode="${AMP_MODE}"
+[[ "${model_type}" == linear_probe ]] && effective_amp_mode="not_applicable"
+
 if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" ]]; then
   COMMAND=("${EXEC[@]}" -u "${REPO_ROOT}/finetune/finetune_enformer.py"
     --base_model "${BASE_MODEL}"
@@ -173,7 +185,12 @@ elif [[ "${STAGE}" == "train" ]]; then
     --seed "${SEED}" --outdir "${run_dir}/probe_training_scratch")
 else
   if ((DRY_RUN)); then
-    checkpoint_sha256="DRY_RUN_CHECKPOINT_SHA256"
+    if [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] &&
+       sha256sum --check --status "${checkpoint_hash}"; then
+      checkpoint_sha256="$(cut -d' ' -f1 "${checkpoint_hash}")"
+    else
+      checkpoint_sha256="DRY_RUN_CHECKPOINT_SHA256"
+    fi
   else
     [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] ||
       { echo "No usable checkpoint for task ${TASK_ID}: ${checkpoint}" >&2; exit 7; }
@@ -190,13 +207,12 @@ else
     --targets "${DATA_ROOT}/targets.txt" --selected-targets "${selected}"
     --model-type "${model_type}" --outdir "${eval_dir}"
     --repo-root "${REPO_ROOT}" --batch-size 2 --seed "${SEED}" --rc-tta
+    --training-amp-mode "${effective_amp_mode}"
     --model-selection-statement
     "Checkpoint selected using training/validation information only; test metrics were not used for selection, tuning, early stopping, or training.")
 fi
 
 printf -v command_text '%q ' "${COMMAND[@]}"
-effective_amp_mode="${AMP_MODE}"
-[[ "${model_type}" == linear_probe ]] && effective_amp_mode="not_applicable"
 amp_identity_matches() {
   local marker="$1"
   [[ "${model_type}" == linear_probe ]] ||
