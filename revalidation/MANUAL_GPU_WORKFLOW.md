@@ -17,7 +17,13 @@ It is fixed to:
 Tasks 0–20 use base learning rate `1e-4`, gradient clipping `0.2`, 625
 optimizer-step warmup, batch size 2, accumulation 8, 60 maximum epochs,
 patience 8, and validation-selected lowest finite Poisson NLL checkpoints.
-Tasks 21–41 retain the existing fixed linear-probe protocol.
+Tasks 21–41 use a frozen Enformer trunk and optimize only the newly
+initialized head at learning rate `3e-4` for at most 5,000 optimizer steps.
+They validate every 200 steps and retain the checkpoint with the lowest
+finite validation Poisson NLL. Probe training uses deterministic bounded
+example shuffling and training-only reverse-complement augmentation; neither
+validation nor test examples are augmented. Test metrics never select the
+probe checkpoint.
 Fine-tuning defaults to FP16 for backward compatibility. Select BF16 or
 full-precision autocast-off execution explicitly with `--amp-mode bf16` or
 `--amp-mode off`. The option does not change linear-probe training.
@@ -37,6 +43,8 @@ Useful modes:
 ./run_subset_grid_lr1e-4_final.sh --force-rerun 7
 ./run_subset_grid_lr1e-4_final.sh --force-rerun 3 --amp-mode bf16
 ./run_subset_grid_lr1e-4_final.sh --force-rerun 3 --amp-mode bf16 --plan
+./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes --plan
+./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes
 ```
 
 `--force-rerun` archives the selected final-root cell under `rerun_archive/`
@@ -45,6 +53,18 @@ Completion reuse is precision-specific: a fine-tuned cell is skipped only
 when its accepted attempt, classification, stage marker, and provenance all
 record the requested AMP mode. Older results without that identity field are
 not silently reused.
+
+`--force-rerun-linear-probes` archives only the 21 existing linear-probe
+cells (tasks 21–41) under the production root's `rerun_archive/`, then
+retrains and reevaluates those cells with fixed seed 42. It never selects,
+retrains, archives, or reevaluates fine-tuned tasks 0–20. Without this flag,
+normal completion-resume behavior is unchanged.
+
+Its plan deliberately prints `ACCEPTED_ATTEMPT` and
+`DRY_RUN_CHECKPOINT_SHA256` for every future probe evaluation. These are
+placeholders, not existing artifact identities. During execution, evaluation
+is resolved only after successful training has produced and validated a new
+checkpoint and digest and a new `accepted_attempt.tsv` has been written.
 
 After successful runs, completion and plotting outputs are regenerated under:
 
@@ -190,11 +210,15 @@ from the first invalid cell with:
   --output-root /mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/manual_subset_grid_v1
 ```
 
-Linear probes have no earlier validation-selected checkpoint during their
-fixed-step fitting procedure. They therefore fail closed on nonfinite inputs,
-targets, outputs, loss, gradients, or trained parameters and save only after
-all probe steps finish. A nonfinite probe has no recovery checkpoint and is a
-failure.
+Linear probes fail closed on nonfinite inputs, targets, outputs, loss,
+gradients, trained parameters, or validation values. Every 200 optimizer
+steps, and at step 5,000, the trainer evaluates the unaugmented validation
+split and atomically saves a new best checkpoint when finite validation
+Poisson NLL improves. It restores that checkpoint before completion.
+`checkpoint_metadata.json` records the selected step and loss, complete
+validation trace, seed, maximum steps, validation interval, learning rate,
+weight decay, shuffle buffer, augmentation setting, checkpoint path and
+SHA-256, and the fact that test data was not used for selection.
 
 Checkpoint choice uses only training/validation information. Test performance
 is never used to choose a checkpoint. For the historical failed pilot, epoch

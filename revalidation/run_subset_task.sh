@@ -12,6 +12,7 @@ Usage: revalidation/run_subset_task.sh
   [--learning-rate FLOAT] [--gradient-clip-max-norm FLOAT]
   [--amp-mode fp16|bf16|off]
   [--gradient-diagnostics boundary|every-microbatch]
+  [--future-checkpoint]  Dry-run evaluation placeholder; ignore old acceptance.
 EOF
 }
 
@@ -21,6 +22,7 @@ RUNTIME="${SUBSET_RUNTIME:-conda}"
 OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/manual_subset_grid_v1}"
 NONFINITE_POLICY="recover-last-good"
 DRY_RUN=0
+FUTURE_CHECKPOINT=0
 SEED=42
 ATTEMPT_NUMBER=1
 LEARNING_RATE="0.0001"
@@ -41,6 +43,7 @@ while (($#)); do
     --gradient-diagnostics) GRADIENT_DIAGNOSTICS="$2"; shift 2 ;;
     --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --future-checkpoint) FUTURE_CHECKPOINT=1; shift ;;
     *) usage; exit 2 ;;
   esac
 done
@@ -60,6 +63,11 @@ done
   { echo "Invalid gradient diagnostics mode: ${GRADIENT_DIAGNOSTICS}" >&2; exit 2; }
 [[ "${AMP_MODE}" == fp16 || "${AMP_MODE}" == bf16 || "${AMP_MODE}" == off ]] ||
   { echo "Invalid AMP mode: ${AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
+if ((FUTURE_CHECKPOINT)) &&
+   { ((DRY_RUN == 0)) || [[ "${STAGE}" != "evaluate" ]]; }; then
+  echo "--future-checkpoint requires --stage evaluate --dry-run" >&2
+  exit 2
+fi
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BASELINE_COMMIT="4677389e85fa81c9e790501621a7f16509819c28"
@@ -87,7 +95,8 @@ if [[ "${STAGE}" == "train" ]]; then
   run_dir="${cell_dir}/attempts/attempt_${ATTEMPT_NUMBER}_seed${SEED}"
 else
   accepted_manifest="${cell_dir}/accepted_attempt.tsv"
-  if ((DRY_RUN)) && [[ ! -s "${accepted_manifest}" ]]; then
+  if ((FUTURE_CHECKPOINT)) ||
+     { ((DRY_RUN)) && [[ ! -s "${accepted_manifest}" ]]; }; then
     run_dir="${cell_dir}/attempts/ACCEPTED_ATTEMPT"
   else
     [[ -s "${accepted_manifest}" ]] ||
@@ -171,10 +180,11 @@ if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" ]]; then
     --training_summary_path "${training_summary}"
     --nonfinite-policy "${NONFINITE_POLICY}")
 elif [[ "${STAGE}" == "train" ]]; then
-  # Linear probes have no earlier validation-selected checkpoint. They fail
-  # closed on any nonfinite training value and are saved only after all steps.
+  # Linear probes freeze the trunk, fail closed on nonfinite values, and save
+  # the lowest finite validation-loss head within the fixed step budget.
   COMMAND=("${EXEC[@]}" -u "${REPO_ROOT}/finetune/eval_enformer.py"
     --baseline linear_probe --probe-only --save-probe-ckpt "${checkpoint}"
+    --probe-metadata-path "${checkpoint_metadata}"
     --base-model "${BASE_MODEL}"
     --num-tracks "${tracks}" --input-num-tracks 176
     --target-indices "${indices}" --batch-size 2
@@ -182,10 +192,15 @@ elif [[ "${STAGE}" == "train" ]]; then
     --valid-glob "${DATA_ROOT}/tfrecords/valid-*.tfr"
     --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr"
     --probe-steps 5000 --probe-lr 3e-4 --probe-weight-decay 1e-4
+    --probe-validation-interval 200 --probe-shuffle-buffer 128
+    --probe-train-reverse-complement
+    --deterministic
     --seed "${SEED}" --outdir "${run_dir}/probe_training_scratch")
 else
   if ((DRY_RUN)); then
-    if [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] &&
+    if ((FUTURE_CHECKPOINT)); then
+      checkpoint_sha256="DRY_RUN_CHECKPOINT_SHA256"
+    elif [[ -s "${checkpoint}" && -s "${checkpoint_hash}" ]] &&
        sha256sum --check --status "${checkpoint_hash}"; then
       checkpoint_sha256="$(cut -d' ' -f1 "${checkpoint_hash}")"
     else
@@ -219,11 +234,19 @@ amp_identity_matches() {
     grep -qx $'amp_mode\t'"${effective_amp_mode}" "${marker}"
 }
 if ((DRY_RUN)); then
-  printf 'task_id=%s\tstage=%s\tmodel_type=%s\ttracks=%s\treplicate=%s\tseed=%s\tattempt=%s\tindices=%s\toutput=%s\tcell_output=%s\toutput_root=%s\truntime=%s\tnonfinite_policy=%s\tlearning_rate=%s\tgradient_clip_max_norm=%s\tamp_mode=%s\n' \
+  printf 'task_id=%s\tstage=%s\tmodel_type=%s\ttracks=%s\treplicate=%s\tseed=%s\tattempt=%s\tindices=%s\toutput=%s\tcell_output=%s\toutput_root=%s\truntime=%s\tnonfinite_policy=%s\tamp_mode=%s' \
     "${TASK_ID}" "${STAGE}" "${model_type}" "${tracks}" "${replicate}" \
     "${SEED}" "${ATTEMPT_NUMBER}" "${indices}" "${run_dir}" "${cell_dir}" \
-    "${OUTPUT_ROOT}" "${RUNTIME}" "${NONFINITE_POLICY}" "${LEARNING_RATE}" \
-    "${GRADIENT_CLIP_MAX_NORM}" "${effective_amp_mode}"
+    "${OUTPUT_ROOT}" "${RUNTIME}" "${NONFINITE_POLICY}" "${effective_amp_mode}"
+  if [[ "${model_type}" == "finetuned" ]]; then
+    printf '\tlearning_rate=%s\tgradient_clip_max_norm=%s' \
+      "${LEARNING_RATE}" "${GRADIENT_CLIP_MAX_NORM}"
+  else
+    printf '\tprobe_learning_rate=0.0003\tprobe_weight_decay=0.0001'
+    printf '\tprobe_steps_maximum=5000\tprobe_validation_interval=200'
+    printf '\tprobe_gradient_clip_max_norm=1.0'
+  fi
+  printf '\n'
   printf 'command=%s\n' "${command_text}"
   exit 0
 fi
@@ -330,10 +353,24 @@ fi
   printf 'slurm_job_id_optional\t%s\n' "${SLURM_JOB_ID:-none}"
   printf 'slurm_array_task_id_optional\t%s\n' "${SLURM_ARRAY_TASK_ID:-none}"
   printf 'nonfinite_policy\t%s\n' "${NONFINITE_POLICY}"
-  printf 'learning_rate\t%s\n' "${LEARNING_RATE}"
-  printf 'gradient_clip_max_norm\t%s\n' "${GRADIENT_CLIP_MAX_NORM}"
+  if [[ "${model_type}" == "finetuned" ]]; then
+    printf 'learning_rate\t%s\n' "${LEARNING_RATE}"
+    printf 'gradient_clip_max_norm\t%s\n' "${GRADIENT_CLIP_MAX_NORM}"
+  fi
   printf 'gradient_diagnostics\t%s\n' "${GRADIENT_DIAGNOSTICS}"
   printf 'amp_mode\t%s\n' "${effective_amp_mode}"
+  if [[ "${model_type}" == "linear_probe" ]]; then
+    printf 'probe_steps_maximum\t5000\n'
+    printf 'probe_validation_interval\t200\n'
+    printf 'probe_learning_rate\t0.0003\n'
+    printf 'probe_weight_decay\t0.0001\n'
+    printf 'probe_gradient_clip_max_norm\t1.0\n'
+    printf 'probe_shuffle_buffer\t128\n'
+    printf 'probe_train_reverse_complement\ttrue\n'
+    printf 'probe_deterministic_requested\ttrue\n'
+    printf 'probe_selection_split\tvalidation\n'
+    printf 'probe_selection_metric\tpoisson_nll\n'
+  fi
   printf 'start_time\t%s\n' "$(date --iso-8601=seconds)"
   printf 'checkpoint\t%s\n' "${checkpoint}"
   printf 'resolved_command_file\t%s\n' "${command_file}"
@@ -373,6 +410,41 @@ if [[ "${STAGE}" == "train" && ( "${status}" -eq 0 || "${status}" -eq 20 ) ]]; t
     sha256sum "${checkpoint}" > "${checkpoint_hash}"
     printf 'checkpoint_sha256\t%s\n' "$(cut -d' ' -f1 "${checkpoint_hash}")" \
       >> "${provenance}"
+  fi
+fi
+if [[ "${STAGE}" == "train" && "${model_type}" == "linear_probe" &&
+      "${status}" -eq 0 ]]; then
+  if [[ ! -s "${checkpoint_metadata}" ]] ||
+     ! "${CONDA_PYTHON}" - "${checkpoint_metadata}" "${checkpoint}" <<'PY'
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+metadata_path, checkpoint_path = Path(sys.argv[1]), Path(sys.argv[2])
+metadata = json.loads(metadata_path.read_text())
+digest = hashlib.sha256(checkpoint_path.read_bytes()).hexdigest()
+valid = (
+    metadata.get("record_type") == "validation_selected_linear_probe_checkpoint"
+    and isinstance(metadata.get("selected_optimizer_step"), int)
+    and 1 <= metadata["selected_optimizer_step"] <= 5000
+    and math.isfinite(metadata.get("validation_poisson_nll", float("nan")))
+    and metadata.get("seed") == 42
+    and metadata.get("probe_steps_maximum") == 5000
+    and metadata.get("probe_validation_interval") == 200
+    and metadata.get("probe_learning_rate") == 3e-4
+    and metadata.get("probe_weight_decay") == 1e-4
+    and metadata.get("probe_reverse_complement") is True
+    and metadata.get("probe_shuffle_buffer") == 128
+    and metadata.get("test_used_for_selection") is False
+    and metadata.get("checkpoint_sha256") == digest
+)
+raise SystemExit(0 if valid else 1)
+PY
+  then
+    echo "Linear-probe validation-selection metadata is missing or invalid" >&2
+    status=13
   fi
 fi
 if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" &&

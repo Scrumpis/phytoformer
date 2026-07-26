@@ -10,10 +10,12 @@ Usage:
   ./run_subset_grid_lr1e-4_final.sh --linear-probes-only [--amp-mode MODE] [--plan]
   ./run_subset_grid_lr1e-4_final.sh --task N [--amp-mode MODE] [--plan]
   ./run_subset_grid_lr1e-4_final.sh --force-rerun N [--amp-mode MODE] [--plan]
+  ./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes [--plan]
 
 The output root is fixed and cannot import or reuse older audit roots.
 Fine-tuning AMP MODE is exactly one of fp16, bf16, or off (default: fp16).
 Linear-probe settings are unchanged; --amp-mode does not alter them.
+--force-rerun-linear-probes archives and rebuilds only tasks 21-41.
 EOF
 }
 
@@ -26,6 +28,7 @@ PYTHON="/mnt/home/john7932/anaconda3/envs/enformer/bin/python"
 MODE="full"
 TASK=""
 FORCE_TASK=""
+FORCE_LINEAR_PROBES=0
 PLAN=0
 AMP_MODE="fp16"
 while (($#)); do
@@ -35,12 +38,18 @@ while (($#)); do
     --linear-probes-only) MODE="linear_probe"; shift ;;
     --task) MODE="task"; TASK="$2"; shift 2 ;;
     --force-rerun) MODE="task"; TASK="$2"; FORCE_TASK="$2"; shift 2 ;;
+    --force-rerun-linear-probes)
+      MODE="linear_probe"; FORCE_LINEAR_PROBES=1; shift
+      ;;
     --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --plan|--dry-run) PLAN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) usage; exit 2 ;;
   esac
 done
+if ((FORCE_LINEAR_PROBES)) && [[ -n "${FORCE_TASK}" || -n "${TASK}" ]]; then
+  { echo "--force-rerun-linear-probes cannot be combined with a task selector" >&2; exit 2; }
+fi
 [[ "${AMP_MODE}" == fp16 || "${AMP_MODE}" == bf16 || "${AMP_MODE}" == off ]] ||
   { echo "Invalid AMP mode: ${AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
 [[ -x "${LAUNCHER}" && -r "${FINALIZER}" && -x "${PYTHON}" ]] ||
@@ -64,6 +73,29 @@ for ((task=START; task<=END; task++)); do
   printf 'planned_task=%s\tmodel_type=%s\toutput_root=%s\tamp_mode=%s\n' \
     "${task}" "${model_type}" "${OUTPUT_ROOT}" "${task_amp_mode}"
 done
+
+if ((FORCE_LINEAR_PROBES)); then
+  for ((task=21; task<=41; task++)); do
+    plan="$("${REPO_ROOT}/revalidation/run_subset_task.sh" \
+      --stage train --task-id "${task}" --output-root "${OUTPUT_ROOT}" \
+      --seed 42 --attempt-number 1 --dry-run)"
+    cell_dir="$(printf '%s\n' "${plan}" | awk -F '\t' \
+      'NR==1 {for (i=1; i<=NF; i++) if ($i ~ /^cell_output=/) {sub(/^cell_output=/, "", $i); print $i}}')"
+    expected_prefix="${OUTPUT_ROOT}/"
+    [[ "${cell_dir}" == "${expected_prefix}"*/linear_probe &&
+       ! -L "${cell_dir}" ]] ||
+      { echo "Unsafe linear-probe rerun target: ${cell_dir}" >&2; exit 4; }
+    if [[ -e "${cell_dir}" && "${PLAN}" -eq 0 ]]; then
+      stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+      archive="${OUTPUT_ROOT}/rerun_archive/$(basename "$(dirname "${cell_dir}")")_linear_probe.${stamp}.$$"
+      mkdir -p "$(dirname "${archive}")"
+      mv "${cell_dir}" "${archive}"
+      echo "Archived prior linear-probe output to ${archive}"
+    elif [[ -e "${cell_dir}" ]]; then
+      echo "would_archive_linear_probe=${cell_dir}"
+    fi
+  done
+fi
 
 if [[ -n "${FORCE_TASK}" ]]; then
   plan="$("${REPO_ROOT}/revalidation/run_subset_task.sh" \
@@ -94,6 +126,9 @@ launcher_args=(
   --amp-mode "${AMP_MODE}"
 )
 ((PLAN)) && launcher_args+=(--plan)
+if ((PLAN && FORCE_LINEAR_PROBES)); then
+  launcher_args+=(--fresh-linear-probe-plan)
+fi
 
 set +e
 "${LAUNCHER}" "${launcher_args[@]}"

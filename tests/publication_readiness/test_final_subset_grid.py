@@ -146,7 +146,10 @@ def make_top_runner_harness(tmp_path):
         "  --task-id) task=\"$2\"; shift 2;;\n"
         "  --amp-mode) amp=\"$2\"; shift 2;;\n"
         "  *) shift;; esac; done\n"
-        f"cell='{output_root}/tair10_targets_2_rep1/finetuned'\n"
+        "sizes=(1 2 4 8 16 32 64); idx=$((task % 21)); "
+        "size=${sizes[$((idx / 3))]}; rep=$((idx % 3 + 1));\n"
+        "model=finetuned; ((task >= 21)) && model=linear_probe\n"
+        f"cell='{output_root}'/tair10_targets_${{size}}_rep${{rep}}/${{model}}\n"
         "printf 'task_id=%s\\tmodel_type=finetuned\\t"
         f"output_root={output_root}\\tamp_mode=%s\\toutput=x\\t"
         "cell_output=%s\\n' \"$task\" \"$amp\" \"$cell\"\n"
@@ -174,6 +177,7 @@ def test_final_user_runner_is_fixed_to_new_root_and_all_42_tasks():
     assert "--finetuned-only" in text
     assert "--linear-probes-only" in text
     assert "--force-rerun" in text
+    assert "--force-rerun-linear-probes" in text
 
 
 def test_finetunes_are_fixed_lr_and_probe_command_is_unchanged():
@@ -188,6 +192,9 @@ def test_finetunes_are_fixed_lr_and_probe_command_is_unchanged():
     assert "--learning-rate" in fine_block
     assert "--gradient-clip-max-norm" in fine_block
     assert "--probe-lr 3e-4" in probe_block
+    assert "--probe-validation-interval 200" in probe_block
+    assert "--probe-shuffle-buffer 128" in probe_block
+    assert "--probe-train-reverse-complement" in probe_block
     assert "--learning-rate" not in probe_block
     assert "--amp-mode" not in probe_block
 
@@ -218,6 +225,12 @@ def test_linear_probe_command_ignores_fine_tune_amp_mode(tmp_path):
     assert result.returncode == 0, result.stderr
     assert "model_type=linear_probe" in result.stdout
     assert "amp_mode=not_applicable" in result.stdout
+    summary = result.stdout.splitlines()[0]
+    assert "learning_rate=0.0001" not in summary
+    assert "gradient_clip_max_norm=0.2" not in summary
+    assert "probe_learning_rate=0.0003" in summary
+    assert "probe_weight_decay=0.0001" in summary
+    assert "probe_gradient_clip_max_norm=1.0" in summary
     command = result.stdout.split("command=", 1)[1]
     assert "--probe-lr 3e-4" in command
     assert "--amp-mode" not in command
@@ -275,6 +288,47 @@ def test_force_rerun_plan_has_no_filesystem_side_effects(tmp_path):
     assert "--amp-mode bf16" in result.stdout
 
 
+def test_forced_probe_plan_requests_future_checkpoint_identity(tmp_path):
+    runner, output_root = make_top_runner_harness(tmp_path)
+    old_probe = output_root / "tair10_targets_1_rep1" / "linear_probe"
+    old_probe.mkdir(parents=True)
+    (old_probe / "accepted_attempt.tsv").write_text(
+        "attempt_number\t1\nseed\t42\nattempt_dir\t/old/attempt\n"
+    )
+    result = subprocess.run(
+        [str(runner), "--force-rerun-linear-probes", "--plan"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "--fresh-linear-probe-plan" in result.stdout
+    assert (old_probe / "accepted_attempt.tsv").is_file()
+
+
+def test_force_rerun_linear_probes_archives_only_probe_cells(tmp_path):
+    runner, output_root = make_top_runner_harness(tmp_path)
+    fine = output_root / "tair10_targets_1_rep1" / "finetuned"
+    probe = output_root / "tair10_targets_1_rep1" / "linear_probe"
+    fine.mkdir(parents=True)
+    probe.mkdir(parents=True)
+    (fine / "preserved-finetune.txt").write_text("fine\n")
+    (probe / "preserved-probe.txt").write_text("probe\n")
+    result = subprocess.run(
+        [str(runner), "--force-rerun-linear-probes"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (fine / "preserved-finetune.txt").read_text() == "fine\n"
+    assert not probe.exists()
+    archives = list((output_root / "rerun_archive").glob(
+        "tair10_targets_1_rep1_linear_probe.*"
+    ))
+    assert len(archives) == 1
+    assert (archives[0] / "preserved-probe.txt").read_text() == "probe\n"
+    assert "planned_task=20" not in result.stdout
+    assert "planned_task=21" in result.stdout
+    assert "planned_task=41" in result.stdout
+
+
 def test_resume_archives_partial_work_and_skip_requires_validated_markers():
     grid = GRID.read_text()
     task = TASK.read_text()
@@ -288,6 +342,30 @@ def test_resume_archives_partial_work_and_skip_requires_validated_markers():
     assert "grep -qx $'final_exit_status\\t0'" in task
     assert '[[ -s "${eval_dir}/summary.json"' in task
     assert '&& -s "${eval_dir}/provenance.json"' in task
+
+
+def test_probe_acceptance_precedes_evaluation_and_failure_cannot_fall_back():
+    grid = GRID.read_text()
+    probe_start = grid.index("if ((task >= 21)); then")
+    probe_end = grid.index("\n  else\n  accepted=0", probe_start)
+    probe_flow = grid[probe_start:probe_end]
+    train = probe_flow.index('run_stage train "${task}" 42 1')
+    accept = probe_flow.index('"${cell_dir}/accepted_attempt.tsv"')
+    evaluate = grid.index('run_stage evaluate "${task}" "${seed}" "${attempt}"',
+                          probe_end)
+    assert train < accept
+    assert grid.index('"${cell_dir}/accepted_attempt.tsv"', probe_start) < evaluate
+    assert "set +e" not in probe_flow
+    assert 'run_stage evaluate "${task}" 42 1' not in probe_flow
+
+
+def test_future_probe_evaluation_plan_ignores_existing_checkpoint_identity():
+    task = TASK.read_text()
+    grid = GRID.read_text()
+    assert '--future-checkpoint' in task
+    assert 'run_dir="${cell_dir}/attempts/ACCEPTED_ATTEMPT"' in task
+    assert 'checkpoint_sha256="DRY_RUN_CHECKPOINT_SHA256"' in task
+    assert 'args+=(--future-checkpoint)' in grid
 
 
 def test_complete_grid_writes_both_model_types_and_ignores_sibling_root(tmp_path):

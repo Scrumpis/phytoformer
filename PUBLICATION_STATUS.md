@@ -1,10 +1,120 @@
 # Phytoformer publication-readiness status
 
-Last updated: 2026-07-24
+Last updated: 2026-07-26
 
 Branch: `publication-audit-hpc`
 
 Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
+
+## Forced linear-probe rerun identity audit, 2026-07-26
+
+The production-root `--force-rerun-linear-probes --plan` originally showed
+existing checkpoint paths and hashes for tasks whose old cells were still
+present. Execution would have archived those complete cell directories before
+launch, but the mixed plan representation was ambiguous.
+
+Forced-probe plan evaluation now explicitly ignores all existing acceptance
+artifacts and consistently prints future placeholders:
+`attempts/ACCEPTED_ATTEMPT` and `DRY_RUN_CHECKPOINT_SHA256`. This mode is
+valid only for dry-run evaluation and is passed only by the forced-probe plan.
+Normal planning and execution retain their existing accepted-checkpoint
+resolution.
+
+The execution ordering was reviewed and regression-tested. Each complete old
+linear-probe cell—including its `accepted_attempt.tsv`, attempts, checkpoint
+hash, and accepted plotting outputs—is moved intact under `rerun_archive/`
+before the sequential launcher starts. Probe training runs under `set -e`; a
+nonzero training or metadata-validation result terminates before a new
+acceptance manifest or evaluation. A zero result is returned only after the
+task runner has checked the validation-selection metadata and recomputed and
+recorded the new checkpoint SHA-256. The sequential launcher then writes the
+new accepted-attempt identity, and evaluation rereads that manifest and
+verifies its newly generated hash sidecar. No archived path is available
+through this resolution chain.
+
+Linear-probe plan summaries and provenance no longer report the unrelated
+fine-tuning `learning_rate=0.0001` or
+`gradient_clip_max_norm=0.2`. They instead record probe learning rate
+`0.0003`, weight decay `0.0001`, maximum steps `5000`, validation interval
+`200`, and probe gradient clipping `1.0`.
+
+Validation actually executed:
+
+- shell syntax checks for all three subset workflow scripts: passed;
+- canonical Enformer Python compilation of `finetune/eval_enformer.py`:
+  passed;
+- focused publication-readiness tests: 34 passed, with two non-failing
+  dependency deprecation warnings;
+- `git diff --check`: passed;
+- real production-root
+  `./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes --plan`:
+  passed without GPU work; all 21 training and 21 evaluation tasks were
+  printed, every evaluation used `ACCEPTED_ATTEMPT` and
+  `DRY_RUN_CHECKPOINT_SHA256`, and the six currently existing probe cells
+  were reported as future archive targets.
+
+No production files were moved or created, and no GPU training or evaluation
+was launched.
+
+## Validation-selected linear probes, 2026-07-26
+
+Implementation began on branch `publication-audit-hpc` at commit
+`ef42e75cadcfb24439454c76f36b26161a742019`.
+
+Subset linear probes still freeze the Enformer trunk, train only the new head,
+use fixed seed 42, retain learning rate `3e-4`, and have a standardized
+maximum budget of 5,000 optimizer steps. Training now evaluates the
+unaugmented validation split every 200 optimizer steps (and at the final
+step), atomically saves the checkpoint with the lowest finite validation
+Poisson NLL, and strictly restores that checkpoint before probe completion.
+Test data and test metrics are not involved in checkpoint selection. The
+single internal `HeadAdapterWrapper` Softplus and the downstream canonical
+test evaluator were not changed.
+
+Probe training no longer uses `itertools.cycle`, which could retain every
+example from an iterable dataset. Exhaustion creates a fresh iterator.
+Training TFRecord/file order uses seed-derived bounded-buffer shuffling, and
+the publication command enables deterministic per-example reverse-complement
+augmentation for training only. Validation and test iteration remain
+unaugmented. Training and validation fail closed on nonfinite numerical
+values.
+
+Each selected probe checkpoint has machine-readable metadata containing its
+selected optimizer step, validation Poisson NLL, full validation trace, seed,
+maximum steps, validation interval, learning rate, weight decay, shuffle
+buffer, augmentation setting, checkpoint path and SHA-256, and an explicit
+record that test data was not used. The task runner validates these fields and
+the checkpoint digest before accepting probe training.
+
+The top-level `--force-rerun-linear-probes` option targets only tasks 21–41.
+It archives existing linear-probe cell directories under the production
+root's `rerun_archive/` before retraining and reevaluating them. It does not
+select, archive, retrain, alter, or reevaluate fine-tuned tasks 0–20. Normal
+resume behavior is unchanged without the flag, and plan mode makes no
+filesystem changes.
+
+CPU-safe validation actually executed:
+
+- `bash -n revalidation/run_subset_task.sh
+  revalidation/run_subsets_no_overlap_sequential.sh
+  run_subset_grid_lr1e-4_final.sh`: passed;
+- canonical Enformer Python `-m py_compile finetune/eval_enformer.py`: passed;
+- canonical Enformer Python `-m pytest -q
+  tests/publication_readiness/test_linear_probe_selection.py
+  tests/publication_readiness/test_final_subset_grid.py
+  tests/publication_readiness/test_manual_subset_workflow.py`: 31 passed,
+  with two non-failing dependency deprecation warnings;
+- `git diff --check`: passed.
+
+No GPU training, final evaluation, Slurm job, production-output mutation, or
+full-grid execution was performed. CPU tests establish control flow and
+artifact identity; actual numerical stability and reproducibility on the H200
+remain unverified. The smallest next action is user review followed by a
+side-effect-free plan:
+
+```bash
+./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes --plan
+```
 
 ## BF16 evaluation and forced reevaluation recovery, 2026-07-25
 
