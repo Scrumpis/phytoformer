@@ -17,10 +17,20 @@ suppressPackageStartupMessages({
   library(sysfonts)
 })
 
+theme_source_file <- tryCatch(
+  normalizePath(sys.frame(1)$ofile, mustWork = TRUE),
+  error = function(e) NA_character_
+)
+theme_source_dir <- if (!is.na(theme_source_file)) {
+  dirname(theme_source_file)
+} else {
+  getwd()
+}
+
 font_add(
   family = FONT_FAMILY,
-  regular = "./arial.ttf",
-  bold = "./ArialBold.ttf"
+  regular = file.path(theme_source_dir, "arial.ttf"),
+  bold = file.path(theme_source_dir, "ArialBold.ttf")
 )
 
 showtext_auto()

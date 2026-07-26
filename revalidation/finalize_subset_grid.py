@@ -109,6 +109,42 @@ def validate_cell(root, spec, fine_tune_amp_mode):
         errors.append("evaluation model type mismatch")
     if evaluation.get("tracks") != spec["subset_size"]:
         errors.append("evaluation track count mismatch")
+    if evaluation.get("test_examples") != 46:
+        errors.append("evaluation did not use the corrected 46-window test set")
+    finite_tracks = evaluation.get("finite_pearson_tracks")
+    undefined_tracks = evaluation.get("undefined_pearson_tracks")
+    if (not isinstance(finite_tracks, int) or
+            not isinstance(undefined_tracks, int) or
+            finite_tracks + undefined_tracks != spec["subset_size"]):
+        errors.append("finite/undefined Pearson track counts are invalid")
+    precision = provenance.get("numerical_precision", {})
+    if (precision.get("evaluation_autocast_dtype") != "bfloat16" or
+            precision.get("prediction_tensor_dtype_after_autocast") != "float32"):
+        errors.append("evaluation precision provenance is invalid")
+    activation = provenance.get("activation_contract", {})
+    if (activation.get("internal_activation") != "Softplus" or
+            activation.get("evaluator_side_activation") is not None or
+            activation.get("activation_count") != 1):
+        errors.append("evaluation does not prove exactly one internal Softplus")
+
+    paired_model = (
+        "linear_probe" if spec["model_type"] == "finetuned" else "finetuned"
+    )
+    paired_provenance_path = (
+        root / spec["subset_name"] / paired_model /
+        "accepted_plotting_outputs" / "provenance.json"
+    )
+    if paired_provenance_path.is_file():
+        with paired_provenance_path.open() as handle:
+            paired_provenance = json.load(handle)
+        paired_selected = (
+            paired_provenance.get("dataset", {}).get("selected_targets", {})
+        )
+        if (paired_selected.get("parent_indices_zero_based") !=
+                selected.get("parent_indices_zero_based") or
+                paired_selected.get("identifiers") !=
+                selected.get("identifiers")):
+            errors.append("paired model types do not use identical selected tracks")
 
     train_provenance_path = attempt_dir / "train" / "provenance.tsv"
     if not train_provenance_path.is_file():
@@ -143,6 +179,9 @@ def validate_cell(root, spec, fine_tune_amp_mode):
         "median_pearson": evaluation.get("median_pearson"),
         "mean_spearman": evaluation.get("mean_spearman"),
         "median_spearman": evaluation.get("median_spearman"),
+        "finite_pearson_tracks": finite_tracks,
+        "undefined_pearson_tracks": undefined_tracks,
+        "mean_poisson_nll_full": evaluation.get("mean_poisson_nll_full"),
     }
 
 
@@ -157,19 +196,28 @@ def aggregate(rows):
             raise ValueError(
                 f"{model_type} size {subset_size} lacks exactly replicates 1,2,3"
             )
-        pearson = [row["mean_pearson"] for row in values]
-        spearman = [row["mean_spearman"] for row in values]
+        pearson_medians = [row["median_pearson"] for row in values]
+        pearson_means = [row["mean_pearson"] for row in values]
+        spearman_medians = [row["median_spearman"] for row in values]
+        pearson_sd = statistics.stdev(pearson_medians)
         output.append({
             "model_type": model_type,
             "subset_size": subset_size,
-            "evaluated_replicates": 3,
-            "central_mean_pearson": statistics.mean(pearson),
-            "se_mean_pearson_across_subsets":
-                statistics.stdev(pearson) / math.sqrt(3),
-            "central_mean_spearman": statistics.mean(spearman),
-            "se_mean_spearman_across_subsets":
-                statistics.stdev(spearman) / math.sqrt(3),
+            "n_replicate_subsets": 3,
+            "replicate_1_median_pearson": pearson_medians[0],
+            "replicate_2_median_pearson": pearson_medians[1],
+            "replicate_3_median_pearson": pearson_medians[2],
+            "mean_of_replicate_median_pearson": statistics.mean(pearson_medians),
+            "sd_of_replicate_median_pearson": pearson_sd,
+            "se_of_replicate_median_pearson": pearson_sd / math.sqrt(3),
+            "replicate_1_mean_pearson": pearson_means[0],
+            "replicate_2_mean_pearson": pearson_means[1],
+            "replicate_3_mean_pearson": pearson_means[2],
+            "mean_of_replicate_median_spearman":
+                statistics.mean(spearman_medians),
             "statistical_unit": "independently selected target subset",
+            "plotted_statistic":
+                "mean of replicate median Pearson R +/- SE across 3 replicates",
         })
     return output
 
@@ -240,16 +288,24 @@ def finalize(root, allow_incomplete, fine_tune_amp_mode="fp16"):
              "replicate", "classification", "accepted_attempt",
              "accepted_seed", "amp_mode", "mean_pearson", "median_pearson",
              "mean_spearman", "median_spearman",
+             "finite_pearson_tracks", "undefined_pearson_tracks",
+             "mean_poisson_nll_full",
              "evaluation_provenance"],
         )
         aggregates = aggregate(complete)
         write_json(output_dir / "subset_aggregate_metrics.json", aggregates)
         write_tsv(
             output_dir / "subset_aggregate_metrics.tsv", aggregates,
-            ["model_type", "subset_size", "evaluated_replicates",
-             "central_mean_pearson", "se_mean_pearson_across_subsets",
-             "central_mean_spearman", "se_mean_spearman_across_subsets",
-            "statistical_unit"],
+            ["model_type", "subset_size", "n_replicate_subsets",
+             "replicate_1_median_pearson", "replicate_2_median_pearson",
+             "replicate_3_median_pearson",
+             "mean_of_replicate_median_pearson",
+             "sd_of_replicate_median_pearson",
+             "se_of_replicate_median_pearson",
+             "replicate_1_mean_pearson", "replicate_2_mean_pearson",
+             "replicate_3_mean_pearson",
+             "mean_of_replicate_median_spearman", "statistical_unit",
+             "plotted_statistic"],
         )
     else:
         # A forced rerun or interrupted resume invalidates any former complete

@@ -744,8 +744,8 @@ def main():
             # else: leave as-is
             new_state[new_k] = v
 
-        # Be a bit forgiving and print what doesn't match
-        incompatible = model.load_state_dict(new_state, strict=False)
+        # Publication evaluation fails closed if checkpoint identity is incomplete.
+        incompatible = model.load_state_dict(new_state, strict=True)
         print(f"[INFO] Loaded weights from {args.ckpt}")
 
         if incompatible.missing_keys:
@@ -903,6 +903,7 @@ def main():
     ev = 1.0 - (ev_num_sum.numpy() / np.maximum(ev_den_sum.numpy(), 1e-12))
     r2 = 1.0 - (r2_num_sum.numpy() / np.maximum(r2_den_sum.numpy(), 1e-12))
 
+    finite_pearson = np.isfinite(pearson)
     mean_pearson = float(np.nanmean(pearson))
     median_pearson = float(np.nanmedian(pearson))
     p10, p90 = float(np.nanpercentile(pearson, 10)), float(np.nanpercentile(pearson, 90))
@@ -929,7 +930,7 @@ def main():
         den = torch.sqrt((xc.pow(2).sum(dim=0)) * (yc.pow(2).sum(dim=0)) + 1e-8)
         return (num / den).cpu()
 
-    spearman = None; mean_spearman = None
+    spearman = None; mean_spearman = None; median_spearman = None
     if args.compute-spearman if False else args.compute_spearman:  # safe guard in case of shell typo
         pass
     if args.compute_spearman:
@@ -957,6 +958,7 @@ def main():
                     break
         spearman = (running / max(1, seen)).float().numpy()
         mean_spearman = float(np.nanmean(spearman))
+        median_spearman = float(np.nanmedian(spearman))
 
     # ---- Write per-track CSV ----
     per_csv = os.path.join(args.outdir, args.out_csv)
@@ -988,6 +990,9 @@ def main():
         "batches": total_batches,
         "mean_pearson": mean_pearson,
         "median_pearson": median_pearson,
+        "finite_pearson_tracks": int(finite_pearson.sum()),
+        "undefined_pearson_tracks": int((~finite_pearson).sum()),
+        "per_track_pearson_path": os.path.abspath(per_csv),
         "pearson_p10": p10,
         "pearson_p90": p90,
         "pearson_mean_ci95": [ci_lo, ci_hi],
@@ -997,6 +1002,7 @@ def main():
         "mean_explained_variance": mean_ev,
         "mean_r2": mean_r2,
         "mean_spearman": mean_spearman,
+        "median_spearman": median_spearman,
         "eval_split": args.eval_split,
         "rc_tta": bool(args.rc_tta),
         "shift_tta": int(args.shift_tta),

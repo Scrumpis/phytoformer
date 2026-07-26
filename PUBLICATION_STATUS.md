@@ -6,6 +6,98 @@ Branch: `publication-audit-hpc`
 
 Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
 
+## Figure 2B font-path repair and regeneration, 2026-07-26
+
+The publication plotting container initially failed while sourcing
+`plots/fig1_theme.R` because that file registered `./arial.ttf` and
+`./ArialBold.ttf`. Those paths were interpreted relative to the caller's
+working directory, although both font files are stored beside the theme under
+`plots/`.
+
+Font registration now resolves both files relative to the sourced
+`fig1_theme.R` path. This is a plotting-only path correction and does not
+change data selection, statistics, aggregation, or plotted numerical values.
+The exact `phytoformer-plots.sif` Figure 2B command then succeeded, retained
+all 14 aggregate rows, and produced the PDF, PNG, and plotted TSV under:
+
+`/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/final_plotting_tables/figure2b`
+
+The only runtime message was a non-failing ggplot2 deprecation warning for
+numeric `legend.position`. `git diff --check` passed. No training or
+evaluation was launched.
+
+## Corrected subset-grid reevaluation completion, 2026-07-26
+
+Work resumed on branch `publication-audit-hpc` at commit
+`631a3f52878c3088de73e990218480cffa2edf3e` after an interrupted
+`--force-reevaluate --amp-mode bf16` run. Read-only artifact inspection
+established that the interrupted run had successfully regenerated all 21
+fine-tuned evaluations (tasks 0--20) before failing at task 21, the
+two-track, replicate-1 linear probe.
+
+The failure occurred before the task runner created an evaluation stage.
+The forced-reevaluation launcher recovered the accepted linear-probe
+provenance value `amp_mode=not_applicable` and incorrectly passed it as
+`run_subset_task.sh --amp-mode not_applicable`. That task-runner CLI accepts
+only `fp16`, `bf16`, or `off`; it derives `not_applicable` internally for
+linear-probe provenance. The exact error was:
+
+```text
+Invalid AMP mode: not_applicable; expected fp16, bf16, or off
+```
+
+This was runner argument propagation, not checkpoint loading, model
+construction, frozen-trunk handling, state-dict keys, activation behavior,
+BF16 autocast, output paths, or evaluator overwrite behavior. The smallest
+repair converts the provenance-only value back to the launcher's valid
+fine-tuning AMP argument at the task-runner boundary for tasks 21--41.
+A regression test now makes the harness enforce the real task-runner AMP CLI
+and covers a forced linear-probe evaluation plan.
+
+The exact evaluation-only GPU command was then executed successfully:
+
+```bash
+singularity exec --nv \
+  /mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif \
+  ./run_subset_grid_lr1e-4_final.sh \
+  --force-reevaluate \
+  --amp-mode bf16
+```
+
+It reported `eligible=42`, `skipped=0`, `failed=0`. The finalizer accepted all
+42 cells: 21 fine-tuned and 21 linear-probe. Every cell uses the corrected
+46-window held-out test set, a hash-verified accepted checkpoint, finite
+outputs, explicit CUDA BF16 autocast with FP32 metric tensors, and exactly one
+internal Softplus with no evaluator-side activation. Paired model types use
+identical ordered selected targets. All Pearson correlations are finite:
+1,524 finite track-level values across the grid and zero undefined values.
+
+Regenerated result/provenance paths:
+
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/final_plotting_tables/completion_manifest.json`
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/final_plotting_tables/subset_cell_metrics.tsv`
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/final_plotting_tables/subset_aggregate_metrics.tsv`
+
+Validation actually executed:
+
+- shell syntax checks for the task runner, sequential launcher, and top-level
+  runner: passed;
+- canonical Enformer Python focused tests for forced reevaluation, evaluator,
+  and finalization: 43 passed with three non-failing environment/deprecation
+  warnings;
+- production task-21 forced-reevaluation plan: passed and resolved the
+  accepted checkpoint SHA-256 and evaluation command without mutation;
+- production 42-cell evaluation-only GPU run: passed, 42/42 complete;
+- finalizer completeness and scientific contracts: passed, 42/42 valid;
+- `git diff --check`: passed.
+
+No model was retrained. Existing evaluation stages and plotting outputs were
+archived transactionally before regeneration; the earlier valid task-21
+bundle remains preserved under its cell's `interrupted_evaluations`
+directory. No partial current evaluation output remains. A Figure 2B plotting
+attempt was interrupted before producing files; the aggregate input remains
+valid and the exact plotting command is recorded in the task handoff.
+
 ## Deterministic CuBLAS probe environment, 2026-07-26
 
 The first replacement linear-probe attempt reached its forward pass and

@@ -18,7 +18,7 @@ source(file.path(script_dir, "fig1_theme.R"))
 args <- commandArgs(trailingOnly = TRUE)
 
 if (length(args) < 1) {
-  stop("Usage: Rscript fig2b_subset_track_count_performance.R overall_compare_subsets.csv [output_dir]")
+  stop("Usage: Rscript fig2b_subset_track_count_performance.R subset_aggregate_metrics.tsv [output_dir]")
 }
 
 infile <- args[1]
@@ -27,17 +27,32 @@ dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
 message("Reading: ", infile)
 
-df <- readr::read_csv(infile, show_col_types = FALSE)
+df <- readr::read_tsv(infile, show_col_types = FALSE)
+
+required_columns <- c(
+  "model_type", "subset_size", "n_replicate_subsets",
+  "mean_of_replicate_median_pearson",
+  "se_of_replicate_median_pearson", "plotted_statistic"
+)
+missing_columns <- setdiff(required_columns, names(df))
+if (length(missing_columns) > 0) {
+  stop("Input lacks revised Figure 2B columns: ", paste(missing_columns, collapse = ", "))
+}
+if (any(df$n_replicate_subsets != 3) ||
+    any(df$plotted_statistic !=
+        "mean of replicate median Pearson R +/- SE across 3 replicates")) {
+  stop("Figure 2B input does not encode the approved replicate-median statistic")
+}
 
 plot_df <- df %>%
   mutate(
-    tracks = as.numeric(tracks),
-    mean_r = as.numeric(mean_r),
-    se = as.numeric(se),
+    tracks = as.numeric(subset_size),
+    mean_r = as.numeric(mean_of_replicate_median_pearson),
+    se = as.numeric(se_of_replicate_median_pearson),
     baseline = case_when(
-      baseline == "finetuned" ~ "Fine-tuned",
-      baseline == "linear_probe" ~ "Linear probe",
-      TRUE ~ baseline
+      model_type == "finetuned" ~ "Fine-tuned",
+      model_type == "linear_probe" ~ "Linear probe",
+      TRUE ~ model_type
     ),
     baseline = factor(baseline, levels = c("Fine-tuned", "Linear probe"))
   ) %>%
@@ -93,7 +108,7 @@ p_subset <- ggplot(
   ) +
   labs(
     x = "Track Count",
-    y = "Mean Pearson's R ± SE"
+    y = "Mean replicate-median Pearson's R ± SE"
   ) +
   theme_fig1() +
   theme(

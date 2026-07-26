@@ -86,6 +86,12 @@ run_stage() {
   local attempt="${4:-1}"
   local amp_mode="${5:-${FINETUNE_AMP_MODE}}"
   local future_checkpoint="${6:-0}"
+  # `not_applicable` is recorded for linear-probe training provenance, but it
+  # is not a valid task-runner CLI value. The task runner derives that identity
+  # itself from task >= 21.
+  if ((task >= 21)) && [[ "${amp_mode}" == not_applicable ]]; then
+    amp_mode="${FINETUNE_AMP_MODE}"
+  fi
   local args=(
     --stage "${stage}" --task-id "${task}" --runtime "${RUNTIME}"
     --output-root "${OUTPUT_ROOT}" --nonfinite-policy "${NONFINITE_POLICY}"
@@ -351,6 +357,7 @@ archive_forced_evaluation() {
     [[ -e "${REEVAL_OUTPUT_DIR}" ]] &&
       mv "${REEVAL_OUTPUT_DIR}" "${REEVAL_ARCHIVE_DIR}/outputs"
   fi
+  return 0
 }
 
 if ((FORCE_REEVALUATE)); then
@@ -392,7 +399,7 @@ if ((FORCE_REEVALUATE)); then
   printf 'force_reevaluate_summary\teligible=%s\tskipped=%s\tfailed=%s\n' \
     "${reevaluation_eligible}" "${reevaluation_skipped}" \
     "${reevaluation_failures}"
-  ((reevaluation_failures == 0)) || exit 24
+  ((reevaluation_failures == 0 && reevaluation_skipped == 0)) || exit 24
   exit 0
 fi
 

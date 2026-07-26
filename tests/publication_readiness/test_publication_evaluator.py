@@ -150,6 +150,12 @@ class PublicationEvaluatorTests(unittest.TestCase):
         self.assertIn('"evaluator_side_activation": None', source)
         self.assertIn('"activation_count": 1', source)
 
+    def test_summary_records_finite_and_undefined_track_counts(self):
+        source = SCRIPT.read_text()
+        self.assertIn('"finite_pearson_tracks"', source)
+        self.assertIn('"undefined_pearson_tracks"', source)
+        self.assertIn('"per_track_metrics_path"', source)
+
 
 if __name__ == "__main__":
     unittest.main()

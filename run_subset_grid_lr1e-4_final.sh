@@ -11,11 +11,13 @@ Usage:
   ./run_subset_grid_lr1e-4_final.sh --task N [--amp-mode MODE] [--plan]
   ./run_subset_grid_lr1e-4_final.sh --force-rerun N [--amp-mode MODE] [--plan]
   ./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes [--plan]
+  ./run_subset_grid_lr1e-4_final.sh [--task N] --force-reevaluate [--runtime conda|sif] [--plan]
 
 The output root is fixed and cannot import or reuse older audit roots.
 Fine-tuning AMP MODE is exactly one of fp16, bf16, or off (default: fp16).
 Linear-probe settings are unchanged; --amp-mode does not alter them.
 --force-rerun-linear-probes archives and rebuilds only tasks 21-41.
+--force-reevaluate skips training and reevaluates verified accepted checkpoints.
 EOF
 }
 
@@ -29,8 +31,10 @@ MODE="full"
 TASK=""
 FORCE_TASK=""
 FORCE_LINEAR_PROBES=0
+FORCE_REEVALUATE=0
 PLAN=0
 AMP_MODE="fp16"
+RUNTIME="conda"
 while (($#)); do
   case "$1" in
     --full) MODE="full"; shift ;;
@@ -41,6 +45,8 @@ while (($#)); do
     --force-rerun-linear-probes)
       MODE="linear_probe"; FORCE_LINEAR_PROBES=1; shift
       ;;
+    --force-reevaluate) FORCE_REEVALUATE=1; shift ;;
+    --runtime) RUNTIME="$2"; shift 2 ;;
     --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --plan|--dry-run) PLAN=1; shift ;;
     -h|--help) usage; exit 0 ;;
@@ -52,6 +58,11 @@ if ((FORCE_LINEAR_PROBES)) && [[ -n "${FORCE_TASK}" || -n "${TASK}" ]]; then
 fi
 [[ "${AMP_MODE}" == fp16 || "${AMP_MODE}" == bf16 || "${AMP_MODE}" == off ]] ||
   { echo "Invalid AMP mode: ${AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
+[[ "${RUNTIME}" == conda || "${RUNTIME}" == sif ]] ||
+  { echo "Invalid runtime: ${RUNTIME}; expected conda or sif" >&2; exit 2; }
+if ((FORCE_REEVALUATE)) && [[ -n "${FORCE_TASK}" || "${FORCE_LINEAR_PROBES}" -eq 1 ]]; then
+  { echo "--force-reevaluate cannot be combined with a training force-rerun" >&2; exit 2; }
+fi
 [[ -x "${LAUNCHER}" && -r "${FINALIZER}" && -x "${PYTHON}" ]] ||
   { echo "Missing required workflow component" >&2; exit 3; }
 
@@ -159,6 +170,27 @@ if ((FORCE_LINEAR_PROBES)); then
   fi
 fi
 
+if ((FORCE_REEVALUATE)); then
+  reevaluate_fine_amp_mode=""
+  for ((fine_task=0; fine_task<=20; fine_task++)); do
+    sizes=(1 2 4 8 16 32 64)
+    fine_size="${sizes[$((fine_task / 3))]}"
+    fine_rep=$((fine_task % 3 + 1))
+    fine_manifest="${OUTPUT_ROOT}/tair10_targets_${fine_size}_rep${fine_rep}/finetuned/accepted_attempt.tsv"
+    [[ -s "${fine_manifest}" ]] ||
+      { echo "Missing fine-tuned acceptance provenance: ${fine_manifest}" >&2; exit 4; }
+    recorded_amp="$(awk -F '\t' '$1=="amp_mode"{print $2}' "${fine_manifest}")"
+    [[ "${recorded_amp}" == fp16 || "${recorded_amp}" == bf16 ||
+       "${recorded_amp}" == off ]] ||
+      { echo "Invalid fine-tuned AMP provenance: ${fine_manifest}" >&2; exit 4; }
+    if [[ -z "${reevaluate_fine_amp_mode}" ]]; then
+      reevaluate_fine_amp_mode="${recorded_amp}"
+    fi
+    [[ "${recorded_amp}" == "${reevaluate_fine_amp_mode}" ]] ||
+      { echo "Fine-tuned cells have mixed AMP identities" >&2; exit 4; }
+  done
+fi
+
 if [[ -n "${FORCE_TASK}" ]]; then
   plan="$("${REPO_ROOT}/revalidation/run_subset_task.sh" \
     --stage train --task-id "${FORCE_TASK}" --output-root "${OUTPUT_ROOT}" \
@@ -186,8 +218,10 @@ launcher_args=(
   --nonfinite-policy recover-last-good
   --seed-list 42,43,44
   --amp-mode "${AMP_MODE}"
+  --runtime "${RUNTIME}"
 )
 ((PLAN)) && launcher_args+=(--plan)
+((FORCE_REEVALUATE)) && launcher_args+=(--force-reevaluate)
 if ((PLAN && FORCE_LINEAR_PROBES)); then
   launcher_args+=(--fresh-linear-probe-plan)
 fi
@@ -217,6 +251,9 @@ fi
 finalize_amp_mode="${AMP_MODE}"
 if ((FORCE_LINEAR_PROBES)); then
   finalize_amp_mode="${fine_amp_mode}"
+fi
+if ((FORCE_REEVALUATE)); then
+  finalize_amp_mode="${reevaluate_fine_amp_mode}"
 fi
 "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
   --fine-tune-amp-mode "${finalize_amp_mode}" --allow-incomplete

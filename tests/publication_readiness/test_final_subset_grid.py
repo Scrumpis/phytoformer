@@ -53,12 +53,25 @@ def complete_cell(root, spec):
         "final_exit_status": 0,
         "checkpoint_strict_load": {"succeeded": True},
         "evaluation": {
+            "test_examples": 46,
             "model_type": spec["model_type"],
             "tracks": spec["subset_size"],
             "mean_pearson": 0.5 + spec["replicate"] / 100,
             "median_pearson": 0.5,
             "mean_spearman": 0.4 + spec["replicate"] / 100,
             "median_spearman": 0.4,
+            "finite_pearson_tracks": spec["subset_size"],
+            "undefined_pearson_tracks": 0,
+            "mean_poisson_nll_full": 1.0,
+        },
+        "numerical_precision": {
+            "evaluation_autocast_dtype": "bfloat16",
+            "prediction_tensor_dtype_after_autocast": "float32",
+        },
+        "activation_contract": {
+            "internal_activation": "Softplus",
+            "evaluator_side_activation": None,
+            "activation_count": 1,
         },
         "dataset": {"selected_targets": {
             "parent_indices_zero_based": list(range(spec["subset_size"])),
@@ -487,6 +500,16 @@ def test_complete_grid_writes_both_model_types_and_ignores_sibling_root(tmp_path
         "finetuned", "linear_probe"
     }
     assert all(str(old_root) not in json.dumps(row) for row in aggregate)
+    assert all(row["n_replicate_subsets"] == 3 for row in aggregate)
+    assert all(
+        row["mean_of_replicate_median_pearson"] == 0.5
+        for row in aggregate
+    )
+    assert all(
+        row["mean_of_replicate_median_pearson"] !=
+        sum((0.51, 0.52, 0.53)) / 3
+        for row in aggregate
+    )
 
 
 def test_partial_grid_gets_manifest_but_no_aggregate(tmp_path):

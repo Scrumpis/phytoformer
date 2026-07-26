@@ -81,7 +81,7 @@ def harness(tmp_path):
     task_runner.write_text(
         """#!/usr/bin/env bash
 set -euo pipefail
-stage=""; task=""; seed=""; attempt=""; output_root=""; dry=0
+stage=""; task=""; seed=""; attempt=""; output_root=""; amp_mode=""; dry=0
 while (($#)); do
   case "$1" in
     --stage) stage="$2"; shift 2;;
@@ -89,10 +89,15 @@ while (($#)); do
     --seed) seed="$2"; shift 2;;
     --attempt-number) attempt="$2"; shift 2;;
     --output-root) output_root="$2"; shift 2;;
+    --amp-mode) amp_mode="$2"; shift 2;;
     --dry-run) dry=1; shift;;
     *) shift;;
   esac
 done
+[[ "$amp_mode" == fp16 || "$amp_mode" == bf16 || "$amp_mode" == off ]] || {
+  echo "Invalid AMP mode: $amp_mode; expected fp16, bf16, or off" >&2
+  exit 2
+}
 printf 'stage=%s task=%s seed=%s attempt=%s\n' \
   "$stage" "$task" "$seed" "$attempt" >> "${CALL_LOG:?}"
 [[ "$stage" == evaluate ]] || { echo "training invoked" >&2; exit 91; }
@@ -173,6 +178,26 @@ def test_force_plan_recovers_identity_hash_and_does_not_mutate(tmp_path):
     ]
 
 
+def test_linear_probe_force_plan_converts_provenance_amp_for_runner_cli(tmp_path):
+    """Protect evaluation-only resume from passing `not_applicable` to the CLI."""
+    runner = harness(tmp_path)
+    output = tmp_path / "output"
+    accepted_cell(output, 21, seed=42, attempt_number=1)
+    call_log = tmp_path / "calls.log"
+    call_log.write_text("")
+    before = snapshot(output)
+    result = invoke(
+        runner, output, call_log, "--task", 21,
+        "--force-reevaluate", "--amp-mode", "bf16", "--plan",
+    )
+    assert result.returncode == 0, result.stderr
+    assert "status=eligible" in result.stdout
+    assert snapshot(output) == before
+    assert call_log.read_text().splitlines() == [
+        "stage=evaluate task=21 seed=42 attempt=1"
+    ]
+
+
 def test_forced_reevaluation_archives_outputs_and_never_trains(tmp_path):
     runner = harness(tmp_path)
     output = tmp_path / "output"
@@ -193,7 +218,16 @@ def test_forced_reevaluation_archives_outputs_and_never_trains(tmp_path):
     assert all("stage=evaluate" in line for line in call_log.read_text().splitlines())
 
 
-def test_invalid_or_incomplete_training_is_skipped_without_evaluation(tmp_path):
+def test_forced_reevaluation_archive_helper_succeeds_with_optional_paths_absent():
+    source = GRID.read_text()
+    helper = source[
+        source.index("archive_forced_evaluation() {"):
+        source.index("\n}\n\nif ((FORCE_REEVALUATE)); then") + 2
+    ]
+    assert helper.rstrip().endswith("return 0\n}")
+
+
+def test_invalid_or_incomplete_training_fails_without_evaluation(tmp_path):
     runner = harness(tmp_path)
     output = tmp_path / "output"
     accepted_cell(output, 0, valid=False)
@@ -204,7 +238,7 @@ def test_invalid_or_incomplete_training_is_skipped_without_evaluation(tmp_path):
         runner, output, call_log, "--start-task", 0, "--end-task", 2,
         "--force-reevaluate", "--plan",
     )
-    assert result.returncode == 0
+    assert result.returncode == 24
     assert result.stdout.count("status=skipped") == 3
     assert "checkpoint hash differs from training provenance" in result.stdout
     assert "missing accepted_attempt.tsv" in result.stdout
@@ -230,7 +264,7 @@ def test_range_continues_after_failure_and_returns_nonzero(tmp_path):
     assert "force_reevaluate_task=2\tstatus=complete" in result.stdout
 
 
-def test_full_plan_reports_every_task_without_mutation(tmp_path):
+def test_full_plan_reports_every_task_and_fails_closed_if_incomplete(tmp_path):
     runner = harness(tmp_path)
     output = tmp_path / "output"
     accepted_cell(output, 41, seed=99, attempt_number=1)
@@ -238,7 +272,7 @@ def test_full_plan_reports_every_task_without_mutation(tmp_path):
     call_log.write_text("")
     before = snapshot(output)
     result = invoke(runner, output, call_log, "--full", "--force-reevaluate", "--plan")
-    assert result.returncode == 0, result.stderr
+    assert result.returncode == 24, result.stderr
     assert result.stdout.count("force_reevaluate_task=") == 42
     assert "force_reevaluate_task=41\tstatus=eligible" in result.stdout
     assert snapshot(output) == before
