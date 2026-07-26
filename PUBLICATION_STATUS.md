@@ -6,6 +6,98 @@ Branch: `publication-audit-hpc`
 
 Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
 
+## Deterministic CuBLAS probe environment, 2026-07-26
+
+The first replacement linear-probe attempt reached its forward pass and
+failed because `--deterministic` enabled PyTorch deterministic algorithms
+without the CuBLAS workspace configuration required for deterministic CUDA
+matrix multiplication. Depending on the caller to export that variable was
+not reproducible.
+
+Linear-probe training commands now start with
+`env CUBLAS_WORKSPACE_CONFIG=:4096:8` in the Conda runtime. The container path
+uses the corresponding `SINGULARITYENV_CUBLAS_WORKSPACE_CONFIG` injection so
+the value is present inside the clean environment before Python starts.
+Runtime preflight and the stage runtime check assert that the in-process value
+is one of PyTorch's supported deterministic values (`:4096:8` or `:16:8`).
+The fixed publication value, resolved command, and training provenance all
+record `:4096:8`. `--deterministic` remains enabled. Fine-tuning commands and
+their non-deterministic behavior are unchanged.
+
+The current task-21 failure directory has no accepted-attempt manifest or
+evaluation and remains the sole current probe archive target. The existing
+forced-probe preflight/transaction logic will move it to a new unique archive
+only after fine-tuned eligibility, data/model, CUDA, and CuBLAS environment
+checks pass. Historical archives remain untouched.
+
+Validation actually executed:
+
+- shell syntax checks for all three subset workflow scripts: passed;
+- canonical Enformer Python compilation of the trainer, finalizer, and focused
+  test module: passed;
+- focused publication-readiness tests: 38 passed, with two non-failing
+  dependency deprecation warnings;
+- `git diff --check`: passed;
+- production-root forced-probe plan: passed without filesystem mutation; all
+  21 probe-training commands begin with
+  `env CUBLAS_WORKSPACE_CONFIG=:4096:8`, retain `--deterministic`, and the
+  current failed task-21 directory remains the sole archive target.
+
+No GPU training or evaluation was launched.
+
+## Forced-probe preflight failure and transactional repair, 2026-07-26
+
+A real `--force-rerun-linear-probes` invocation failed before its trainer
+command because `revalidation/run_subset_task.sh` executed
+`python -c '... assert torch.cuda.is_available() ...'` without an available
+CUDA device. The top-level wrapper had already moved the current task-21 cell
+and, after the launcher returned nonzero, incorrectly invoked the 42-cell
+finalizer. That finalizer used the top-level default FP16 identity against the
+existing BF16 fine-tuned cells, classified all 21 as invalid, and printed the
+misleading zero-completion report. The JSON was not produced by the CUDA
+assertion.
+
+Read-only inspection confirmed that the named archive
+`rerun_archive/tair10_targets_1_rep1_linear_probe.20260726T125502Z.4038879`
+contains a preserved earlier failed task-21 attempt, including its logs,
+failure marker, and provenance. The reported invocation then created a new
+task-21 preflight-failure directory containing selected targets, worktree
+records, resolved command, dataset validation, an empty/failed CUDA check, and
+a failure marker. No trainer stdout/stderr or evaluation stage exists for that
+new attempt. It also rewrote `final_plotting_tables/completion_manifest.json`
+and `.tsv`; the finalizer's incomplete-grid path removes stale aggregate
+tables if present. No model training or evaluation command started.
+
+The forced-probe workflow now resolves and validates every archive target
+before mutation, detects the common AMP identity recorded by the fine-tuned
+cells, performs a read-only fine-tuned eligibility check, snapshots critical
+fine-tuned identity files, and runs data/model/CUDA runtime preflight before
+moving any probe cell. Archive moves share one batch identifier and have
+rollback protection. A launcher failure returns immediately without running
+the finalizer. After successful probe work, the fine-tuned snapshot and
+eligibility are rechecked, and finalization uses the recorded fine-tuned AMP
+mode rather than the unrelated probe invocation default.
+
+The already preserved archives are never restored, overwritten, or treated as
+current acceptance. On the next GPU-capable run, the present failed task-21
+cell will be archived under a new batch name; the named historical archive
+and the earlier accepted-result archive remain distinct and intact.
+
+Validation actually executed:
+
+- shell syntax checks for the three workflow scripts: passed;
+- Python compilation for the finalizer and focused test module: passed;
+- focused publication-readiness tests: 36 passed, with two non-failing
+  dependency deprecation warnings;
+- `git diff --check`: passed;
+- production-root
+  `./run_subset_grid_lr1e-4_final.sh --force-rerun-linear-probes --plan`:
+  passed without filesystem mutation, showing 21 training tasks, 21 future
+  evaluation placeholders, and the current failed task-21 cell as the sole
+  present archive target.
+
+No GPU training or evaluation was launched during this repair.
+
 ## Forced linear-probe rerun identity audit, 2026-07-26
 
 The production-root `--force-rerun-linear-probes --plan` originally showed

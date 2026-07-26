@@ -75,6 +75,11 @@ for ((task=START; task<=END; task++)); do
 done
 
 if ((FORCE_LINEAR_PROBES)); then
+  probe_cells=()
+  probe_archives=()
+  fine_identity_files=()
+  fine_amp_mode=""
+  archive_batch="$(date -u +%Y%m%dT%H%M%SZ).$$"
   for ((task=21; task<=41; task++)); do
     plan="$("${REPO_ROOT}/revalidation/run_subset_task.sh" \
       --stage train --task-id "${task}" --output-root "${OUTPUT_ROOT}" \
@@ -85,16 +90,73 @@ if ((FORCE_LINEAR_PROBES)); then
     [[ "${cell_dir}" == "${expected_prefix}"*/linear_probe &&
        ! -L "${cell_dir}" ]] ||
       { echo "Unsafe linear-probe rerun target: ${cell_dir}" >&2; exit 4; }
-    if [[ -e "${cell_dir}" && "${PLAN}" -eq 0 ]]; then
-      stamp="$(date -u +%Y%m%dT%H%M%SZ)"
-      archive="${OUTPUT_ROOT}/rerun_archive/$(basename "$(dirname "${cell_dir}")")_linear_probe.${stamp}.$$"
-      mkdir -p "$(dirname "${archive}")"
-      mv "${cell_dir}" "${archive}"
-      echo "Archived prior linear-probe output to ${archive}"
-    elif [[ -e "${cell_dir}" ]]; then
+    archive="${OUTPUT_ROOT}/rerun_archive/$(basename "$(dirname "${cell_dir}")")_linear_probe.${archive_batch}"
+    [[ ! -e "${archive}" ]] ||
+      { echo "Archive destination already exists: ${archive}" >&2; exit 4; }
+    probe_cells+=("${cell_dir}")
+    probe_archives+=("${archive}")
+    fine_manifest="$(dirname "${cell_dir}")/finetuned/accepted_attempt.tsv"
+    [[ -s "${fine_manifest}" ]] ||
+      { echo "Fine-tuned task $((task - 21)) is not accepted: ${fine_manifest}" >&2; exit 4; }
+    recorded_amp="$(awk -F '\t' '$1=="amp_mode"{print $2}' "${fine_manifest}")"
+    [[ "${recorded_amp}" == fp16 || "${recorded_amp}" == bf16 ||
+       "${recorded_amp}" == off ]] ||
+      { echo "Invalid fine-tuned AMP identity: ${fine_manifest}" >&2; exit 4; }
+    if [[ -z "${fine_amp_mode}" ]]; then
+      fine_amp_mode="${recorded_amp}"
+    fi
+    [[ "${recorded_amp}" == "${fine_amp_mode}" ]] ||
+      { echo "Fine-tuned cells have mixed AMP identities" >&2; exit 4; }
+    fine_cell="$(dirname "${cell_dir}")/finetuned"
+    fine_attempt="$(awk -F '\t' '$1=="attempt_dir"{print $2}' "${fine_manifest}")"
+    fine_name="$(basename "$(dirname "${cell_dir}")")"
+    fine_identity_files+=(
+      "${fine_manifest}"
+      "${fine_cell}/pilot_or_cell_classification.tsv"
+      "${fine_attempt}/train/provenance.tsv"
+      "${fine_attempt}/evaluate/complete.tsv"
+      "${fine_attempt}/${fine_name}_finetuned.pth.sha256"
+      "${fine_cell}/accepted_plotting_outputs/provenance.json"
+    )
+    if [[ -e "${cell_dir}" && "${PLAN}" -eq 1 ]]; then
       echo "would_archive_linear_probe=${cell_dir}"
     fi
   done
+  if ((PLAN == 0)); then
+    "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
+      --fine-tune-amp-mode "${fine_amp_mode}" \
+      --validate-only-model-type finetuned
+    fine_snapshot_before="$(
+      for identity_file in "${fine_identity_files[@]}"; do
+        sha256sum "${identity_file}"
+      done | sha256sum | cut -d' ' -f1
+    )"
+    "${REPO_ROOT}/revalidation/run_subset_task.sh" \
+      --stage train --task-id 21 --output-root "${OUTPUT_ROOT}" \
+      --seed 42 --attempt-number 1 --preflight-only
+    mkdir -p "${OUTPUT_ROOT}/rerun_archive"
+    moved_indices=()
+    rollback_probe_archives() {
+      local position moved_index
+      for ((position=${#moved_indices[@]}-1; position>=0; position--)); do
+        moved_index="${moved_indices[$position]}"
+        if [[ -e "${probe_archives[$moved_index]}" &&
+              ! -e "${probe_cells[$moved_index]}" ]]; then
+          mv "${probe_archives[$moved_index]}" \
+            "${probe_cells[$moved_index]}" || true
+        fi
+      done
+    }
+    trap rollback_probe_archives ERR INT TERM
+    for index in "${!probe_cells[@]}"; do
+      if [[ -e "${probe_cells[$index]}" ]]; then
+        mv "${probe_cells[$index]}" "${probe_archives[$index]}"
+        moved_indices+=("${index}")
+        echo "Archived prior linear-probe output to ${probe_archives[$index]}"
+      fi
+    done
+    trap - ERR INT TERM
+  fi
 fi
 
 if [[ -n "${FORCE_TASK}" ]]; then
@@ -137,13 +199,28 @@ set -e
 if ((PLAN)); then
   exit "${status}"
 fi
-
-"${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
-  --fine-tune-amp-mode "${AMP_MODE}" --allow-incomplete
 if ((status != 0)); then
   exit "${status}"
 fi
+if ((FORCE_LINEAR_PROBES)); then
+  fine_snapshot_after="$(
+    for identity_file in "${fine_identity_files[@]}"; do
+      sha256sum "${identity_file}"
+    done | sha256sum | cut -d' ' -f1
+  )"
+  [[ "${fine_snapshot_after}" == "${fine_snapshot_before}" ]] ||
+    { echo "Fine-tuned task identity changed during probe rerun" >&2; exit 5; }
+  "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
+    --fine-tune-amp-mode "${fine_amp_mode}" \
+    --validate-only-model-type finetuned
+fi
+finalize_amp_mode="${AMP_MODE}"
+if ((FORCE_LINEAR_PROBES)); then
+  finalize_amp_mode="${fine_amp_mode}"
+fi
+"${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
+  --fine-tune-amp-mode "${finalize_amp_mode}" --allow-incomplete
 if [[ "${MODE}" == "full" ]]; then
   "${PYTHON}" "${FINALIZER}" --root "${OUTPUT_ROOT}" \
-    --fine-tune-amp-mode "${AMP_MODE}"
+    --fine-tune-amp-mode "${finalize_amp_mode}"
 fi

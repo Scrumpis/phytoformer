@@ -186,9 +186,7 @@ def write_tsv(path, rows, fields):
         writer.writerows(rows)
 
 
-def finalize(root, allow_incomplete, fine_tune_amp_mode="fp16"):
-    output_dir = root / "final_plotting_tables"
-    output_dir.mkdir(parents=True, exist_ok=True)
+def completion_manifest(root, fine_tune_amp_mode="fp16"):
     rows = [
         validate_cell(root, spec, fine_tune_amp_mode)
         for spec in expected_cells()
@@ -210,13 +208,26 @@ def finalize(root, allow_incomplete, fine_tune_amp_mode="fp16"):
         ),
         "cells": rows,
     }
+    return manifest
+
+
+def finalize(root, allow_incomplete, fine_tune_amp_mode="fp16"):
+    output_dir = root / "final_plotting_tables"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    manifest = completion_manifest(root, fine_tune_amp_mode)
+    complete = [
+        row for row in manifest["cells"] if row["status"] == "complete"
+    ]
+    invalid = [
+        row for row in manifest["cells"] if row["status"] == "invalid"
+    ]
     write_json(output_dir / "completion_manifest.json", manifest)
     write_tsv(
         output_dir / "completion_manifest.tsv",
         [{
             **row,
             "errors": json.dumps(row["errors"]),
-        } for row in rows],
+        } for row in manifest["cells"]],
         ["task_id", "subset_name", "model_type", "subset_size", "replicate",
          "status", "classification", "accepted_attempt", "accepted_seed",
          "amp_mode", "errors"],
@@ -267,10 +278,40 @@ def main():
         choices=("fp16", "bf16", "off"),
         default="fp16",
     )
-    args = parser.parse_args()
-    manifest = finalize(
-        args.root, args.allow_incomplete, args.fine_tune_amp_mode
+    parser.add_argument(
+        "--validate-only-model-type",
+        choices=("finetuned", "linear_probe"),
+        help="Read-only eligibility check; do not write completion outputs.",
     )
+    args = parser.parse_args()
+    if args.validate_only_model_type:
+        manifest = completion_manifest(args.root, args.fine_tune_amp_mode)
+        scoped = [
+            row for row in manifest["cells"]
+            if row["model_type"] == args.validate_only_model_type
+        ]
+        complete_count = sum(row["status"] == "complete" for row in scoped)
+        report = {
+            "output_root": manifest["output_root"],
+            "model_type": args.validate_only_model_type,
+            "expected_task_count": len(scoped),
+            "complete_task_count": complete_count,
+            "all_tasks_complete": complete_count == len(scoped),
+            "invalid_or_incomplete": [
+                {
+                    "task_id": row["task_id"],
+                    "status": row["status"],
+                    "errors": row["errors"],
+                }
+                for row in scoped if row["status"] != "complete"
+            ],
+        }
+        print(json.dumps(report, indent=2))
+        if not report["all_tasks_complete"]:
+            raise SystemExit(1)
+        return
+    manifest = finalize(args.root, args.allow_incomplete,
+                        args.fine_tune_amp_mode)
     print(json.dumps({
         key: manifest[key] for key in (
             "output_root", "expected_task_count", "complete_task_count",

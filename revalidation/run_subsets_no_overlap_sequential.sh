@@ -17,6 +17,8 @@ Options:
   --amp-mode fp16|bf16|off  Fine-tuning precision only (default: fp16).
   --force-reevaluate  Evaluate accepted checkpoints only; never train.
   --plan        Display resolved train/evaluate commands without running.
+  --fresh-linear-probe-plan
+                With --plan, ignore existing probe acceptance artifacts.
 EOF
 }
 
@@ -25,6 +27,7 @@ END=""
 FULL=0
 PLAN=0
 FORCE_REEVALUATE=0
+FRESH_LINEAR_PROBE_PLAN=0
 RUNTIME="conda"
 OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724}"
 NONFINITE_POLICY="recover-last-good"
@@ -44,6 +47,7 @@ while (($#)); do
     --seed-list) SEED_LIST="$2"; shift 2 ;;
     --amp-mode) FINETUNE_AMP_MODE="$2"; shift 2 ;;
     --force-reevaluate) FORCE_REEVALUATE=1; shift ;;
+    --fresh-linear-probe-plan) FRESH_LINEAR_PROBE_PLAN=1; shift ;;
     --plan|--dry-run) PLAN=1; shift ;;
     *) usage; exit 2 ;;
   esac
@@ -65,6 +69,10 @@ END="${END:-${START}}"
 [[ "${FINETUNE_AMP_MODE}" == fp16 || "${FINETUNE_AMP_MODE}" == bf16 ||
    "${FINETUNE_AMP_MODE}" == off ]] ||
   { echo "Invalid AMP mode: ${FINETUNE_AMP_MODE}; expected fp16, bf16, or off" >&2; exit 2; }
+if ((FRESH_LINEAR_PROBE_PLAN)) && ((PLAN == 0)); then
+  echo "--fresh-linear-probe-plan requires --plan" >&2
+  exit 2
+fi
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TASK_RUNNER="${REPO_ROOT}/revalidation/run_subset_task.sh"
@@ -77,6 +85,7 @@ run_stage() {
   local seed="${3:-42}"
   local attempt="${4:-1}"
   local amp_mode="${5:-${FINETUNE_AMP_MODE}}"
+  local future_checkpoint="${6:-0}"
   local args=(
     --stage "${stage}" --task-id "${task}" --runtime "${RUNTIME}"
     --output-root "${OUTPUT_ROOT}" --nonfinite-policy "${NONFINITE_POLICY}"
@@ -86,6 +95,7 @@ run_stage() {
     --amp-mode "${amp_mode}"
   )
   ((PLAN)) && args+=(--dry-run)
+  ((future_checkpoint)) && args+=(--future-checkpoint)
   "${TASK_RUNNER}" "${args[@]}"
 }
 
@@ -397,7 +407,12 @@ for ((task=START; task<=END; task++)); do
     else
       run_stage train "${task}" 42 1
     fi
-    run_stage evaluate "${task}" 42 1
+    future_checkpoint=0
+    if ((FRESH_LINEAR_PROBE_PLAN && task >= 21)); then
+      future_checkpoint=1
+    fi
+    run_stage evaluate "${task}" 42 1 "${FINETUNE_AMP_MODE}" \
+      "${future_checkpoint}"
     continue
   fi
 

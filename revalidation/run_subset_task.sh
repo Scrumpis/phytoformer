@@ -13,6 +13,7 @@ Usage: revalidation/run_subset_task.sh
   [--amp-mode fp16|bf16|off]
   [--gradient-diagnostics boundary|every-microbatch]
   [--future-checkpoint]  Dry-run evaluation placeholder; ignore old acceptance.
+  [--preflight-only]  Validate prerequisites and CUDA without creating files.
 EOF
 }
 
@@ -23,6 +24,7 @@ OUTPUT_ROOT="${SUBSET_PUBLICATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/atha
 NONFINITE_POLICY="recover-last-good"
 DRY_RUN=0
 FUTURE_CHECKPOINT=0
+PREFLIGHT_ONLY=0
 SEED=42
 ATTEMPT_NUMBER=1
 LEARNING_RATE="0.0001"
@@ -44,6 +46,7 @@ while (($#)); do
     --amp-mode) AMP_MODE="$2"; shift 2 ;;
     --dry-run) DRY_RUN=1; shift ;;
     --future-checkpoint) FUTURE_CHECKPOINT=1; shift ;;
+    --preflight-only) PREFLIGHT_ONLY=1; shift ;;
     *) usage; exit 2 ;;
   esac
 done
@@ -66,6 +69,10 @@ done
 if ((FUTURE_CHECKPOINT)) &&
    { ((DRY_RUN == 0)) || [[ "${STAGE}" != "evaluate" ]]; }; then
   echo "--future-checkpoint requires --stage evaluate --dry-run" >&2
+  exit 2
+fi
+if ((PREFLIGHT_ONLY)) && [[ "${STAGE}" != "train" ]]; then
+  echo "--preflight-only requires --stage train" >&2
   exit 2
 fi
 
@@ -159,6 +166,27 @@ fi
 
 effective_amp_mode="${AMP_MODE}"
 [[ "${model_type}" == linear_probe ]] && effective_amp_mode="not_applicable"
+CUBLAS_WORKSPACE_CONFIG_VALUE="not_applicable"
+PROCESS_EXEC=("${EXEC[@]}")
+RUNTIME_CHECK_CODE='import torch, enformer_pytorch, tfrecord
+assert torch.cuda.is_available()
+print(torch.cuda.get_device_name(0))'
+if [[ "${STAGE}" == "train" && "${model_type}" == "linear_probe" ]]; then
+  CUBLAS_WORKSPACE_CONFIG_VALUE=":4096:8"
+  if [[ "${RUNTIME}" == "conda" ]]; then
+    PROCESS_EXEC=(env
+      "CUBLAS_WORKSPACE_CONFIG=${CUBLAS_WORKSPACE_CONFIG_VALUE}"
+      "${EXEC[@]}")
+  else
+    PROCESS_EXEC=(env
+      "SINGULARITYENV_CUBLAS_WORKSPACE_CONFIG=${CUBLAS_WORKSPACE_CONFIG_VALUE}"
+      "${EXEC[@]}")
+  fi
+  RUNTIME_CHECK_CODE='import os, torch, enformer_pytorch, tfrecord
+assert torch.cuda.is_available()
+assert os.environ.get("CUBLAS_WORKSPACE_CONFIG") in (":4096:8", ":16:8")
+print(torch.cuda.get_device_name(0))'
+fi
 
 if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" ]]; then
   COMMAND=("${EXEC[@]}" -u "${REPO_ROOT}/finetune/finetune_enformer.py"
@@ -182,7 +210,7 @@ if [[ "${STAGE}" == "train" && "${model_type}" == "finetuned" ]]; then
 elif [[ "${STAGE}" == "train" ]]; then
   # Linear probes freeze the trunk, fail closed on nonfinite values, and save
   # the lowest finite validation-loss head within the fixed step budget.
-  COMMAND=("${EXEC[@]}" -u "${REPO_ROOT}/finetune/eval_enformer.py"
+  COMMAND=("${PROCESS_EXEC[@]}" -u "${REPO_ROOT}/finetune/eval_enformer.py"
     --baseline linear_probe --probe-only --save-probe-ckpt "${checkpoint}"
     --probe-metadata-path "${checkpoint_metadata}"
     --base-model "${BASE_MODEL}"
@@ -233,6 +261,23 @@ amp_identity_matches() {
   [[ "${model_type}" == linear_probe ]] ||
     grep -qx $'amp_mode\t'"${effective_amp_mode}" "${marker}"
 }
+if ((PREFLIGHT_ONLY)); then
+  "${CONDA_PYTHON}" "${DATA_PREFLIGHT}" \
+    --data-root "${DATA_ROOT}" --subset-root "${SUBSET_ROOT}" \
+    --expected-data-root "${DATA_ROOT}" >/dev/null
+  printf '%s  %s\n' "${BASE_MODEL_SHA256}" "${BASE_MODEL_WEIGHTS}" |
+    sha256sum --check --status ||
+    { echo "Base-model hash mismatch" >&2; exit 4; }
+  if [[ "${RUNTIME}" == "sif" ]]; then
+    printf '%s  %s\n' "${SIF_SHA256}" "${SIF}" |
+      sha256sum --check --status ||
+      { echo "SIF hash mismatch" >&2; exit 4; }
+  fi
+  "${PROCESS_EXEC[@]}" -c "${RUNTIME_CHECK_CODE}"
+  printf 'Preflight passed: task=%s model_type=%s command=%s\n' \
+    "${TASK_ID}" "${model_type}" "${command_text}"
+  exit 0
+fi
 if ((DRY_RUN)); then
   printf 'task_id=%s\tstage=%s\tmodel_type=%s\ttracks=%s\treplicate=%s\tseed=%s\tattempt=%s\tindices=%s\toutput=%s\tcell_output=%s\toutput_root=%s\truntime=%s\tnonfinite_policy=%s\tamp_mode=%s' \
     "${TASK_ID}" "${STAGE}" "${model_type}" "${tracks}" "${replicate}" \
@@ -244,7 +289,8 @@ if ((DRY_RUN)); then
   else
     printf '\tprobe_learning_rate=0.0003\tprobe_weight_decay=0.0001'
     printf '\tprobe_steps_maximum=5000\tprobe_validation_interval=200'
-    printf '\tprobe_gradient_clip_max_norm=1.0'
+  printf '\tprobe_gradient_clip_max_norm=1.0'
+  printf '\tcublas_workspace_config=%s' "${CUBLAS_WORKSPACE_CONFIG_VALUE}"
   fi
   printf '\n'
   printf 'command=%s\n' "${command_text}"
@@ -326,8 +372,7 @@ if [[ "${RUNTIME}" == "sif" ]]; then
   printf '%s  %s\n' "${SIF_SHA256}" "${SIF}" |
     sha256sum --check --status || { echo "SIF hash mismatch" >&2; exit 4; }
 fi
-"${EXEC[@]}" -c \
-  'import torch, enformer_pytorch, tfrecord; assert torch.cuda.is_available(); print(torch.cuda.get_device_name(0))' \
+"${PROCESS_EXEC[@]}" -c "${RUNTIME_CHECK_CODE}" \
   > "${stage_dir}/gpu_runtime_check.txt"
 
 {
@@ -349,7 +394,7 @@ fi
   printf 'baseline_training_code_commit\t%s\n' "${BASELINE_COMMIT}"
   printf 'git_status_short\t%s\n' "$(git -C "${REPO_ROOT}" status --short | tr '\n' ';')"
   printf 'runtime\t%s\n' "${RUNTIME}"
-  printf 'python_executable\t%s\n' "${EXEC[*]}"
+  printf 'python_executable\t%s\n' "${PROCESS_EXEC[*]}"
   printf 'slurm_job_id_optional\t%s\n' "${SLURM_JOB_ID:-none}"
   printf 'slurm_array_task_id_optional\t%s\n' "${SLURM_ARRAY_TASK_ID:-none}"
   printf 'nonfinite_policy\t%s\n' "${NONFINITE_POLICY}"
@@ -365,6 +410,8 @@ fi
     printf 'probe_learning_rate\t0.0003\n'
     printf 'probe_weight_decay\t0.0001\n'
     printf 'probe_gradient_clip_max_norm\t1.0\n'
+    printf 'cublas_workspace_config\t%s\n' \
+      "${CUBLAS_WORKSPACE_CONFIG_VALUE}"
     printf 'probe_shuffle_buffer\t128\n'
     printf 'probe_train_reverse_complement\ttrue\n'
     printf 'probe_deterministic_requested\ttrue\n'

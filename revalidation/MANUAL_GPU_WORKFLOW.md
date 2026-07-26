@@ -24,6 +24,13 @@ finite validation Poisson NLL. Probe training uses deterministic bounded
 example shuffling and training-only reverse-complement augmentation; neither
 validation nor test examples are augmented. Test metrics never select the
 probe checkpoint.
+
+The deterministic probe process is launched with
+`CUBLAS_WORKSPACE_CONFIG=:4096:8` set by the task runner before Python starts.
+The resolved command and probe provenance record this value, and runtime
+preflight rejects a deterministic probe if the in-process value is not
+`:4096:8` or `:16:8`. Caller shell state is neither required nor trusted.
+Fine-tuning commands do not receive this probe-only environment setting.
 Fine-tuning defaults to FP16 for backward compatibility. Select BF16 or
 full-precision autocast-off execution explicitly with `--amp-mode bf16` or
 `--amp-mode off`. The option does not change linear-probe training.
@@ -59,6 +66,15 @@ cells (tasks 21–41) under the production root's `rerun_archive/`, then
 retrains and reevaluates those cells with fixed seed 42. It never selects,
 retrains, archives, or reevaluates fine-tuned tasks 0–20. Without this flag,
 normal completion-resume behavior is unchanged.
+
+Before moving any probe cell, a real forced rerun performs a read-only
+eligibility check of all 21 fine-tuned cells using their recorded AMP mode,
+validates the data/model/runtime prerequisites, and confirms CUDA is
+available. Archive destinations for all probe cells are resolved before the
+first move. Archive moves share one batch identifier and are rolled back if a
+move fails. Fine-tuned identity files are hashed before probe work and checked
+again afterward. A failed launcher is returned immediately and does not run
+the grid finalizer.
 
 Its plan deliberately prints `ACCEPTED_ATTEMPT` and
 `DRY_RUN_CHECKPOINT_SHA256` for every future probe evaluation. These are

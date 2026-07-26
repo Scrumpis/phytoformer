@@ -126,10 +126,32 @@ def run_task_plan(tmp_path, task_id, amp_mode=None):
     return subprocess.run(command, text=True, capture_output=True)
 
 
-def make_top_runner_harness(tmp_path):
+def make_top_runner_harness(tmp_path, preflight_fail=False):
     root = tmp_path / "repo"
     (root / "revalidation").mkdir(parents=True)
     output_root = tmp_path / "output"
+    for task in range(21):
+        sizes = (1, 2, 4, 8, 16, 32, 64)
+        size = sizes[(task % 21) // 3]
+        replicate = task % 3 + 1
+        name = f"tair10_targets_{size}_rep{replicate}"
+        fine = output_root / name / "finetuned"
+        attempt = fine / "attempts" / "attempt_1_seed42"
+        write_pairs(fine / "accepted_attempt.tsv", {
+            "attempt_number": "1",
+            "seed": "42",
+            "attempt_dir": str(attempt),
+            "amp_mode": "bf16",
+        })
+        for path in (
+            fine / "pilot_or_cell_classification.tsv",
+            attempt / "train" / "provenance.tsv",
+            attempt / "evaluate" / "complete.tsv",
+            attempt / f"{name}_finetuned.pth.sha256",
+            fine / "accepted_plotting_outputs" / "provenance.json",
+        ):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("fixture\n")
     text = TOP_RUNNER.read_text().replace(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/"
         "subset_grid_lr1e-4_final_20260724",
@@ -141,11 +163,17 @@ def make_top_runner_harness(tmp_path):
     task_stub = root / "revalidation" / "run_subset_task.sh"
     task_stub.write_text(
         "#!/usr/bin/env bash\n"
-        "task=''; amp='fp16'\n"
+        "task=''; amp='fp16'; preflight=0\n"
         "while (($#)); do case \"$1\" in\n"
         "  --task-id) task=\"$2\"; shift 2;;\n"
         "  --amp-mode) amp=\"$2\"; shift 2;;\n"
+        "  --preflight-only) preflight=1; shift;;\n"
         "  *) shift;; esac; done\n"
+        + (
+            "if ((preflight)); then echo AssertionError >&2; exit 1; fi\n"
+            if preflight_fail else
+            "if ((preflight)); then echo 'fixture GPU'; exit 0; fi\n"
+        ) +
         "sizes=(1 2 4 8 16 32 64); idx=$((task % 21)); "
         "size=${sizes[$((idx / 3))]}; rep=$((idx % 3 + 1));\n"
         "model=finetuned; ((task >= 21)) && model=linear_probe\n"
@@ -231,9 +259,32 @@ def test_linear_probe_command_ignores_fine_tune_amp_mode(tmp_path):
     assert "probe_learning_rate=0.0003" in summary
     assert "probe_weight_decay=0.0001" in summary
     assert "probe_gradient_clip_max_norm=1.0" in summary
+    assert "cublas_workspace_config=:4096:8" in summary
     command = result.stdout.split("command=", 1)[1]
     assert "--probe-lr 3e-4" in command
+    assert "env CUBLAS_WORKSPACE_CONFIG=:4096:8" in command
+    assert command.index("CUBLAS_WORKSPACE_CONFIG=:4096:8") < command.index(
+        "eval_enformer.py"
+    )
     assert "--amp-mode" not in command
+
+
+def test_deterministic_probe_preflight_rejects_missing_cublas_environment():
+    task = TASK.read_text()
+    assert (
+        'assert os.environ.get("CUBLAS_WORKSPACE_CONFIG") '
+        'in (":4096:8", ":16:8")'
+    ) in task
+    assert 'cublas_workspace_config\\t%s\\n' in task
+    assert '"CUBLAS_WORKSPACE_CONFIG=${CUBLAS_WORKSPACE_CONFIG_VALUE}"' in task
+
+
+def test_finetune_command_does_not_gain_probe_cublas_environment(tmp_path):
+    result = run_task_plan(tmp_path, 3, "bf16")
+    assert result.returncode == 0, result.stderr
+    command = result.stdout.split("command=", 1)[1]
+    assert "CUBLAS_WORKSPACE_CONFIG" not in command
+    assert "--amp-mode bf16" in command
 
 
 def test_bf16_finalization_rejects_fp16_completion(tmp_path):
@@ -250,7 +301,7 @@ def test_bf16_finalization_rejects_fp16_completion(tmp_path):
 def test_force_rerun_archives_previous_cell(tmp_path):
     runner, output_root = make_top_runner_harness(tmp_path)
     cell = output_root / "tair10_targets_2_rep1" / "finetuned"
-    cell.mkdir(parents=True)
+    cell.mkdir(parents=True, exist_ok=True)
     (cell / "preserved.txt").write_text("historical\n")
     result = subprocess.run(
         [str(runner), "--force-rerun", "3", "--amp-mode", "bf16"],
@@ -268,7 +319,7 @@ def test_force_rerun_archives_previous_cell(tmp_path):
 def test_force_rerun_plan_has_no_filesystem_side_effects(tmp_path):
     runner, output_root = make_top_runner_harness(tmp_path)
     cell = output_root / "tair10_targets_2_rep1" / "finetuned"
-    cell.mkdir(parents=True)
+    cell.mkdir(parents=True, exist_ok=True)
     preserved = cell / "preserved.txt"
     preserved.write_text("historical\n")
     before = sorted(
@@ -308,7 +359,7 @@ def test_force_rerun_linear_probes_archives_only_probe_cells(tmp_path):
     runner, output_root = make_top_runner_harness(tmp_path)
     fine = output_root / "tair10_targets_1_rep1" / "finetuned"
     probe = output_root / "tair10_targets_1_rep1" / "linear_probe"
-    fine.mkdir(parents=True)
+    fine.mkdir(parents=True, exist_ok=True)
     probe.mkdir(parents=True)
     (fine / "preserved-finetune.txt").write_text("fine\n")
     (probe / "preserved-probe.txt").write_text("probe\n")
@@ -327,6 +378,54 @@ def test_force_rerun_linear_probes_archives_only_probe_cells(tmp_path):
     assert "planned_task=20" not in result.stdout
     assert "planned_task=21" in result.stdout
     assert "planned_task=41" in result.stdout
+
+
+def test_forced_probe_runtime_preflight_failure_archives_nothing(tmp_path):
+    runner, output_root = make_top_runner_harness(
+        tmp_path, preflight_fail=True
+    )
+    first = output_root / "tair10_targets_1_rep1" / "linear_probe"
+    second = output_root / "tair10_targets_1_rep2" / "linear_probe"
+    for cell, value in ((first, "first\n"), (second, "second\n")):
+        cell.mkdir(parents=True)
+        (cell / "accepted_attempt.tsv").write_text(value)
+    result = subprocess.run(
+        [str(runner), "--force-rerun-linear-probes"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode != 0
+    assert "AssertionError" in result.stderr
+    assert (first / "accepted_attempt.tsv").read_text() == "first\n"
+    assert (second / "accepted_attempt.tsv").read_text() == "second\n"
+    assert not (output_root / "rerun_archive").exists()
+    assert "expected_task_count" not in result.stdout
+
+
+def test_forced_probe_rerun_preserves_prior_archive_and_archives_partial_cell(
+        tmp_path):
+    runner, output_root = make_top_runner_harness(tmp_path)
+    archive_root = output_root / "rerun_archive"
+    prior = archive_root / (
+        "tair10_targets_1_rep1_linear_probe.20260726T125502Z.4038879"
+    )
+    prior.mkdir(parents=True)
+    (prior / "failure.tsv").write_text("historical failure\n")
+    current = output_root / "tair10_targets_1_rep1" / "linear_probe"
+    current.mkdir(parents=True)
+    (current / "failure.tsv").write_text("new partial\n")
+    result = subprocess.run(
+        [str(runner), "--force-rerun-linear-probes"],
+        text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert (prior / "failure.tsv").read_text() == "historical failure\n"
+    archives = [
+        path for path in archive_root.glob(
+            "tair10_targets_1_rep1_linear_probe.*"
+        ) if path != prior
+    ]
+    assert len(archives) == 1
+    assert (archives[0] / "failure.tsv").read_text() == "new partial\n"
 
 
 def test_resume_archives_partial_work_and_skip_requires_validated_markers():
