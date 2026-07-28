@@ -27,8 +27,34 @@ R_LABEL_SIZE <- ANNOTATION_SIZE
 ROW_LABEL_SIZE <- TEXT_SIZE * 0.75
 
 args <- commandArgs(trailingOnly = TRUE)
-outdir <- ifelse(length(args) >= 1, args[1], ".")
+if (length(args) < 2) {
+  stop(
+    "Usage: Rscript fig2c_genomic_tracks.R output_dir ",
+    "heldout_finetuned_tracks.tsv"
+  )
+}
+outdir <- args[1]
+finetuned_tsv <- args[2]
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
+
+finetuned_tracks <- read.delim(
+  finetuned_tsv,
+  stringsAsFactors = FALSE,
+  check.names = FALSE
+)
+required_finetuned_columns <- c(
+  "assay", "identifier", "chromosome", "start", "end", "score"
+)
+missing_finetuned_columns <- setdiff(
+  required_finetuned_columns,
+  names(finetuned_tracks)
+)
+if (length(missing_finetuned_columns) > 0) {
+  stop(
+    "Fine-tuned track table is missing columns: ",
+    paste(missing_finetuned_columns, collapse = ", ")
+  )
+}
 
 display_bin_bp <- 25
 scale_quantile <- 0.995
@@ -49,10 +75,11 @@ assays <- list(
     end = region_end,
     tracks = data.frame(
       label = c("Zero-shot", "Fine-tuned", "True data"),
-      r_label = c("R = 0.18", "R = 0.78", ""),
+      r_label = c("", "", ""),
+      source_type = c("bigwig", "table", "bigwig"),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF133IZI.pred.bin128.bw",
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR12362023_avg4.pred.bin128.bw",
+        finetuned_tsv,
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12362023_avg4.dedup.bw"
       ),
       color = c(zeroshot_color, finetuned_color, true_color),
@@ -66,10 +93,11 @@ assays <- list(
     end = region_end,
     tracks = data.frame(
       label = c("Zero-shot", "Fine-tuned", "True data"),
-      r_label = c("R = 0.22", "R = 0.57", ""),
+      r_label = c("", "", ""),
+      source_type = c("bigwig", "table", "bigwig"),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF006FZE.pred.bin128.bw",
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR10881981_avg3.pred.bin128.bw",
+        finetuned_tsv,
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881981_avg3.dedup.bw"
       ),
       color = c(zeroshot_color, finetuned_color, true_color),
@@ -83,10 +111,11 @@ assays <- list(
     end = region_end,
     tracks = data.frame(
       label = c("Zero-shot", "Fine-tuned", "True data"),
-      r_label = c("R = 0.27", "R = 0.79", ""),
+      r_label = c("", "", ""),
+      source_type = c("bigwig", "table", "bigwig"),
       path = c(
         "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF967TSR.pred.bin128.bw",
-        "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/predictions/SRR31357470_avg2.pred.bin128.bw",
+        finetuned_tsv,
         "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357470_avg2.dedup.bw"
       ),
       color = c(zeroshot_color, finetuned_color, true_color),
@@ -108,6 +137,19 @@ read_bw_region <- function(path, chr, start_pos, end_pos) {
     end = end(x),
     score = mcols(x)$score
   )
+}
+
+read_table_region <- function(assay_name, chr, start_pos, end_pos) {
+  x <- finetuned_tracks[
+    finetuned_tracks$assay == assay_name &
+      finetuned_tracks$chromosome == chr &
+      finetuned_tracks$start <= end_pos &
+      finetuned_tracks$end >= start_pos,
+  ]
+  if (nrow(x) == 0) {
+    stop("No fine-tuned table rows overlap the display region for ", assay_name)
+  }
+  x[, c("start", "end", "score")]
 }
 
 bin_signal_mean <- function(df, region_start, region_end, bin_bp = 25) {
@@ -160,9 +202,14 @@ make_assay_title <- function(assay_name) {
     theme(plot.margin = margin(0, 5, 2, 5))
 }
 
-make_track_plot <- function(path, row_label, r_label, color, chr, region_start, region_end,
+make_track_plot <- function(path, source_type, assay_name, row_label, r_label,
+                            color, chr, region_start, region_end,
                             show_row_label = FALSE) {
-  raw <- read_bw_region(path, chr, region_start, region_end)
+  raw <- if (source_type == "table") {
+    read_table_region(assay_name, chr, region_start, region_end)
+  } else {
+    read_bw_region(path, chr, region_start, region_end)
+  }
   dat <- bin_signal_mean(raw, region_start, region_end, bin_bp = display_bin_bp)
 
   ymax <- get_track_ymax(dat, q = scale_quantile)
@@ -265,10 +312,82 @@ make_region_label <- function(chr, region_start, region_end) {
     theme(plot.margin = margin(0, 5, 0, 5))
 }
 
+correlation_rows <- data.frame(
+  assay = character(),
+  model = character(),
+  pearson_r = numeric(),
+  prediction_source = character(),
+  true_data_source = character(),
+  chromosome = character(),
+  region_start = integer(),
+  region_end = integer(),
+  display_bin_bp = integer(),
+  stringsAsFactors = FALSE
+)
+
 make_assay_stack <- function(assay_name, assay) {
+  true_raw <- read_bw_region(
+    assay$tracks$path[assay$tracks$label == "True data"],
+    assay$chr,
+    assay$start,
+    assay$end
+  )
+  true_binned <- bin_signal_mean(
+    true_raw, assay$start, assay$end, bin_bp = display_bin_bp
+  )
+  for (i in which(assay$tracks$label != "True data")) {
+    prediction_raw <- if (assay$tracks$source_type[i] == "table") {
+      read_table_region(assay_name, assay$chr, assay$start, assay$end)
+    } else {
+      read_bw_region(
+        assay$tracks$path[i], assay$chr, assay$start, assay$end
+      )
+    }
+    prediction_binned <- bin_signal_mean(
+      prediction_raw, assay$start, assay$end, bin_bp = display_bin_bp
+    )
+    if (!identical(prediction_binned$start, true_binned$start)) {
+      stop("Prediction and true-data bins are not aligned for ", assay_name)
+    }
+    valid <- is.finite(prediction_binned$score) &
+      is.finite(true_binned$score)
+    correlation <- NA_real_
+    if (sum(valid) < 2 ||
+        sd(prediction_binned$score[valid]) == 0 ||
+        sd(true_binned$score[valid]) == 0) {
+      assay$tracks$r_label[i] <- "R = undefined"
+    } else {
+      correlation <- cor(
+        prediction_binned$score[valid],
+        true_binned$score[valid],
+        method = "pearson"
+      )
+      assay$tracks$r_label[i] <- sprintf("R = %.2f", correlation)
+    }
+    correlation_rows <<- rbind(
+      correlation_rows,
+      data.frame(
+        assay = assay_name,
+        model = assay$tracks$label[i],
+        pearson_r = correlation,
+        prediction_source = assay$tracks$path[i],
+        true_data_source = assay$tracks$path[
+          assay$tracks$label == "True data"
+        ],
+        chromosome = assay$chr,
+        region_start = assay$start,
+        region_end = assay$end,
+        display_bin_bp = display_bin_bp,
+        stringsAsFactors = FALSE
+      )
+    )
+  }
+
   track_plots <- lapply(seq_len(nrow(assay$tracks)), function(i) {
     make_track_plot(
       path = assay$tracks$path[i],
+      source_type = assay$tracks$source_type[i],
+      assay_name = assay_name,
       row_label = assay$tracks$label[i],
       r_label = assay$tracks$r_label[i],
       color = assay$tracks$color[i],
@@ -312,5 +431,14 @@ save_fig1(
   height = 3.9
 )
 
+write.table(
+  correlation_rows,
+  file.path(outdir, "fig2c_displayed_region_correlations.tsv"),
+  sep = "\t",
+  quote = FALSE,
+  row.names = FALSE
+)
+
 message("Wrote: ", file.path(outdir, "fig2_tracks_zeroshot_finetuned_true_by_assay.pdf"))
 message("Wrote: ", file.path(outdir, "fig2_tracks_zeroshot_finetuned_true_by_assay.png"))
+message("Wrote: ", file.path(outdir, "fig2c_displayed_region_correlations.tsv"))

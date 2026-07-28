@@ -1,10 +1,61 @@
 # Phytoformer publication-readiness status
 
-Last updated: 2026-07-26
+Last updated: 2026-07-27
 
 Branch: `publication-audit-hpc`
 
-Commit at task start: `bb09f2c0960ec79005883116c6c17cefaf76ae19`
+Commit at task start: `526b4efc30d4a30346d9a705ee78d3e488bf871f`
+
+## Canonical full-model Figure 2A and 2C regeneration, 2026-07-27
+
+The completed 176-track BF16 fine-tuning run under
+`full_176_subset_protocol_bf16_lr1e-4_20260727` is now the canonical full-data
+source for Figure 2A and Figure 2C. Its held-out evaluation uses checkpoint
+SHA-256
+`243084606d092a8b53426bc5a8a9457f85b420392f2f2dc33f7509a3e4468c1a`,
+selected at epoch 32 by the lowest finite validation Poisson NLL
+(`2.0375354756479678`). The run completed cleanly at epoch 40 with BF16
+autocast, no recovered overflows, and a strictly loadable all-finite FP32
+checkpoint.
+
+Figure 2A now reads the evaluator's tab-separated per-track table directly.
+All 176 finite tracks were retained and the plotted median Pearson correlation
+is `0.725`.
+
+Figure 2C no longer uses the old full-model prediction BigWigs or manually
+entered correlation labels. The displayed Chr4 interval lies within corrected
+held-out test example 5 (zero-based), so a fail-closed extraction script
+selects the three named tracks directly from the canonical evaluation NPZ.
+It records hashes for the NPZ, corrected `sequences.bed`, target manifest, and
+extracted table. Display-region Pearson correlations are calculated from the
+plotted 25-bp representations and written to a TSV. The new fine-tuned values
+are ATAC `0.7863976722`, CAGE `0.4624606367`, and ChIP `0.6661485554`.
+The corresponding recalculated zero-shot values are ATAC `0.1098684462`, CAGE
+`0.0682747675`, and ChIP `0.1579791619`.
+
+Canonical regenerated outputs:
+
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/figure2_canonical_20260727/fig2a`
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/figure2_canonical_20260727/fig2c`
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/figure2_canonical_20260727/fig2c_extraction_provenance.json`
+- `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/figure2_canonical_20260727/fig2c_finetuned_heldout_tracks.tsv`
+
+Commands actually executed:
+
+- `python -m py_compile revalidation/extract_fig2c_heldout_tracks.py`: passed;
+- `revalidation/extract_fig2c_heldout_tracks.py` against the canonical
+  evaluation NPZ: passed, producing 3 × 896 track-bin rows;
+- publication plotting-container Figure 2A command: passed, 176/176 rows;
+- publication plotting-container Figure 2C command: passed;
+- visual inspection of both PNGs: passed;
+- artifact row-count, SHA-256, and provenance inspection: passed;
+- `git diff --check`: passed.
+
+No checkpoint, evaluation bundle, prior plot, BigWig, source dataset, or
+existing canonical output was overwritten. No training, evaluation, genome-
+wide prediction, or cluster job was launched. The smallest next action is to
+review manuscript Figure 2A/2C captions against the regenerated values and,
+if desired, assemble Figure 2 using the existing completed Figure 2B panel.
 
 ## Figure 2B font-path repair and regeneration, 2026-07-26
 

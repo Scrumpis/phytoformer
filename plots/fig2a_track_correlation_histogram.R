@@ -18,7 +18,7 @@ source(file.path(script_dir, "fig1_theme.R"))
 args <- commandArgs(trailingOnly = TRUE)
 
 if (length(args) < 1) {
-  stop("Usage: Rscript fig2a_track_correlation_histogram.R per_track_metrics.csv [output_dir]")
+  stop("Usage: Rscript fig2a_track_correlation_histogram.R per_track_metrics.{csv,tsv} [output_dir]")
 }
 
 infile <- args[1]
@@ -27,7 +27,17 @@ dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
 message("Reading: ", infile)
 
-df <- readr::read_csv(infile, show_col_types = FALSE, name_repair = "unique")
+df <- if (grepl("\\.tsv$", infile, ignore.case = TRUE)) {
+  readr::read_tsv(infile, show_col_types = FALSE, name_repair = "unique")
+} else {
+  readr::read_csv(infile, show_col_types = FALSE, name_repair = "unique")
+}
+
+required_columns <- c("pearson_r")
+missing_columns <- setdiff(required_columns, names(df))
+if (length(missing_columns) > 0) {
+  stop("Missing required columns: ", paste(missing_columns, collapse = ", "))
+}
 
 plot_df <- df %>%
   mutate(
