@@ -15,3 +15,11 @@ revalidation/logs/
 
 # Misc
 *.log
+
+# Large generated scientific/runtime artifacts (keep hashes/manifests instead)
+*.pth
+*.tfr
+*.npy
+*.npz
+*.sif
+diagnostics.jsonl

@@ -1,0 +1,3 @@
+index	genome	identifier	file	clip_soft	scale	sum_stat	description
+0	2	SRR21456840_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21456840_avg2.dedup.bw	256	1	sum	ATAC:flower (35d-42d) 16_8h 22C
+1	2	SRR18908786_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908786_avg2.dedup.bw	608	1	sum	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C

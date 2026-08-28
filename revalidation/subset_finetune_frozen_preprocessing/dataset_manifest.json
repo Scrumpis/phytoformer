@@ -1,0 +1,42 @@
+{
+  "assembly": "TAIR10",
+  "dataset_id": "dataset_403c3e65774b1253",
+  "files": {
+    "sequences.bed": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+    "statistics.json": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+    "targets.txt": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+    "tfrecords/test-0.tfr": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0",
+    "tfrecords/train-0.tfr": "71940734112e766331da17cfb9e92b01ee493d4eec81ec8c4bc97c30640509b1",
+    "tfrecords/train-1.tfr": "8c4cab4fbd7551a31cd06a62fa0e6e639e50ccc5a863b469cf03c17eb211977e",
+    "tfrecords/valid-0.tfr": "66eb87b0e11cb93822b2c70931a5af2bd65fa52b3a084cd0b8fdc443363c1600"
+  },
+  "geometry": {
+    "crop": 40960,
+    "input": 196608,
+    "pool": 128,
+    "target": 896
+  },
+  "preprocessing": {
+    "ATAC": {
+      "clip_soft": 256,
+      "scale": 1,
+      "sum_stat": "sum"
+    },
+    "CAGE": {
+      "clip_soft": 64,
+      "scale": 1,
+      "sum_stat": "sum"
+    },
+    "CHIP": {
+      "clip_soft": 608,
+      "scale": 1,
+      "sum_stat": "sum"
+    }
+  },
+  "schema": 1,
+  "splits": {
+    "test": 46,
+    "train": 473,
+    "valid": 46
+  }
+}

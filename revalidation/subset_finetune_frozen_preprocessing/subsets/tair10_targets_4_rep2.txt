@@ -1,0 +1,9 @@
+index	genome	identifier	file	clip_soft	scale	sum_stat	description
+0	2	SRR22306262_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306262_avg2.dedup.bw	256	1	sum	ATAC:seedling (12d) 16_8h 22C
+1	2	SRR22081695_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22081695_avg2.dedup.bw	256	1	sum	ATAC:seedling (14d) 12_12h 22C
+2	2	SRR23719451_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719451_avg2.dedup.bw	256	1	sum	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h
+3	2	SRR26098119_avg3	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098119_avg3.dedup.bw	256	1	sum	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light
+4	2	SRR22306274_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306274_avg2.dedup.bw	608	1	sum	CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712
+5	2	SRR28617284_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617284_avg2.dedup.bw	608	1	sum	CHIP:H3K36me3:pollen
+6	2	SRR27927424_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927424_avg2.dedup.bw	608	1	sum	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C
+7	2	SRR17488663_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488663_avg2.dedup.bw	608	1	sum	CHIP:H3K4me3:seedling (10d) 16_8h 23C
