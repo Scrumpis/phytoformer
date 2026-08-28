@@ -54,7 +54,7 @@ def get_args(argv=None):
     # ---- added knobs ----
     p.add_argument("--batch_size", type=int, default=2)
     p.add_argument("--accum_steps", type=int, default=8)
-    p.add_argument("--epochs", type=int, default=60)
+    p.add_argument("--epochs", type=int, default=100)
     p.add_argument("--patience", type=int, default=8)
     p.add_argument("--min_delta", type=float, default=1e-3)
     p.add_argument("--warmup_steps", type=int, default=5000)

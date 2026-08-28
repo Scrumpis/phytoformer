@@ -1,0 +1,36 @@
+{
+  "row_count": 176,
+  "old_row_count": 176,
+  "runtime_old_row_count": 176,
+  "exact_description_copies": 176,
+  "ambiguous": 0,
+  "missing": 0,
+  "changed_descriptions": 0,
+  "same_index_and_identity": 176,
+  "index_changes": 0,
+  "identifiers_preserved": 176,
+  "runtime_and_curated_stable_fields_identical": true,
+  "missing_indices": [],
+  "duplicated_indices": [],
+  "unexpected_new_accession_sets": 0,
+  "unexpected_missing_accession_sets": 0,
+  "hashes": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/preprocess/athaliana_tair10_targets.txt": "2a8bc902ee3468e041a28229839da1778ce1d8a989251a6233b058fab4254566",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/sumstat_scale_audit_20260827/final_targets_candidate/targets_sum_scale1.generated.txt": "2ea0fc5489cfa3bb97369fc59448816398dbc87cbe461195226307c60942e7ec",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/sumstat_scale_audit_20260827/final_targets_candidate/targets_sum_scale1.with_curated_descriptions.txt": "7a9468fcf943c71e3b306076a34769bdbe4176e2154940c31d0625302a71a23c"
+  },
+  "command": [
+    "revalidation/prepare_sum_scale1_targets_candidate.py",
+    "--generated",
+    "revalidation/sumstat_scale_audit_20260827/final_targets_candidate/targets_sum_scale1.generated.txt",
+    "--curated-old",
+    "preprocess/athaliana_tair10_targets.txt",
+    "--runtime-old",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--replicate-provenance",
+    "revalidation/sumstat_scale_audit_20260827/normalization_followup/replicate_provenance.tsv",
+    "--output-dir",
+    "revalidation/sumstat_scale_audit_20260827/final_targets_candidate"
+  ]
+}

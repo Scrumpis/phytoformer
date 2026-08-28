@@ -1,0 +1,9 @@
+stage	script_command	operation	affects_library_depth	affects_units	evidence
+BAM deduplication	samtools rmdup	duplicate removal before coverage	indirect	yes	production scripts
+event construction	bam_cov.py defaults	one alignment-end event per retained BAM alignment; paired mates separate	no	yes	no -a or -c in command
+multimapper handling	bam_cov.py -m 10	EM redistribution of NH<=20 read weight for 10 iterations	no	yes	command and local source
+GC correction	bam_cov.py -g -f FASTA	learned GC-bias correction of event coverage	no	yes	command and local source/log
+output threshold	bam_cov.py default	values below 0.003 written as zero; float16 BigWig	no	yes	local source
+replicate combination	avg_bw_groups.py	unweighted basewise np.nanmean	no	yes	local source plus arithmetic validation
+library depth	complete chain	no CPM/RPM/RPGC/total-tag division or depth downsampling found	NO	no	complete repository/script search
+target reader	basenji_data_read.py	scale -> 128-bp sum/mean -> soft clip -> hard clip	no	yes	executed SIF source hash

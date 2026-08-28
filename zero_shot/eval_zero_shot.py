@@ -111,19 +111,21 @@ def entry_dtype(entry: TrackEntry) -> str:
 
 def pearson_raw(x: np.ndarray, y: np.ndarray) -> float:
     m = np.isfinite(x) & np.isfinite(y)
-    if not m.any(): return np.nan
+    if m.sum() < 2: return np.nan
     xc = x[m] - x[m].mean()
     yc = y[m] - y[m].mean()
-    den = np.sqrt((xc*xc).sum() * (yc*yc).sum()) + 1e-12
+    den = np.sqrt((xc*xc).sum() * (yc*yc).sum())
+    if not np.isfinite(den) or den <= 0:
+        return np.nan
     return float((xc*yc).sum()/den)
 
 def metrics_all(x: np.ndarray, y: np.ndarray):
     m = np.isfinite(x) & np.isfinite(y)
-    if not m.any(): return (np.nan, np.nan, np.nan, np.nan, np.nan)
+    if m.sum() < 2: return (np.nan, np.nan, np.nan, np.nan, np.nan)
     x = x[m]; y = y[m]
     xc = x - x.mean(); yc = y - y.mean()
-    den = np.sqrt((xc*xc).sum() * (yc*yc).sum()) + 1e-12
-    r = float((xc*yc).sum()/den)
+    den = np.sqrt((xc*xc).sum() * (yc*yc).sum())
+    r = float((xc*yc).sum()/den) if np.isfinite(den) and den > 0 else np.nan
     d = x - y
     mse = float(np.mean(d*d))
     mae = float(np.mean(np.abs(d)))
@@ -387,12 +389,11 @@ def _set_intra_threads(n: int):
             pass
 
 def _regions_sig(regions, bin_bp):
+    """Content identity for every ordered evaluation interval and bin size."""
     h = hashlib.md5()
-    h.update(str(bin_bp).encode())
-    h.update(str(len(regions)).encode())
-    if regions:
-        h.update(str(regions[0]).encode())
-        h.update(str(regions[-1]).encode())
+    h.update(f"bin={int(bin_bp)}\n".encode())
+    for chrom, start, end in regions:
+        h.update(f"{chrom}\t{int(start)}\t{int(end)}\n".encode())
     return h.hexdigest()
 
 def get_binned_vector_abs_cached(bw_path, regions_abs, bin_bp, stat, cache_dir):
@@ -403,11 +404,12 @@ def get_binned_vector_abs_cached(bw_path, regions_abs, bin_bp, stat, cache_dir):
         return v
     os.makedirs(cache_dir, exist_ok=True)
     try:
-        mtime = int(os.path.getmtime(bw_path))
+        st = os.stat(bw_path)
+        file_identity = f"{st.st_size}|{st.st_mtime_ns}"
     except Exception:
-        mtime = 0
+        file_identity = "unavailable"
     sig = _regions_sig(regions_abs, bin_bp)
-    key = hashlib.md5(f"ABS|{bw_path}|{mtime}|{bin_bp}|{stat}|{sig}".encode()).hexdigest()
+    key = hashlib.md5(f"ABS|{bw_path}|{file_identity}|{bin_bp}|{stat}|{sig}".encode()).hexdigest()
     npz = os.path.join(cache_dir, f"{key}.npz")
     if os.path.exists(npz):
         try:
@@ -503,11 +505,16 @@ def _eval_one_target(payload):
         )
         if p_vec.size == 0:
             continue
-        n = min(len(p_vec), len(t_vec))
+        if len(p_vec) != len(t_vec):
+            raise RuntimeError(
+                f"Binned-vector length mismatch for target {ti} and prediction {pi}: "
+                f"target={len(t_vec)}, prediction={len(p_vec)}"
+            )
+        n = len(t_vec)
         if n == 0:
             continue
-        pv = p_vec[:n].astype(np.float64, copy=False)
-        tv = t_vec[:n].astype(np.float64, copy=False)
+        pv = p_vec.astype(np.float64, copy=False)
+        tv = t_vec.astype(np.float64, copy=False)
 
         r_raw = pearson_raw(pv, tv)
 
@@ -641,8 +648,11 @@ def main():
             {i: e.path for i,e in targ_map.items()},
             use_eval_bed=None
         )
-        _progress_print(f"[INFO] Using covered-overlap absolute regions across {len(pred_map)} preds and {len(targ_map)} targets (chunks={len(regions_abs)}).", a
-rgs.progress)
+        _progress_print(
+            f"[INFO] Using covered-overlap absolute regions across {len(pred_map)} preds "
+            f"and {len(targ_map)} targets (chunks={len(regions_abs)}).",
+            args.progress,
+        )
     else:
         regions_abs = load_bed(args.eval_bed)
         if not regions_abs:

@@ -122,7 +122,11 @@ extract_antibody <- function(dtype, desc) {
 
 message("Reading: ", infile)
 
-df <- readr::read_csv(infile, show_col_types = FALSE, name_repair = "unique")
+df <- if (tolower(tools::file_ext(infile)) %in% c("tsv", "txt")) {
+  readr::read_tsv(infile, show_col_types = FALSE, name_repair = "unique")
+} else {
+  readr::read_csv(infile, show_col_types = FALSE, name_repair = "unique")
+}
 
 plot_df <- df %>%
   mutate(

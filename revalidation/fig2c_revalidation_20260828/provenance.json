@@ -1,0 +1,96 @@
+{
+  "record_type": "fig2c_and_full176_preprocessing_ab_revalidation",
+  "created_at_utc": "2026-08-28T13:52:10.145788+00:00",
+  "command": [
+    "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/run_revalidation.py",
+    "--historical-canonical-eval",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/held_out_test_evaluation",
+    "--historical-protocol-eval",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation",
+    "--new-eval",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400",
+    "--historical-targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--new-targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+    "--sequences-bed",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+    "--output-dir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828"
+  ],
+  "git_branch": "publication-audit-hpc",
+  "git_commit": "14fda5419a33b608ee5b47c35f8cd53e0be32700",
+  "git_status_short": "M PUBLICATION_STATUS.md\n M finetune/finetune_enformer.py\n M plots/README.md\n M plots/assemble_fig1.R\n M plots/fig1_theme.R\n M plots/fig1a_overall_distribution_histogram.R\n M plots/fig1b_biological_category_heatmap.R\n M plots/fig1c_best_match_histogram.R\n M plots/fig1d_genomic_tracks.R\n M preprocess/scripts/make_targets.py\n M zero_shot/eval_zero_shot.py\n M zero_shot/run_zero_shot.py\n?? plots/assemble_fig1_vector.R\n?? plots/fig1b_best_match_histogram.R\n?? plots/fig1c_best_match_categories.R\n?? publication_controls_20260727/README.md\n?? publication_controls_20260727/STATUS.json\n?? publication_controls_20260727/figures/\n?? publication_controls_20260727/report/\n?? publication_controls_20260727/results/\n?? publication_controls_20260727/run_manifest.json\n?? publication_controls_20260727/runs/\n?? publication_controls_20260727/scripts/evaluate_full176_seed_pair.sh\n?? publication_controls_20260727/scripts/run_full176_seed_pair.sh\n?? publication_controls_20260727/tables/\n?? revalidation/FIG1_REVALIDATION_20260826.md\n?? revalidation/audit_normalization_followup.py\n?? revalidation/audit_sumstat_scale.py\n?? revalidation/clipping_audit_20260827/\n?? revalidation/clipping_equivalence_audit_20260827/\n?? revalidation/compare_fig3_regeneration.py\n?? revalidation/determine_softclip_thresholds.py\n?? revalidation/fig1_runtime_requirements.txt\n?? revalidation/fig2c_revalidation_20260828/\n?? revalidation/preflight_publication_checkpoint.py\n?? revalidation/prepare_fig1_canonical_panels.py\n?? revalidation/prepare_sum_scale1_targets_candidate.py\n?? revalidation/preprocessing_ab_20260828/\n?? revalidation/regenerate_fig1_human_zero_shot.py\n?? revalidation/run_clipping_equivalence_audit.py\n?? revalidation/run_clipping_equivalence_audit.sh\n?? revalidation/run_determine_softclip_thresholds.sh\n?? revalidation/run_fig1_canonical_figure.sh\n?? revalidation/run_fig1_human_zero_shot.sh\n?? revalidation/run_fig3_canonical_regeneration.sh\n?? revalidation/run_normalization_followup.sh\n?? revalidation/run_retrieval_threshold_grid.py\n?? revalidation/run_sparse_peak_validation.sh\n?? revalidation/run_sumstat_scale_audit.sh\n?? revalidation/softclip_threshold_selection_20260827/\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/\n?? revalidation/summarize_clipping_equivalence.py\n?? revalidation/sumstat_scale_audit_20260827/\n?? revalidation/validate_clipping_equivalence_audit.py\n?? revalidation/validate_fig1_canonical_figure.py\n?? revalidation/validate_sparse_peak_thresholds.py\n?? run_evaluate_newpreprocess.sh\n?? run_finetune_newpreprocess.sh\n?? tests/publication_readiness/test_fig1_human_zero_shot.py\n?? tests/publication_readiness/test_fig3_regeneration_contract.py\n?? tests/publication_readiness/test_make_targets_defaults.py\n?? tests/publication_readiness/test_softclip_threshold_selection.py\n?? tests/publication_readiness/test_sparse_peak_validation.py\n?? tests/publication_readiness/test_sumstat_scale_audit.py\n?? tests/publication_readiness/test_zero_shot_evaluator.py",
+  "python": "3.10.8",
+  "numpy": "1.26.4",
+  "matplotlib": "3.10.0",
+  "inputs": {
+    "historical_canonical_evaluation": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/held_out_test_evaluation",
+      "files": {
+        "provenance.json": "07b99a044d0673d41cd0599c943801f74bb072f69d791f2265f0abb8627e276b",
+        "summary.json": "295f09652e304a34fb8dc60d80c9e3b3d1242664783f5b4f9dae4d6df929fb1d",
+        "per_track_metrics.tsv": "c1123e3880576cf475ac20434f05c1bda40260259ab38095cd7c86026b2f4f43",
+        "predictions_and_targets.npz": "aaf492555fc315621b5229aa2b02bfe1c3d38af8206c55cd00dd2d714913c092"
+      }
+    },
+    "historical_protocol_evaluation": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation",
+      "files": {
+        "provenance.json": "e283a700111adbe8fc7ede90e849c49e90af36c3c63b0d4c19aef248af6f6696",
+        "summary.json": "e162454b4577b7613d965f2e2a2642fca2e0cffd6a05f574004f94425bd33a20",
+        "per_track_metrics.tsv": "f8737d479a312d3149baefd38ae6789c6f9f75f1bd6ef2079035809c93790008",
+        "predictions_and_targets.npz": "5ee7ada280adec5c6dc164ac36ec3579fd74e81f41c8f157483600653883d970"
+      }
+    },
+    "new_evaluation": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400",
+      "files": {
+        "provenance.json": "7c6067c0a748fd4ebb4c838159b6e7a47cefcb9801e89b9c851b0612947dbd0e",
+        "summary.json": "4bfa7c1917099af1c7a1aba01b270470b25ff1d0cd8b8aff2b2172fc61ea80f0",
+        "per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+        "predictions_and_targets.npz": "780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50"
+      }
+    },
+    "historical_targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    "new_targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d"
+    },
+    "sequences_bed": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    }
+  },
+  "canonical_figure_contract": {
+    "region": [
+      "Chr4",
+      14310000,
+      14325000
+    ],
+    "tracks": {
+      "ATAC": "SRR12362023_avg4",
+      "CAGE": "SRR10881981_avg3",
+      "ChIP": "SRR31357470_avg2"
+    },
+    "test_example_zero_based": 5,
+    "model_bins_bp": 128,
+    "display_bins_bp": 25,
+    "visual_upper_quantile": 0.995
+  },
+  "supplemental_strong_chip": {
+    "region": [
+      "Chr3",
+      13589000,
+      13604000
+    ],
+    "identifier": "SRR15853528_avg2",
+    "test_example_zero_based": 21
+  },
+  "interpretation_boundary": "Primary canonical comparison differs in preprocessing and training implementation (historical BF16 versus new FP16). Protocol-matched sensitivity uses FP16 for both, but the new run had a 100-epoch maximum and selected epoch 66 versus historical 60-epoch maximum/epoch 26. Neither is a pure one-variable preprocessing experiment.",
+  "soft_clip_equation": "f(x)=x for x<=T; f(x)=T+sqrt(x-T) for x>T"
+}

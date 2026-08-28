@@ -1,0 +1,47 @@
+{
+  "command": [
+    "revalidation/audit_normalization_followup.py",
+    "--data-root",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess",
+    "--targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--raw-metadata",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/entrez/test_filtered_metadata.tsv",
+    "--averaged-metadata",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/averaged_metadata.tsv",
+    "--training-tensor",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+    "--sif",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif",
+    "--output-dir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/sumstat_scale_audit_20260827/normalization_followup"
+  ],
+  "inputs": {
+    "targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    "raw_metadata": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/entrez/test_filtered_metadata.tsv",
+      "sha256": "637a45f6b1d90b380795478a2ea21252b06095804403fc1781c55a0283b7e50c"
+    },
+    "averaged_metadata": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/averaged_metadata.tsv",
+      "sha256": "424d328b7ab880e62f9bb6aa96cc02b416fa1b9f555ced5b6ed5c4e0accd5a1b"
+    },
+    "training_tensor": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+      "sha256": "c545a3171296ec6e6164f722d2dc0b077bfe69c9ca1bfbd004b1d64098e1ad07"
+    },
+    "sif": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/singularity/basenji-preprocess.sif",
+      "sha256": "00f9543d5b1cd3df0529c6f7db3982a942dc972ec372f50b98063ed7f9058e3b"
+    }
+  },
+  "counts": {
+    "final_tracks": 176,
+    "source_runs": 409,
+    "explicit_input_rows": 27
+  },
+  "independence": "No prediction, metric, model, validation target, or test target input."
+}

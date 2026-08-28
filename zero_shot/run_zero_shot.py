@@ -44,6 +44,8 @@ def get_args():
 
     # Modes
     p.add_argument("--checkpoint", default="", help="Fine-tuned checkpoint (.pth). Supports single-/dual-/multi-head.")
+    p.add_argument("--base-model", default="EleutherAI/enformer-official-rough",
+                   help="Pinned local snapshot or model identifier used to construct the Enformer architecture.")
     p.add_argument("--use-base-enformer", action="store_true",
                    help="Use Enformer’s pretrained human/mouse heads (zero-shot base mode).")
 
@@ -283,6 +285,7 @@ def _extract_multi_head_names(sd_keys: List[str]) -> List[str]:
 # ------------------------ model load -----------------------
 def load_model_finetuned(num_tracks_from_targets: int,
                          checkpoint: str,
+                         base_model: str,
                          device: torch.device,
                          finetuned_head_flag: str):
     """
@@ -292,7 +295,7 @@ def load_model_finetuned(num_tracks_from_targets: int,
     if not checkpoint:
         raise SystemExit("[ERR] --checkpoint is required for fine-tuned mode.")
     print("[INFO] Loading Enformer backbone (fine-tuned mode)...")
-    enformer = from_pretrained("EleutherAI/enformer-official-rough")
+    enformer = from_pretrained(base_model)
 
     sd = torch.load(checkpoint, map_location="cpu")
     if isinstance(sd, dict) and "state_dict" in sd:
@@ -309,8 +312,8 @@ def load_model_finetuned(num_tracks_from_targets: int,
                                    num_tracks=num_tracks_from_targets,
                                    post_transformer_embed=False,
                                    output_activation=torch.nn.Softplus()).to(device)
-        missing, unexpected = model.load_state_dict(sd, strict=False)
-        print(f"[INFO] Loaded SINGLE-HEAD ckpt (missing={len(missing)}, unexpected={len(unexpected)}).")
+        model.load_state_dict(sd, strict=True)
+        print("[INFO] Strictly loaded SINGLE-HEAD checkpoint (missing=0, unexpected=0).")
         if finetuned_head_flag:
             print("[INFO] --finetuned-head provided but ignored for single-head.")
         model.eval()
@@ -335,8 +338,8 @@ def load_model_finetuned(num_tracks_from_targets: int,
             specs[name] = int(n)
 
         model = MultiHeadModel(enformer=enformer, head_specs=specs).to(device)
-        missing, unexpected = model.load_state_dict(sd, strict=False)
-        print(f"[INFO] Loaded MULTI-HEAD ckpt (heads={specs}, missing={len(missing)}, unexpected={len(unexpected)}).")
+        model.load_state_dict(sd, strict=True)
+        print(f"[INFO] Strictly loaded MULTI-HEAD checkpoint (heads={specs}, missing=0, unexpected=0).")
 
         # Choose head
         chosen = finetuned_head_flag.strip()
@@ -369,8 +372,8 @@ def load_model_finetuned(num_tracks_from_targets: int,
         nn_ = 1
 
     model = DualHeadModel(enformer=enformer, num_tracks_base=int(nb), num_tracks_new=int(nn_)).to(device)
-    missing, unexpected = model.load_state_dict(sd, strict=False)
-    print(f"[INFO] Loaded DUAL-HEAD ckpt (base={nb}, new={nn_}, missing={len(missing)}, unexpected={len(unexpected)}).")
+    model.load_state_dict(sd, strict=True)
+    print(f"[INFO] Strictly loaded DUAL-HEAD checkpoint (base={nb}, new={nn_}, missing=0, unexpected=0).")
 
     # Choose head
     chosen = finetuned_head_flag.strip().lower() if finetuned_head_flag else "base"
@@ -382,9 +385,9 @@ def load_model_finetuned(num_tracks_from_targets: int,
     return model, "dual", chosen, chosen_tracks
 
 
-def load_model_base(device: torch.device):
+def load_model_base(device: torch.device, base_model: str):
     print("[INFO] Loading base Enformer (pretrained human/mouse heads)...")
-    model = from_pretrained("EleutherAI/enformer-official-rough").to(device)
+    model = from_pretrained(base_model).to(device)
     model.eval()
     return model
 
@@ -446,6 +449,14 @@ def main():
 
     rows.sort(key=lambda d: d["index"])
     target_indices = [int(d["index"]) for d in rows]
+    if target_indices != list(range(len(rows))):
+        raise SystemExit(
+            "[ERR] Target indices must be unique, contiguous, and ordered 0..N-1; "
+            f"observed {target_indices[:5]}...{target_indices[-5:] if target_indices else []}"
+        )
+    identifiers = [str(d["identifier"]) for d in rows]
+    if len(set(identifiers)) != len(identifiers):
+        raise SystemExit("[ERR] Target identifiers must be unique.")
     inferred_tracks = (max(target_indices) + 1) if target_indices else 0
 
     # --- choose mode & load model ---
@@ -454,7 +465,7 @@ def main():
         print("[WARN] Both --use-base-enformer and --checkpoint provided; proceeding in BASE mode.")
 
     if use_base:
-        model = load_model_base(device)
+        model = load_model_base(device, args.base_model)
         base_map = load_base_map(args.base_map)  # may be empty
 
         selection = []
@@ -485,6 +496,7 @@ def main():
         model, finetuned_kind, chosen_head_name, chosen_head_tracks = load_model_finetuned(
             num_tracks_from_targets=expected_from_targets,
             checkpoint=args.checkpoint,
+            base_model=args.base_model,
             device=device,
             finetuned_head_flag=args.finetuned_head
         )

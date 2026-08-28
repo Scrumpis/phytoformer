@@ -1,0 +1,7 @@
+# tfrecord 1.14.6 ships protoc-generated modules that require protobuf's
+# internal builder, absent from the SIF's protobuf 3.19.6.  Its definitions
+# duplicate TensorFlow's tensorflow.* messages, so the launcher also disables
+# Transformers' unused TensorFlow backend (USE_TF=0).  Keep this overlay
+# isolated from the immutable image and hash-pin the universal wheel.
+protobuf==3.20.3 \
+    --hash=sha256:a7ca6d488aa8ff7f329d4c545b2dbad8ac31464f1d8b1c87ad1346717731e4db

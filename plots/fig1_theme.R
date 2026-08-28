@@ -27,11 +27,27 @@ theme_source_dir <- if (!is.na(theme_source_file)) {
   getwd()
 }
 
-font_add(
-  family = FONT_FAMILY,
-  regular = file.path(theme_source_dir, "arial.ttf"),
-  bold = file.path(theme_source_dir, "ArialBold.ttf")
-)
+local_regular <- file.path(theme_source_dir, "arial.ttf")
+local_bold <- file.path(theme_source_dir, "ArialBold.ttf")
+if (file.exists(local_regular) && file.exists(local_bold)) {
+  font_add(family = FONT_FAMILY, regular = local_regular, bold = local_bold)
+} else {
+  # The publication plotting container provides TeX Gyre Heros as its
+  # Arial-compatible sans-serif font. Resolve it through fontconfig rather
+  # than requiring untracked font binaries beside this script.
+  regular_match <- system2(
+    "fc-match", c("-f", "%{file}", "Arial"), stdout = TRUE, stderr = TRUE
+  )
+  bold_match <- system2(
+    "fc-match", c("-f", "%{file}", "Arial:style=Bold"),
+    stdout = TRUE, stderr = TRUE
+  )
+  if (length(regular_match) != 1 || length(bold_match) != 1 ||
+      !file.exists(regular_match) || !file.exists(bold_match)) {
+    stop("Arial font files are absent and no fontconfig-compatible fallback was found")
+  }
+  font_add(family = FONT_FAMILY, regular = regular_match, bold = bold_match)
+}
 
 showtext_auto()
 

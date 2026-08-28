@@ -1,0 +1,4 @@
+assay	number_of_tracks	number_of_training_windows	bins_per_window	number_of_training_observations	raw_estimated_threshold	rounded_threshold	fraction_entering_softclip_region	fraction_signal_mass_above_threshold	method_used	notes
+ATAC	64	473	896	27123712	271.3345002717392	256	0.01665808131276427	0.3035455911416053	track_first_positive_log1p_q3_plus_3iqr_then_assay_median	positive signal; post-scale/post-128bp-pooling; training split only; assay median of track estimates
+CHIP	109	473	896	46195072	615.2631763306292	608	0.001904618743748251	0.11749516857219741	track_first_positive_log1p_q3_plus_3iqr_then_assay_median	positive signal; post-scale/post-128bp-pooling; training split only; assay median of track estimates
+CAGE	3	473	896	1271424	22.711603180710515	32	0.0013488812544045102	0.16274316732777072	track_first_positive_log1p_q3_plus_3iqr_then_assay_median	positive signal; post-scale/post-128bp-pooling; training split only; assay median of track estimates

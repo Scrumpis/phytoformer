@@ -1,0 +1,3 @@
+comparison	track_count	pearson_improved	pearson_worsened	pearson_unchanged	mean_delta_pearson	median_delta_pearson	spearman_improved	spearman_worsened	spearman_unchanged	mean_delta_spearman	median_delta_spearman
+canonical_bf16_vs_new_fp16	176	121	55	0	0.029936332594264637	0.027171581983566284	120	56	0	0.031101906464077865	0.03686070468017405
+historical_fp16_vs_new_fp16	176	122	54	0	0.054987802508879795	0.04803404211997986	120	56	0	0.022949469678874446	0.03452720014758931

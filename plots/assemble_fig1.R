@@ -18,10 +18,10 @@ outdir <- ifelse(length(args) >= 2, args[2], panel_dir)
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
 panel_files <- c(
-  A = "fig1a_overall_pairwise_correlation_histogram.png",
-  B = "fig1b_global_biological_category_heatmap.png",
-  C = "fig1c_best_match_correlation_histogram.png",
-  D = "fig1d_human_zeroshot_athaliana_tracks.png"
+  A = "fig1a_all_pairs.png",
+  B = "fig1b_best_matches.png",
+  C = "fig1c_categories.png",
+  D = "fig1d_tracks.png"
 )
 
 find_panel_file <- function(filename) {
@@ -93,8 +93,8 @@ make_row <- function(left_img, right_img, left_label, right_label) {
 
 panels <- lapply(panel_files, read_panel)
 
-top_row <- make_row(panels$A, panels$B, "A", "B")
-bottom_row <- make_row(panels$C, panels$D, "C", "D")
+top_row <- make_row(panels$A, panels$B, "a.", "b.")
+bottom_row <- make_row(panels$C, panels$D, "c.", "d.")
 row_spacer <- image_blank(
   image_info(top_row)$width,
   row_gap_px,

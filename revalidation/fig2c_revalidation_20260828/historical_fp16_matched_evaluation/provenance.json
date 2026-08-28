@@ -1,0 +1,162 @@
+{
+  "record_type": "publication_held_out_test_evaluation",
+  "start_time_utc": "2026-08-28T13:51:26.326348+00:00",
+  "completion_time_utc": "2026-08-28T13:51:43.013599+00:00",
+  "final_exit_status": 0,
+  "command": [
+    "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+    "revalidation/evaluate_publication_checkpoint.py",
+    "--checkpoint",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth",
+    "--checkpoint-sha256",
+    "e33c316aca26430ba46af786ee19bc2997e317014de83caa33418e2c39b7c720",
+    "--base-model-dir",
+    "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+    "--base-model-sha256",
+    "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+    "--test-glob",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr",
+    "--statistics",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+    "--sequences-bed",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+    "--targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--model-type",
+    "finetuned",
+    "--outdir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation",
+    "--repo-root",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+    "--batch-size",
+    "2",
+    "--seed",
+    "42",
+    "--rc-tta",
+    "--training-amp-mode",
+    "fp16",
+    "--model-selection-statement",
+    "Checkpoint selected at epoch 26 using validation loss only; test metrics were not used for selection, tuning, early stopping, or training."
+  ],
+  "checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth",
+  "checkpoint_sha256": "e33c316aca26430ba46af786ee19bc2997e317014de83caa33418e2c39b7c720",
+  "checkpoint_strict_load": {
+    "succeeded": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "base_model_identifier": "EleutherAI/enformer-official-rough",
+  "base_model_revision": "affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_directory": "/mnt/ffs24/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+  "repository": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+  "git_branch": "publication-audit-hpc",
+  "git_commit": "14fda5419a33b608ee5b47c35f8cd53e0be32700",
+  "git_status_short": "M PUBLICATION_STATUS.md\n M finetune/finetune_enformer.py\n M plots/README.md\n M plots/assemble_fig1.R\n M plots/fig1_theme.R\n M plots/fig1a_overall_distribution_histogram.R\n M plots/fig1b_biological_category_heatmap.R\n M plots/fig1c_best_match_histogram.R\n M plots/fig1d_genomic_tracks.R\n M preprocess/scripts/make_targets.py\n M zero_shot/eval_zero_shot.py\n M zero_shot/run_zero_shot.py\n?? plots/assemble_fig1_vector.R\n?? plots/fig1b_best_match_histogram.R\n?? plots/fig1c_best_match_categories.R\n?? publication_controls_20260727/README.md\n?? publication_controls_20260727/STATUS.json\n?? publication_controls_20260727/figures/\n?? publication_controls_20260727/report/\n?? publication_controls_20260727/results/\n?? publication_controls_20260727/run_manifest.json\n?? publication_controls_20260727/runs/\n?? publication_controls_20260727/scripts/evaluate_full176_seed_pair.sh\n?? publication_controls_20260727/scripts/run_full176_seed_pair.sh\n?? publication_controls_20260727/tables/\n?? revalidation/FIG1_REVALIDATION_20260826.md\n?? revalidation/audit_normalization_followup.py\n?? revalidation/audit_sumstat_scale.py\n?? revalidation/clipping_audit_20260827/\n?? revalidation/clipping_equivalence_audit_20260827/\n?? revalidation/compare_fig3_regeneration.py\n?? revalidation/determine_softclip_thresholds.py\n?? revalidation/fig1_runtime_requirements.txt\n?? revalidation/fig2c_revalidation_20260828/\n?? revalidation/preflight_publication_checkpoint.py\n?? revalidation/prepare_fig1_canonical_panels.py\n?? revalidation/prepare_sum_scale1_targets_candidate.py\n?? revalidation/preprocessing_ab_20260828/\n?? revalidation/regenerate_fig1_human_zero_shot.py\n?? revalidation/run_clipping_equivalence_audit.py\n?? revalidation/run_clipping_equivalence_audit.sh\n?? revalidation/run_determine_softclip_thresholds.sh\n?? revalidation/run_fig1_canonical_figure.sh\n?? revalidation/run_fig1_human_zero_shot.sh\n?? revalidation/run_fig3_canonical_regeneration.sh\n?? revalidation/run_normalization_followup.sh\n?? revalidation/run_retrieval_threshold_grid.py\n?? revalidation/run_sparse_peak_validation.sh\n?? revalidation/run_sumstat_scale_audit.sh\n?? revalidation/softclip_threshold_selection_20260827/\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/\n?? revalidation/summarize_clipping_equivalence.py\n?? revalidation/sumstat_scale_audit_20260827/\n?? revalidation/validate_clipping_equivalence_audit.py\n?? revalidation/validate_fig1_canonical_figure.py\n?? revalidation/validate_sparse_peak_thresholds.py\n?? run_evaluate_newpreprocess.sh\n?? run_finetune_newpreprocess.sh\n?? tests/publication_readiness/test_fig1_human_zero_shot.py\n?? tests/publication_readiness/test_fig3_regeneration_contract.py\n?? tests/publication_readiness/test_make_targets_defaults.py\n?? tests/publication_readiness/test_softclip_threshold_selection.py\n?? tests/publication_readiness/test_sparse_peak_validation.py\n?? tests/publication_readiness/test_sumstat_scale_audit.py\n?? tests/publication_readiness/test_zero_shot_evaluator.py",
+  "dataset": {
+    "test_glob": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr",
+    "test_files": [
+      {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-0.tfr",
+        "sha256": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a"
+      }
+    ],
+    "statistics": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+    },
+    "sequences_bed": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    "targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    "selected_targets": null
+  },
+  "software": {
+    "python": "3.10.8",
+    "torch": "2.7.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 90501,
+    "numpy": "1.26.4",
+    "scipy": "1.15.2"
+  },
+  "gpu": {
+    "name": "NVIDIA H200",
+    "count": 1,
+    "cuda_visible_devices": "0"
+  },
+  "architecture": {
+    "num_tracks": 176,
+    "post_transformer_embed": false,
+    "output_activation": "Softplus",
+    "sequence_length": 196608,
+    "target_length": 896
+  },
+  "evaluation": {
+    "test_examples": 46,
+    "target_bins": 896,
+    "tracks": 176,
+    "model_type": "finetuned",
+    "mean_pearson": 0.6822951199825514,
+    "median_pearson": 0.706779807806015,
+    "finite_pearson_tracks": 176,
+    "mean_spearman": 0.6839668279913159,
+    "median_spearman": 0.7001035956284776,
+    "finite_spearman_tracks": 176,
+    "mean_poisson_nll_full": 1.9651612776906995,
+    "undefined_pearson_tracks": 0,
+    "undefined_spearman_tracks": 0,
+    "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation/per_track_metrics.tsv",
+    "minimum_pearson": 0.20704509317874908,
+    "maximum_pearson": 0.8439606428146362,
+    "minimum_spearman": 0.15103332953624762,
+    "maximum_spearman": 0.8341733389347473,
+    "assay_groups": {
+      "ATAC": {
+        "track_count": 64,
+        "mean_pearson": 0.723916984628886,
+        "median_pearson": 0.7342416942119598,
+        "mean_spearman": 0.6936544143552452,
+        "median_spearman": 0.7095619500046777
+      },
+      "CAGE": {
+        "track_count": 3,
+        "mean_pearson": 0.5635517636934916,
+        "median_pearson": 0.5610103011131287,
+        "mean_spearman": 0.41787245264591233,
+        "median_spearman": 0.416514272918797
+      },
+      "CHIP": {
+        "track_count": 109,
+        "mean_pearson": 0.6611247597210997,
+        "median_pearson": 0.6764411330223083,
+        "mean_spearman": 0.6856024022917263,
+        "median_spearman": 0.6984645686262095
+      }
+    },
+    "rc_tta": true,
+    "model_selection_statement": "Checkpoint selected at epoch 26 using validation loss only; test metrics were not used for selection, tuning, early stopping, or training."
+  },
+  "numerical_precision": {
+    "training_amp_mode": "fp16",
+    "evaluation_autocast_enabled": true,
+    "evaluation_autocast_device_type": "cuda",
+    "evaluation_autocast_dtype": "bfloat16",
+    "prediction_tensor_dtype_after_autocast": "float32",
+    "poisson_nll_accumulation_input_dtype": "float32",
+    "numpy_storage_dtype": "float32",
+    "correlation_input_dtype": "float32",
+    "training_and_evaluation_precision_are_distinct": true
+  },
+  "activation_contract": {
+    "model_type": "finetuned",
+    "wrapper": "HeadAdapterWrapper",
+    "model_output": "nonnegative_poisson_rate",
+    "internal_activation": "Softplus",
+    "evaluator_side_activation": null,
+    "activation_count": 1
+  }
+}

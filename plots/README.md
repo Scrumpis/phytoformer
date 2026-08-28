@@ -4,34 +4,23 @@
 singularity pull phytoformer-plots.sif docker://scrumpis/phytoformer-plots:0.0.1
 ```
 
-## Figure 1: Human and mouse zero-shot into A. thaliana
-**a. Overall histogram**
+## Figure 1: canonical human zero-shot into A. thaliana
+
+Figure 1 must be built from the complete 46-window canonical revalidation,
+not the archived restricted-Chr4 BigWig analysis. The collision-protected
+driver prepares all source tables, renders PDF/SVG/PNG, and independently
+validates the plotted statistics:
+
 ```
-singularity exec tidyverse_4.3.3.sif Rscript \
-fig1a_overall_distribution_histogram.R pairwise_metrics.csv fig1
+FIG1_FINAL_ROOT=/new/output/directory \
+bash revalidation/run_fig1_canonical_figure.sh
 ```
 
-**b. Biological category heatmap**
-```
-singularity exec tidyverse_4.3.3.sif Rscript \
-fig1b_biological_category_heatmap.R pairwise_metrics_updated_targets.csv fig1
-```
-  
-**c. Best-match histogram**
-```
-singularity exec tidyverse_4.3.3.sif Rscript \
-fig1c_best_match_histogram.R pairwise_metrics_updated_targets.csv fig1
-```
-
-**d. Genomic tracks**
-```
-Rscript fig1d_genomic_tracks.R
-```
-
-**Assemble Figure 1**
-```
-Rscript assemble_fig1.R
-```
+Panels are: (a) all 5,313 x 176 correlations, (b) maximum human match per
+plant track, (c) best matches by plant biological category in the Figure 3A
+style, and (d) one canonical prediction with high, intermediate, and near-zero
+plant matches. `assemble_fig1.R` is only a raster compatibility assembler for
+generated canonical panel PNGs; `assemble_fig1_vector.R` is authoritative.
 
 ## Figure 2: A. thaliana Fine-tuning
 **a. Histogram**

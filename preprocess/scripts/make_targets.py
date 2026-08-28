@@ -9,9 +9,11 @@ import sys
 
 # === Constants ===
 TYPE_PARAMS = {
+    # Clip values are provisional and must be recalibrated on this sum x1
+    # representation before a generated manifest is used for training.
     "atac-seq":  ("64",  "1", "sum"),
     "cage-seq":  ("384", "1", "sum"),
-    "chip-seq":  ("32",  "2", "mean"),
+    "chip-seq":  ("32",  "1", "sum"),
 }
 
 # --- Validators ---

@@ -1,0 +1,60 @@
+{
+  "command": [
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/validate_sparse_peak_thresholds.py",
+    "--training-tensor",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+    "--track-metadata",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--split-definitions",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+    "--prior-thresholds",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/softclip_thresholds.tsv",
+    "--prior-per-track",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/per_track_thresholds.tsv",
+    "--tair10-gff",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.gff",
+    "--output-dir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/sparse_peak_validation"
+  ],
+  "method": "track_first_positive_log1p_q3_plus_3iqr_then_assay_median",
+  "definitions": {
+    "near_zero": "0 < x <= 1",
+    "high_signal": "x > per-track p99(nonzero)",
+    "peak_run": "contiguous bins within one training window; never joined across windows",
+    "gene_tss": "zero-based TSS derived from GFF gene feature and strand",
+    "softclip": "x if x<=T else T-1+sqrt(x-T+1)"
+  },
+  "inputs": {
+    "training_tensor": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+      "sha256": "c545a3171296ec6e6164f722d2dc0b077bfe69c9ca1bfbd004b1d64098e1ad07"
+    },
+    "track_metadata": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    "split_definitions": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    "prior_thresholds": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/softclip_thresholds.tsv",
+      "sha256": "13da07b97ba7b3d3754354786f5a81bba758c737428f324f769880ce449aee4d"
+    },
+    "prior_per_track": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/softclip_threshold_selection_20260827/per_track_thresholds.tsv",
+      "sha256": "50d1013b8798a9104ec96fd6874927dca769e0691cecca6b172b7d516bf751a8"
+    },
+    "tair10_gff": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.gff",
+      "sha256": "3243386483ba94caed8189682e18b512d2b1a4b937fc2b2b923d619750005eaf"
+    }
+  },
+  "split": {
+    "train": 473,
+    "valid_excluded": 46,
+    "test_excluded": 46
+  },
+  "random_seed": 20260827,
+  "independence": "No model prediction, performance table, validation target, or test target is accepted or read."
+}
