@@ -118,6 +118,16 @@ def get_args(argv=None):
         default="boundary",
     )
     p.add_argument(
+        "--training-log-every-n-batches",
+        type=int,
+        default=10,
+        help=(
+            "Print the current training batch loss after this many successful "
+            "micro-batches; epoch summaries and numerical failure diagnostics "
+            "are always retained."
+        ),
+    )
+    p.add_argument(
         "--max-optimizer-steps",
         type=int,
         default=0,
@@ -149,6 +159,8 @@ if args.max_optimizer_steps < 0:
     raise ValueError("--max-optimizer-steps cannot be negative")
 if args.learning_rate <= 0:
     raise ValueError("--learning-rate must be positive")
+if args.training_log_every_n_batches <= 0:
+    raise ValueError("--training-log-every-n-batches must be positive")
 if args.gradient_clip_max_norm <= 0:
     raise ValueError("--gradient-clip-max-norm must be positive")
 
@@ -1088,7 +1100,7 @@ for epoch in range(epochs):
         train_loss += loss.item()
         step_count += 1
 
-        if step_count % 10 == 0:
+        if step_count % args.training_log_every_n_batches == 0:
             print(f"[Train] Epoch {epoch + 1}, Step {step_count}, Batch Loss: {loss.item():.4f}")
 
     # Do not discard a final partial group. Its gradients were accumulated as

@@ -23,6 +23,22 @@ plant matches. `assemble_fig1.R` is only a raster compatibility assembler for
 generated canonical panel PNGs; `assemble_fig1_vector.R` is authoritative.
 
 ## Figure 2: A. thaliana Fine-tuning
+
+The authoritative publication-ready workflow uses the canonical revalidated
+full model, frozen-preprocessing subset fine-tunes, and converged linear probes
+and assembles actual plot objects into editable vector artwork:
+
+```
+bash revalidation/figure2_publication/run_figure2.sh
+```
+
+The final artifacts are `Fig2.svg` (preferred) and `Fig2.pdf`, built directly
+at 183 mm width. `assemble_fig2_vector.R` is authoritative. The historical
+`assemble_fig2.R` remains only as a raster compatibility script and must not be
+used for publication output. Shared Figure 1--3 production rules are recorded
+in `revalidation/FIGURE_PRODUCTION_STANDARD.md` and implemented by
+`fig1_theme.R`.
+
 **a. Histogram**
 ```
 singularity exec ../../../../Chenopod_repeats/tidyverse_4.3.3.sif \

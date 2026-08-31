@@ -1,6 +1,761 @@
 # Phytoformer publication-readiness status
 
-Last updated: 2026-08-28
+Last updated: 2026-08-31
+
+## Figure 2 final label-offset adjustment completed, 2026-08-31
+
+- Shifted only the three visible panel-c row labels from SVG x=20.29 to
+  x=26.50 using their single shared `vjust`; all three retained their exact y
+  coordinates, orientation, typography, and mutual alignment.
+- Direct SVG comparison against the preceding artifact confirms the only
+  artwork differences are those three x-coordinate transforms. Regeneration,
+  visual inspection, the full Figure 2 validator, `git diff --check`, and all
+  output SHA-256 checks passed. Dimensions remain 183 x 149.233 mm and no
+  raster images are present.
+
+## Figure 2 final row-label spacing adjustment completed, 2026-08-31
+
+- Shifted the three visible panel-c row labels together by 2.04 SVG pt to the
+  right (shared x=20.29; previously 18.25) by changing only their shared
+  `vjust` in `plots/assemble_fig2_vector.R`. Their y coordinates, orientation,
+  7-pt Arial typography, and equal 73.88-pt row gaps are unchanged.
+- A direct SVG diff against the immediately preceding artifact contains only
+  the three requested text-transform x-coordinate changes. Panel keys remain
+  fixed (`a` and `c` x=10.31), panel-a `Tracks` remains x=18.25, and all track
+  polygons, headings, R annotations, axes, dimensions, and scientific inputs
+  are unchanged.
+- Regenerated and visually inspected `Fig2.svg`, `Fig2.pdf`, and the preview at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_final`.
+  The full artwork validator and SHA-256 verification pass: 183 x 149.233 mm,
+  embedded Arial, editable text, zero raster images, and nine unchanged
+  continuous stepwise signal polygons.
+- Smallest next action: use these final SVG/PDF artifacts.
+
+## Figure 2 final three-correction pass completed, 2026-08-31
+
+- Branch `publication-audit-hpc`, commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73` plus the preserved working-tree
+  publication changes. No training, prediction, or evaluation inference ran.
+- Regenerated the final Figure 2 at 183 x 149.233 mm. Panel key `a` remains at
+  SVG x=10.31 and `c` is now exactly aligned at x=10.31 using the shared
+  `nature_panel_tag_theme()` placement convention in `plots/fig1_theme.R`.
+- Increased both panel-c row-center gaps equally from 67.89 to 73.88 SVG pt.
+  The three visible row labels remain centered on their respective facets and
+  now all share SVG x=18.25, exactly matching panel-a `Tracks`.
+- Replaced adjacent signal-bin rectangles with one no-stroke, stepwise polygon
+  for each assay/trace (nine polygons total). The polygon repeats every bin's
+  left/right boundary and height, so the piecewise-constant signal values and
+  resolution are unchanged while SVG anti-aliasing seams are eliminated.
+- Canonical output:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_final`.
+  Validation passed for dimensions, embedded Arial/Arial Bold, editable text,
+  zero raster images, lowercase bold upright 8-pt keys, <=7-pt ordinary text,
+  exact key/label alignment, equal enlarged gaps, nine continuous signal
+  polygons, dataset ID `dataset_403c3e65774b1253`, and all SHA-256 hashes.
+- Commands actually run: full `run_figure2.sh --run-direct` generation;
+  `validate_figure2.py`; bytewise `cmp` of all four source tables against the
+  preceding canonical figure; `bash -n`; Python compilation; R parse checks;
+  `git diff --check`; checksum verification; and visual inspection of the
+  generated preview. The four plotted source tables were byte-identical.
+- Smallest next action: use `Fig2.svg` as the editable manuscript artifact and
+  `Fig2.pdf` as its submission/inspection companion.
+
+## Figure 2 targeted final polish completed, 2026-08-31
+
+- Regenerated Figure 2 without changing any scientific input, plotted value,
+  colour, histogram binning, subset statistic, error bar, locus, track scale,
+  panel arrangement, or 183 x 145 mm design. SHA-256 comparison against the
+  2026-08-30 canonical figure confirms the four source tables and displayed
+  correlation table are byte-identical.
+- Panel b now reads `Number of tracks`. Its in-panel key is explicitly drawn
+  at fixed data coordinates so the Linear-probe entry remains effectively
+  fixed (`SVG y=134.63` before, `134.83` after; a 0.20-pixel rendering
+  difference), while Fine-tuned moved downward (`117.35` to `124.59`). The
+  entry separation decreased from 17.28 to 10.24 SVG pixels, with line/point
+  keys aligned to black labels.
+- Panel c has no conventional y-axis title and no vertical y-axis/baseline
+  lines. `Zero-shot`, `Fine-tuned`, and `Observed` moved from the right to the
+  left, remain centered on their rows, and use the same bottom-to-top
+  `rotate(-90)` reading orientation as the removed y title. Horizontal genomic
+  coordinate baselines/ticks remain. Every Pearson annotation retained its
+  value, x position, and 5-pt typography and received the same modest downward
+  inset (`vjust 1.2` to `1.8`).
+- Shared main-figure panel-key placement is now defined in
+  `plots/fig1_theme.R` by `PANEL_TAG_X=-0.015`, `PANEL_TAG_Y=1`,
+  `PANEL_TAG_HJUST=0`, and `PANEL_TAG_VJUST=1`, applied through
+  `nature_panel_tag_theme()`. This moves keys slightly farther left of content
+  and establishes one reusable Figures 1--3 convention.
+- Artifact validation confirms keys are exactly lowercase `a/b/c`, embedded
+  Arial, bold, upright, and 8 pt. The largest non-key text is 7 pt; axis titles
+  remain 6 pt and ticks, legend entries, median, and R annotations remain 5
+  pt. SVG/PDF remain fully vector with no embedded images; PDF uses embedded
+  TrueType Arial/Arial Bold and contains no Type 3 fonts.
+- Final output is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831`.
+  `Fig2.svg`, `Fig2.pdf`, individual vector panels, preview, source/provenance
+  tables, artwork-validation JSON, and `SHA256SUMS` all pass. The 2026-08-30
+  version remains preserved.
+- Validation actually run: source-table/correlation SHA comparison; full
+  PDF/SVG dimension/font/text/vector validator; visual inspection at original
+  preview resolution; Figure 2c output validation; focused subset/probe tests
+  (`19 passed`, seven expected CPU-only NVML warnings); shell/Python syntax;
+  `git diff --check`; and complete final-output SHA verification. No training,
+  prediction, or evaluation inference was launched.
+- Smallest next action: use the 2026-08-31 SVG/PDF for manuscript review.
+
+## Publication-ready vector Figure 2 regenerated, 2026-08-30
+
+- Branch `publication-audit-hpc`, commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73` plus the preserved working-tree
+  publication changes documented here. No model training or prediction
+  inference was run.
+- Established `revalidation/FIGURE_PRODUCTION_STANDARD.md` and made the
+  historically named `plots/fig1_theme.R` the shared Nature Portfolio standard
+  for main Figures 1--3: Arial; editable text; 5 pt ticks/legends/annotations,
+  6 pt axis titles, 7 pt largest ordinary labels, 8 pt bold upright lowercase
+  panel tags; 89/183 mm widths; 170 mm maximum height; intentional 0.25--1 pt
+  strokes; RGB; axes/ticks; no grids; and SVG/PDF vector export. `showtext` was
+  removed from the authoritative path because it outlines glyphs.
+- Figure 2 is assembled from plot objects by
+  `plots/assemble_fig2_vector.R`; the old `plots/assemble_fig2.R` remains an
+  explicitly non-authoritative raster compatibility assembler. The one-command
+  fail-closed workflow is
+  `revalidation/figure2_publication/run_figure2.sh`.
+- Panel a uses the preserved canonical FP16/Adam-2e-4 full-176 checkpoint
+  (`52a66b...`), selected at epoch 66 by validation Poisson NLL, on dataset
+  `dataset_403c3e65774b1253`. All 176 tracks and 46 held-out windows are
+  represented; median Pearson R is `0.748722106` and mean is `0.737282922`.
+  The lower-performing BF16/subset-protocol full-176 sanity control remains
+  noncanonical and is not spliced into any panel.
+- Panel b uses the 21 frozen-preprocessing subset fine-tunes and 21 converged
+  frozen-trunk linear probes. Each point is the mean of three replicate-level
+  median test Pearson correlations with SE. Converged-probe means for
+  2/4/8/16/32/64/128 tracks are `0.443046`, `0.519991`, `0.533877`, `0.519088`,
+  `0.511026`, `0.504951`, and `0.509090`; matched fine-tuned means are
+  `0.669086`, `0.725756`, `0.729036`, `0.731261`, `0.697971`, `0.691994`, and
+  `0.697281`. The linear-probe contract records a frozen Enformer trunk and
+  only a trained linear/Softplus head.
+- Panel c retains the established zero-shot/fine-tuned/observed comparison for
+  ATAC, CAGE, and ChIP at held-out Chr4:14.310--14.325 Mb. Correlations are
+  calculated directly from the same displayed 128-bp-bin dataframe:
+  zero-shot `0.127924/0.098075/0.178227` and fine-tuned
+  `0.960311/0.739291/0.831216` for ATAC/CAGE/ChIP, respectively. The current
+  transformed targets, current full-model predictions, and original zero-shot
+  BigWigs are all hash-recorded.
+- Canonical outputs are preserved at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260830`.
+  `Fig2.svg` is the preferred editable artifact; `Fig2.pdf`, vector panel
+  SVG/PDF files, a preview PNG, source tables, a three-panel provenance table,
+  source manifest, artwork-validation JSON, and `SHA256SUMS` accompany it.
+- Final dimensions are 183.000 x 145.001 mm in SVG. Cairo 1.16 represents the
+  PDF MediaBox at integer points, giving 182.739 x 144.992 mm (the nearest
+  lower integer-point width and within 0.3 mm of 183 mm). PDF fonts are
+  embedded/subset TrueType `ArialMT` and `Arial-BoldMT`; there are no Type 3
+  fonts. `pdftotext` recovered panel tags, axes, ticks, legends, and
+  annotations. `pdfimages -list` found zero images. SVG contains 49 editable
+  text elements, Arial family declarations, vector geometry, and zero image
+  elements. PDF uses DeviceRGB.
+- Validation actually run: full source-contract validation (176 tracks, 42
+  subset cells, 1,071 panel-c rows); exact dataset/checkpoint/input hashes;
+  Figure 2c canonical-output validator (`PASS`); focused converged-probe and
+  subset-finalizer tests (`19 passed`, seven expected CPU-only NVML warnings);
+  shell/Python syntax; `git diff --check`; PDF/SVG structure/font/text/image/
+  dimension validation; complete output SHA-256 verification; and two visual
+  inspections of the final-size preview. No unresolved scientific or artwork
+  blocker remains for Figure 2.
+- Three collision-protected diagnostic attempts were preserved rather than
+  deleted: a source-only `svglite` library-order failure, a rendered draft
+  rejected because the validator initially ignored Cairo MediaBox rounding,
+  and a validated draft rejected on visual review for omitting the established
+  zero-shot panel-c row. None is canonical.
+- Smallest next action: manuscript review of `Fig2.svg`/`Fig2.pdf`; apply the
+  now-centralized theme to Figures 1 and 3 when those figures are finalized.
+
+## Figure 2B regenerated with converged linear probes, 2026-08-30
+
+- Branch `publication-audit-hpc`, commit
+  `668dd8ab7b1c9754f835c4580d3414c011b96c6c` (working tree also contains
+  preserved publication-readiness work described below).
+- Regenerated Figure 2B from the unchanged, previously matched fine-tuned
+  subset results and all 21 completed converged linear probes. The new probe
+  means of replicate-level median test Pearson R (plus/minus SE) are: 2 tracks
+  0.443046 (0.038395), 4 tracks 0.519991 (0.011496), 8 tracks 0.533877
+  (0.018216), 16 tracks 0.519088 (0.005259), 32 tracks 0.511026 (0.003077),
+  64 tracks 0.504951 (0.002084), and 128 tracks 0.509090 (0.000077).
+- The finalizer strictly verified the prior matched-figure checksum manifest,
+  all training completion/protocol/best-head/trajectory records, all evaluation
+  completion hashes, 46 held-out windows, RC-TTA, BF16 evaluation autocast,
+  FP32 metrics, accession ordering, and the independently reconstructed root
+  aggregate. The per-track TSV serialization check uses an explicit absolute
+  tolerance of `5e-8` because those files round float32 values to eight decimal
+  places; the unrounded evaluation-summary value remains the aggregate input.
+- Publication-safe outputs, including cell-level and aggregate source tables,
+  a completion manifest, PNG/PDF/plotting TSV, and a passing `SHA256SUMS`, are
+  preserved at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_converged_probes_20260830`.
+  The archived 5k-probe figure and all model/evaluation outputs were read-only.
+- Validation actually run: converged-grid `--preflight-only` in the pinned
+  Enformer Singularity image (all 21 runs COMPLETE); finalizer integration
+  validation (`PASS`, 42 cells and 14 aggregates); plotting in the pinned
+  plots Singularity image (14/14 aggregate rows retained); artifact SHA-256
+  verification; Python compilation; `git diff --check`; and visual inspection
+  of the rendered PNG. No training or evaluation inference was launched.
+- Scientific interpretation: adequately optimized frozen mammalian features
+  provide a stronger baseline than the archived 5k probes, but full
+  fine-tuning remains higher at every evaluated track count.
+- Smallest next action: use the new PNG/PDF for manuscript review; no further
+  computation is required for this Figure 2B update.
+
+## Converged linear-probe grid interruption recovery repaired, 2026-08-30
+
+- The workflow maps `tair10_targets_2_rep3` to
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_2_rep3/seed42`.
+  The attempted manual removal omitted both `runs/` and `seed42/`, so it did
+  not touch the state subsequently loaded by `train_one`.
+- Read-only inspection found legacy resume checkpoints every 5k through 60k,
+  no sidecars, completion manifest, trajectory, temporary file, or duplicate
+  run. The 60k checkpoint was written at 12:26:58 and records best validation
+  NLL 9.3842457724 at step 59k with best-head SHA `d73b5e...`; the external
+  `best_head.pt` was rewritten 27.36 seconds later at 12:27:25 with SHA
+  `b027f0...` and validation NLL 9.3749528381. This is consistent with an
+  improvement near 62.5k followed by termination before the 65k periodic
+  resume. The old assertion incorrectly treated this ordinary write window as
+  corruption.
+- The current partial attempt is safely resumable from step 55k. The scanner
+  rejects 60k because its earlier best-head content is unavailable, then finds
+  the 55k checkpoint where `best_step == checkpoint step`; its current head is
+  therefore exactly its recorded validation-best head. Deterministic replay
+  from 55k preserves model selection and reproduces later improvements. The
+  uncommitted newer external best is preserved before replay by the run action.
+- New resume schema 2 is self-contained: current head, AdamW state, Python/
+  NumPy/Torch CPU/CUDA and RC-generator RNG states, epoch/cursor, EMA,
+  trajectory, best NLL/step, and the complete best-head state. Checkpoint and
+  hash sidecar are fsynced and atomically replaced; an incomplete checkpoint or
+  sidecar is ignored in favor of the preceding committed state. `best_head.pt`,
+  trajectory, completion manifests, quarantine records, and root recovery
+  contract also use fsynced atomic replacement.
+- Startup now classifies each run as COMPLETE, RESUMABLE, UNSAFE, or ABSENT.
+  Strictly complete runs are hash/trajectory/validation-selection verified and
+  never modified. Safe partials resume automatically. Unsafe partials are
+  atomically moved under `failed_attempts/<subset>/`, with a reason manifest,
+  and restarted from the canonical seed-42 initialization. Shared-cache and
+  evaluation partials have analogous verify/quarantine/restart handling; a
+  completed final aggregate is verified and never overwritten.
+- Final preflight classified the shared cache and the five completed runs as
+  COMPLETE, `tair10_targets_2_rep3` as RESUMABLE at 55k, and the remaining 15
+  runs as ABSENT. Recorded completion-manifest and best-head hashes for the
+  five completed runs were rechecked against their pre-repair values and are
+  unchanged. Archived 5k probes and the optimization study were read-only.
+- Validation actually run: shell syntax, Python compilation, `git diff
+  --check`, frozen scientific-protocol/dataset/cache verification, strict
+  current-output preflight in the pinned Singularity image, a read-only current
+  best-head validation NLL calculation, and focused recovery/study tests
+  (`29 passed in 4.24s`; seven expected NVML warnings in CPU-only tests). Tests
+  cover completed skip, valid resume, both best-head kill windows, partial temp
+  writes, corrupt checkpoint/sidecar, embedded-best recovery, invalid
+  completion, atomic quarantine, identical restart initialization, legacy
+  fallback, and bit-equivalent deterministic stop/resume. No grid training or
+  held-out evaluation was launched by Codex.
+- Smallest next action: rerun the unchanged canonical `--run-direct` command.
+  It will skip the five completed runs, preserve the uncommitted `2_rep3` best,
+  replay `2_rep3` from 55k, and continue automatically. A hard kill loses at
+  most the work since the previous 5k committed resume checkpoint.
+
+## Linear-probe practical saturation decision and final grid prepared, 2026-08-30
+
+- Validation-only milestone inference used the exact saved 1e-3 heads at 40k,
+  60k, 80k, 90k, 100k, 110k, and 120k and the immutable cached validation
+  features/targets. It matched the original CUDA/TF32 head-validation path and
+  never resolved or opened test data. Median validation Pearson was 0.506196,
+  0.515249, 0.520416, 0.521969, 0.522266, 0.523764, and 0.524640,
+  respectively, while validation NLL continued from 14.214977 to 13.677717.
+- The conservative formal NLL plateau criterion remains failed: final-5k best
+  improvement and range were both 0.2356%, above the respective `<0.1%` and
+  `<0.2%` limits. Practical Pearson saturation is supported separately: the
+  median-Pearson gain was 0.001497 from 100k to 110k, 0.000876 from 110k to
+  120k, and 0.002374 across the entire final 20k. Thus the trajectory was not
+  formally NLL-converged but was practically saturated for the plotted
+  correlation baseline.
+- The validation-only, hash-manifested analysis is preserved at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42/validation_pearson_saturation_120k`.
+  Two empty failed analysis directories were preserved under
+  `failed_validation_analysis_attempts/`: the first exposed a global-versus-
+  batchwise NLL reduction mismatch, and the second established that CPU head
+  inference did not reproduce the study's CUDA/TF32 validation NLL. Neither
+  wrote a metric table or changed a checkpoint/cache.
+- The global protocol is now frozen by validation evidence at LR 1e-3, maximum
+  120,000 steps, validation every 500, minimum finite validation-NLL checkpoint,
+  FP32 AdamW, weight decay 1e-4, batch 2, clip 1.0, no scheduler, and the same
+  deterministic shuffle/RC protocol. No 160k extension is scientifically
+  justified for this baseline at present.
+- Added `revalidation/linear_probe_converged_final/`, an isolated, restartable
+  21-run workflow covering seven total-track counts x three replicates. It
+  reuses and hash-verifies the immutable 10.4-GB train/validation sequence-
+  feature cache, extracts full-width targets once, and caches held-out forward/
+  RC representations once only after protocol freeze. All heads train before
+  one held-out RC-TTA/BF16 evaluation pass; old 5k outputs are never modified.
+  The intended output root
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_converged_final`
+  remains absent after preflight.
+- Validation actually run: completed 40k/80k/120k SHA manifests; exact
+  milestone checkpoint hashes; CUDA validation inference and batchwise NLL
+  reproduction; validation metric output SHA manifest; shell/Python syntax;
+  `git diff --check`; focused study/continuation/final-grid tests (`16 passed
+  in 4.01s`); and final pinned-Singularity preflight with all 21 subset
+  identities and complete source-cache hashes. No final-grid training or test
+  evaluation was launched by Codex.
+- Expected sequential compute is approximately 13--15 GPU-hours plus a small
+  one-time test-feature-cache cost, based on 2,247.7 seconds for the observed
+  representative 120k trajectory. Independent heads can be distributed across
+  separate GPUs after shared-cache completion, but this is optional; the
+  provided reproducible launcher is sequential and restartable.
+
+## Winning linear-probe exact 80k -> 120k continuation prepared, 2026-08-30
+
+- Branch/HEAD: `publication-audit-hpc` at
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73`. Added a validation-only
+  continuation for the winning LR `1e-3` trajectory; it begins at optimizer
+  step 80,000 and stops at 120,000 with validation every 500 and exact resume
+  checkpoints every 5,000 steps. The 3e-4 trajectory is not loaded or run.
+- The immutable source is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42/extension_80k/trials/lr_1em03/resume_step_080000.pt`,
+  SHA-256 `ef34ee2412b093c75685059fcbc2d42384bc586b19ef55f11ed086e45c9a5f06`.
+  Strict preflight verifies the complete 80k `OUTPUT_SHA256SUMS`, source
+  contract/completion/sidecar/trajectory/best head, all six cache files, and
+  checkpoint contents before training. The saved state is step 80,000, epoch
+  337, cursor 262; the exact next minibatch is cache rows `[427,392]` with RC
+  mask `[false,true]`.
+- The continuation restores the linear head, AdamW state, optimizer step,
+  deterministic shuffle epoch/cursor, Python/NumPy/Torch CPU and CUDA RNGs,
+  independent RC-generator RNG, training-loss EMA, best validation state, and
+  complete validation trajectory. It preserves FP32, LR 1e-3, weight decay
+  1e-4, batch 2, clip 1.0, no scheduler, deterministic RC with target-bin
+  reversal, unaugmented validation, and `CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+- Output is collision-protected and isolated at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42/continuation_120k`.
+  Preflight confirmed it remains absent. Original 40k and 80k outputs were
+  read-only and their SHA manifest passed; no scientific output was changed.
+- The analyzer retains the predeclared final-5k plateau criterion: both best
+  improvement `<0.1%` and validation range `<0.2%`. If it fails, it recommends
+  exact resume to 160k and does not set up the final grid. Test TFRecords and
+  test evaluation are structurally excluded.
+- Commands actually run: shell syntax and Python compilation; `git diff
+  --check`; static test-path exclusion; complete 80k SHA-manifest verification;
+  strict Singularity preflight against the real checkpoint/cache; and focused
+  continuation plus 80k-extension tests (`8 passed in 8.67s`). The preflight
+  command created no output, and no GPU training was launched by Codex.
+- Smallest next action requiring the user/GPU: run the documented single
+  Singularity command for `run_continuation_120k.sh --run-direct`. Expected
+  incremental training time is about 12--15 minutes on the same GPU, based on
+  the completed 80k trajectory's 1,461-second wall time.
+
+## Linear-probe 80k extension cuBLAS repair, 2026-08-30
+
+- The first user-launched extension attempt failed before optimizer step 1 at
+  `loss.backward()`: deterministic algorithms were enabled, but the extension
+  wrapper had not set the cuBLAS workspace environment required before CUDA
+  initialization. This was a wrapper omission, not a target/cache/model
+  numerical failure.
+- Provenance establishes that the immutable 40k protocol did use deterministic
+  cuBLAS: its wrapper explicitly exports `CUBLAS_WORKSPACE_CONFIG=:4096:8`
+  before Python, while `study.py` calls
+  `torch.use_deterministic_algorithms(True)` during cache generation. Cache
+  generation and all trials ran in the same Python process, so that process-wide
+  deterministic setting remained active for the original 40k trajectories.
+  The extension's explicit deterministic call therefore matches rather than
+  strengthens the original behavior.
+- Repaired `run_extension_80k.sh` to export the same
+  `CUBLAS_WORKSPACE_CONFIG=:4096:8` and `PYTHONHASHSEED=42` before either Python
+  process. The copy-paste command also supplies the cuBLAS value through
+  Singularity `env`, and the Python preflight fails unless the exact value is
+  already present. The extension contract now records both deterministic
+  algorithms and the cuBLAS value.
+- Read-only memmap slices were never mutated and did not cause the crash. To
+  remove PyTorch's undefined-behavior warning, every cache-to-Torch conversion
+  now copies only the current minibatch using `np.array(..., copy=True)`.
+  Direct validation confirmed identical values and writable output without
+  copying the complete cache.
+- The failed output contained only an extension contract, provenance, and the
+  initialization-equivalent `lr_3em04/best_head.pt`; no backward pass,
+  optimizer step, trajectory, resume state, trial manifest, or completion
+  record existed. It was preserved intact—not deleted—at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42/failed_extension_attempts/extension_80k_20260830_cublas_before_step1`.
+  The clean `extension_80k` destination is absent after repaired preflight.
+- The strict 40k reproduction tolerance remains `rtol=1e-7`, `atol=1e-9`.
+  Original determinism provenance supports retaining it; it was not loosened
+  in response to the failure.
+- Validation actually run: shell syntax, Python compilation, static test-path
+  exclusion, `git diff --check`, complete original `OUTPUT_SHA256SUMS`
+  verification, repaired wrapper preflight with strict cache/trial hashes, and
+  confirmation that preflight created no output. In the pinned Singularity
+  image on the H200, a deterministic CUDA GEMM backward pass succeeded with
+  `:4096:8`; minibatch-copy/no-warning validation passed; and the synthetic
+  uninterrupted-versus-resumed training remained bit-exact. No 80k training
+  trajectory was launched by Codex.
+
+## Linear-probe 80k convergence extension prepared, 2026-08-30
+
+- Added a new validation-only extension workflow under
+  `revalidation/linear_probe_optimization_study/` without changing the
+  completed 40k implementation or any external study artifact. The extension
+  is restricted to `tair10_targets_8_rep1`, seed 42, and LRs `3e-4` and
+  `1e-3`; both restart from the original initialization and run to 80,000
+  optimizer steps with validation every 500. All other scientific settings
+  remain identical to the 40k study, and test TFRecords are structurally
+  excluded.
+- The extension output is isolated at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42/extension_80k`.
+  Preflight verified this path remains absent. The original study code,
+  wrapper, cache manifest, all six cache files, common initialization, and both
+  relevant 40k trials are hash-pinned and read-only inputs.
+- Exact resume checkpoints are written every 5,000 steps and at step 80,000.
+  They contain current head and AdamW states; optimizer step; deterministic
+  shuffle epoch/cursor; Python, NumPy, Torch CPU/CUDA, and separate RC-generator
+  RNG states; EMA/loss/gradient diagnostics; complete validation history;
+  elapsed time; best validation value/step/head hash; and the extension-contract
+  hash. Partial trials resume only from the latest valid checkpoint and fail
+  closed on mismatched state.
+- Interpretation is gated on reproduction of the original 3e-4 and 1e-3
+  trajectories at steps 500, 1,000, 5,000, 10,000, 20,000, 30,000, and 40,000
+  using fixed `rtol=1e-7`, `atol=1e-9`. Any mismatch produces a failed
+  reproduction report and suppresses protocol selection. The unchanged plateau
+  rule is final-5k best improvement `<0.1%` and final-5k range `<0.2%`.
+- Validation actually run: shell syntax, Python compilation, static test-path
+  exclusion, `git diff --check`, strict cache/original-output preflight, and
+  the exact wrapper preflight inside the pinned Singularity image. A miniature
+  uninterrupted-versus-stop/resume AdamW/RNG test produced bit-exact final
+  parameters, and a synthetic analyzer test passed reproduction gating,
+  convergence-table generation, and recommendation logic. The container lacks
+  pytest, so the focused pytest invocation could not run; the two relevant
+  tests were executed directly instead. No GPU experiment was launched and no
+  external output was created.
+- Smallest next action requiring the user/GPU: run the documented single
+  Singularity command for `run_extension_80k.sh --run-direct`. It re-verifies
+  the immutable ~10.4-GB cache, trains both trajectories, checks 40k
+  reproduction, and emits the 80k convergence report without test evaluation.
+
+## Linear-probe optimization study completion audit, 2026-08-30
+
+- Read-only audit of the completed study under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study/tair10_targets_8_rep1/seed42`
+  verified all entries in `OUTPUT_SHA256SUMS`, including the approximately
+  10.4-GB forward/RC train feature cache, validation cache, common initial
+  head, all three trajectories, validation-selected heads, manifests, summary,
+  and plot. Dataset, base-model, subset-manifest, shape, and accession/assay
+  identities match the frozen study contract (`dataset_403c3e65774b1253`, 8
+  ATAC + 8 ChIP). All three trials used initialization SHA-256
+  `89819f4fd75441b5bcd9ef6ff2390c60d5a776ab406aebe2b27310cbb185c219`,
+  completed 40,000 steps, contain finite recorded losses, and declare no test
+  use. Static tracing confirms that only train and validation TFRecords are
+  resolved by the study.
+- The initial validation NLL was `101.7536292169` for every LR. At 5,000 ->
+  40,000 steps, validation NLL changed from `18.6810481617` ->
+  `15.8213929905` for `1e-4`, `17.0518177570` -> `14.9887677323` for
+  `3e-4`, and `15.7526115933` -> `14.2149769240` for `1e-3`. Thus improvement
+  beyond 5,000 was respectively 15.31%, 12.10%, and 9.76%, confirming that the
+  old 5,000-step budget was insufficient on the new targets.
+- No LR converged by the predeclared criterion. Every best checkpoint occurred
+  at the 40,000-step boundary; final-5,000-step improvements were 0.815%,
+  0.613%, and 0.519% for `1e-4`, `3e-4`, and `1e-3`, respectively. The final
+  ten validation intervals were nearly monotone (zero, one, and one upward
+  fluctuation, respectively), so this is continuing improvement rather than
+  instability or divergence. The generated recommendation correctly records
+  `insufficient_evidence_of_convergence` and no selected protocol.
+- Because a comfortably converged maximum step count has not been established,
+  no global protocol was frozen and no 21-probe final workflow or external
+  final-output root was created. The smallest next diagnostic is not an
+  extreme subset: extend the same representative study for `3e-4` and `1e-3`
+  from the identical initialization to a longer predeclared ceiling, retaining
+  validation-only selection. `1e-4` is already dominated throughout the
+  observed trajectory. Only after the extended traces plateau should the
+  shared train/validation/test feature-cache final workflow be prepared.
+- Commands actually run: full `sha256sum -c OUTPUT_SHA256SUMS`; Python parsing
+  of trajectory/contract/cache/trial JSON and TSV; static test-path search;
+  shell syntax and Python compilation; filesystem timestamp inspection; and
+  `git diff --check`. A host-environment focused pytest/preflight attempt could
+  not collect because that Python lacks NumPy and PyTorch. A CPU checkpoint
+  tensor scan through Singularity was also unavailable on this non-Singularity
+  execution host because its unprivileged SIF extraction requires a setuid or
+  FUSE installation. These environment failures did not alter artifacts; the
+  checkpoint files nevertheless passed both per-trial and top-level SHA-256
+  contracts.
+
+## Linear-probe optimization study prepared, 2026-08-29
+
+- Work prepared on branch `publication-audit-hpc` at commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73`. No feature extraction, probe
+  optimization, test evaluation, or scientific output generation was launched.
+- Added an isolated, collision-protected study for the fixed representative
+  subset `tair10_targets_8_rep1` (16 total tracks: 8 ATAC and 8 ChIP), seed 42,
+  and frozen dataset `dataset_403c3e65774b1253`. Its only permitted external
+  output root is `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/linear_probe_optimization_study`;
+  that root was confirmed absent after preflight.
+- The GPU cache captures the exact float32 tensor entering the canonical
+  `HeadAdapterWrapper.to_tracks[0]` layer via a forward pre-hook. It caches train
+  forward and RC representations and validation forward representations, never
+  resolves or opens test TFRecords, preserves target order, and verifies all
+  completed cache files by SHA-256 before reuse.
+- One seed-42 canonical linear-head initialization is saved and loaded strictly
+  by all three trials. Each uses AdamW, weight decay 1e-4, batch 2, no
+  accumulation, FP32 full Poisson NLL, clip norm 1.0, no scheduler, deterministic
+  buffer-128 shuffle, canonical per-example seeded RC selection, 40,000 maximum
+  steps, and validation every 500 steps. Only LR varies: 1e-4, 3e-4, or 1e-3.
+- The analyzer reports validation NLL at the requested milestones, improvements,
+  plateau/instability classifications, a numerical table, SVG trace, and one
+  global recommendation while preferring historical LR 3e-4 when it is within
+  1% of the best stable plateaued LR. If no trial plateaus, it explicitly reports
+  insufficient evidence rather than recommending a protocol.
+- Validation actually run: shell syntax; Python compilation; direct wrapper
+  preflight against dataset/checkpoint/subset identities (`STATUS: PASS`);
+  focused study and canonical selection tests (`10 passed, 2 warnings`); final
+  focused tests including synthetic convergence analysis (`5 passed`); and
+  `git diff --check`. The preflight created no external study output.
+- Smallest next action: run the single documented direct Singularity command in
+  the study handoff. It creates/verifies the feature cache, runs all three LR
+  trajectories, and generates the convergence summary without test evaluation.
+
+## Matched fine-tune and linear-probe Figure 2B completed, 2026-08-30
+
+- Validated the complete 42-cell frozen-preprocessing matrix: seven total
+  track counts, three fixed target-subset replicates, and both fine-tuned and
+  linear-probe models. All cells use the same soft-clipped/sum-x1 parent
+  TFRecords, selected-track manifests, and corrected 46-window test split.
+- Each of the 21 probes has a finite validation-selected checkpoint from the
+  declared 5,000-step maximum, LR 3e-4, weight decay 1e-4, validation interval
+  200, shuffle buffer 128, RC training augmentation, and seed 42 protocol.
+  Test metrics were not used for checkpoint selection. All 21 evaluations
+  passed strict loading, selected-target identity, single-Softplus activation,
+  BF16 evaluation/FP32 metric, RC-TTA, and complete finite Pearson contracts.
+- Extended the frozen-subset finalizer to validate both model types and fail
+  unless each size/model group contains exactly replicates 1, 2, and 3. The
+  plotted statistic remains the mean of replicate-level median Pearson R +/-
+  subset-level SE; tracks and bins are not treated as independent replicates.
+- Regenerated Figure 2B with the pinned plotting container. Fine-tuned means
+  for 2/4/8/16/32/64/128 tracks are 0.66909, 0.72576, 0.72904, 0.73126,
+  0.69797, 0.69199, and 0.69728. Matched linear-probe means are 0.32914,
+  0.35623, 0.37432, 0.36579, 0.35310, 0.33898, and 0.33404.
+- Preserved the 42-cell completion manifest, cell and aggregate tables, plotted
+  TSV, PDF, PNG, and checksums under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_matched_20260830/`.
+  Visual inspection of the PNG passed.
+- Commands actually run: Python compilation; focused finalizer/grid/workflow
+  tests (`28 passed`); checksum-heavy 42-cell aggregation
+  (`all_tasks_complete: true`, 14 aggregate rows); pinned plotting-container
+  execution (14 rows retained); artifact hashing; visual inspection; and
+  `git diff --check`. No training, evaluation, or cluster work was launched.
+
+## Frozen-preprocessing Figure 2B regenerated, 2026-08-29
+
+- Validated exactly 21 completed BF16 fine-tuned subset cells: seven total
+  track counts (2, 4, 8, 16, 32, 64, and 128) with fixed replicates 1--3.
+  Every accepted evaluation used the frozen soft-clipped/sum-x1 dataset, the
+  corrected 46-window test set, strict checkpoint loading, BF16 evaluation
+  autocast with FP32 metrics, RC-TTA, exactly one internal Softplus, all
+  expected finite Pearson tracks, and no undefined Pearson tracks.
+- The preserved failed `tair10_targets_1_rep1/evaluation` was excluded and its
+  single successful repaired `evaluation_pathfix` was selected explicitly.
+  Every other cell had exactly one successful `evaluation` provenance. No
+  incomplete or duplicate successful cell was silently aggregated.
+- Added `revalidation/finalize_frozen_subset_finetunes.py`, which validates
+  checkpoint, run configuration, selected-track, evaluation, activation, and
+  precision identities before producing the approved Figure 2B statistic:
+  mean of the three replicate-level median Pearson values +/- subset-level SE.
+- Regenerated the fine-tuned-only Figure 2B panel with the pinned
+  `phytoformer-plots.sif`. The seven plotted means for 2/4/8/16/32/64/128
+  tracks are 0.66909, 0.72576, 0.72904, 0.73126, 0.69797, 0.69199, and
+  0.69728. This panel deliberately does not mix in the older linear-probe
+  series, which was not rerun on this frozen preprocessing workflow.
+- Preserved PDF, PNG, plotted TSV, cell table, aggregate table, 21-cell
+  completion manifest, and `SHA256SUMS` under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_20260829/`.
+  Visual inspection of the PNG passed.
+- Added a fail-closed full-176 evaluation wrapper matching the subset held-out
+  method (46 examples, batch 2, RC-TTA, BF16 evaluation autocast, FP32 metrics)
+  for use after the previously prepared BF16/Adam-1e-4 full-176 training run.
+- Commands actually run: Python compilation; shell parsing; focused finalizer,
+  launcher, and accumulation tests (`24 passed`, followed by `13 passed`);
+  21-checkpoint/evaluation aggregation (`all_tasks_complete: true`); pinned
+  plotting-container execution (7 rows retained); artifact hashes; visual PNG
+  inspection; and `git diff --check`. No training, evaluation, or cluster job
+  was launched in this task.
+
+### Matched linear-probe follow-up prepared
+
+- Confirmed that the older Figure 2B linear probes must not be mixed into the
+  new panel: they optimized targets from the earlier preprocessing, whereas
+  the new fine-tuned cells use soft-clipped, sum-scale-1 targets.
+- Added a collision-protected matched probe worker using the frozen dataset and
+  recovered subset identities. It retains the established scientific method:
+  frozen Enformer trunk, deterministic seed 42, 5,000-step maximum, validation
+  selection every 200 steps, AdamW at 3e-4 with weight decay 1e-4, shuffle
+  buffer 128, training RC augmentation, and no test-based selection. Each
+  selected checkpoint is evaluated on the corrected 46-window test split with
+  batch 2, RC-TTA, BF16 evaluation autocast, and FP32 metrics.
+- Added a direct resumable Singularity loop. It verifies and skips cells with a
+  successful 46-example linear-probe evaluation; any incomplete cell directory
+  is moved to a timestamped `interrupted_attempts` archive before that cell is
+  restarted. Completed cells are never overwritten.
+- A direct H200 run was started at user direction without `sbatch` or `srun`.
+  Runtime was healthy, but the observed rate implied roughly 4.5 hours for all
+  21 cells, exceeding the remaining two-hour allocation. The run was stopped
+  during the first cell after validation step 800. Its partial directory is
+  preserved and will be archived automatically by the resumable loop.
+- Validation actually run: existing probe-selection tests plus new workflow
+  tests (`8 passed`), direct worker preflight for the two-track replicate-1
+  cell (`STATUS: PASS`), H200/Singularity CUDA check, direct plan over all 21
+  cells, shell parsing, and `git diff --check`. A site-Python test attempt could
+  not collect because that interpreter lacks PyTorch; rerunning with the
+  verified Enformer Python passed.
+
+## Full-176 protocol comparison prepared, 2026-08-29
+
+- Work completed on branch `publication-audit-hpc` at commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73`; the existing dirty worktree and
+  all scientific artifacts were preserved. No training or cluster job was
+  launched.
+- The completed soft-clipped, sum-scale-1 full-176 checkpoint is now labelled
+  explicitly as the current canonical **FP16-autocast, Adam-2e-4** model. It
+  used historical trainer commit `d79f9033...`, batch 2, accumulation 8,
+  warmup 625, clip norm 0.2, seed 42, a 100-epoch maximum, and patience 8. Its
+  validation-selected epoch is 66 and termination epoch is 74.
+- Added a fail-closed preservation manifest and verifier under
+  `revalidation/full_176_protocol_comparison/`. Recomputed hashes passed for
+  the canonical checkpoint (`52a66b1b...`), original training log
+  (`61e72f9f...`), historical trainer (`b5e72624...`), target manifest,
+  windows, and statistics. The existing checkpoint was not copied, renamed,
+  overwritten, or otherwise modified.
+- Added a collision-protected direct launcher for a candidate full-176 run
+  matched to the subset scientific protocol: the identical frozen
+  soft-clipped/sum-x1 TFRecords, current verified trainer lineage, BF16,
+  Adam-1e-4, batch 2, accumulation 8, warmup 625, clip norm 0.2, seed 42,
+  100 maximum epochs, patience 8/min-delta 0.001, reverse complement, 3-bp
+  jitter, and recover-last-good nonfinite policy.
+- The only intentional observability change relative to the already running
+  subsets is reduced diagnostic frequency: boundary rather than
+  every-microbatch gradient diagnostics, plus ordinary progress output every
+  20 successful batches. Epoch summaries and numerical failure diagnostics
+  remain. This is intended to remove diagnostic overhead without changing the
+  model, loss, data order, optimizer, scheduler, augmentation, or checkpoint
+  selection.
+- Validation actually run: shell parsing; Python compilation; focused protocol
+  and accumulation tests (`10 passed`); checksum verification of the preserved
+  canonical artifacts (`STATUS: PASS`); and the real matched-full launcher
+  preflight using the Enformer Conda Python (`STATUS: PASS`). The preflight
+  created no output and launched no GPU work.
+- Smallest next action requiring the user/HPC: run
+  `revalidation/full_176_protocol_comparison/run_full176_matched_subset.sh
+  --run` inside an existing one-GPU allocation or container, then evaluate the
+  validation-selected candidate checkpoint on the same held-out test records.
+  Do not change the canonical designation until the two completed models and
+  their scientific comparability have been reviewed.
+
+## Reproduction-command documentation policy, 2026-08-28
+
+- Added `revalidation/PUBLICATION_COMMAND_LEDGER.md` as the durable record for
+  exact executed paper commands and their runtime/input/output provenance.
+- Final README reproduction examples must use the external Singularity form
+  actually used for the paper, with `--nv` for GPU workflows. Conda commands
+  remain explicitly labelled development or parity controls.
+- Core scripts remain scheduler-, container-, and environment-agnostic; the
+  Singularity wrapper belongs in documentation and the command ledger rather
+  than inside scientific workflow code.
+- Future commands are to be recorded at execution time with container hash,
+  Git identity/dirty status, inputs, output path, exit status, and log/provenance
+  location. Modification times are never accepted as workflow identity.
+
+## Conda versus Singularity subset-runtime parity, 2026-08-28
+
+- Repository state inspected on branch `publication-audit-hpc` at commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73`; unrelated dirty worktree content
+  was preserved.
+- Added isolated, fail-closed parity wrappers under
+  `revalidation/subset_finetune_frozen_preprocessing/parity_test/`; no canonical
+  training/evaluation entry point or scientific configuration was changed.
+- Rebuilt SIF SHA-256: `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c`.
+  Its protobuf 4.21.12 and TFRecord 1.14.6 imports now pass. On the H200, CUDA is
+  unavailable without `--nv` and available with `--nv`; parity wrappers require
+  `--nv` explicitly.
+- Evaluated the same validation-selected rep1 checkpoint under the pinned Conda
+  runtime and rebuilt SIF. Predictions (`46 x 896 x 2`), targets, per-track and
+  aggregate Pearson/Spearman, and Poisson NLL were bitwise identical. Mean
+  Pearson was 0.6289387643, mean Spearman 0.6459129426, and Poisson NLL
+  7.1353013484 in both environments.
+- Observed wall time including preflight/startup was 31.926 seconds for Conda
+  and 31.119 seconds for Singularity (ratio 0.975). This single paired result
+  shows no material container slowdown but is not a replicated benchmark.
+- Optional full Singularity rep1 training remains unrun. Its isolated wrapper
+  preserves the exact content-derived configuration and includes trajectory,
+  checkpoint-selection, evaluation-metric, and prediction comparison tools.
+- Commands actually run: environment reports with and without `--nv`; Conda and
+  Singularity same-checkpoint evaluations; strict array/metric comparison;
+  script syntax and Python compilation; comparator self-tests; `git diff
+  --check`; and the optional Singularity training command in preflight-only mode.
+  All completed outputs are under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/conda_vs_singularity_parity/`.
+- The reported failed rep3 run directory is absent at inspection time; no
+  cleanup was performed. The deterministic rep3 path is presently available.
+
+## Subset evaluator path-resolution repair, 2026-08-28
+
+- Diagnosed a subset evaluation failure without changing its trained checkpoint,
+  frozen dataset, or selected tracks. `run_manifest.json` correctly stored an
+  absolute subset-manifest path, but `evaluate_subset.sh` prepended the repository
+  root unconditionally, yielding `<repo>/mnt/...`.
+- The wrapper now preserves absolute paths and resolves repository-relative paths
+  explicitly. The strict evaluator also supports the one unambiguous legacy
+  duplicated-prefix representation while refusing to overwrite evaluation output.
+- Repinned the reviewed evaluator SHA-256 to
+  `dd619886102da6cd76b4103d70263e13cb50b8a40974c5ab4d25376437423d17`.
+- Validation actually run: Python compilation; shell parsing; 16 focused evaluator
+  tests, including absolute, repository-relative, exact subset-name, and legacy
+  duplicated-prefix cases; corrected subset preflight; and the actual 46-example
+  H200 evaluation using the existing checkpoint with RC-TTA/BF16 evaluation.
+- The original incomplete `evaluation/` directory was preserved. The successful
+  rerun is `run_f6c8c815e811ecdc/evaluation_pathfix`: 2/2 finite tracks, mean and
+  median Pearson 0.6289387643, mean and median Spearman 0.6459129426, and mean
+  full Poisson NLL 7.1353013484. Post-run SHA-256 checks confirm the checkpoint,
+  frozen targets, no-overlap windows, and selected-target manifest are unchanged.
+  No training was launched.
+
+## Portable subset command-line interface and evaluator lineage, 2026-08-28
+
+- Confirmed by Git history and SHA-256 that the strict evaluator baseline before
+  the path-resolution repair above was `revalidation/evaluate_publication_checkpoint.py`
+  at SHA-256
+  `91e95b7a44060d89a2a149fa41f2d5fe0465ef85f1a790dbf6c56a0886fb5cb5`,
+  introduced in its strict form at commit `526b4efc...`. It is the same
+  evaluator used for the completed full-176 and matched historical audit runs;
+  the narrowly repaired and repinned version is documented above. Older
+  development evaluators and legacy wrappers are non-authoritative.
+- Converted the frozen subset workflow to ordinary command-line execution.
+  Maintained training/evaluation scripts contain no resource-allocation,
+  scheduler-submission, or container-runtime calls. Environment/container and
+  compute allocation are caller responsibilities. Python and external roots
+  can be selected with documented environment variables.
+- Replaced the scheduler worker with `train_subset.sh`; the launcher now offers
+  only preflight or direct `--run` execution. The subset maximum is 100 epochs,
+  with validation early stopping unchanged.
+- The first completed 100-epoch-configuration subset is
+  `tair10_targets_1_rep1/run_f6c8c815e811ecdc`; the earlier
+  `run_98124224ff7e38c5` is an abandoned 60-epoch attempt and must not be
+  evaluated as the corrected subset result.
+- Validation actually run: Python compilation; shell parsing; forbidden-call
+  scan over every maintained executable (none found); pinned evaluator hash;
+  corrected 100-epoch subset preflight; evaluator tests (19/19 passed); and
+  `git diff --check`. No training or evaluation was launched in this change.
+- Runtime follow-up: the existing `enformer-pytorch.sif` contains
+  `tfrecord 1.14.6` but incompatible `protobuf 3.19.6` and fails before
+  training because `google.protobuf.internal.builder` is absent. The verified
+  `enformer` Conda environment has `tfrecord 1.14.6` plus `protobuf 4.21.12`
+  and passes imports. A dependency-import gate now runs before new output is
+  created, and the worker refuses to overwrite an existing training log.
+- Updated `zero_shot/docker/Dockerfile` as the model-runtime recipe: CUDA 12.6
+  PyTorch 2.7, Enformer 0.8.10, standalone TFRecord 1.14.6, and protobuf
+  4.21.12, with TensorFlow/TensorBoard removed from this image and build-time
+  `pip check` plus exact import/version smoke tests. This image has not yet been
+  built in the current environment because only Singularity, not a Docker build
+  daemon, is available. Basenji TFRecord construction remains in its separate
+  TensorFlow-dependent preprocessing image.
 
 ## Frozen-preprocessing subset revalidation workflow, 2026-08-28
 
@@ -2118,3 +2873,112 @@ The canonical output root remained absent at inspection. The smallest next
 action remains the single documented host launcher command; it performs the
 short compatibility preflight before beginning the H200 run and refuses an
 existing output root.
+
+## Frozen-preprocessing linear-probe forensic audit (2026-08-29)
+
+Branch/HEAD inspected: `publication-audit-hpc` at
+`668dd8ab58a08bdd6418ef7dc752f435510c3e73`. This was an audit-only task: no
+code, model, TFRecord, result table, or figure was changed or regenerated.
+
+The current 21 probes and the corrected July 2026 grid used the same probe
+training implementation and arguments: original pinned mammalian Enformer,
+3072-to-T linear head plus Softplus, frozen/eval trunk, FP32 AdamW at 3e-4 and
+weight decay 1e-4, batch 2, 5000 steps, deterministic bounded shuffle, training
+reverse complement, validation every 200 steps, and validation-loss checkpoint
+selection. Historical training provenance hashes the executed code as
+`6751b196...`; current code is `93df139d...`, whose diff affects strict loading
+for the unrelated fine-tuned mode and added summary fields, not probe training.
+Both use the same strict publication evaluator and the same base weights SHA
+`99b09d60...`. The September 2025 legacy outputs predate validation selection,
+shuffle, and training RC and used per-subset 492/47/46 TFRecords; they are not a
+matched comparator.
+
+All 21 current subset accession lists and order exactly match both the July
+2026 manifests and the legacy per-subset target manifests. Labels 2--128 mean
+total tracks; source subset names encode 1--64 per assay, with equal ATAC and
+ChIP counts and no CAGE. Parent indices differ from subset-local row indices as
+intended; current evaluation provenance records the correct parent indices.
+
+A read-only decode of every old/new TFRecord established identical record and
+sequence order for 565 windows (473/46/46) and quantified the preprocessing
+change. Old/new pooled Pearson was 0.7822 for ATAC, 0.9853 for CAGE, and 0.9323
+for ChIP. Median per-track variance ratios (new/old) were 6.43 ATAC, 0.883 CAGE,
+and 2287.94 ChIP. ChIP mean changed 0.5164 to 32.2205 and ATAC mean 24.3761 to
+32.3760; zero fractions were unchanged. This follows the manifest change from
+mixed historical hard clips/scales/statistics (notably ChIP mean/scale2/hard32)
+to sum/scale1/assay soft clips.
+
+All 21 current checkpoints selected optimizer step 5000; 19/21 validation
+traces decreased at every recorded point and the other two attained their best
+value at 5000. No nonfinite/failed evaluation entered the aggregate. All 21
+current per-track TSVs reproduce their summary mean/median exactly, every track
+has defined Pearson, and the final Figure 2B SHA manifest passes. The plotted
+statistic is the arithmetic mean of the three run-level median per-track
+Pearsons with sample-SD/sqrt(3) SE.
+
+Conclusion: no evidence supports a current implementation, subset, checkpoint,
+metric, or plotting bug relative to the matched July 2026 grid. The best-supported
+cause is the target preprocessing change interacting with a now-underbudgeted
+fixed probe optimization schedule; target-scale/nonlinear-transform changes may
+also alter Pearson directly. The current measurements are valid for the stated
+5000-step protocol but should not be interpreted as converged probe capacity.
+Smallest confirmatory action, not executed: one 16-total-track replicate using
+one frozen feature cache and identical initialization, trained against matched
+old versus new targets while extending only the optimization budget (and
+recording a target-scale-aware LR comparison).
+## Full-176 second forensic audit, 2026-08-29
+
+- Audit performed on branch `publication-audit-hpc` at commit
+  `668dd8ab58a08bdd6418ef7dc752f435510c3e73`. Existing dirty-worktree
+  changes and all model/data/evaluation artifacts were preserved. No training,
+  inference, cluster job, scientific-output modification, deletion, or
+  canonical-designation change was performed.
+- The current canonical run is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100`;
+  its FP16/Adam-`2e-4` checkpoint was validation-selected at epoch 66
+  (Poisson NLL `8.3791`) and training stopped at epoch 74. The matched-subset
+  control is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_matched_subset_bf16_lr1e-4`;
+  its BF16/Adam-`1e-4` checkpoint was validation-selected at epoch 45
+  (`9.5995127222`) and training stopped cleanly at epoch 53.
+- Hash/provenance inspection confirmed identical dataset
+  `dataset_403c3e65774b1253`, ordered 176-target manifest, 473/46/46 windows,
+  train/valid/test TFRecords, geometry, base Enformer revision/weights, and
+  held-out evaluator. The substantive training differences are FP16 autocast
+  plus dynamic GradScaler versus BF16 autocast without a scaler, base LR
+  `2e-4` versus `1e-4`, historical skip-on-nonfinite behavior versus current
+  fail-closed/recover-last-good diagnostics, and historical checkpoint
+  improvement coupled to `min_delta` versus strict lowest-finite checkpoint
+  selection. Batch 2, accumulation 8, Adam/no weight decay, warmup 625, clip
+  0.2, scheduler, patience, augmentations, seed, and loss are matched.
+- Existing held-out outputs show canonical versus matched-subset mean Pearson
+  `0.7372829225` versus `0.6621030168`, median Pearson `0.7487221062` versus
+  `0.6801000535`, mean Spearman `0.7069162977` versus `0.6572886570`, median
+  Spearman `0.7219973701` versus `0.6704367742`, and Poisson NLL
+  `8.2835867407` versus `9.2648009253`. The canonical Pearson and Spearman are
+  higher for every one of 176 tracks; mean Pearson advantages are `0.053756`
+  ATAC, `0.108332` CAGE, and `0.086847` ChIP.
+- The canonical log contains two early skipped NaN/Inf-loss batches but then
+  converged normally; its historical trainer did not preserve scaler scales or
+  skipped scaler-step counts. The matched BF16 run recorded 1,590 successful
+  optimizer updates, zero overflows/recoveries, finite checkpoints, and normal
+  early stopping. Earlier July FP16 subset failures were genuine nonfinite
+  model-output events, while later BF16 grids completed cleanly, but no
+  controlled precision-only experiment establishes BF16 as the causal fix.
+- Model retention is supported without test-driven selection: the canonical
+  recipe/run was established before the matched control completed, and its
+  validation-selected loss is lower by `1.2204127` (12.7% relative to the
+  control). Precision and LR are confounded, so the audit attributes the
+  poorer control to the combined recipe, with the halved LR/optimization path
+  the best-supported contributor, not to BF16 alone.
+- The isolated `revalidation/linear_probe_optimization_study/` remains
+  appropriate unchanged. Full-model BF16 behavior does not justify changing
+  an FP32 frozen-trunk linear-head study; its `1e-4,3e-4,1e-3` grid, 40,000-step
+  ceiling, validation-only selection, and cached-feature design still isolate
+  the known probe undertraining question.
+- Read-only commands actually executed included `rg`, `find`, `sed`, `git`,
+  `sha256sum`, and Python parsing of logs, JSONL diagnostics, metadata, and
+  per-track TSVs. No evaluator rerun was needed because complete, hashable
+  outputs from the same evaluator already existed. Smallest next action:
+  retain the canonical full model and, when approved, run the already prepared
+  linear-probe optimization study without alteration.

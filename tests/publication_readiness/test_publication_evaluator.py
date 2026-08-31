@@ -19,6 +19,42 @@ SPEC.loader.exec_module(MODULE)
 
 
 class PublicationEvaluatorTests(unittest.TestCase):
+    def test_subset_path_resolution_accepts_absolute_relative_and_legacy_duplicate(self):
+        """Prevent repository root from being prepended to an absolute path."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "mnt" / "gs21" / "phytoformer"
+            selected = (
+                repo
+                / "revalidation"
+                / "subset_finetune_frozen_preprocessing"
+                / "subsets"
+                / "tair10_targets_1_rep1.txt"
+            )
+            selected.parent.mkdir(parents=True)
+            selected.write_text("index\tidentifier\tdescription\n")
+
+            absolute = MODULE.resolve_repository_path(selected, repo)
+            relative = MODULE.resolve_repository_path(selected.relative_to(repo), repo)
+            malformed = Path(f"{repo}{selected}")
+            legacy = MODULE.resolve_repository_path(malformed, repo)
+
+            self.assertEqual(absolute, selected.resolve())
+            self.assertEqual(relative, selected.resolve())
+            self.assertEqual(legacy, selected.resolve())
+            self.assertNotIn(f"{repo}/mnt/", str(legacy))
+
+            actual_repo = Path(
+                "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
+            )
+            actual_selected = actual_repo / (
+                "revalidation/subset_finetune_frozen_preprocessing/subsets/"
+                "tair10_targets_1_rep1.txt"
+            )
+            self.assertEqual(
+                MODULE.resolve_repository_path(actual_selected, actual_repo),
+                actual_selected.resolve(),
+            )
+
     def test_correlations_are_per_track_over_all_examples_and_bins(self):
         """Protect against pooling tracks or averaging batch-wise correlations."""
         target = np.array([

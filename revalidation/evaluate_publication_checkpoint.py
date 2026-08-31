@@ -69,6 +69,30 @@ def read_targets(path):
     return rows
 
 
+def resolve_repository_path(value, repo_root):
+    """Resolve an absolute or repository-relative input path.
+
+    Older subset wrappers could prepend ``repo_root`` to an already-absolute
+    path, producing ``<repo_root>/mnt/...``.  Recover that representation only
+    when the malformed path does not exist and the unambiguously recovered
+    absolute path does exist.
+    """
+    repo_root = Path(repo_root).expanduser().resolve()
+    supplied = Path(value).expanduser()
+    candidate = (supplied if supplied.is_absolute() else repo_root / supplied).resolve()
+    if candidate.exists():
+        return candidate
+
+    repo_prefix = str(repo_root).rstrip("/")
+    candidate_text = str(candidate)
+    duplicated_prefix = f"{repo_prefix}/"
+    if candidate_text.startswith(duplicated_prefix):
+        recovered = Path(candidate_text[len(repo_prefix):])
+        if recovered.is_absolute() and recovered.exists():
+            return recovered.resolve()
+    return candidate
+
+
 def resolve_selected_targets(parent_metadata, selected_path):
     """Map an ordered subset table to zero-based parent target positions."""
     selected = read_targets(selected_path)
@@ -300,7 +324,7 @@ def main(argv=None):
                 f"{EXPECTED_TRACKS}"
             )
         selected_targets_path = (
-            Path(args.selected_targets).resolve()
+            resolve_repository_path(args.selected_targets, repo)
             if args.selected_targets else None
         )
         if selected_targets_path is None:

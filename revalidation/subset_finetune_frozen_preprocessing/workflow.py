@@ -6,13 +6,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
-DATA = Path("/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap")
-REFERENCE = Path("/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap")
-HIST_SUBSETS = Path("/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets")
-FASTA = Path("/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa")
-BASE = Path("/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c")
-OUTPUT_ROOT = Path("/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing")
-PYTHON = Path("/mnt/home/john7932/anaconda3/envs/enformer/bin/python")
+DATA = Path(os.environ.get("PHYTOFORMER_DATA_ROOT", "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap"))
+REFERENCE = Path(os.environ.get("PHYTOFORMER_REFERENCE_ROOT", "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"))
+HIST_SUBSETS = Path(os.environ.get("PHYTOFORMER_HISTORICAL_SUBSET_ROOT", "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"))
+FASTA = Path(os.environ.get("PHYTOFORMER_FASTA", "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa"))
+BASE = Path(os.environ.get("PHYTOFORMER_BASE_MODEL", "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c"))
+OUTPUT_ROOT = Path(os.environ.get("PHYTOFORMER_SUBSET_OUTPUT_ROOT", "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing"))
+PYTHON = Path(os.environ.get("PYTHON_BIN", sys.executable))
 TRAINER_COMMIT = "8cf4e01d1d01b22d02d05e1a54641085d541a2ab"
 
 EXPECTED = {
@@ -27,7 +27,7 @@ EXPECTED = {
 BASE_SHA="99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c"
 TRAINER_SHA="732596f91eb22f9358487286a4475db190d197e5461256ae3d5b751663d9ad67"
 HELPER_SHA="6824c5b4852fd719090db2a06f7e3d449848307407f9b2623ed7615808cfbfbf"
-EVALUATOR_SHA="91e95b7a44060d89a2a149fa41f2d5fe0465ef85f1a790dbf6c56a0886fb5cb5"
+EVALUATOR_SHA="dd619886102da6cd76b4103d70263e13cb50b8a40974c5ab4d25376437423d17"
 SIZES=(1,2,4,8,16,32,64)
 
 def sha(path):
@@ -79,10 +79,20 @@ def config(entry,seed):
  return {"schema":1,"dataset_id":json.loads((ROOT/"dataset_manifest.json").read_text())["dataset_id"],"subset_id":entry["subset_id"],
  "pretrained_sha256":BASE_SHA,"trainer_commit":TRAINER_COMMIT,"trainer_sha256":TRAINER_SHA,"helper_sha256":HELPER_SHA,
  "seed":seed,"precision":"bf16","optimizer":"Adam(beta1=0.9,beta2=0.999,eps=1e-8)","learning_rate":0.0001,
- "batch_size":2,"gradient_accumulation":8,"epochs":60,"early_stopping":{"patience":8,"min_delta":0.001},
+ "batch_size":2,"gradient_accumulation":8,"epochs":100,"early_stopping":{"patience":8,"min_delta":0.001},
  "scheduler":"625-step warmup then ReduceLROnPlateau(factor=0.5,patience=2,min_lr=1e-6)","augmentation":{"reverse_complement":True,"jitter_bp":3},"crop_bp":40960,"gradient_clip_max_norm":0.2,"nonfinite_policy":"recover-last-good"}
 
 def verify_core(full_records=False):
+ dependency_check = subprocess.run(
+  [str(PYTHON), "-c", "import torch,enformer_pytorch,tfrecord; from google.protobuf.internal import builder"],
+  text=True, capture_output=True,
+ )
+ if dependency_check.returncode:
+  detail=(dependency_check.stderr or dependency_check.stdout).strip().splitlines()
+  raise RuntimeError(
+   f"Python dependency preflight failed for {PYTHON}: "
+   f"{detail[-1] if detail else 'unknown import error'}"
+  )
  for rel,want in EXPECTED.items():
   p=DATA/rel
   if not p.is_file() or sha(p)!=want: raise ValueError(f"dataset identity failure: {p}")
@@ -124,7 +134,7 @@ def preflight(name,seed,full_records=False,quiet=False,allow_existing=False):
   print(f"\nTRAINER\npolicy: current_verified\nrepository_head: {result['repository_head_at_preflight']}\ngit_commit: {TRAINER_COMMIT}\ntrainer_sha256: {TRAINER_SHA}\nhelper_sha256: {HELPER_SHA}\ngit_dirty: {'YES' if dirty else 'NO'}")
   dm=json.loads((ROOT/"dataset_manifest.json").read_text());print(f"\nDATASET\ndataset_id: {dm['dataset_id']}\ntargets_sha256: {EXPECTED['targets.txt']}\nsequences_sha256: {EXPECTED['sequences.bed']}\nleakage_validation: PASS")
   print(f"\nTFR RESOLUTION\ntrain: {train}\nvalidation: {valid}\nsource_width: 176\nselected_width: {e['tracks']}\nhistorical_path_detected: NO")
-  print(f"\nTRAINING\nseed: {seed}\nprecision: bf16\nbatch_size: 2\nlearning_rate: 0.0001\noptimizer: Adam\nscheduler: warmup625 + ReduceLROnPlateau\nepochs: 60\nearly_stopping: patience8/min_delta0.001\ncrop: 40960\naugmentation: reverse-complement + jitter3\ngradient_accumulation: 8")
+  print(f"\nTRAINING\nseed: {seed}\nprecision: bf16\nbatch_size: 2\nlearning_rate: 0.0001\noptimizer: Adam\nscheduler: warmup625 + ReduceLROnPlateau\nepochs: 100\nearly_stopping: patience8/min_delta0.001\ncrop: 40960\naugmentation: reverse-complement + jitter3\ngradient_accumulation: 8")
   print(f"\nOUTPUT\nrun_id: {rid}\ndirectory: {out}\nexists: {'YES' if out.exists() else 'NO'}\n\nSTATUS: PASS")
  return result
 

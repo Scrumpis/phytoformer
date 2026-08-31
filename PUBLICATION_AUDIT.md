@@ -1,5 +1,17 @@
 # Phytoformer publication-readiness audit
 
+## Nature Portfolio main-figure production standard (2026-08-30)
+
+The authoritative, project-wide standard for Figures 1--3 is recorded in
+`revalidation/FIGURE_PRODUCTION_STANDARD.md` and implemented in
+`plots/fig1_theme.R`. It was checked against the current Nature Research Figure
+Guide URLs listed in that document. All future authoritative main figures use
+Arial, editable embedded vector text, 5--7 pt ordinary typography, 8 pt bold
+upright lowercase panel labels, 89/183 mm column widths, a 170 mm height
+ceiling, RGB, visible axes/ticks, no background grids, 0.25--1 pt strokes, and
+canonical SVG plus PDF outputs. Raster compatibility assemblers are explicitly
+non-authoritative.
+
 Audit date: 2026-07-17
 
 Repository commit: `6091e699a08706e12ee7366ca43dd391f34358f5` (`main`, commit date 2026-07-12)

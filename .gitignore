@@ -23,3 +23,6 @@ revalidation/logs/
 *.npz
 *.sif
 diagnostics.jsonl
+
+# Local metadata
+.uuid
