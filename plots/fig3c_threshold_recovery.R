@@ -209,26 +209,27 @@ make_threshold_schematic <- function() {
     geom_segment(
       data = cutoff_df,
       aes(
-        x = 0.12,
+        x = -0.007,
         xend = 1.0,
         y = cutoff,
         yend = cutoff,
         color = threshold
       ),
-      linewidth = 0.50,
+      linewidth = 0.45,
       linetype = "22"
     ) +
     geom_text(
       data = cutoff_df,
       aes(
-        x = -0.15,
+        x = -0.240,
         y = cutoff,
         label = label,
         color = threshold
       ),
       hjust = 0,
       vjust = 0.5,
-      size = ANNOTATION_SIZE
+      size = text_pt(ANNOTATION_SIZE),
+      family = FONT_FAMILY
     ) +
     scale_fill_manual(values = threshold_cols, guide = "none") +
     scale_color_manual(values = threshold_cols, guide = "none") +
@@ -243,7 +244,7 @@ make_threshold_schematic <- function() {
       axis.ticks = element_blank(),
       axis.title = element_blank(),
       panel.grid = element_blank(),
-      plot.margin = margin(0, 2, 4, 30)
+      plot.margin = margin(0, 0, 4, 30)
     )
 }
 
@@ -268,9 +269,20 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     ) +
     geom_line(
       color = mark_cols[[mark_name]],
-      linewidth = 1.0,
+      linewidth = 0.45,
       lineend = "round",
       linejoin = "round"
+    ) +
+    annotate(
+      "text",
+      x = 0.085,
+      y = 1 + y_upper * 0.025,
+      label = "Random",
+      hjust = 0,
+      vjust = -0.15,
+      size = text_pt(ANNOTATION_SIZE),
+      family = FONT_FAMILY,
+      color = "grey45"
     ) +
     annotate(
       "text",
@@ -279,7 +291,8 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
       label = mark_name,
       hjust = 0,
       vjust = 1.25,
-      size = ANNOTATION_SIZE,
+      size = text_pt(ANNOTATION_SIZE),
+      family = FONT_FAMILY,
       color = mark_cols[[mark_name]]
     ) +
     scale_x_continuous(
@@ -303,13 +316,13 @@ make_single_fold_plot <- function(plot_df, mark_name, show_x = FALSE) {
     theme(
       panel.grid = element_blank(),
       axis.line = element_line(color = "black", linewidth = 0.35),
-      axis.title.x = element_text(size = AXIS_TITLE_SIZE * .pt),
+      axis.title.x = element_text(size = AXIS_TITLE_SIZE),
       axis.text = element_text(color = "black"),
-      axis.text.x = element_text(size = AXIS_TEXT_SIZE * .pt),
+      axis.text.x = element_text(size = AXIS_TEXT_SIZE),
       axis.title.y = element_blank(),
       axis.title.y.left = element_blank(),
       axis.ticks.x = if (show_x) element_line() else element_blank(),
-      axis.text.y = element_text(size = AXIS_TEXT_SIZE * .pt),
+      axis.text.y = element_text(size = AXIS_TEXT_SIZE),
       plot.margin = margin(1, 2, 1, 0)
     )
 }
@@ -318,13 +331,14 @@ make_y_axis_label <- function() {
   ggplot() +
     annotate(
       "text",
-      x = 0.85,   # larger = shifted right, closer to plots
+      x = 0.76,
       y = 0.52,
       label = "Fold enrichment",
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
-      size = AXIS_TITLE_SIZE
+      size = text_pt(AXIS_TITLE_SIZE),
+      family = FONT_FAMILY
     ) +
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
     theme_void() +
@@ -362,8 +376,8 @@ make_fig3c <- function(
 
   y_axis_label <- make_y_axis_label()
 
-  schematic_row <- plot_spacer() + schematic + plot_spacer() +
-    plot_layout(widths = c(0.27, 1, 0.08))
+  schematic_row <- plot_spacer() + schematic +
+    plot_layout(widths = c(0.27, 1))
 
   line_plots <- h3k4_plot / h3k27_plot +
     plot_layout(heights = c(1, 1))

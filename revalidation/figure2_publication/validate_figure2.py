@@ -46,7 +46,7 @@ def main() -> None:
         raise ValueError(f"PDF fonts are not embedded/subsetted:\n{fonts}")
 
     text = run("pdftotext", str(pdf), "-")
-    expected = ["a", "b", "c", "Pearson R", "Tracks", "Fine-tuned",
+    expected = ["a", "b", "c", "Pearson", "Tracks", "Fine-tuned",
                 "Linear probe", "ATAC", "CAGE", "ChIP", "Zero-shot", "Observed"]
     missing = [label for label in expected if label not in text]
     if missing:
@@ -86,6 +86,16 @@ def main() -> None:
         raise ValueError("SVG retains superseded Figure 2 labels")
     if "Number of tracks" not in svg_text:
         raise ValueError("SVG lacks the revised panel-b x-axis title")
+    if "Pearson R" in text or "Pearson R" in svg_text or "R =" in text or "R =" in svg_text:
+        raise ValueError("Figure 2 retains an uppercase, upright Pearson R label")
+    italic_r_nodes = [n for n in text_nodes
+                      if "".join(n.itertext()).strip() == "r" and
+                      "font-style: italic" in n.attrib.get("style", "")]
+    if len(italic_r_nodes) != 8:
+        raise ValueError(
+            "expected lowercase italic r in two axis titles and six panel-c "
+            f"annotations; found {len(italic_r_nodes)}"
+        )
 
     def text_style(node):
         return node.attrib.get("style", "")
@@ -157,10 +167,48 @@ def main() -> None:
         raise ValueError(
             f"expected one continuous polygon per assay/trace: {coloured_polygons}"
         )
+    vertical_edge_masks = [node for node in nodes
+                           if local(node) == "line" and
+                           "STROKE: #FFFFFF" in node.attrib.get("style", "").upper()]
+    if len(vertical_edge_masks) != 18:
+        raise ValueError(
+            "panel-c must contain two background-coloured vertical-edge masks "
+            f"for each of nine tracks; found {len(vertical_edge_masks)}"
+        )
 
     manifest = json.loads((args.root / "figure2_source_manifest.json").read_text())
     if manifest["dataset_id"] != "dataset_403c3e65774b1253":
         raise ValueError("wrong Figure 2 dataset ID")
+    panel_c_contract = manifest.get("panel_c_data_contract", {})
+    example = panel_c_contract.get("test_example", {})
+    if (panel_c_contract.get("record_type"), panel_c_contract.get("dataset_id"),
+        example.get("split"), example.get("shard"),
+        example.get("record_index_zero_based"), example.get("chromosome"),
+        example.get("target_start"), example.get("target_end"),
+        example.get("display_start"), example.get("display_end"),
+        example.get("sequence_sha256")) != (
+            "canonical_figure2c_data_contract", "dataset_403c3e65774b1253",
+            "test", "test-0.tfr", 5, "Chr4", 14_210_432, 14_325_120,
+            14_310_000, 14_325_000,
+            "b68ce8bae7722315bb8a773ec6e7ce82838c0afcab3358b8723d40edbaf8bc7e"):
+        raise ValueError("Figure 2c canonical provenance contract mismatch")
+    if panel_c_contract.get("observed", {}).get(
+            "canonical_record_equals_evaluation_target_exactly") is not True:
+        raise ValueError("Figure 2c observed provenance is not canonical")
+    if panel_c_contract.get("sequence_equivalence", {}).get(
+            "exact_byte_equality") is not True:
+        raise ValueError("Figure 2c zero-shot canonical-sequence equivalence failed")
+    expected_best = {
+        "ATAC": ("SRR12362023_avg4", "ENCFF133IZI"),
+        "CAGE": ("SRR10881981_avg3", "ENCFF006FZE"),
+        "ChIP": ("SRR31357470_avg2", "ENCFF967TSR"),
+    }
+    selected = panel_c_contract.get("selected_tracks", {})
+    for assay, (plant_identifier, human_identifier) in expected_best.items():
+        entry = selected.get(assay, {})
+        if (entry.get("plant_identifier") != plant_identifier or
+                entry.get("human_identifier") != human_identifier):
+            raise ValueError(f"Figure 2c does not use the preferred Chr4 pairing: {assay}")
     report = {
         "status": "PASS", "pdf_width_mm": width_mm, "pdf_height_mm": height_mm,
         "pdf_font_rows": font_lines, "pdf_raster_images": 0,
@@ -168,6 +216,7 @@ def main() -> None:
         "svg_raster_images": 0, "dataset_id": manifest["dataset_id"],
         "panel_keys": "lowercase bold upright Arial 8 pt",
         "largest_ordinary_text_pt": max(non_key_sizes),
+        "lowercase_italic_pearson_r_labels": len(italic_r_nodes),
         "panel_c_row_labels": "left side, rotate(-90; bottom-to-top)",
         "panel_c_y_title_present": False,
         "panel_a_c_key_x": float(keyed["a"].attrib["x"]),
@@ -175,6 +224,10 @@ def main() -> None:
         "panel_c_row_label_x": row_xy[0][0],
         "panel_c_equal_row_gap_svg_units": row_gaps[0],
         "panel_c_signal_polygons": coloured_polygons,
+        "panel_c_vertical_edge_masks": len(vertical_edge_masks),
+        "panel_c_test_record": "test-0.tfr record 5",
+        "panel_c_sequence_sha256": example["sequence_sha256"],
+        "panel_c_zero_shot_selection": "restored preferred Chr4 plant/human track pairings",
     }
     (args.root / "artwork_validation.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

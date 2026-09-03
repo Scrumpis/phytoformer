@@ -57,7 +57,7 @@ make_fig2a <- function(path) {
     scale_x_continuous(breaks = seq(0.4, 0.9, 0.1),
                        expand = expansion(mult = c(0.01, 0.02))) +
     coord_cartesian(xlim = c(0.4, 0.9)) +
-    labs(x = "Pearson R", y = "Tracks") +
+    labs(x = expression(Pearson~italic(r)), y = "Tracks") +
     theme_fig1() +
     theme(plot.margin = margin(5, 6, 4, 5, unit = "pt"))
 }
@@ -110,7 +110,8 @@ make_fig2b <- function(path) {
     scale_y_continuous(limits = c(0.4, 0.8), breaks = seq(0.4, 0.8, 0.1),
                        expand = expansion(mult = c(0.02, 0.03))) +
     guides(colour = "none") +
-    labs(x = "Number of tracks", y = "Median Pearson R (mean ± SE)") +
+    labs(x = "Number of tracks",
+         y = expression("Median Pearson "*italic(r)*" (mean ± SE)")) +
     theme_fig1() +
     theme(
       plot.margin = margin(5, 5, 4, 6, unit = "pt")
@@ -129,17 +130,25 @@ make_fig2c <- function(path) {
       ), levels = c("Zero-shot", "Fine-tuned", "Observed")),
       start = as.numeric(start), end = as.numeric(end), score = as.numeric(score)
     ) %>%
-    filter(end >= 14310000, start <= 14325000, is.finite(score))
+    filter(is.finite(score))
   if (nrow(x) == 0 || n_distinct(x$assay) != 3 || n_distinct(x$trace) != 3) {
     stop("Figure 2c track table is incomplete")
   }
+  if (n_distinct(x$chromosome) != 1 || n_distinct(x$region_start) != 1 ||
+      n_distinct(x$region_end) != 1) {
+    stop("Figure 2c assays do not share one genomic locus")
+  }
+  display_chrom <- unique(x$chromosome)
+  display_start <- unique(x$region_start)
+  display_end <- unique(x$region_end)
+  display_mid <- (display_start + display_end) / 2
   caps <- x %>% group_by(assay, trace) %>%
     summarise(cap = quantile(score, 0.995, na.rm = TRUE), .groups = "drop")
   x <- left_join(x, caps, by = c("assay", "trace")) %>%
     mutate(
       score_plot = pmin(score, cap) / cap,
-      xmin_plot = pmax(start, 14310000),
-      xmax_plot = pmin(end + 1, 14325000)
+      xmin_plot = pmax(start, display_start),
+      xmax_plot = pmin(end + 1, display_end)
     )
   # One stepwise polygon per assay/trace preserves the exact constant height
   # of every genomic bin while eliminating SVG anti-aliasing seams between
@@ -157,11 +166,24 @@ make_fig2c <- function(path) {
       )
     }) %>%
     ungroup()
+  # Filled SVG polygons necessarily close along their left and right edges.
+  # Although they have no stroke, some viewers anti-alias those vertical
+  # closures as faint colour-matched hairlines. Cover only the two closure
+  # edges with background-coloured vector segments; the lower horizontal
+  # baseline and every signal value remain unchanged.
+  vertical_edge_masks <- tidyr::expand_grid(
+    assay = levels(x$assay), trace = levels(x$trace),
+    x_mask = c(display_start, display_end)
+  ) %>%
+    mutate(
+      assay = factor(assay, levels = levels(x$assay)),
+      trace = factor(trace, levels = levels(x$trace))
+    )
   row_labels <- tibble(
     assay = factor("ATAC", levels = levels(x$assay)),
     trace = factor(c("Zero-shot", "Fine-tuned", "Observed"),
                    levels = levels(x$trace)),
-    x = 14310000, y = 0.5,
+    x = display_start, y = 0.5,
     label = c("Zero-shot", "Fine-tuned", "Observed")
   )
   obs <- x %>% filter(trace == "Observed") %>% select(assay, start, obs = score)
@@ -169,7 +191,8 @@ make_fig2c <- function(path) {
     select(assay, trace, start, pred = score) %>%
     inner_join(obs, by = c("assay", "start")) %>%
     group_by(assay, trace) %>% summarise(pearson_r = cor(pred, obs), .groups = "drop") %>%
-    mutate(label = sprintf("R = %.2f", pearson_r), x = 14324600, y = Inf)
+    mutate(label = sprintf("italic(r) == %.2f", pearson_r),
+           x = display_end - 400, y = Inf)
   write_tsv(correlations %>% select(assay, trace, pearson_r),
             file.path(outdir, "fig2c_displayed_region_correlations.tsv"))
   ggplot() +
@@ -179,6 +202,12 @@ make_fig2c <- function(path) {
           fill = trace),
       colour = NA, linewidth = 0
     ) +
+    geom_segment(
+      data = vertical_edge_masks,
+      aes(x = x_mask, xend = x_mask, y = 0, yend = Inf),
+      inherit.aes = FALSE, colour = "white",
+      linewidth = line_pt(STROKE_AXIS_PT), lineend = "butt"
+    ) +
     geom_text(
       data = row_labels, aes(x = x, y = y, label = label),
       inherit.aes = FALSE, angle = 90, hjust = 0.5, vjust = -1.893,
@@ -186,15 +215,19 @@ make_fig2c <- function(path) {
     ) +
     geom_text(data = correlations, aes(x = x, y = y, label = label),
               inherit.aes = FALSE, hjust = 1, vjust = 1.8,
-              size = text_pt(ANNOTATION_SIZE), family = FONT_FAMILY) +
+              size = text_pt(ANNOTATION_SIZE), family = FONT_FAMILY,
+              parse = TRUE) +
     facet_grid(trace ~ assay, scales = "free_y", switch = "y") +
     scale_fill_manual(values = c("Zero-shot" = zeroshot_blue,
                                  "Fine-tuned" = prediction_pink,
                                  "Observed" = truth_orange), guide = "none") +
-    scale_x_continuous(limits = c(14310000, 14325000),
-                       breaks = 14317500, labels = "14.318", expand = c(0, 0)) +
+    scale_x_continuous(limits = c(display_start, display_end),
+                       breaks = display_mid,
+                       labels = sprintf("%.3f", display_mid / 1e6),
+                       expand = c(0, 0)) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
-    labs(x = "Chr4:14.310–14.325 Mb", y = NULL) +
+    labs(x = sprintf("%s:%.3f–%.3f Mb", display_chrom,
+                     display_start / 1e6, display_end / 1e6), y = NULL) +
     theme_fig1() +
     theme(
       strip.background = element_blank(),

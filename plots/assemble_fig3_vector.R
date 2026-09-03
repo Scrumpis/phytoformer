@@ -39,7 +39,7 @@ outdir_default <- if (length(pos_args) >= 2) {
 
 input_dir <- get_arg("--input-dir", input_dir_default)
 outdir <- get_arg("--outdir", outdir_default)
-out_prefix <- get_arg("--out-prefix", "fig3_assembled")
+out_prefix <- get_arg("--out-prefix", "Fig3")
 
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
@@ -58,6 +58,17 @@ rankings_h3k27me3 <- get_arg(
 )
 focal_h3k4me3 <- get_arg("--focal-h3k4me3", "CHIP:H3K4ME3")
 focal_h3k27me3 <- get_arg("--focal-h3k27me3", "CHIP:H3K27ME3")
+pairwise_metrics <- get_arg("--pairwise-metrics", "pairwise_metrics.csv")
+pred_bw_dir <- get_arg("--pred-bw-dir", file.path(input_dir, "predictions"))
+true_bw_dir <- get_arg(
+  "--true-bw-dir",
+  "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws"
+)
+observed_manifest <- get_arg("--observed-manifest", NULL)
+fasta_path <- get_arg(
+  "--fasta",
+  "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffs1-8.fa"
+)
 
 find_existing_file <- function(path, base_dir = input_dir) {
   candidates <- unique(c(
@@ -141,6 +152,8 @@ message("  C: ", fig3c_script)
 metadata_file <- find_existing_file(metadata_file)
 rankings_h3k4me3 <- find_existing_file(rankings_h3k4me3)
 rankings_h3k27me3 <- find_existing_file(rankings_h3k27me3)
+pairwise_metrics <- find_existing_file(pairwise_metrics)
+if (!is.null(observed_manifest)) observed_manifest <- find_existing_file(observed_manifest)
 
 message("\nBuilding live panel objects...")
 
@@ -162,7 +175,23 @@ fig3b_env <- source_panel_script(fig3b_script)
 make_fig3b <- require_function(fig3b_env, "make_fig3b", fig3b_script)
 
 pB <- make_fig3b(
+  pred_bw_dir = pred_bw_dir,
+  true_bw_dir = true_bw_dir,
+  observed_manifest = observed_manifest,
+  pairwise_metrics = pairwise_metrics,
+  metadata_file = metadata_file,
+  fasta_path = fasta_path,
   verbose = FALSE
+)
+fig3b_correlation_audit <- attr(pB, "window_correlation_audit")
+fig3b_track_geometry <- attr(pB, "track_geometry")
+if (is.null(fig3b_correlation_audit) || nrow(fig3b_correlation_audit) != 7) {
+  stop("Figure 3b window-correlation audit is missing or incomplete", call. = FALSE)
+}
+write.table(
+  fig3b_correlation_audit,
+  file.path(outdir, "Fig3b_window_correlations.tsv"),
+  sep = "\t", quote = FALSE, row.names = FALSE
 )
 
 message("  Building panel C...")
@@ -174,188 +203,97 @@ pC <- make_fig3c(
   verbose = FALSE
 )
 
-# Original visual proportions from raster assembly.
-# These are used as relative layout units, then scaled to 180 mm width at save time.
-out_width_in_original <- 8.8
-top_height_in <- 4.2
-bottom_height_in <- 5.6
+PANEL_A_CONTENT_HEIGHT_MM <- 41.25
+PANEL_A_TOP_PADDING_MM <- 1.0
+LOWER_ROW_HEIGHT_MM <- 123.75
+out_width_mm <- 180
+out_height_mm <- PANEL_A_TOP_PADDING_MM + PANEL_A_CONTENT_HEIGHT_MM + LOWER_ROW_HEIGHT_MM
+PANEL_A_HEIGHT_FRACTION <-
+  (PANEL_A_TOP_PADDING_MM + PANEL_A_CONTENT_HEIGHT_MM) / out_height_mm
+PANEL_B_WIDTH_FRACTION <- 0.69
+LOWER_GUTTER_WIDTH_FRACTION <- 0.008
+PANEL_C_WIDTH_FRACTION <- 0.302
 
-gutter_in <- 0.16
-row_gap_in <- 0.08
-label_pad_in <- 0.22
-
-b_frac <- 0.66
-c_frac <- 0.34
-
-bottom_panel_width_in <- out_width_in_original - gutter_in
-b_width_in <- bottom_panel_width_in * b_frac
-c_width_in <- bottom_panel_width_in * c_frac
-
-# Old C panel used panel_y_offset_px = -10 at FIG1_DPI.
-# Convert that to the same relative inch unit.
-c_panel_y_offset_in <- -10 / FIG1_DPI
-
-panel_label_size <- if (exists("PANEL_LABEL_SIZE", inherits = TRUE)) {
-  PANEL_LABEL_SIZE
-} else {
-  REGION_LABEL_SIZE
-}
-
-make_panel_tag <- function(label) {
-  ggplot() +
-    annotate(
-      "text",
-      x = 0.03,
-      y = 0.88,
-      label = label,
-      family = FONT_FAMILY,
-      fontface = "bold",
-      color = "black",
-      size = panel_label_size,
-      hjust = 0,
-      vjust = 1
-    ) +
-    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
-    theme_void(base_family = FONT_FAMILY) +
+fig3_panel_tag_theme <- function(full_width_panel = FALSE, tag_y = PANEL_TAG_Y) {
+  nature_panel_tag_theme(full_width_panel = full_width_panel) +
     theme(
-      plot.margin = margin(0, 0, 0, 0),
-      plot.background = element_rect(fill = "white", color = NA)
+      plot.tag = element_text(size = LARGE_TEXT_SIZE),
+      plot.tag.position = c(
+        PANEL_TAG_X + if (full_width_panel) PANEL_TAG_FULL_WIDTH_X_CORRECTION else 0,
+        tag_y
+      )
     )
 }
 
-make_cell <- function(plot, label, cell_height_in, panel_y_offset_in = 0) {
-  top_pad_in <- label_pad_in + panel_y_offset_in
-  bottom_pad_in <- max(0, -panel_y_offset_in)
+bottom_row <- (
+  (wrap_elements(full = pB) + fig3_panel_tag_theme()) |
+    plot_spacer() |
+    (wrap_elements(full = pC) + fig3_panel_tag_theme())
+) + plot_layout(widths = c(
+  PANEL_B_WIDTH_FRACTION,
+  LOWER_GUTTER_WIDTH_FRACTION,
+  PANEL_C_WIDTH_FRACTION
+))
 
-  if (top_pad_in <= 0) {
-    stop("Computed top padding is <= 0 for panel ", label, call. = FALSE)
-  }
+pA_with_top_padding <- pA
 
-  panel_height_in <- cell_height_in - top_pad_in - bottom_pad_in
-
-  if (panel_height_in <= 0) {
-    stop("Computed panel height is <= 0 for panel ", label, call. = FALSE)
-  }
-
-  tag_plot <- make_panel_tag(label)
-
-  if (bottom_pad_in > 0) {
-    wrap_plots(
-      list(tag_plot, plot, plot_spacer()),
-      ncol = 1,
-      heights = c(top_pad_in, panel_height_in, bottom_pad_in)
-    )
-  } else {
-    wrap_plots(
-      list(tag_plot, plot),
-      ncol = 1,
-      heights = c(top_pad_in, panel_height_in)
-    )
-  }
-}
-
-top_row <- make_cell(
-  plot = pA,
-  label = "A",
-  cell_height_in = top_height_in
-)
-
-bottom_b <- make_cell(
-  plot = pB,
-  label = "B",
-  cell_height_in = bottom_height_in
-)
-
-bottom_c <- make_cell(
-  plot = pC,
-  label = "C",
-  cell_height_in = bottom_height_in,
-  panel_y_offset_in = c_panel_y_offset_in
-)
-
-bottom_gutter <- plot_spacer() +
-  theme_void() +
-  theme(plot.background = element_rect(fill = "white", color = NA))
-
-bottom_row <- wrap_plots(
-  list(bottom_b, bottom_gutter, bottom_c),
-  nrow = 1,
-  widths = c(b_width_in, gutter_in, c_width_in)
-)
-
-row_spacer <- plot_spacer() +
-  theme_void() +
-  theme(plot.background = element_rect(fill = "white", color = NA))
-
-fig3 <- wrap_plots(
-  list(top_row, row_spacer, bottom_row),
-  ncol = 1,
-  heights = c(top_height_in, row_gap_in, bottom_height_in)
-) &
+fig3 <- (wrap_elements(full = pA_with_top_padding) +
+  fig3_panel_tag_theme(full_width_panel = TRUE, tag_y = 1.145)) /
+  bottom_row +
+  plot_layout(heights = c(PANEL_A_HEIGHT_FRACTION, 1 - PANEL_A_HEIGHT_FRACTION)) +
+  plot_annotation(tag_levels = "a") &
   theme(
-    plot.background = element_rect(fill = "white", color = NA)
+    plot.background = element_rect(fill = "white", color = NA),
+    # Keep the total vertical margin constant while moving the complete
+    # composition down enough to protect the upper violin contours.
+    plot.margin = margin(10, 2, -6, 3, unit = "pt")
   )
 
-# Nature Plants maximum figure width: 180 mm.
-# Keep the old aspect ratio, but scale physical output width to 180 mm.
-out_width_in <- 180 / 25.4
-out_height_in <- out_width_in * (
-  (top_height_in + row_gap_in + bottom_height_in) / out_width_in_original
+layout_geometry <- data.frame(
+  panel = c("a", "b", "c"),
+  x_mm = c(
+    0,
+    0,
+    out_width_mm * (PANEL_B_WIDTH_FRACTION + LOWER_GUTTER_WIDTH_FRACTION)
+  ),
+  y_mm = c(0, out_height_mm * PANEL_A_HEIGHT_FRACTION,
+           out_height_mm * PANEL_A_HEIGHT_FRACTION),
+  width_mm = c(
+    out_width_mm,
+    out_width_mm * PANEL_B_WIDTH_FRACTION,
+    out_width_mm * PANEL_C_WIDTH_FRACTION
+  ),
+  height_mm = c(out_height_mm * PANEL_A_HEIGHT_FRACTION,
+                out_height_mm * (1 - PANEL_A_HEIGHT_FRACTION),
+                out_height_mm * (1 - PANEL_A_HEIGHT_FRACTION)),
+  stringsAsFactors = FALSE
+)
+write.table(
+  layout_geometry,
+  file.path(outdir, "FIG3_PANEL_ALLOCATION_BOUNDS.tsv"),
+  sep = "\t", quote = FALSE, row.names = FALSE
+)
+track_geometry <- data.frame(
+  chromosome = fig3b_track_geometry$chromosome,
+  start = fig3b_track_geometry$start,
+  end = fig3b_track_geometry$end,
+  display_bin_bp = fig3b_track_geometry$display_bin_bp,
+  n_display_bins = fig3b_track_geometry$n_display_bins,
+  track_rows = fig3b_track_geometry$track_rows,
+  aligned_x_geometry = TRUE,
+  group_bracket_width_fraction = fig3b_track_geometry$group_bracket_width_fraction,
+  minimum_font_pt = TEXT_MIN_SIZE,
+  maximum_font_pt = LARGE_TEXT_SIZE
+)
+write.table(
+  track_geometry,
+  file.path(outdir, "FIG3_LAYOUT_AND_TRACK_GEOMETRY.tsv"),
+  sep = "\t", quote = FALSE, row.names = FALSE
+)
+save_vector_figure(
+  fig3, out_prefix, outdir,
+  width_mm = out_width_mm, height_mm = out_height_mm,
+  preview_png = TRUE, main_figure = FALSE
 )
 
-out_pdf <- get_arg(
-  "--out-pdf",
-  file.path(outdir, paste0(out_prefix, ".pdf"))
-)
-
-out_png <- get_arg(
-  "--out-png",
-  file.path(outdir, paste0(out_prefix, ".png"))
-)
-
-out_tiff <- get_arg(
-  "--out-tiff",
-  file.path(outdir, paste0(out_prefix, ".tiff"))
-)
-
-message("\nSaving assembled figure:")
-message("  Width:  ", round(out_width_in * 25.4, 2), " mm")
-message("  Height: ", round(out_height_in * 25.4, 2), " mm")
-message("  DPI:    ", FIG1_DPI)
-
-ggsave(
-  filename = out_pdf,
-  plot = fig3,
-  width = out_width_in,
-  height = out_height_in,
-  units = "in",
-  device = cairo_pdf,
-  bg = "white"
-)
-
-ggsave(
-  filename = out_png,
-  plot = fig3,
-  width = out_width_in,
-  height = out_height_in,
-  units = "in",
-  dpi = FIG1_DPI,
-  bg = "white"
-)
-
-ggsave(
-  filename = out_tiff,
-  plot = fig3,
-  width = out_width_in,
-  height = out_height_in,
-  units = "in",
-  dpi = FIG1_DPI,
-  device = "tiff",
-  compression = "lzw",
-  bg = "white"
-)
-
-message("\nWrote:")
-message("  ", out_pdf)
-message("  ", out_png)
-message("  ", out_tiff)
+message("\nWrote SVG/PDF/PNG at ", out_width_mm, " x ", out_height_mm, " mm")

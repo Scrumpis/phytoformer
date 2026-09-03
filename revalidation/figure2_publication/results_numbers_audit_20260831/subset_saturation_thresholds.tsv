@@ -1,0 +1,7 @@
+model_type	threshold_percent	first_total_tracks	first_per_assay_tracks	observed_percent_of_maximum
+finetuned	90	2	1	91.49759718486149
+finetuned	95	4	2	99.24722823263365
+finetuned	99	4	2	99.24722823263365
+linear_probe	90	4	2	97.39913418598813
+linear_probe	95	4	2	97.39913418598813
+linear_probe	99	8	4	100.0

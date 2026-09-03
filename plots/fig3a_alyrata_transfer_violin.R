@@ -237,23 +237,24 @@ theme_transfer <- function() {
       axis.title = element_blank(),
       axis.text = element_text(
         color = "black",
-        size = AXIS_TEXT_SIZE * .pt,
+        size = AXIS_TEXT_SIZE,
         family = FONT_FAMILY
       ),
       axis.text.x = element_text(
-        angle = 45,
-        hjust = 1,
+        angle = 0,
+        hjust = 0.5,
         vjust = 1,
-        size = AXIS_TEXT_SIZE * .pt,
+        margin = margin(t = 4),
+        size = AXIS_TEXT_SIZE,
         family = FONT_FAMILY,
-        lineheight = 0.175
+        lineheight = 0.9
       ),
       axis.ticks.x = element_blank(),
       axis.line.x = element_blank(),
       axis.line.y = element_line(color = "black", linewidth = 0.35),
-      panel.grid.major.y = element_line(linewidth = 0.25, color = "grey88"),
+      panel.grid.major.y = element_blank(),
       panel.grid.minor.y = element_blank(),
-      plot.margin = margin(0, 8, 0, 0),
+      plot.margin = margin(0, 0, 0, 0),
       legend.position = "none"
     )
 }
@@ -285,13 +286,30 @@ make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
   y_pad <- diff(y_rng) * 0.08
   if (y_pad == 0) y_pad <- 0.05
 
-  box_ymin <- y_rng[1] - y_pad
-  box_ymax <- y_rng[2] + (y_pad * 2.0)
+  violin_probe <- ggplot(df, aes(x = plot_group, y = pearson_raw, fill = plot_group)) +
+    geom_violin(
+      width = 0.78,
+      alpha = 0.76,
+      linewidth = 0.35,
+      color = "grey25",
+      trim = FALSE,
+      scale = "width"
+    )
+  violin_layer <- ggplot_build(violin_probe)$data[[1]]
+  focal_violin <- violin_layer[abs(violin_layer$x - focal_x) < 1e-8, , drop = FALSE]
+  if (nrow(focal_violin) == 0) {
+    stop("Could not resolve focal violin geometry for matching-assay box", call. = FALSE)
+  }
+  violin_ymin <- min(focal_violin$y, na.rm = TRUE)
+  violin_ymax <- max(focal_violin$y, na.rm = TRUE)
+  box_pad <- (violin_ymax - violin_ymin) * 0.03
+  box_ymin <- violin_ymin - box_pad
+  box_ymax <- violin_ymax + box_pad
 
   ggplot(df, aes(x = plot_group, y = pearson_raw, fill = plot_group)) +
     geom_hline(
       yintercept = 0,
-      linewidth = 0.65,
+      linewidth = 0.35,
       color = "grey45"
     ) +
     geom_violin(
@@ -315,6 +333,7 @@ make_violin_panel <- function(df, focal_group, group_order, show_x = FALSE) {
       geom = "crossbar",
       width = 0.28,
       linewidth = 0.30,
+      fatten = 1,
       color = "black"
     ) +
     {
@@ -358,13 +377,13 @@ make_y_axis_label <- function() {
   ggplot() +
     annotate(
       "text",
-      x = 0.85,
+      x = 0.775,
       y = 0.50,
-      label = "Pearson's R",
+      label = expression("Pearson's " * italic(r)),
       angle = 90,
       hjust = 0.5,
       vjust = 0.5,
-      size = AXIS_TITLE_SIZE,
+      size = text_pt(AXIS_TITLE_SIZE),
       family = FONT_FAMILY
     ) +
     coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
@@ -430,11 +449,15 @@ make_fig3a <- function(
   violin_plots <- p_top /
     plot_spacer() /
     p_bottom +
-    plot_layout(heights = c(1, 0.12, 1))
+    # This yields twice the rendered inter-panel clearance of the canonical
+    # 0.07-spacer layout after removal of the obsolete outer top spacer.
+    plot_layout(heights = c(1, 0.105, 1))
 
   combined <- y_axis_label + violin_plots +
     plot_layout(widths = c(0.025, 1)) &
-    theme(plot.margin = margin(2, 2, 2, 2))
+    # Extend the plotting bodies slightly upward while retaining the unchanged
+    # bottom anchor, which keeps the assay-label baselines fixed.
+    theme(plot.margin = margin(-1, 2, 0, 1))
 
   combined
 }

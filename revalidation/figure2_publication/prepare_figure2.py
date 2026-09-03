@@ -12,12 +12,8 @@ from pathlib import Path
 DATASET_ID = "dataset_403c3e65774b1253"
 EXPECTED_CHECKPOINT_SHA = "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4"
 EXPECTED_TRACKS = {"ATAC": "SRR12362023_avg4", "CAGE": "SRR10881981_avg3", "ChIP": "SRR31357470_avg2"}
+EXPECTED_ZERO = {"ATAC": "ENCFF133IZI", "CAGE": "ENCFF006FZE", "ChIP": "ENCFF967TSR"}
 EXPECTED_SUBSET_SIZES = [2, 4, 8, 16, 32, 64, 128]
-ZERO_SHOT_BIGWIGS = {
-    "ATAC": Path("/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF133IZI.pred.bin128.bw"),
-    "CAGE": Path("/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF006FZE.pred.bin128.bw"),
-    "ChIP": Path("/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fig2/fig2c/human_zeroshot/predictions/ENCFF967TSR.pred.bin128.bw"),
-}
 
 
 def sha(path: Path) -> str:
@@ -49,6 +45,7 @@ def main() -> None:
     ap.add_argument("--checkpoint", required=True, type=Path)
     ap.add_argument("--subset-figure-root", required=True, type=Path)
     ap.add_argument("--fig2c-revalidation", required=True, type=Path)
+    ap.add_argument("--fig2c-canonical", required=True, type=Path)
     ap.add_argument("--dataset-manifest", required=True, type=Path)
     ap.add_argument("--output", required=True, type=Path)
     args = ap.parse_args()
@@ -110,42 +107,71 @@ def main() -> None:
     if DATASET_ID not in json.dumps(subset_contract, sort_keys=True):
         raise ValueError("Figure 2b is not bound to the canonical dataset ID")
 
-    fig2c_sha = args.fig2c_revalidation / "SHA256SUMS"
+    # The preserved preferred-Chr4 contract stores canonical zero-shot values
+    # separately; its paired fine-tuned/observed rows remain in the immutable
+    # 2026-08-28 revalidation table used by the original publication build.
     track_values_path = args.fig2c_revalidation / "fig2c_track_values.tsv"
-    correlation_path = args.fig2c_revalidation / "fig2c_displayed_region_correlations.tsv"
-    fig2c_provenance_path = args.fig2c_revalidation / "provenance.json"
-    for path in (fig2c_sha, track_values_path, correlation_path, fig2c_provenance_path):
-        if not path.is_file():
-            raise FileNotFoundError(path)
+    if not track_values_path.is_file():
+        raise FileNotFoundError(track_values_path)
     track_values = rows(track_values_path)
-    selected = [r for r in track_values if r["plot"] == "canonical_fig2c" and r["regime"] == "New"]
-    if not selected:
-        raise ValueError("canonical new Figure 2c rows are absent")
+    selected = [r for r in track_values if r["plot"] == "canonical_fig2c" and
+                r["regime"] == "New" and r["signal_type"] in {"prediction", "truth"}]
+    if len(selected) != 714:
+        raise ValueError("canonical Figure 2c plant rows are incomplete")
     identities = {r["assay"]: r["identifier"] for r in selected}
     if identities != EXPECTED_TRACKS:
         raise ValueError(f"Figure 2c track identity mismatch: {identities}")
     if {r["signal_type"] for r in selected} != {"prediction", "truth"}:
         raise ValueError("Figure 2c requires both prediction and truth rows")
-    if {int(r["test_example_index"]) for r in selected} != {5}:
-        raise ValueError("Figure 2c is not from held-out test example 5")
-    try:
-        import pyBigWig
-    except ImportError as exc:
-        raise RuntimeError("pyBigWig is required to retain the canonical zero-shot Figure 2c row") from exc
-    zero_shot_rows = []
-    for assay, bw_path in ZERO_SHOT_BIGWIGS.items():
-        if not bw_path.is_file():
-            raise FileNotFoundError(bw_path)
-        truth_rows = [r for r in selected if r["assay"] == assay and r["signal_type"] == "truth"]
-        with pyBigWig.open(str(bw_path)) as bw:
-            for truth in truth_rows:
-                row = dict(truth)
-                start, end = int(row["start"]), int(row["end"]) + 1
-                value = bw.stats(row["chromosome"], start, end, type="mean", exact=True)[0]
-                row["signal_type"] = "zero_shot"
-                row["identifier"] = bw_path.stem.split(".pred", 1)[0]
-                row["score"] = 0.0 if value is None else float(value)
-                zero_shot_rows.append(row)
+    fig2c_contract_path = args.fig2c_canonical / "fig2c_data_contract.json"
+    zero_shot_path = args.fig2c_canonical / "fig2c_zero_shot_tracks.tsv"
+    fig2c_contract_sha = args.fig2c_canonical / "SHA256SUMS"
+    for path in (fig2c_contract_path, zero_shot_path, fig2c_contract_sha):
+        if not path.is_file():
+            raise FileNotFoundError(path)
+    fig2c_contract = json.loads(fig2c_contract_path.read_text())
+    if fig2c_contract.get("record_type") != "canonical_figure2c_data_contract":
+        raise ValueError("Figure 2c canonical data contract type mismatch")
+    if fig2c_contract.get("dataset_id") != DATASET_ID:
+        raise ValueError("Figure 2c canonical data contract dataset mismatch")
+    example = fig2c_contract.get("test_example", {})
+    if (example.get("split"), example.get("shard"), example.get("record_index_zero_based"),
+            example.get("chromosome"), example.get("target_start"), example.get("target_end"),
+            example.get("display_start"), example.get("display_end"),
+            example.get("sequence_sha256")) != (
+            "test", "test-0.tfr", 5, "Chr4", 14_210_432, 14_325_120,
+            14_310_000, 14_325_000,
+            "b68ce8bae7722315bb8a773ec6e7ce82838c0afcab3358b8723d40edbaf8bc7e"):
+        raise ValueError("Figure 2c canonical test-example contract mismatch")
+    if fig2c_contract.get("sequence_equivalence", {}).get("exact_byte_equality") is not True:
+        raise ValueError("Figure 2c zero-shot sequence equivalence was not established")
+    if fig2c_contract.get("observed", {}).get("canonical_record_equals_evaluation_target_exactly") is not True:
+        raise ValueError("Figure 2c observed targets are not proven canonical")
+    zero_shot_rows = rows(zero_shot_path)
+    if len(zero_shot_rows) != 357 or {r["signal_type"] for r in zero_shot_rows} != {"zero_shot"}:
+        raise ValueError("Figure 2c canonical zero-shot table is incomplete")
+    zero_identities = {r["assay"]: r["identifier"] for r in zero_shot_rows}
+    if zero_identities != EXPECTED_ZERO:
+        raise ValueError(f"Figure 2c zero-shot target identity mismatch: {zero_identities}")
+    selected_contract = fig2c_contract.get("selected_tracks", {})
+    if set(selected_contract) != set(EXPECTED_TRACKS):
+        raise ValueError("Figure 2c selected-track contract is incomplete")
+    for assay, expected_identifier in EXPECTED_ZERO.items():
+        entry = selected_contract[assay]
+        if (entry.get("plant_identifier") != EXPECTED_TRACKS[assay] or
+                entry.get("human_identifier") != expected_identifier):
+            raise ValueError(f"Figure 2c preferred Chr4 track pairing mismatch: {assay}")
+    expected_example = example["record_index_zero_based"]
+    if ({int(r["test_example_index"]) for r in selected} != {expected_example} or
+            {int(r["test_example_index"]) for r in zero_shot_rows} != {expected_example}):
+        raise ValueError("Figure 2c rows do not match the selected held-out test example")
+    for assay in EXPECTED_TRACKS:
+        truth_coordinates = {(r["start"], r["end"]) for r in selected
+                             if r["assay"] == assay and r["signal_type"] == "truth"}
+        zero_coordinates = {(r["start"], r["end"]) for r in zero_shot_rows
+                            if r["assay"] == assay}
+        if zero_coordinates != truth_coordinates:
+            raise ValueError(f"Figure 2c zero-shot/observed coordinates differ: {assay}")
     selected.extend(zero_shot_rows)
 
     args.output.mkdir(parents=True)
@@ -176,12 +202,14 @@ def main() -> None:
     }
     panel_c = {
         "panel": "c", "scientific_content": "representative held-out full-model predictions",
-        "source": str(track_values_path), "run_path": str(args.fig2c_revalidation),
+        "source": str(track_values_path), "run_path": str(args.fig2c_canonical),
         "dataset_id": DATASET_ID, "tracks": 3, "windows": 1,
         "model_type": "fine-tuned full 176-track model", "checkpoint": str(args.checkpoint),
         "checkpoint_sha256": EXPECTED_CHECKPOINT_SHA, "completed": True,
         "metric": "Pearson R over displayed 128-bp bins, calculated from plotted data",
-        "summary": "zero-shot, fine-tuned, and observed ATAC/CAGE/ChIP at Chr4:14.310-14.325 Mb",
+        "summary": ("canonical-sequence zero-shot, fine-tuned, and observed ATAC/CAGE/ChIP "
+                    f"at held-out test record {expected_example}, {example['chromosome']}:"
+                    f"{example['display_start']}-{example['display_end']}"),
     }
     write_tsv(args.output / "figure2_panel_provenance.tsv", [panel_a, panel_b, panel_c])
     manifest = {
@@ -191,7 +219,8 @@ def main() -> None:
         "geometry": {"train": 473, "valid": 46, "test": 46, "target_bins": 896, "tracks": 176},
         "preprocessing": {"sum_stat": "sum", "scale": 1, "soft_clip": {"ATAC": 256, "CAGE": 64, "ChIP": 608}},
         "canonical_full_model_reason": "preserved publication model selected by lower validation Poisson NLL; matched-subset full-176 run was a noncanonical sanity control",
-        "inputs": {str(p): sha(p) for p in (summary_path, metrics_path, provenance_path, args.checkpoint, args.dataset_manifest, subset_agg, subset_cells, subset_manifest, track_values_path, correlation_path, fig2c_provenance_path, *ZERO_SHOT_BIGWIGS.values())},
+        "panel_c_data_contract": fig2c_contract,
+        "inputs": {str(p): sha(p) for p in (summary_path, metrics_path, provenance_path, args.checkpoint, args.dataset_manifest, subset_agg, subset_cells, subset_manifest, track_values_path, fig2c_contract_path, zero_shot_path, fig2c_contract_sha)},
         "prepared_outputs": {str(p.relative_to(args.output)): sha(p) for p in source.iterdir()},
     }
     (args.output / "figure2_source_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

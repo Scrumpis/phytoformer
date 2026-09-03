@@ -1,0 +1,9 @@
+NATURE PLANTS SUBMISSION — CANONICAL FIGURE 2
+
+Use only:
+/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3
+
+Authority:
+/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json
+
+All other Figure 2 output directories are historical/noncanonical.

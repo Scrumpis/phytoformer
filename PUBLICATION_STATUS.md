@@ -1,6 +1,738 @@
 # Phytoformer publication-readiness status
 
-Last updated: 2026-08-31
+Last updated: 2026-09-02
+
+## Canonical-paper repository handoff validated, 2026-09-02
+
+- Prepared the submission-canonical Figure 2 and Figure 3 code, contracts,
+  result summaries, provenance records, validators, focused tests, and current
+  Figure 3 SVG/PDF/PNG for version-control handoff on branch
+  `publication-audit-hpc`, starting from commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`.
+- Deliberately excluded superseded Figure 2/3 candidates, intermediate audit
+  graphics, caches/logs, and unrelated publication-control artifacts from the
+  commit. Canonical Figure 2 remains hash-bound to its external frozen source
+  package; canonical Figure 3 is included directly with its complete
+  `SHA256SUMS` and validation/provenance records.
+- Commands executed before commit: `python3
+  revalidation/figure2_publication/verify_canonical_nature_plants_fig2.py`
+  (PASS, 11 canonical artifacts); `python3
+  revalidation/figure3_publication/validate_figure3.py --root
+  revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831`
+  (PASS); and `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest
+  -q tests/publication_readiness` (166 passed, 10 environment/deprecation
+  warnings). Staged-code whitespace validation passed except for intentional
+  trailing empty TSV fields in the generated full-176 summary schema.
+- No unresolved scientific-validation issue remains for this handoff. The
+  smallest next action is to record the resulting commit identifier and push
+  the branch to `origin/publication-audit-hpc`.
+
+## Figure 3 lower annotations and expanded panel c completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed a geometry-only
+  refinement. The preceding canonical output is preserved at
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_expanded_panel_c_20260902/`.
+- All panel-b correlation annotations moved uniformly from y `1.30 * ymax` to
+  `1.20 * ymax`. Their text, values, pairing, x alignment, and 5-pt typography
+  are unchanged.
+- The lower-row panel-b fraction remains `0.690`; the gutter decreased from
+  `0.015` to `0.008`, and panel c expanded leftward from `0.295` to `0.302` of
+  the usable width. Thus panel c increased from 53.10 to 54.36 mm, its left
+  allocation edge and `c` key moved left by 1.26 mm, its right edge remained
+  fixed, and the gutter decreased from 2.70 to 1.44 mm. All of panel c scales
+  together; no internal plot values or aspect relationships changed.
+- Executed the canonical workflow with
+  `PHYTOFORMER_FIG3_OUTPUT_ROOT=/tmp/fig3_expand_c_v3`, visually inspected the
+  450-dpi PNG, and ran the full Figure 3 validator, layout-only scientific
+  identity audit, two focused test modules, checksum verification, and
+  `git diff --check`. All 11 scientific/provenance artifacts are byte-
+  identical, five tests passed, all checksums passed, and SVG/PDF contain zero
+  raster images. Final output remains 180 x 166 mm with editable Arial text.
+- No data, correlations, track geometry, scales, colours, labels, or panel-a
+  content changed. No unresolved issue or HPC action remains.
+
+## Figure 3 horizontal panel-a labels completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, changed only panel-a's assay
+  label geometry: angle `45` to `0`, horizontal justification `1` to `0.5`,
+  and top text margin `0` to `4 pt`. Font, wording, line breaks, ordering, and
+  5-pt size are unchanged. The preceding canonical output is preserved at
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_horizontal_violin_labels_20260902/`.
+- Visual QC at 450 dpi confirms all nine centered horizontal labels remain
+  distinct. Direct SVG measurement places the lower matching-box bottom at
+  y 121.29 and the H3K27me3 text anchor at y 127.15, providing clear visible
+  separation rather than the prior box/label contact.
+- Executed the canonical workflow with
+  `PHYTOFORMER_FIG3_OUTPUT_ROOT=/tmp/fig3_horizontal_labels_v2`, then ran the
+  complete Figure 3 validator, layout-only scientific checksum comparison,
+  both focused test modules, and `sha256sum -c SHA256SUMS`. All 11 scientific
+  and provenance artifacts are byte-identical, five tests passed, all output
+  checksums passed, and SVG/PDF contain zero raster images.
+- No data, values, correlations, violin geometry, box geometry, scales,
+  colours, or other panels changed. No unresolved issue or HPC action remains.
+
+## Figure 3 final microalignment completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed the requested
+  layout-only microadjustment. The preceding canonical output is preserved at
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_final_microadjust_20260902/`.
+- In panel c, the Top-X% label x position changed from `-0.213` to `-0.240`
+  and each dashed guide's left endpoint changed proportionately from `0.020`
+  to `-0.007`. This translates both left by 2.88 SVG units, preserves their
+  label-to-guide gap, and leaves the guide/plot right edge fixed at 506.25 SVG
+  units. The validator now checks the visible-left-edge alignment against the
+  rotated Fold-enrichment title (canonical anchor offset -2.62 SVG units).
+- Panel a's per-plot margin changed from `0,2,0,1 pt` to `-1,2,0,1 pt`
+  (top/right/bottom/left). This extends the violin bodies and centered boxes
+  slightly upward while retaining the bottom anchor. Direct SVG comparison
+  confirms the `a` key is unchanged at y 8.45 and every assay-label coordinate,
+  including H3K27me3 at x/y 323.09/111.35, is unchanged. The lower matching
+  box begins 0.51 SVG units higher, increasing its clearance from that label.
+- Executed the canonical figure command with
+  `PHYTOFORMER_FIG3_OUTPUT_ROOT=/tmp/fig3_microadjust_v3`, visually inspected
+  the 450-dpi PNG, and ran `validate_figure3.py`, `validate_layout_only.py`,
+  both focused Figure 3 publication-readiness test modules, checksum
+  verification, and `git diff --check`. All passed; all 11 scientific and
+  provenance artifacts are byte-identical, five tests passed, SVG/PDF contain
+  zero raster images, and the final canvas remains 180 x 166 mm. The rendered
+  top and bottom artwork margins are both exactly 20 px (1.129 mm).
+- No data, scientific values, correlations, track geometry, scales, colours,
+  labels, or panel dimensions changed. No unresolved issue or HPC action
+  remains for this refinement.
+
+## Figure 3 continuous-track and annotation polish completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed a presentation-only
+  refinement of canonical Figure 3. The preceding canonical output is
+  preserved at
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_continuous_tracks_20260902/`.
+- Panel b now renders each genomic signal row as one stepwise, no-stroke vector
+  polygon instead of 2,001 adjacent `geom_rect()` elements. Every original
+  25-bp display bin and its exact constant height is retained; there is no
+  interpolation or smoothing. The output validator now fails if any track-
+  coloured rectangle remains or if the expected continuous polygons are
+  missing, preventing recurrence of SVG anti-aliasing seams.
+- The H2A.Z annotation is generated procedurally in the existing comparison
+  order as `Active r = 0.41 / Repressive r = 0.60`, with both `r` glyphs
+  lowercase and italic. The values remain the unchanged window-specific
+  correlations over the same 2,001 visible bins.
+- Matching-assay box padding in panel a changed symmetrically from 6% to 3% of
+  the focal violin range above and below. Horizontal placement is unchanged;
+  the smaller centered boxes clear the H3K27me3 label while still enclosing
+  each corresponding violin.
+- Executed the canonical figure command with
+  `PHYTOFORMER_FIG3_OUTPUT_ROOT=/tmp/fig3_continuous_tracks_v3`, then ran
+  `validate_figure3.py`, `validate_layout_only.py`, the two focused Figure 3
+  publication-readiness test modules, and `sha256sum -c SHA256SUMS`.
+  Validation passed: all 11 scientific/provenance artifacts are byte-identical,
+  five tests passed, all checksums passed, and SVG/PDF raster-image counts are
+  zero. Visual QC of the 450-dpi PNG confirmed continuous fills, legible H2A.Z
+  labels, and box/label clearance.
+- No data, values, correlations, bins, genomic coordinates, scales, track
+  selection/order, colours, or biological assignments changed. No unresolved
+  issue or HPC action remains for this refinement.
+
+## Figure 3 violin-spacing refinement completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed the requested
+  geometry-only refinement of canonical Figure 3. The preceding canonical
+  directory is preserved at
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_violin_spacing_refinement_20260902/`.
+- Removed the obsolete 1-mm assembly spacer above panel a and retained the
+  explicit panel-key placement at normalized y `1.145`. The rendered `a` key
+  moved from y 24.94 to 8.45 SVG units. The final PNG artwork margins are
+  19 px top and 20 px bottom (1.07 and 1.13 mm), so the vertical outer
+  whitespace is balanced without changing the 180 x 166 mm canvas.
+- Changed the internal violin spacer weight from `0.07` to `0.105`. Direct SVG
+  measurement gives a 4.63-unit gap versus 2.32 units in the preceding
+  canonical output (twofold within SVG coordinate rounding). Both violin
+  allocations increased by exactly 10.88 SVG units: 35.64 to 46.52 for the
+  upper plot and 61.62 to 72.50 for the lower plot including its x labels.
+- Changed panel-a's right plot margin from 5 pt effective spacing to 2 pt and
+  its explicit right margin to 2 pt. Its rendered plot right edge is now
+  506.25 SVG units, matching panel c. The Pearson title normalized x is
+  `0.775`, placing it 0.07 SVG units from the panel-b category-label column.
+- Matching-assay boxes are now derived from each focal violin's actual
+  `ggplot_build()` geometry. Each box uses the same 6% vertical padding above
+  and below the violin range, while retaining symmetric horizontal bounds of
+  focal x +/- 0.48. This replaces asymmetric whole-panel-range padding and
+  guarantees top-bottom as well as left-right centering.
+- Commands actually executed:
+  `PHYTOFORMER_FIG3_OUTPUT_ROOT=/tmp/fig3_violin_gap_v6 bash revalidation/figure3_target_preprocessing/run_corrected_figure3.sh figure`;
+  `python3 revalidation/figure3_publication/validate_layout_only.py --before <preceding-canonical> --after /tmp/fig3_violin_gap_v6`;
+  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q tests/publication_readiness/test_fig3_regeneration_contract.py tests/publication_readiness/test_fig3_local_window_correlations.py`;
+  and `sha256sum -c SHA256SUMS` in the promoted canonical directory.
+- Validation passed: the canonical SVG/PDF/PNG and all audit artifacts passed
+  `validate_figure3.py`; the layout-only audit confirms all 11 scientific and
+  provenance artifacts are byte-identical; five focused tests passed; every
+  checksum passes. The SVG and PDF contain zero raster image objects, embed
+  editable Arial/Arial Bold text, and retain the 5--7 pt type range. Visual QC
+  of the 450-dpi PNG confirmed unclipped violins and clean, symmetric boxes.
+- No scientific values, inputs, correlations, track geometry, enrichment
+  values, thresholds, colors, scales, or category assignments changed. No
+  unresolved issue or HPC action remains for this refinement. The smallest
+  next action is manuscript placement review of the regenerated canonical PNG.
+
+## Figure 3 coordinated alignment refinement completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed a layout-only
+  refinement of canonical Figure 3. The displayed locus, track geometry,
+  2,001 bins, correlations, y scales, enrichment values, thresholds, colors,
+  and assay/category assignments are unchanged. All 11 scientific/result/
+  provenance files are byte-identical to the preceding canonical directory.
+- Panel-c alignment was made explicit in SVG coordinates. The Top-percent
+  labels use normalized x `-0.213`; the Fold-enrichment title uses x `0.76`.
+  Their rendered x coordinates differ by only 0.26 SVG units. The c-key to
+  shared-text-column offset is 15.44 units versus 15.05 for the b-key to the
+  Active/Dual-role/Repressive column (difference 0.39). The schematic's final
+  right spacer was removed, making its outer right edge exactly 506.25 units,
+  identical to the line-plot block. A 5-pt grey `Random` annotation is now
+  generated above each of the two random-expectation lines.
+- Panel-a's Pearson title normalized x changed from `0.85` to `0.27`, placing
+  its rendered x coordinate 0.03 SVG units from the panel-b category-label
+  column. The violin-row spacer changed only from `0.04` to `0.07`. Matching
+  boxes retain their horizontal geometry and now use vertical padding factors
+  2.75 below and 3.25 above. Direct SVG polygon/rectangle measurement confirms
+  positive top/bottom clearances of 0.13/5.08 units for the upper violin and
+  1.50/0.46 for the lower violin. The panel-a zero line changed from ggplot
+  linewidth 0.45 to 0.35 and now renders at the same 0.75-pt SVG width as the
+  panel axes.
+- The assembled outer plot margin changed from `4,2,0,3 pt` to
+  `10,2,-6,3 pt` (top/right/bottom/left), preserving its total vertical margin
+  while translating the complete composition downward approximately 2.12 mm.
+  The unchanged 180 x 166-mm canvas now has a 1.129-mm bottom artwork margin,
+  between the established 0.452-mm left and 1.976-mm right bounds. The panel-b
+  and panel-c x-title baselines remain aligned within 0.05 SVG units.
+- The negative blank-margin allocation causes three shallow, empty patchwork
+  clip rectangles to be emitted below the viewBox; the validator verifies that
+  every plot-bearing clip rectangle and all visible artwork remain within the
+  canvas. SVG/PDF contain zero raster images and retain editable embedded Arial.
+- Canonical outputs remain under
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`;
+  the preceding version is preserved at sibling
+  `.pre_alignment_refinement_20260902`. Validation actually run: multiple full
+  renders and original-resolution PNG inspection, programmatic SVG text/edge/
+  baseline/stroke/box audits, scientific SHA-256 equality, complete checksum
+  verification, `pdfimages`, `pdffonts`, syntax/diff checks, and focused tests
+  (`5 passed`). Status: passed and canonical; no scientific value changed.
+
+## Figure 3 final margin, panel-c, and stroke refinement completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, completed a formatting-only
+  refinement of canonical Figure 3. The displayed locus, 2,001 bins, track
+  identities/order/content/scales, local correlations, panel-a observations,
+  panel-c enrichment values, thresholds, and colors are unchanged. A SHA-256
+  comparison reports all 11 scientific/result/provenance artifacts byte-identical
+  to the immediately preceding canonical directory.
+- Final export dimensions are 180 x 166 mm, satisfying the task-specific
+  conservative limits of width <=180 mm and height <=170 mm. Panel-a's original
+  41.25-mm content height and the 123.75-mm lower-row height were retained; a
+  dedicated 1-mm top safety band prevents the upper violin contours from
+  touching or crossing the canvas. Original-resolution PNG inspection confirms
+  that all violins are complete. ImageMagick artwork bounds give left/right/top/
+  bottom outer whitespace of 0.452/1.976/3.217/3.217 mm; top and bottom are
+  exactly balanced in the raster audit. The intentionally offset panel keys
+  determine the smaller measured left bound.
+- Lower-row allocation is b = 124.20 mm, gutter = 2.70 mm, and c = 53.10 mm.
+  Panel c is 7.5% wider than the preceding 49.41-mm allocation, retains exact
+  right-edge alignment with panel a, and the reduced gutter remains explicit.
+  The schematic Top-percent labels were moved left into a deliberate annotation
+  column aligned visually with the Fold-enrichment title region. The H2A.Z group
+  label is now `Dual-role`; bracket geometry and biology are otherwise unchanged.
+- Audited all non-white, nonzero visible SVG strokes. Final distinct widths are
+  0.26, 0.38, 0.43, 0.64, 0.75, and 0.96 pt. Panel-a zero lines and fattened
+  median crossbars, plus panel-c threshold dashes and enrichment curves, were
+  reduced only where the prior SVG exceeded 1 pt. The validator now fails on
+  any visible stroke outside 0.25--1 pt. SVG typography is 5--7 pt; lowercase
+  bold panel keys are 7 pt, and Arial/Arial Bold remains editable and embedded.
+- Canonical outputs remain under
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+  The immediately preceding version is preserved at the sibling
+  `.pre_margin_stroke_refinement_20260902` directory.
+- Validation actually run: three complete candidate renders; original-resolution
+  PNG inspection; SVG dimension, text, clipping, margin, font, and stroke audit;
+  `pdfimages` and `pdffonts`; scientific-artifact equality audit; complete
+  checksum verification; R/Python syntax and `git diff --check`; and focused
+  project-environment tests (`5 passed`). SVG and PDF contain zero raster images,
+  all 48 clip paths remain inside the canvas, and no text was outlined.
+- Status: passed and canonical. No scientific value changed.
+
+## Figure 3 targeted lower-row geometry refinement completed, 2026-09-02
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, refined only the existing
+  Figure 3 composition. The displayed interval, 2,001 display bins, track
+  data/order/scales, local-window correlations, colors, biological groups,
+  panel-a values, and panel-c enrichment values are unchanged.
+- Corrected a patchwork operator-precedence error that had prevented the
+  intended lower-row width allocation from controlling the assembled pair.
+  The lower row now explicitly allocates 71% to b, a 2% (3.66-mm) gutter, and
+  27% to c. Allocation bounds are a `(0, 0, 183, 41.25 mm)`, b
+  `(0, 41.25, 129.93, 123.75 mm)`, and c
+  `(133.59, 41.25, 49.41, 123.75 mm)`. Thus c retains its 49.41-mm allocated
+  width and ends exactly at the 183-mm right edge of a; b:c width ratio is
+  2.6296 and b/c retain equal 123.75-mm heights.
+- Tightened panel b's track-side left margin from 38 to 34 pt while moving its
+  track-name labels subtly farther left relative to the signals (normalized
+  offset 0.060 to 0.065). Brackets remain left-anchored. Active,
+  Context-dependent, and Repressive labels now use the canonical 6-pt
+  axis-title size, as does the scaffold coordinate title.
+- Aligned the scaffold and `Signal threshold (%)` title baselines to 0.05 SVG
+  user units (455.30 versus 455.35) and disabled clipping only for the scaffold
+  label plot after visual QC caught clipping in an intermediate render. The
+  final PNG was inspected at original resolution and contains no clipped text.
+  Panel c's three schematic dashed lines now begin farther left, closer to
+  their unchanged labels; their values, styles, colors, and y positions remain
+  unchanged.
+- Canonical output remains
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+  The immediately preceding render is preserved at the sibling
+  `.pre_targeted_geometry_20260902` directory. The layout-only SHA-256 audit
+  reports all 11 scientific/result/provenance artifacts byte-identical.
+- Validation actually run: three candidate renders and original-resolution
+  PNG inspection; R/Python syntax and `git diff --check`; canonical SVG/PDF/PNG
+  validator; complete checksum verification; and focused tests in the project
+  environment (`5 passed`). The first default-Python pytest attempt did not
+  collect because that interpreter lacks NumPy/Pandas; no test failure was
+  observed. Final SVG and PDF contain zero raster images, retain editable
+  embedded ArialMT/Arial-BoldMT text, all 41 SVG clip paths are within the
+  canvas, and all eight tracks report identical x geometry.
+- The production canvas remains the actual established project standard,
+  183 x 165 mm (3242 x 2923 px at 450 dpi), within the 170-mm height limit.
+  It is not mathematically square (aspect 1.1091); no square canonical standard
+  exists in the inspected Figure 2/3 production code, and changing to 183 mm
+  square would violate the Nature height limit.
+- Status: passed and canonical. No scientific value changed.
+
+## Figure 3 compact layout and panel-b grouping completed, 2026-09-02
+
+- Refined the existing canonical Figure 3 without changing data, target or
+  prediction identity, track selection, displayed locus, local correlations,
+  panel-a distributions, or panel-c retrieval values. Work remains on branch
+  `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89` in the preserved dirty
+  publication worktree.
+- The actual project production standard was retained: 183 mm double-column
+  width and height <=170 mm. Final dimensions remain 183 x 165 mm. This is not
+  mathematically square (aspect 1.1091); a 183-mm square would exceed the
+  170-mm Nature height limit, while a smaller square would violate the exact
+  project double-column width. The prompt's claimed pre-existing square
+  standard was therefore not present in the canonical Figure 2/3 code.
+- Panel allocation changed from a/lower-row `38/62%` to `25/75%`. Allocation
+  bounds are: a `(x=0, y=0, w=183, h=41.25 mm)`, b
+  `(x=0, y=41.25, w=133.59, h=123.75 mm)`, and c
+  `(x=133.59, y=41.25, w=49.41, h=123.75 mm)`. Panels b and c have exactly
+  equal allocated heights; b:c width ratio is 2.7037 (73:27).
+- Panel a retains full width, both violin rows, ordering, values, points,
+  medians, zero lines, and highlight boxes. Its inter-row spacer changed from
+  0.06 to 0.04 relative units and outer internal margins from 2 to 1 pt.
+- Every panel-b track row weight increased from 1.24 to 1.55, ordinary vertical
+  track margins decreased from 4 to 1 pt, group spacers from 0.22 to 0.12, and
+  the coordinate-row weight from 0.55 to 0.40. The inherited 72-pt left margin
+  was reduced to 38 pt and the right margin to 2 pt, allowing aligned signal
+  plots to extend substantially farther horizontally.
+- Added thin bracket markers and vertically centered 5-pt Arial labels for
+  Active (H3K36me3, H3K9ac, H3K27ac, H3K4me3, observed H3K4me3),
+  Context-dependent (H2A.Z), and Repressive (H3K27me3, observed H3K27me3).
+  The bracket column uses 6.5% of panel b and does not collide with track names.
+- Canonical output remains
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+  The preceding layout is preserved at the sibling
+  `.pre_layout_refinement_20260902` directory. Added machine-readable panel
+  allocation, track-geometry, and layout-only scientific audit artifacts.
+- Validation actually run: two visual iteration renders plus final render;
+  original-resolution PNG inspection; SVG/PDF/PNG validator; SVG viewBox and
+  all 41 clip-rectangle bounds; `pdfimages`, `pdffonts`, and text audits;
+  scientific-artifact SHA-256 equality across 11 files; full checksum
+  verification; R/Python/shell syntax checks; focused pytest; and
+  `git diff --check`. Final output uses 5--8 pt Arial, has zero SVG/PDF raster
+  images, embedded editable ArialMT/Arial-BoldMT, lowercase bold a/b/c, and all
+  eight panel-b tracks share scaffold_4:21900000--21950000 and 2,001 display
+  bins. No visible clipping was found.
+- Status: passed and canonical. The final layout makes panel b the dominant
+  detailed result, panel a a compact full-width summary, and panel c a clearly
+  secondary equal-height companion.
+
+## Figure 3b annotations changed to displayed-window Pearson correlations, 2026-08-31
+
+- On branch `publication-audit-hpc` at commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, changed only the procedural
+  source of panel-b correlation annotations. The browser interval remains the
+  inclusive `scaffold_4:21900000-21950000` window labeled Scaffold 4:21.90–
+  21.95 Mb. Panel a and panel c code/data were not changed.
+- `plots/fig3b_genomic_tracks.R` now constructs the same 2,001 visible 25-bp
+  display bins for prediction and observed tracks, checks identical bin
+  geometry, masks paired nonfinite values, and computes one Pearson correlation
+  over all valid bins before graphical y clipping. Genome-wide metrics are read
+  only for the audit table and no longer supply rendered labels. Both H2A.Z
+  pairings and their order are preserved.
+- Previous genome-wide -> local-window values are: H3K36me3 `0.428893 ->
+  0.696553`; H3K9ac `0.538413 -> 0.756913`; H3K27ac `0.543367 -> 0.800783`;
+  H3K4me3 `0.571851 -> 0.818502`; H2A.Z-to-H3K4me3 `0.318093 -> 0.406039`;
+  H2A.Z-to-H3K27me3 `0.241779 -> 0.597856`; H3K27me3 `0.397029 -> 0.812265`.
+  Each comparison has exactly 2,001 valid bins. The rendered labels retain two
+  decimals and lowercase italic r.
+- The canonical output path remains
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`;
+  the preceding whole-genome-annotation version is preserved at the sibling
+  `.pre_local_window_r` path. A new procedural audit table,
+  `Fig3b_window_correlations.tsv`, is included in the canonical checksum set.
+- Validation actually run: complete collision-safe SVG/PDF/PNG regeneration;
+  artwork validator; checksum verification; PDF text inspection; visual QC;
+  independent pyBigWig recomputation of all seven local correlations; focused
+  pytest (`5 passed`, plus the earlier evaluator suite `8 passed`); R/shell/
+  Python syntax checks; and `git diff --check`. Pixel comparison against the
+  preserved prior figure found zero changed pixels in panel a and zero in panel
+  c; all 3,556 changed pixels were confined to panel-b annotation text.
+- Final artwork remains 183 x 165 mm and 3242 x 2923 pixels at 450 dpi. SVG and
+  PDF contain zero raster images and retain editable embedded Arial text, bold
+  lowercase panel keys, Observed terminology, and eight italic r glyphs.
+- Status: passed and canonical. Conceptual interpretation is now panel a =
+  overall performance distributions; panel b = agreement within the displayed
+  locus; panel c = unchanged retrieval analysis.
+
+## Figure 3 A. lyrata targets corrected to canonical sum/scale-1 procedure, 2026-08-31
+
+- Work completed on branch `publication-audit-hpc`, commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, preserving the pre-existing
+  dirty publication worktree. The new collision-protected preprocessing root is
+  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831`.
+- The exact A. thaliana canonical procedure was reused: leakage-safe input
+  windows; training-split-only log1p Q3 + 3 IQR per-track candidates; assay
+  median; round-half-up to a positive multiple of 32; 128-bp float32 sum after
+  Basenji's float16 base-value read; scale 1; and soft clipping. A. lyrata
+  candidates were `312.67705572743` (H3K27me3) and `81.35966853960616`
+  (H3K4me3), assay median `197.01836213351808`, yielding soft-clip `192`.
+  Basenji's additional default 0.9999999 post-transform quantile cap was also
+  preserved; effective serialized ceilings are 202.75 and 209.375.
+- Final geometry is 761 train, 92 validation, and 95 test windows after removal
+  of 57 train and 2 validation cross-split conflicts. All within/cross-split
+  overlap counts are zero. `TARGET_VALIDATION.json` passed: both derived
+  observed BigWigs equal all canonical HDF5 coverage targets at float16
+  precision, and all 948 TFRecord targets equal their HDF5 sources.
+- Prediction BigWigs and checkpoint were not regenerated. All 176 prediction
+  hashes still verify against the 20260826 canonical prediction manifest.
+  Corrected evaluation used the current coordinate-aware evaluator, no BED,
+  14 scaffolds, 197,897,279 bp, and 1,546,078 per-scaffold anchored 128-bp
+  bins; prediction and observed vectors both have exactly 1,546,078 entries.
+- Corrected best correlations are H3K4me3 `0.5718508048` (index 48,
+  SRR27927418_avg2) and H3K27me3 `0.4323219426` (index 149,
+  SRR8955909_avg2). Their mean/median is `0.5020863737`, versus `0.4999857076`
+  immediately previously. Displayed panel-b deltas are all small positive:
+  H3K36me3 `+0.0015004`, H3K9ac `+0.0023878`, H3K27ac `+0.0024242`,
+  H3K4me3 `+0.0024404`, H2A.Z-to-H3K4me3 `+0.0013261`,
+  H2A.Z-to-H3K27me3 `+0.0011442`, and H3K27me3 `+0.0023349`.
+- Complete numerical audits are under
+  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/numerical_audit_final`.
+  They include all 352 pair deltas, previous/new Figure 3a group summaries,
+  all 24 Figure 3c values and deltas, displayed Figure 3b values, and overall
+  summaries. Figure 3c is essentially unchanged because its rank transform is
+  invariant to the monotonic target transformation; maximum absolute fold-
+  enrichment delta is 0.007813.
+- New canonical artwork is
+  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+  It passed the complete artwork validator at 183 x 165 mm and 3242 x 2923 px
+  (450 dpi): vector-only SVG/PDF, editable embedded Arial/Arial Bold text,
+  lowercase bold a/b/c, eight italic lowercase correlation-r glyphs, Observed
+  terminology, and no raster image objects. Visual QC confirmed the unchanged
+  locus `scaffold_4:21900000-21950000`, unchanged predictions, corrected more-
+  dynamic observed tracks, preserved panel arrangement/colors, and no clipping.
+- Commands actually run: collision-safe Basenji initial/restart preprocessing,
+  leakage filtering, procedural threshold derivation, exact observed-BigWig
+  construction, target/TFRecord validation, the complete corrected evaluator,
+  both 12-threshold retrieval grids, numerical audit, vector assembly, SVG/PDF/
+  PNG audit, hash checks, Python compilation, shell syntax, `git diff --check`,
+  and visual comparison with the immediately previous Figure 3.
+- Reproduction entry point for downstream evaluation through artwork is
+  `bash revalidation/figure3_target_preprocessing/run_corrected_figure3.sh all`
+  with a fresh `FIG3_RESULT_ROOT` and `PHYTOFORMER_FIG3_OUTPUT_ROOT`. It fails
+  on existing evaluation/retrieval/figure outputs rather than reusing caches.
+- Validation status: passed. This sum/scale-1/procedurally clipped Figure 3 now
+  replaces `canonical_figure3_20260831` as canonical. The earlier scaffold 1--8
+  sensitivity result remains noncanonical and must be recomputed from these new
+  targets before it is quoted with the corrected target definition.
+
+## Figure 3 scaffold 1--8 sensitivity analysis completed, 2026-08-31
+
+- Added the read-only cached-vector sensitivity tool
+  `revalidation/figure3_publication/analyze_scaffold_subset.py`. It reuses the
+  exact provenance-bound 128-bp vectors from the canonical corrected evaluator
+  and changes only the complete scaffolds concatenated before Pearson
+  correlation. No prediction, observed BigWig, binning, aggregation, ranking
+  rule, or production figure was changed.
+- Scaffolds 1--8 comprise 194,182,311 bp and 1,517,052 exact per-scaffold bins,
+  or 98.1226% of the 1,546,078-bin all-scaffold evaluation. Restricting the new
+  predictions to these scaffolds raises the best H3K27me3 target correlation
+  from `0.430561` to `0.433009` and the best H3K4me3 target correlation from
+  `0.569410` to `0.594762`; mean best-target Pearson rises from `0.499986` to
+  `0.513886`. The H3K4me3 rank-1 identity changes narrowly from index 48
+  (`0.593971` restricted) to index 42 (`0.594762` restricted); H3K27me3 remains
+  index 149.
+- New-prediction Figure 3b selected-track changes (all scaffolds to 1--8) are:
+  H3K36me3 `0.427392 -> 0.435215`, H3K9ac `0.536025 -> 0.562346`, H3K27ac
+  `0.540942 -> 0.573046`, H3K4me3 `0.569410 -> 0.593971`, H2A.Z against
+  H3K4me3 `0.316767 -> 0.328557`, H2A.Z against H3K27me3 `0.240635 ->
+  0.253441`, and H3K27me3 `0.394694 -> 0.418413`. Matched-mark violin medians
+  rise from `0.516501 -> 0.524947` for H3K4me3 and `0.342798 -> 0.370184` for
+  H3K27me3.
+- The effect is not uniformly beneficial over all 352 pairs: restricted-minus-
+  full median is `+0.003153`, mean `-0.007405`, range `-0.126308` to `+0.041798`,
+  and 213 pairs change by more than 0.01 in absolute value. Therefore the
+  selected biologically matched tracks improve, but scaffold exclusion cannot
+  be described as a general correlation improvement.
+- Commands actually run: the cached-vector sensitivity script for scaffolds
+  1--8, independent pandas summaries against both canonical and reconciled
+  historical-prediction grids, Python compilation, and `git diff --check`.
+  The initial direct evaluator attempt was interrupted by the preceding srun
+  timeout and produced no retained result; the completed cached-vector method
+  is mathematically identical to subsetting the canonical exact-bin vectors.
+- Unresolved: scaffold numbering alone does not establish assembly quality.
+  A publication decision to exclude scaffolds 9--15 should be supported by an
+  assembly/annotation, N-content, mappability, and observed-signal QC contract,
+  not selected correlation improvement. The canonical Figure 3 remains the
+  all-scaffold version pending that independent decision.
+
+## Submission-canonical Nature Plants Figure 3 completed, 2026-08-31
+
+- Publication assembly was completed on branch `publication-audit-hpc`, commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, preserving the existing dirty
+  publication worktree. The exact scientific source is the isolated canonical
+  TFR-derived A. lyrata regeneration at
+  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826`:
+  its complete 352-row `evaluation/pairwise_metrics.csv`, two per-target
+  `rankings.tsv` files, 176 canonical prediction BigWigs, and 24 retrieval
+  summaries. The recorded checkpoint SHA-256 is
+  `243084606d092a8b53426bc5a8a9457f85b420392f2f2dc33f7509a3e4468c1a`.
+- Added the reproducible publication workflow under
+  `revalidation/figure3_publication/`. One collision-protected command,
+  `bash revalidation/figure3_publication/run_figure3.sh`, binds the canonical
+  artifacts to the preserved Figure 3 panel logic, generates `Fig3.svg`,
+  `Fig3.pdf`, and `Fig3.png`, validates them, records source identity and the
+  historical comparison, and writes a complete checksum manifest.
+- Canonical artwork is
+  `revalidation/figure3_publication/canonical_figure3_20260831/`, at exactly
+  183 x 165 mm. The PNG is 3242 x 2923 pixels at 450 dpi. Panel a was reduced
+  to 38% of assembled height, its internal violin-row gap was halved, excess
+  top/inter-panel space was removed, and panels b/c retained 62% of height.
+- Figure 2's shared `plots/fig1_theme.R` now governs all Figure 3 final
+  typography/export: 5-pt axis/annotation text, 6-pt axis titles, 8-pt bold
+  lowercase Arial panel keys, shared tag offsets, svglite SVG, Cairo PDF, and
+  450-dpi PNG. All Pearson notation uses lowercase italic *r*, and the two
+  ground-truth labels now read `Observed`.
+- Scientific encodings, selected Figure 3b tracks, panel-a groups/minimum-n
+  rule, retrieval thresholds, and canonical colors were preserved. Figure 3b
+  correlation labels are now programmatically drawn from the canonical metric
+  grid: H3K36me3/H3K9ac/H3K27ac/H3K4me3/H2A.Z/H3K27me3 display rounded values
+  0.43/0.54/0.54/0.57, 0.32 and 0.24, and 0.39. These replace stale historical
+  literals solely because the canonical TFR-derived result changed. Panel a
+  and c likewise use the new canonical rankings and retrieval series; no
+  scientific calculation or selection rule was changed during plotting.
+- Validation actually run: R parse checks, shell syntax, Python compilation,
+  complete canonical generation, automated SVG dimension/viewBox/text/font/
+  terminology/key/style audit, `pdfimages -list`, `pdffonts`, `pdftotext`, PNG
+  geometry/DPI inspection, SHA-256 verification, `git diff --check`, and visual
+  inspection against the previous Figure 3 arrangement and frozen Figure 2
+  style. Results: SVG/PDF contain zero raster images; SVG has editable Arial
+  text and eight explicitly italic correlation-*r* glyphs; PDF embeds
+  TrueType ArialMT and Arial-BoldMT with no Type 3 fonts; keys are unique bold
+  lowercase a/b/c; no uppercase Pearson R or visible True remains.
+- Unresolved scientific interpretation is unchanged from the canonical
+  regeneration audit: panel-a Wilcoxon tests do not account for related-track
+  dependence and must not be described as independent biological replication.
+  No new training, inference, retrieval calculation, threshold selection,
+  track selection, or HPC job was performed for publication assembly.
+- Smallest next action: use the canonical `Fig3.svg`/`Fig3.pdf` masters and
+  reconcile the manuscript/caption with the canonical regenerated values.
+
+## Figure 2c corrected to assay-global best-transfer plant targets, 2026-08-31
+
+- Preserved the complete preceding rank-1-channel Figure 2 plus its plotting
+  scripts, theme, contracts, and canonical ranking inputs at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831.pre_globalplant_selection`.
+  Its SVG/PDF hashes remain `acf768fb...f08c9` and `d8163d24...df25d`;
+  both the original figure manifest and added `PIPELINE_SHA256SUMS` verify.
+- Applied the intended selection rule to the provenance-complete 176-row
+  current-target best-match table: within ATAC (`n=64`), CAGE (`n=3`), and
+  ChIP (`n=109`), select the plant target having the largest rank-1 human-head
+  Pearson over all 46 x 896 = 41,216 held-out bins. The frozen selections are
+  ATAC 126/SRR13866939_avg3 -> human 1606/ENCFF786NJZ (`R=0.3955988606`),
+  CAGE 141/SRR10881986_avg3 -> human 3987/ENCFF394UYP (`R=0.1058455734`),
+  and ChIP 2/SRR31357470_avg2 -> human 792/ENCFF146IXR
+  (`R=0.4119934652`). The builder independently recomputed each complete
+  5,313-channel ranking and reproduced the source table to absolute `1e-12`.
+- The existing held-out record-5 locus was retained without window search.
+  Across its 119 bins, selected observed ATAC/CAGE/ChIP have SD
+  `16.7801/3.6251/17.4389`, maxima `91.25/27.640625/86.8125`, and
+  `119/41/116` nonzero bins, so none is flat or uninterpretable.
+- The complete Figure 2c table is now generated directly from the canonical
+  human prediction tensor and the canonical full-evaluation prediction/target
+  archive. For every assay, assertions bind the same selected plant index to
+  both fine-tuned and observed rows and its rank-1 human index to zero-shot;
+  all three traces have identical coordinates. Local zero-shot/fine-tuned R
+  values are ATAC `0.5203929683/0.7596746673`, CAGE
+  `0.1739980394/0.7830239836`, and ChIP `0.0992144118/0.8312159637`.
+- New fail-closed source contract and frozen top-five audit are under
+  `revalidation/figure2_publication/canonical_fig2c_globalplant_20260831/`.
+  New canonical candidate figure is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_globalplant_final`;
+  SVG/PDF SHA-256 values are `3111d979...4e015` and
+  `af2539f1...8d9c`.
+- Validation actually run: source/checkpoint/dataset/prediction hashes;
+  independent assay-global plant and human-channel ranking; all top-five
+  rows; exact plant/human tensor-order and coordinate pairing; 119-bin locus
+  signal diagnostics; byte-identical panel-a/panel-b source tables and SVGs;
+  strict complete-SVG diff limiting changes to panel-c signal polygons and
+  their derived R text; full PDF/SVG vector/font/layout/provenance validation;
+  output and backup checksum manifests; shell/Python syntax; visual inspection;
+  and `git diff --check`. No training, inference, locus search, manuscript, or
+  other figure was changed.
+- Smallest next action: use the global-plant-selection SVG/PDF and describe the
+  examples as assay-wise strongest whole-test best-matched zero-shot plant
+  targets, not as locally selected examples.
+
+## Figure 2c corrected to whole-test rank-1 zero-shot matches, 2026-08-31
+
+- Before modification, preserved the complete checksum-verified final Figure 2
+  at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831.pre_bestmatch_fig2c`.
+  Old SVG/PDF SHA-256 values are respectively `acbd108f...b5001` and
+  `cc561cc5...2dacf`; the backup remains immutable and its full checksum
+  manifest passes.
+- Kept plant tracks 21/SRR12362023_avg4 (ATAC), 142/SRR10881981_avg3
+  (CAGE), and 2/SRR31357470_avg2 (ChIP), held-out test record 5, all
+  coordinates, 119 displayed bins, observed arrays, fine-tuned arrays, and the
+  complete final layout unchanged. Replaced only the three human-head channels:
+  917/ENCFF133IZI (rank 2) to 4431/ENCFF662IZN (rank 1),
+  1076/ENCFF006FZE (rank 650) to 3987/ENCFF394UYP (rank 1), and
+  829/ENCFF967TSR (rank 1572) to 792/ENCFF146IXR (rank 1).
+- The builder independently recomputes all 5,313 human-channel Pearson values
+  over 46 x 896 = 41,216 canonical test bins for each displayed plant target
+  and fails unless the supplied current-target audit table reproduces the
+  stable rank-1 argmax to `1e-12`. Selection never uses the displayed window.
+  The new whole-test rank-1 correlations are ATAC `0.1993255937`, CAGE
+  `0.1023498562`, and ChIP `0.4119934652`.
+- New local zero-shot correlations over the unchanged 119 bins are ATAC
+  `0.1712197418`, CAGE `0.1389189578`, and ChIP `0.0992144118`; unchanged
+  fine-tuned values are `0.9603113684`, `0.7392911715`, and `0.8312159637`.
+- New fail-closed source contract is under
+  `revalidation/figure2_publication/canonical_fig2c_bestmatch_20260831/`.
+  New final artifacts are under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_bestmatch_final`;
+  SVG/PDF SHA-256 values are `acf768fb...f08c9` and `d8163d24...df25d`.
+- Validation actually run: canonical dataset/checkpoint/prediction hashes;
+  independent rank recomputation; Python and shell syntax; full source,
+  provenance, PDF/SVG font/vector/geometry validator; complete output and
+  backup checksum manifests; exact equality of all 357 observed and all 357
+  fine-tuned source rows; byte equality of all panel-a/panel-b source tables
+  and individual SVG panels; exact equality of all observed/fine-tuned SVG
+  polygons; strict full-SVG comparison proving differences are limited to the
+  three blue zero-shot polygons and their three derived R strings; visual
+  inspection; and `git diff --check`. No inference or training ran.
+- Smallest next action: visually compare the preserved and best-match SVGs;
+  use the best-match artifact for the caption statement that Figure 2c shows
+  whole-test rank-1 mammalian matches.
+
+## Figure 2 Results-number forensic audit completed, 2026-08-31
+
+- Audited branch `publication-audit-hpc`, commit
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89`, preserving the existing dirty
+  publication worktree. No model inference, training, preprocessing, prediction
+  tensor, checkpoint, evaluation artifact, or figure was changed.
+- Added the fail-closed analysis-only extractor
+  `revalidation/figure2_publication/audit_results_numbers.py` and its 16-file
+  machine-readable output under
+  `revalidation/figure2_publication/results_numbers_audit_20260831/`. It verifies
+  the canonical dataset/test-shard/target/checkpoint/human-prediction hashes and
+  records sample SD, SE, quantiles, per-replicate subset values, saturation
+  diagnostics, local versus whole-test Figure 2c values, and source paths.
+- The canonical full model has per-track held-out Pearson mean `0.7372829225`,
+  median `0.7487221062`, sample SD `0.0764990119`, range
+  `0.4224798977--0.8695999980`, and IQR `0.6935968399--0.7909085453`
+  (`n=176`; each track is correlated over 46 x 896 concatenated test bins).
+  Assay mean/median values are ATAC `0.7062542788/0.7255598903` (`n=64`),
+  CAGE `0.6023858587/0.5994970202` (`n=3`), and ChIP
+  `0.7592143389/0.7668955326` (`n=109`).
+- The provenance-complete 5,313-channel human prediction tensor was reused
+  without inference and correlated against the current canonical target tensor
+  (not the obsolete earlier-threshold sensitivity artifact). Best-matched
+  zero-shot Pearson mean/median is `0.1892714757/0.1961549043`. Fine-tuned minus
+  zero-shot is `0.5525672019` as a difference of global medians, versus
+  `0.5480114468` mean and `0.5405751719` median paired per-track improvement;
+  all 176 paired tracks improve.
+- Figure 2b remains the mean of three independently sampled subset-run median
+  test Pearsons plus/minus SE. Fine-tuned means for 2/4/8/16/32/64/128 total
+  tracks are `0.669086/0.725756/0.729036/0.731261/0.697971/0.691994/0.697281`;
+  converged-probe means are
+  `0.443046/0.519991/0.533877/0.519088/0.511026/0.504951/0.509090`.
+  Fine-tuning exceeds the matched probe in all 21 replicate comparisons.
+- Current-target Figure 2c local correlations over the 119 displayed bins are
+  zero-shot to fine-tuned: ATAC `0.0776703437 -> 0.9603113684`, CAGE
+  `0.1089352762 -> 0.7392911715`, and ChIP
+  `0.1952960348 -> 0.8312159637`. These are explicitly kept separate from
+  whole-test per-track correlations.
+- Validation actually run: Python compilation; canonical hash and geometry
+  checks; complete CPU-side 5,313 x 176 Pearson recomputation against current
+  targets; 42-cell/14-aggregate subset checks; exact Figure 2c coordinate/bin
+  checks; independent output row-count, positivity, and SHA verification; and
+  `git diff --check`. The manuscript PDF's Table 2 and Table 3 values were
+  inspected and are superseded by these outputs.
+- Smallest next action: reconcile the manuscript Results and Tables 2--3 with
+  the audit tables; do not use the legacy zero-shot BigWigs or confuse the
+  local Figure 2c correlations with whole-test metrics.
+
+## Figure 2c data-provenance audit and correction completed, 2026-08-31
+
+- Canonical dataset is `dataset_403c3e65774b1253` at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap`.
+  Its manifest hashes the sole test shard as `04f30a...bfc0` and records
+  sum/scale=1, ATAC/CAGE/ChIP soft clips 256/64/608, and 473/46/46 splits.
+- Panel c is held-out `test-0.tfr` zero-based record 5: target interval
+  `Chr4:14,210,432-14,325,120`, 196,608-bp model input
+  `Chr4:14,169,472-14,366,080`, displayed interval
+  `Chr4:14,310,000-14,325,000`, and `sequences.bed` source line 525. The
+  encoded sequence SHA-256 is `b68ce8...bc7e`; the displayed interval is fully
+  contained within the 896-bin target interval.
+- Direct decoding proved that canonical TFRecord record 5 targets equal the
+  stored publication evaluation targets exactly (`array_equal`, maximum
+  absolute difference 0). Every displayed Observed value and every displayed
+  Fine-tuned value/coordinate also equals the corresponding canonical record-5
+  evaluation tensor exactly for ATAC 21/SRR12362023_avg4, CAGE
+  142/SRR10881981_avg3, and ChIP 2/SRR31357470_avg2.
+- The legacy Zero-shot BigWigs lacked a run/checkpoint/input manifest and did
+  not equal the provenance-complete canonical human-head prediction tensor for
+  the same channels (ATAC 917/ENCFF133IZI, CAGE 1076/ENCFF006FZE, ChIP
+  829/ENCFF967TSR). They were replaced. The canonical tensor used base model
+  revision `affe5713...`, weights SHA `99b09d...39c`, human head, BF16
+  autocast. Although that completed tensor referenced the older TFRecord file,
+  all 46 old/new encoded sequences—and record 5 specifically—are byte-exact;
+  only target bytes differ. Thus reuse is exact for sequence-only inference.
+- Zero-shot displayed Pearson R changed ATAC `0.127924 -> 0.077670`, CAGE
+  `0.098075 -> 0.108935`, and ChIP `0.178227 -> 0.195296`. Fine-tuned R stayed
+  `0.960311/0.739291/0.831216`. SVG comparison confirms only the three blue
+  signal polygons and their three derived R strings changed; all Fine-tuned
+  and Observed polygons and every annotation position/layout attribute stayed
+  exact.
+- Added fail-closed provenance generation in
+  `revalidation/figure2_publication/build_fig2c_canonical_data.py`, canonical
+  data/contract artifacts under `canonical_fig2c_20260831/`, preparation-time
+  contract checks, and final-artwork provenance checks. The contract records
+  canonical roots/hashes, shard/record, coordinates, sequence/target hashes,
+  selected tracks, model revision/hash, fine-tuned evaluation, and array
+  hashes.
+- The pre-audit figure is preserved at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831.pre_fig2c_provenance_audit`.
+  Corrected canonical output remains
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_final`.
+  Full preparation, vector generation, artwork/provenance validation, visual
+  inspection, source comparisons, and SHA-256 verification passed. No model
+  training or new inference was run.
 
 ## Figure 2 final label-offset adjustment completed, 2026-08-31
 
@@ -2982,3 +3714,174 @@ recording a target-scale-aware LR comparison).
   outputs from the same evaluator already existed. Smallest next action:
   retain the canonical full model and, when approved, run the already prepared
   linear-probe optimization study without alteration.
+
+## Figure 2c shared-test-locus selection, 2026-08-31
+
+- Branch/HEAD: `publication-audit-hpc` at
+  `a314a046237d4cf322d58ae98cc9b628ef39fd89` (dirty scientific-publication
+  worktree preserved).
+- The assay-global plant targets and their whole-test rank-1 human channels
+  remained fixed. A deterministic scan evaluated all 35,788 phase-matched
+  15-kb windows contained in the 46 canonical test target intervals; 22,865
+  passed an observed-only information filter.
+- The predeclared joint score was maximum IQR-normalized absolute local/global
+  zero-shot-R deviation plus 0.25 times the mean normalized deviation. It did
+  not use fine-tuned R. The rank-1 shared locus is canonical test record 8,
+  `Chr2:681968-696968`, inside target interval `Chr2:648576-763264`.
+- Local/global zero-shot R is ATAC `0.345758/0.395599`, CAGE
+  `0.073970/0.105846`, and ChIP `0.418302/0.411993`; the respective local-R
+  percentiles are `81.15`, `36.95`, and `99.13`. The ChIP percentile is high,
+  but its local R differs from global by only `0.00631`. Constraining all three
+  assays to the 10th-90th percentiles gives a best candidate at joint rank 783
+  and understates ChIP by `0.18842`, so the minimax/global-fidelity winner was
+  retained and the trade-off is explicit in the audit.
+- Full ranked results and the top 50 are under
+  `revalidation/figure2_publication/shared_locus_audit_20260831_final_v2/`;
+  canonical source data are under
+  `revalidation/figure2_publication/canonical_fig2c_shared_locus_20260831_v2/`.
+  The prior figure/pipeline snapshot remains at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831.pre_shared_locus_selection`.
+- Final vector/raster inspection artifacts are under
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_shared_locus_final_v3`.
+  Figure 2a/2b source tables and SVG panels are byte-identical to the prior
+  output. The Figure 2 workflow, SHA manifests, Python compilation, shell
+  syntax, `git diff --check`, PDF/SVG font/vector checks, and visual PNG
+  inspection passed. The final PDF is 182.739 x 149.225 mm, contains embedded
+  Arial/Arial Bold, and contains no raster images; the SVG contains editable
+  text and vector polygons.
+- Commands actually executed: the shared-locus Python scanner; canonical
+  Figure 2c data builder; `bash revalidation/figure2_publication/run_figure2.sh`;
+  SHA-256 verification for audit/source/figure outputs; Python `py_compile`;
+  `bash -n`; `git diff --check`; and visual inspection of `Fig2.png`.
+- No training or model inference was run. The first render attempt stopped
+  before artwork generation because the R plot retained stale old-locus
+  constants; that partial collision-protected output remains preserved at
+  `.../figure2_publication_20260831_shared_locus_final`. The final dynamic
+  shared-coordinate renderer is fail-closed against assay-coordinate mismatch.
+
+## Figure 2c preferred Chr4 restoration, 2026-08-31
+
+- At the user's explicit direction, the publication-canonical Figure 2c was
+  restored to the preserved earlier-today panel at held-out test record 5,
+  `Chr4:14310000-14325000` (119 bins). The subsequently generated shared-locus
+  alternatives remain preserved and were not deleted.
+- Restored plant/human pairs are ATAC `SRR12362023_avg4` / `ENCFF133IZI`,
+  CAGE `SRR10881981_avg3` / `ENCFF006FZE`, and ChIP
+  `SRR31357470_avg2` / `ENCFF967TSR`. Displayed zero-shot/fine-tuned Pearson R
+  values are respectively `0.077670344/0.960311368`,
+  `0.108935276/0.739291171`, and `0.195296035/0.831215964`.
+- The restored output is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final`.
+  Its `Fig2.svg` SHA-256 is
+  `acbd108fd0cbac1c4d966c1af7b2d73dbf3a0db2523aea15ea1f71d95f8b5001`,
+  exactly matching the preserved pre-best-match SVG. Figure 2a/2b source
+  tables and panel SVGs are also byte-identical to that preserved version.
+- `FIG2_RESULTS_DATA_SUMMARY.md` and `.tsv` were written alongside the figure
+  from the existing full-model summary, converged-probe subset aggregate,
+  Figure 2c provenance contract, and audited local-correlation table. No model
+  training, inference, track selection, or new scientific analysis occurred.
+- Commands actually run: publication preparation/rendering/validation through
+  `bash revalidation/figure2_publication/run_figure2.sh`; the source-backed
+  summary writer; SHA-256 manifest regeneration/check; Python compilation;
+  shell syntax; `git diff --check`; byte-level panel/source comparisons; and
+  visual inspection of the final PNG. All passed. The output remains fully
+  vector in SVG/PDF with embedded Arial and no raster panels.
+
+## Figure 2c canonical-TFRecord recheck and vertical-edge polish, 2026-08-31
+
+- Independently decoded canonical dataset `dataset_403c3e65774b1253`,
+  `tfrecords/test-0.tfr` record 5 (TFRecord SHA-256
+  `04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0`).
+  For all three displayed targets and all 119 bins, plotted observed values
+  equal the decoded canonical float16 targets exactly (`max_abs=0`), plotted
+  fine-tuned values equal the canonical RC-TTA archive exactly, and plotted
+  zero-shot values equal the provenance-complete human tensor exactly.
+- Independently recomputed displayed R values are ATAC
+  `0.0776703437014085/0.9603113683760413`, CAGE
+  `0.10893527622141921/0.7392911714580331`, and ChIP
+  `0.1952960348411336/0.8312159637299038` for zero-shot/fine-tuned.
+- SVG inspection established that the faint coloured side hairlines were not
+  axes or strokes: all nine signal polygons already had `stroke:none`; the
+  marks were anti-aliasing at the mandatory vertical polygon closures. The R
+  renderer now covers only those closures with two 0.5-pt white vector
+  segments per track while preserving each lower horizontal baseline and all
+  signal vertices/values. Validation requires exactly 18 masks.
+- Final output:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v2`.
+  The complete scientific/vector validator, visual PNG inspection, SHA-256
+  manifest, Python compilation, shell syntax, and `git diff --check` passed.
+  Figure 2a/2b and every source-data value remain unchanged.
+
+## Nature Plants Figure 2 frozen canonical for submission, 2026-08-31
+
+- **CANONICAL/FROZEN:**
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v2`.
+- Machine-readable authority:
+  `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json`;
+  human marker: `CANONICAL_NATURE_PLANTS_FIG2.md`. The same designation is
+  recorded at the top of `PUBLICATION_AUDIT.md` and in
+  `PUBLICATION_PATHS.local.yaml`.
+- The canonical contract binds the dataset, full-model checkpoint/evaluation,
+  converged subset/probe results, Figure 2c test record and track identities,
+  final artwork, source tables, validation report, exact script hashes, and
+  explicit list of historical noncanonical alternatives.
+- The output directory contains source-backed
+  `FIG2_RESULTS_DATA_SUMMARY.md/.tsv`, a complete checksum manifest, and a copy
+  of the canonical marker. Files were made read-only after final checksum
+  verification; the generation workflow also refuses an existing output root.
+- This canonical designation may be changed only by a new explicit audited
+  canonicalization record. No historical Figure 2 directory is acceptable for
+  Nature Plants submission or manuscript values.
+- Final freeze verification passed with canonical-contract SHA-256
+  `da967b4115a76bb9408b748f0609b423c3a02819879af4d87ae5c2751034910a`.
+  The canonical root is mode `dr-xr-xr-x`; final artwork, source tables,
+  summaries, markers, and manifests are mode `-r--r--r--`. The adjacent pointer
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/NATURE_PLANTS_FIG2_CANONICAL.txt`
+  has SHA-256
+  `291200374deb3d1ad23e10b687b25ecc8732f6b84b7ac8cdc12a3ea58399fe19`.
+  `verify_canonical_nature_plants_fig2.py` and the complete output
+  `sha256sum -c SHA256SUMS` both passed after permissions were frozen.
+
+## Nature Plants Figure 2 lowercase-italic Pearson r polish, 2026-08-31
+
+- At the user's direction, the frozen Figure 2 was superseded only to render
+  Pearson correlation symbols as lowercase italic *r* in both axis titles and
+  all six Figure 2c annotations.
+- New canonical root:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`.
+  Frozen v2 remains preserved as historical, noncanonical provenance.
+- The v2 and v3 Figure 2a, Figure 2b, and Figure 2c source-data tables and the
+  displayed-region correlation table compare byte-for-byte equal. Therefore
+  no scientific value, track, test locus, coordinate, or model output changed.
+- Artwork validation passed and found exactly eight lowercase italic `r` text
+  elements: two axis-title symbols and six Figure 2c annotation symbols. It
+  also rejected any residual literal `Pearson R` or `R =` label.
+- Commands actually executed: the complete `run_figure2.sh` publication build;
+  the Results-summary writer; byte-level `cmp` checks of all four source tables
+  and the correlation table; JSON, Python, shell, and `git diff --check`
+  validation; complete `sha256sum -c SHA256SUMS`; and the canonical-contract
+  verifier. All passed. Visual inspection confirmed italic lowercase *r* and
+  no unrelated visible change.
+- Final SVG/PDF SHA-256 values are respectively
+  `b29e937c156d7452ed8c7f1dc46a08770626d258b18f9ecebdcd58ae3a068a8a`
+  and `9f5ff85001e579e5f65e807e6ae356ecabc966f53dfbebe9628230b1dacfeca2`.
+  The canonical-contract SHA-256 is
+  `72c331b2a45eb3dfbb99c28392f38547464023f4099db0080d58a56f673557ca`.
+  The root and files are read-only; the smallest next action is manuscript
+  insertion of these v3 artifacts. No HPC job or further analysis is needed.
+
+## Nature Plants Figure 2 source-file delivery package, 2026-08-31
+
+- Created the download-ready folder
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/nature_plants_figure2_source_files_20260831_v3`
+  and compressed archive with the same path plus `.tar.gz`.
+- The package contains canonical editable SVG/PDF artwork, individual vector
+  panels, exact plotted source-data TSVs, provenance/validation records,
+  Results summaries, and the exact plotting/theme/preparation/validation code.
+- Canonical artwork and all four source tables were compared byte-for-byte to
+  frozen v3. The package's 29 payload files pass its internal `SHA256SUMS`;
+  `gzip -t` passed; the archive SHA-256 is
+  `db4b345a072f50496825c86dcb97448a48fc2586c20c55be405185424b6f969a`.
+- This is a delivery copy only. The submission-canonical authority remains the
+  frozen v3 root and `CANONICAL_NATURE_PLANTS_FIG2.json`; no scientific output
+  or canonical figure was modified.

@@ -20,50 +20,77 @@ source(file.path(script_dir, "fig1_theme.R"))
 
 `%||%` <- function(x, y) if (is.null(x)) y else x
 
-TRACK_LABEL_SIZE_MM <- TRACK_LABEL_SIZE # / .pt
-R_LABEL_SIZE_MM <- ANNOTATION_SIZE # / .pt
-COORD_LABEL_SIZE_MM <- REGION_LABEL_SIZE # / .pt
-SCALE_LABEL_SIZE_MM <- AXIS_TEXT_SIZE # / .pt
+TRACK_LABEL_SIZE_MM <- text_pt(TRACK_LABEL_SIZE)
+R_LABEL_SIZE_MM <- text_pt(ANNOTATION_SIZE)
+COORD_LABEL_SIZE_MM <- text_pt(REGION_LABEL_SIZE)
+SCALE_LABEL_SIZE_MM <- text_pt(AXIS_TEXT_SIZE)
 
-TRACK_LEFT_MARGIN <- 60
-TRACK_RIGHT_MARGIN <- 4
-TRACK_VERTICAL_MARGIN <- 4
-LABEL_X_OFFSET <- 0.085
+TRACK_LEFT_MARGIN <- 34
+TRACK_RIGHT_MARGIN <- 2
+TRACK_VERTICAL_MARGIN <- 1
+LABEL_X_OFFSET <- 0.065
+GROUP_BRACKET_WIDTH_FRACTION <- 0.065
+GROUP_BRACKET_COLOR <- "grey25"
 
 make_default_fig3b_tracks <- function(
-    pred_bw_dir = "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions",
-    true_bw_dir = "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws"
+    pred_bw_dir,
+    true_bw_dir,
+    observed_manifest = NULL,
+    pairwise_metrics,
+    metadata_file,
+    region_chr,
+    region_start,
+    region_end,
+    display_bin_bp
 ) {
-  data.frame(
+  metrics <- read.csv(pairwise_metrics, stringsAsFactors = FALSE)
+  metadata <- read.delim(metadata_file, stringsAsFactors = FALSE)
+  identifiers <- c(
+    "SRR17488650_avg2", "SRR15853578_avg2", "SRR15853579_avg2",
+    "SRR27927418_avg2", "SRR11680167_avg2", "SRR25249657_avg2"
+  )
+  indices <- metadata$index[match(identifiers, metadata$identifier)]
+  if (anyNA(indices)) stop("Figure 3b identifiers are missing from metadata", call. = FALSE)
+  genome_wide_r <- function(identifier, target_index) {
+    pred_index <- indices[match(identifier, identifiers)]
+    hit <- metrics[metrics$pred_idx == pred_index & metrics$targ_idx == target_index, ]
+    if (nrow(hit) != 1 || !is.finite(hit$pearson_raw)) {
+      stop("Missing unique canonical Figure 3b correlation for ", identifier,
+           " target ", target_index, call. = FALSE)
+    }
+    as.numeric(hit$pearson_raw)
+  }
+  observed_path <- function(identifier, legacy_name) {
+    if (is.null(observed_manifest)) return(file.path(true_bw_dir, legacy_name))
+    manifest <- read.delim(observed_manifest, stringsAsFactors = FALSE)
+    hit <- manifest$file[manifest$identifier == identifier]
+    if (length(hit) != 1) {
+      stop("Missing unique observed BigWig for ", identifier, call. = FALSE)
+    }
+    hit
+  }
+  h3k4me3_observed <- observed_path("SRR1162929_avg2", "SRR1162929_avg2.dedup.bw")
+  h3k27me3_observed <- observed_path("SRR1162931_avg2", "SRR1162931_avg2.dedup.bw")
+  tracks <- data.frame(
     label = c(
       "H3K36me3",
       "H3K9ac",
       "H3K27ac",
       "H3K4me3",
-      "True\nH3K4me3",
+      "Observed\nH3K4me3",
       "H2A.Z",
       "H3K27me3",
-      "True\nH3K27me3"
-    ),
-    r_label = c(
-      "R = 0.59",
-      "R = 0.63",
-      "R = 0.66",
-      "R = 0.67",
-      "",
-      "R = 0.31 / 0.33",
-      "R = 0.55",
-      ""
+      "Observed\nH3K27me3"
     ),
     path = c(
       file.path(pred_bw_dir, "SRR17488650_avg2.pred.bin128.bw"),
       file.path(pred_bw_dir, "SRR15853578_avg2.pred.bin128.bw"),
       file.path(pred_bw_dir, "SRR15853579_avg2.pred.bin128.bw"),
       file.path(pred_bw_dir, "SRR27927418_avg2.pred.bin128.bw"),
-      file.path(true_bw_dir, "SRR1162929_avg2.dedup.bw"),
+      h3k4me3_observed,
       file.path(pred_bw_dir, "SRR11680167_avg2.pred.bin128.bw"),
       file.path(pred_bw_dir, "SRR25249657_avg2.pred.bin128.bw"),
-      file.path(true_bw_dir, "SRR1162931_avg2.dedup.bw")
+      h3k27me3_observed
     ),
     color = c(
       "#8DAA3B",
@@ -77,6 +104,56 @@ make_default_fig3b_tracks <- function(
     ),
     stringsAsFactors = FALSE
   )
+
+  comparisons <- data.frame(
+    track_row = c(1, 2, 3, 4, 6, 6, 7),
+    assay = c(
+      "H3K36me3", "H3K9ac", "H3K27ac", "H3K4me3",
+      "H2A.Z -> H3K4me3", "H2A.Z -> H3K27me3", "H3K27me3"
+    ),
+    prediction_identifier = c(
+      "SRR17488650_avg2", "SRR15853578_avg2", "SRR15853579_avg2",
+      "SRR27927418_avg2", "SRR11680167_avg2", "SRR11680167_avg2",
+      "SRR25249657_avg2"
+    ),
+    target_index = c(1, 1, 1, 1, 1, 0, 0),
+    observed_path = c(
+      rep(h3k4me3_observed, 4), h3k4me3_observed,
+      h3k27me3_observed, h3k27me3_observed
+    ),
+    stringsAsFactors = FALSE
+  )
+  comparisons$prediction_path <- tracks$path[comparisons$track_row]
+  comparisons$previous_genome_wide_r <- mapply(
+    genome_wide_r,
+    comparisons$prediction_identifier,
+    comparisons$target_index
+  )
+  local <- lapply(seq_len(nrow(comparisons)), function(i) {
+    window_pearson(
+      comparisons$prediction_path[i], comparisons$observed_path[i],
+      region_chr, region_start, region_end, display_bin_bp
+    )
+  })
+  comparisons$n_valid_bins <- vapply(local, `[[`, integer(1), "n_valid_bins")
+  comparisons$window_r <- vapply(local, `[[`, numeric(1), "r")
+  comparisons$interval <- paste0(region_chr, ":", region_start, "-", region_end)
+
+  tracks$r_label <- ""
+  for (row_index in unique(comparisons$track_row)) {
+    values <- comparisons$window_r[comparisons$track_row == row_index]
+    if (row_index == 6 && length(values) == 2) {
+      tracks$r_label[row_index] <- sprintf(
+        "'Active'~italic(r) == '%0.2f' ~~ '/' ~~ 'Repressive'~italic(r) == '%0.2f'",
+        values[1], values[2]
+      )
+    } else {
+      labels <- sprintf("italic(r) == '%0.2f'", values)
+      tracks$r_label[row_index] <- paste(labels, collapse = " ~~ '/' ~~ ")
+    }
+  }
+  attr(tracks, "window_correlation_audit") <- comparisons
+  tracks
 }
 
 validate_fig3b_inputs <- function(fasta_path, region_chr, tracks) {
@@ -154,6 +231,35 @@ bin_signal_mean <- function(df, region_start, region_end, bin_bp = 25) {
   bins
 }
 
+window_pearson <- function(
+    prediction_path,
+    observed_path,
+    region_chr,
+    region_start,
+    region_end,
+    display_bin_bp = 25
+) {
+  pred <- bin_signal_mean(
+    read_bw_region(prediction_path, region_chr, region_start, region_end),
+    region_start, region_end, bin_bp = display_bin_bp
+  )
+  observed <- bin_signal_mean(
+    read_bw_region(observed_path, region_chr, region_start, region_end),
+    region_start, region_end, bin_bp = display_bin_bp
+  )
+  if (!identical(pred[c("start", "end")], observed[c("start", "end")])) {
+    stop("Prediction and observed window-bin geometry differs", call. = FALSE)
+  }
+  valid <- is.finite(pred$score) & is.finite(observed$score)
+  if (sum(valid) < 2 || sd(pred$score[valid]) == 0 || sd(observed$score[valid]) == 0) {
+    stop("Insufficient finite, variable bins for window Pearson correlation", call. = FALSE)
+  }
+  list(
+    n_valid_bins = as.integer(sum(valid)),
+    r = as.numeric(cor(pred$score[valid], observed$score[valid], method = "pearson"))
+  )
+}
+
 get_track_ymax <- function(dat, q = 0.995) {
   vals <- dat$score[is.finite(dat$score)]
 
@@ -191,14 +297,28 @@ make_track_plot <- function(
   ymax <- get_track_ymax(dat, q = scale_quantile)
   dat$score_plot <- pmin(dat$score, ymax)
 
+  # Draw one stepwise vector polygon rather than one rectangle per display
+  # bin. This preserves every bin's exact constant height while preventing
+  # SVG/PDF viewers from exposing anti-aliasing seams between adjacent bins.
+  dat <- dat[order(dat$start, dat$end), , drop = FALSE]
+  step_polygon <- data.frame(
+    x = c(
+      dat$start[1],
+      as.vector(rbind(dat$start, dat$end + 1)),
+      dat$end[nrow(dat)] + 1
+    ),
+    y = c(0, as.vector(rbind(dat$score_plot, dat$score_plot)), 0)
+  )
+
   region_width <- region_end - region_start + 1
   label_y <- ifelse(grepl("\n", label), ymax * 0.58, ymax * 0.70)
 
-  p <- ggplot(dat) +
-    geom_rect(
-      aes(xmin = start, xmax = end + 1, ymin = 0, ymax = score_plot),
+  p <- ggplot() +
+    geom_polygon(
+      data = step_polygon,
+      aes(x = x, y = y),
       fill = color,
-      color = color,
+      colour = NA,
       linewidth = 0
     ) +
     annotate(
@@ -210,7 +330,7 @@ make_track_plot <- function(
       vjust = 0.5,
       size = TRACK_LABEL_SIZE_MM,
       family = FONT_FAMILY,
-      lineheight = 0.175,
+      lineheight = 0.9,
       color = "black"
     ) +
     scale_x_continuous(expand = c(0, 0)) +
@@ -236,8 +356,9 @@ make_track_plot <- function(
       annotate(
         "text",
         x = region_end - 0.010 * region_width,
-        y = ymax * 1.30,
+        y = ymax * 1.20,
         label = r_label,
+        parse = TRUE,
         hjust = 1,
         vjust = 1,
         size = R_LABEL_SIZE_MM,
@@ -255,6 +376,51 @@ make_spacer_plot <- function() {
     theme(plot.margin = margin(0, 0, 0, 0))
 }
 
+make_group_bracket_plot <- function(height_vec) {
+  total_height <- sum(height_vec)
+  row_bounds <- function(first_row, last_row) {
+    c(
+      ymin = total_height - sum(height_vec[seq_len(last_row)]),
+      ymax = total_height - if (first_row == 1) 0 else sum(height_vec[seq_len(first_row - 1)])
+    )
+  }
+  groups <- data.frame(
+    label = c("Active", "Dual-role", "Repressive"),
+    first_row = c(1, 7, 9),
+    last_row = c(5, 7, 10),
+    stringsAsFactors = FALSE
+  )
+  bounds <- t(mapply(row_bounds, groups$first_row, groups$last_row))
+  groups$ymin <- bounds[, "ymin"]
+  groups$ymax <- bounds[, "ymax"]
+  groups$ymid <- (groups$ymin + groups$ymax) / 2
+
+  ggplot(groups) +
+    geom_segment(
+      aes(x = 0.78, xend = 0.78, y = ymin, yend = ymax),
+      linewidth = line_pt(0.35), color = GROUP_BRACKET_COLOR
+    ) +
+    geom_segment(
+      aes(x = 0.78, xend = 0.98, y = ymin, yend = ymin),
+      linewidth = line_pt(0.35), color = GROUP_BRACKET_COLOR
+    ) +
+    geom_segment(
+      aes(x = 0.78, xend = 0.98, y = ymax, yend = ymax),
+      linewidth = line_pt(0.35), color = GROUP_BRACKET_COLOR
+    ) +
+    geom_text(
+      aes(x = 0.28, y = ymid, label = label),
+      angle = 90,
+      family = FONT_FAMILY,
+      size = text_pt(AXIS_TITLE_SIZE),
+      color = "black"
+    ) +
+    scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    scale_y_continuous(limits = c(0, total_height), expand = c(0, 0)) +
+    theme_void(base_family = FONT_FAMILY) +
+    theme(plot.margin = margin(0, 0, 0, 0))
+}
+
 make_region_label <- function(region_start, region_end) {
   region_label <- paste0(
     "Scaffold 4:",
@@ -268,14 +434,14 @@ make_region_label <- function(region_start, region_end) {
     annotate(
       "text",
       x = 0.5,
-      y = 0.35,
+      # Match the panel-c x-axis-title baseline in the assembled lower row.
+      y = 0.08,
       label = region_label,
-      size = COORD_LABEL_SIZE_MM,
+      size = text_pt(AXIS_TITLE_SIZE),
       family = FONT_FAMILY,
       color = "black"
     ) +
-    xlim(0, 1) +
-    ylim(0, 1) +
+    coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), clip = "off") +
     theme_void(base_family = FONT_FAMILY) +
     theme(
       text = element_text(family = FONT_FAMILY),
@@ -308,8 +474,11 @@ make_scale_bar <- function(region_start, region_end) {
 }
 
 make_fig3b <- function(
-    pred_bw_dir = "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions",
+    pred_bw_dir,
     true_bw_dir = "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws",
+    observed_manifest = NULL,
+    pairwise_metrics,
+    metadata_file,
     fasta_path = "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffs1-8.fa",
     region_chr = "scaffold_4",
     region_start = 21900000,
@@ -323,7 +492,14 @@ make_fig3b <- function(
   if (is.null(tracks)) {
     tracks <- make_default_fig3b_tracks(
       pred_bw_dir = pred_bw_dir,
-      true_bw_dir = true_bw_dir
+      true_bw_dir = true_bw_dir,
+      observed_manifest = observed_manifest,
+      pairwise_metrics = pairwise_metrics,
+      metadata_file = metadata_file,
+      region_chr = region_chr,
+      region_start = region_start,
+      region_end = region_end,
+      display_bin_bp = display_bin_bp
     )
   }
 
@@ -332,6 +508,17 @@ make_fig3b <- function(
     region_chr = region_chr,
     tracks = tracks
   )
+
+  correlation_audit <- attr(tracks, "window_correlation_audit")
+  if (!is.null(correlation_audit)) {
+    print(
+      correlation_audit[c(
+        "assay", "interval", "n_valid_bins",
+        "previous_genome_wide_r", "window_r"
+      )],
+      row.names = FALSE
+    )
+  }
 
   if (verbose) {
     message("Building Fig3b tracks for ", region_chr, ":", region_start, "-", region_end)
@@ -371,12 +558,12 @@ make_fig3b <- function(
   )
 
   height_vec <- c(
-    rep(1.24, 5),
-    0.22,
-    1.24,
-    0.22,
-    rep(1.24, 2),
-    0.55
+    rep(1.55, 5),
+    0.12,
+    1.55,
+    0.12,
+    rep(1.55, 2),
+    0.40
   )
 
   if (show_scale_bar) {
@@ -385,10 +572,23 @@ make_fig3b <- function(
     height_vec <- c(0.24, height_vec)
   }
 
-  fig <- wrap_plots(
+  track_stack <- wrap_plots(
     plot_list,
     ncol = 1,
     heights = height_vec
+  )
+  bracket_plot <- make_group_bracket_plot(height_vec)
+  fig <- (bracket_plot | track_stack) +
+    plot_layout(widths = c(GROUP_BRACKET_WIDTH_FRACTION, 1 - GROUP_BRACKET_WIDTH_FRACTION))
+  attr(fig, "window_correlation_audit") <- correlation_audit
+  attr(fig, "track_geometry") <- list(
+    chromosome = region_chr,
+    start = region_start,
+    end = region_end,
+    display_bin_bp = display_bin_bp,
+    n_display_bins = as.integer(ceiling((region_end - region_start + 1) / display_bin_bp)),
+    track_rows = 8L,
+    group_bracket_width_fraction = GROUP_BRACKET_WIDTH_FRACTION
   )
 
   fig

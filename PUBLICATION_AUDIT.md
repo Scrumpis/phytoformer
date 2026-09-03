@@ -1,5 +1,57 @@
 # Phytoformer publication-readiness audit
 
+## SUBMISSION-CANONICAL Nature Plants Figure 2 (frozen 2026-08-31)
+
+The sole canonical Figure 2 and associated Results data for Nature Plants
+submission are frozen at:
+
+`/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`
+
+The machine-readable authority is
+`revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json`; the
+human-readable marker is `CANONICAL_NATURE_PLANTS_FIG2.md`. The output root
+contains the final SVG/PDF/PNG, source tables, panel files, validation report,
+complete `SHA256SUMS`, and manuscript Results summaries in Markdown and TSV.
+
+Canonical identity:
+
+- dataset `dataset_403c3e65774b1253` (473/46/46 leakage-safe split;
+  sum/scale1; ATAC/CAGE/ChIP soft clips 256/64/608);
+- canonical validation-selected full-model checkpoint SHA-256
+  `52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`;
+- converged linear-probe subset results from
+  `subset_frozen_preprocessing/figure2b_converged_probes_20260830`;
+- Figure 2c held-out test record 5, `Chr4:14310000-14325000`, using ATAC
+  `SRR12362023_avg4`/`ENCFF133IZI`, CAGE
+  `SRR10881981_avg3`/`ENCFF006FZE`, and ChIP
+  `SRR31357470_avg2`/`ENCFF967TSR`.
+
+The observed Figure 2c arrays were re-decoded from the canonical TFRecord and
+matched exactly; fine-tuned and zero-shot arrays matched their canonical
+prediction tensors exactly. Artwork validation passed with embedded Arial,
+editable vectors, no raster panels, and the intentional removal of vertical
+polygon-edge hairlines while retaining lower baselines.
+
+The final typography-only v3 polish renders every Pearson correlation symbol
+as lowercase italic *r* (two axis titles and six Figure 2c annotations). All
+four scientific source tables and the Figure 2c correlation table are
+byte-identical to frozen v2; no value, data selection, or geometry changed.
+
+A download-ready Nature Plants source-file package is stored at
+`/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/nature_plants_figure2_source_files_20260831_v3`,
+with a compressed companion archive at the same path plus `.tar.gz`. It
+contains the canonical assembled and panel-level vector artwork, exact plotted
+TSVs, provenance and validation records, Results summaries, and the exact
+plotting/theme/validation code. Its internal `SHA256SUMS` verifies all files;
+the archive SHA-256 is
+`db4b345a072f50496825c86dcb97448a48fc2586c20c55be405185424b6f969a`.
+
+All best-match, global-plant, shared-locus, earlier Chr4, and failed Figure 2
+directories are retained only as audit provenance and are explicitly
+noncanonical. They must not supply submission artwork or manuscript numbers.
+Changing this designation requires a new explicit audit record and new hashes;
+it must never occur by silently changing a symlink or plotting default.
+
 ## Nature Portfolio main-figure production standard (2026-08-30)
 
 The authoritative, project-wide standard for Figures 1--3 is recorded in
