@@ -1,0 +1,10 @@
+{
+  "definition": "exclude bottom 1% SD on either side and tracks >=99% zero bins",
+  "retained_pairs": 915066,
+  "retained_fraction": 0.9785881114932499,
+  "r_gt_0.1": 0.09504778890265839,
+  "r_gt_0.2": 0.00276373507484706,
+  "r_gt_0.3": 7.212594501380228e-05,
+  "r_lt_minus_0.1": 0.009119560774851213,
+  "median": 0.02498655197467026
+}

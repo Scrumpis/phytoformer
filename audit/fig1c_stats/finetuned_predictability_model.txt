@@ -1,0 +1,19 @@
+Fine-tuned archive: /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz
+Fine-tuned archive SHA256: 780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50
+Checkpoint: /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth
+Checkpoint SHA256: 52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4
+Evaluation geometry: 46 x 896 = 41,216 bins per target; exact same target archive as Figure 1
+Per-track stored metric maximum differences: {'pearson_r': 2.3062806309148698e-07} (stored evaluator metric is not substituted; pooled 41,216-bin correlations are recomputed here)
+Nested category partial F(4,168) = 0.72791651; analytical P = 0.5740461; Freedman-Lane permutation P = 0.56313437 (100000 permutations)
+Adjusted R2 without categories = 0.29699082
+Adjusted R2 with categories = 0.29251419
+Coefficients (Fisher-z outcome; HC3 two-sided P; target-bootstrap 95% CI):
+Intercept	beta=-0.025918447	HC3_SE=0.077834886	P=0.73955499	CI=[-0.16236054, 0.12497628]
+z_finetuned	beta=0.21135893	HC3_SE=0.058549266	P=0.0004039506	CI=[0.097948947, 0.31569678]
+z_shuffled	beta=0.29635434	HC3_SE=0.25441967	P=0.24574124	CI=[-0.2402365, 0.71232623]
+H2A.Z vs Active-associated histone marks	beta=-0.018924211	HC3_SE=0.02045114	P=0.35611756	CI=[-0.058660509, 0.019158196]
+Accessibility vs Active-associated histone marks	beta=0.0029352451	HC3_SE=0.022736566	P=0.89743453	CI=[-0.041015849, 0.042265032]
+H3K27me3 vs Active-associated histone marks	beta=-0.013291594	HC3_SE=0.025178037	P=0.59826233	CI=[-0.058490998, 0.033243763]
+Transcription vs Active-associated histone marks	beta=-0.021255183	HC3_SE=0.037000659	P=0.56642891	CI=[-0.092691284, 0.042319717]
+Inference unit: target. Study-level grouping was not recoverable defensibly from local metadata; SRR identifiers are sequencing runs, not study IDs.
+Transcription coefficient is descriptive only (n=3).

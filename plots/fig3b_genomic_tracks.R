@@ -385,7 +385,7 @@ make_group_bracket_plot <- function(height_vec) {
     )
   }
   groups <- data.frame(
-    label = c("Active", "Dual-role", "Repressive"),
+    label = c("Active", "Context-dependent", "Repressive"),
     first_row = c(1, 7, 9),
     last_row = c(5, 7, 10),
     stringsAsFactors = FALSE

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "git_commit": "00ea925273ae1e73b6330e69519c705425fc5248",
+  "athaliana_dataset_id": "dataset_403c3e65774b1253",
+  "athaliana_manifest_sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+  "athaliana_ordered_identifier_sha256": "88cf31c90e8313e936ca3ef59888eee48e1a2eefe075d63ba195f3e3c2ceedd6",
+  "fig1_fig2_same_observed_archive": true,
+  "fig1_old_current_targets_identical": false,
+  "figure3_internal_numeric_reproduction": "PASS",
+  "figure3_actual_clip": 192,
+  "figure3_threshold_data_derived": true,
+  "cross_species_contract": "sum; scale=1; dataset/species/assay-specific programmatic soft clipping",
+  "cross_figure_methodological_consistency": true,
+  "important_input_manifest_sha256": "229c1d5f4ea16979d3d93dd382c3d680f9e254d7e66980009564fbc51101fc19",
+  "correlation_assertions": 18
+}

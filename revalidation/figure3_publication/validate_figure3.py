@@ -75,7 +75,7 @@ if re.search(r"\bTrue\b|\btrue\b", all_text):
     raise SystemExit("stale visible True terminology found")
 if "Observed" not in all_text:
     raise SystemExit("Observed terminology missing")
-for group_label in ("Active", "Dual-role", "Repressive"):
+for group_label in ("Active", "Context-dependent", "Repressive"):
     if group_label not in all_text:
         raise SystemExit(f"Figure 3b grouping label missing: {group_label}")
 if all_text.count("Active") < 2 or all_text.count("Repressive") < 2:
@@ -136,7 +136,7 @@ if len(italic_r) < 8:
     raise SystemExit(f"expected italic correlation r glyphs; found {len(italic_r)}")
 
 positions = {}
-for label in ("b", "c", "Active", "Dual-role", "Repressive", "Top 0.5%",
+for label in ("b", "c", "Active", "Context-dependent", "Repressive", "Top 0.5%",
               "Top 1%", "Top 2%", "Fold enrichment", "Pearson's",
               "Scaffold 4:21.90–21.95 Mb", "Signal threshold (%)"):
     matches = text_nodes(label)
@@ -277,7 +277,7 @@ report = {
     "panel_a_height_fraction": panel_a_height_fraction,
     "lower_row_height_fraction": lower_height_fraction,
     "panel_b_c_equal_allocated_height": True,
-    "panel_b_group_labels": ["Active", "Dual-role", "Repressive"],
+    "panel_b_group_labels": ["Active", "Context-dependent", "Repressive"],
     "continuous_track_polygon_counts_by_colour": continuous_track_polygon_counts,
     "font_size_range_pt": [float(track_geometry["minimum_font_pt"]),
                             float(track_geometry["maximum_font_pt"])],

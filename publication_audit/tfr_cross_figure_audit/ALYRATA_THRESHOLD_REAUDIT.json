@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "date": "2026-09-03",
+  "method": "track_first_positive_log1p_q3_plus_3iqr_then_assay_median",
+  "outer_fence_k": 3.0,
+  "rounding_multiple": 32,
+  "training_windows": 761,
+  "validation_windows_excluded": 92,
+  "test_windows_excluded": 95,
+  "per_track_candidates": {
+    "SRR1162931_avg2": 312.67705572743,
+    "SRR1162929_avg2": 81.35966853960616
+  },
+  "assay_median_raw_threshold": 197.01836213351808,
+  "rounded_threshold": 192,
+  "fresh_recomputation_byte_identical_to_preserved_tables": true,
+  "fresh_alyrata_targets_sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+  "fresh_per_track_thresholds_sha256": "24b1ff5d87fa5aee9430812352f20fb39dcfc5543950e478d88bd9710f8d9cd2",
+  "fresh_softclip_thresholds_sha256": "68944f00f079d6f5510ebc650e0bf68713ea257b58d97660846ce80a45c44351",
+  "canonical_tfr_manifest_sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+  "figure3_threshold_to_observed_arrays_assertion": "PASS",
+  "interpretation": "192 is a dataset-specific dynamic-range compression threshold, not a scale factor and not a universal cross-species constant."
+}

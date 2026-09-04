@@ -1,0 +1,11 @@
+assay_technology	parsed_target_mark	current_biological_category	proposed_biological_category	n
+ATAC	ATAC	Accessibility	Accessibility	64
+CAGE	CAGE	Transcription	Transcription	3
+CHIP	H2A.Z	Active histone	H2A.Z	11
+CHIP	H3	Other ChIP	Total H3 / nucleosome occupancy	1
+CHIP	H3K27ac	Active histone	Active-associated histone marks	5
+CHIP	H3K27me3	Repressive histone	Repressive-associated histone marks	41
+CHIP	H3K36me3	Active histone	Active-associated histone marks	11
+CHIP	H3K4me1	Active histone	Active-associated histone marks	8
+CHIP	H3K4me3	Active histone	Active-associated histone marks	27
+CHIP	H3K9ac	Active histone	Active-associated histone marks	5

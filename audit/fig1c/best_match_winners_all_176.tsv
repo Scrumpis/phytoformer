@@ -1,0 +1,177 @@
+plant_identifier	plant_description	plant_mark	plant_category	human_identifier	human_description	human_target	human_category	pearson_r	rank	plant_target_index	human_pred_index
+SRR31357441_avg2	CHIP:H3K36me3:seedling (14d)	H3K36me3	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.3727407605414675	1	0	792
+SRR31357461_avg2	CHIP:H3K27ac:seedling (14d)	H3K27ac	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2858443156530439	1	1	3987
+SRR31357470_avg2	CHIP:H3K36me3:seedling	H3K36me3	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.41199346515865853	1	2	792
+SRR28566021_avg2	CHIP:H2AZ:rosette_leaf (3rd-4th pair) 16_8h 20C	H2A.Z	H2A.Z	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.15193243356682135	1	3	3438
+SRR27441436_avg2	ATAC:seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.15688346749071613	1	4	4431
+SRR24717967_avg3	CHIP:H3K27me3:seedling (7d) 8_16h 22C ZT0	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.20218398067435112	1	5	760
+SRR23350414_avg2	CHIP:H3K9ac:endosperm	H3K9ac	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.28007903883656826	1	6	792
+SRR22253154_avg2	CHIP:H2AZ:seedling	H2A.Z	H2A.Z	ENCFF720MIG	CHIP:MLLT1:K562	MLLT1	TF / cofactor	0.2098931438843431	1	7	1786
+SRR21449906_avg3	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.10976641223911206	1	8	3438
+SRR21449910_avg3	CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.07499598096816128	1	9	3438
+SRR21449916_avg3	CHIP:H3K4me3:leaf (14d) 21C	H3K4me3	Active-associated histone marks	ENCFF360XRD	CHIP:H3K27ac:gastrocnemius medialis male adult (54 years)	H3K27ac	Active-associated histone PTM	0.0663354947125836	1	10	4359
+SRR19784279_avg5	CHIP:H3K4me3:seedling 16_8h	H3K4me3	Active-associated histone marks	ENCFF079OZR	CHIP:H3K79me2:GM23338 male adult (53 years) originated from GM23248	H3K79me2	Active-associated histone PTM	0.21955411206519593	1	11	1932
+SRR16770536_avg2	CHIP:H3K4me3:seedling (12d) 16_8h 23C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2180359752857106	1	12	3987
+SRR16134571_avg3	CHIP:H3K4me3:seedling (5d)	H3K4me3	Active-associated histone marks	ENCFF233LVU	CHIP:POLR2AphosphoS5:spleen male adult (37 years)	POLR2AphosphoS5	RNA polymerase / transcription machinery	0.2236351513258609	1	13	4365
+SRR16134565_avg3	CHIP:H3K27me3:seedling (5d)	H3K27me3	Repressive-associated histone marks	ENCFF761XBZ	CHIP:H3K4me1:K562	H3K4me1	Active-associated histone PTM	0.18396367717399814	1	14	1389
+SRR15853573_avg2	CHIP:H3K27me3:leaf (35d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.20061938685086902	1	15	760
+SRR15853525_avg2	CHIP:H3K27me3:shoot (14d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.19102845906293045	1	16	760
+SRR15525949_avg3	CHIP:H3K27me3:seedling (10d)	H3K27me3	Repressive-associated histone marks	ENCFF764IIZ	CHIP:RBM39:HepG2	RBM39	RNA-binding / splicing	0.06449300394359105	1	17	2485
+SRR13520467_avg2	CHIP:H3K27me3:seedling 16_8h	H3K27me3	Repressive-associated histone marks	ENCFF009LSV	CHIP:TRIM28:K562	TRIM28	TF / cofactor	0.17705837453460205	1	18	1385
+SRR13169678_avg2	CHIP:H3K4me3:seedling (14d) 8_16h	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.06500848991625843	1	19	3987
+SRR13169673_avg3	CHIP:H3K4me3:seedling (11d) 16_8h	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.19903258636975854	1	20	3987
+SRR12362023_avg4	ATAC:flower (28d) 16_8h 22C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.19932559367680822	1	21	4431
+SRR12265344_avg2	ATAC:seedling (10d)	ATAC	Accessibility	GSM2543091	ATAC:BM0828-MEGA1-A-151109 / Bone Marrow CD34+ / Mega	ATAC	Accessibility	0.06513909707598503	1	22	676
+SRR12265325_avg2	CHIP:H3K27me3:seedling (10d)	H3K27me3	Repressive-associated histone marks	ENCFF033QAN	CHIP:ZBTB33:K562	ZBTB33	TF / cofactor	0.20580338245502974	1	23	4151
+SRR11685306_avg2	CHIP:H2AZ:seedling (14d) 0.75_alcohol_20min	H2A.Z	H2A.Z	ENCFF033QAN	CHIP:ZBTB33:K562	ZBTB33	TF / cofactor	0.1838996604164754	1	24	4151
+SRR11095969_avg2	CHIP:H3K27me3:seedling (14d) 3d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.24209878521078815	1	25	760
+SRR9119436_avg2	CHIP:H3K27me3:rosette_leaf (33d)	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.21427920678576048	1	26	760
+SRR9119433_avg2	CHIP:H3:rosette_leaf (33d)	H3	Total H3 / nucleosome occupancy	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.16408898937535304	1	27	792
+SRR29487817_avg2	ATAC:seedling (11d) 16_8h 22C	ATAC	Accessibility	ENCFF777EGG	CHIP:H3K27me3:CD14-positive monocyte male adult (21 year)	H3K27me3	Repressive-associated histone PTM	0.09558517310915131	1	28	1696
+SRR28124855_avg4	ATAC:seedling (12d) 16_8h 22C	ATAC	Accessibility	ENCFF777EGG	CHIP:H3K27me3:CD14-positive monocyte male adult (21 year)	H3K27me3	Repressive-associated histone PTM	0.13178522554014513	1	29	1696
+SRR29042753_avg2	CHIP:H3K4me3:seedling (14d) 22C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2631783587481693	1	30	3987
+SRR29042759_avg2	CHIP:H3K27me3:seedling (5d) 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.24418793351416093	1	31	760
+SRR18908786_avg2	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.21435096096628395	1	32	760
+SRR18908798_avg2	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C K27	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.2435983351211281	1	33	760
+SRR18901373_avg5	ATAC:seedling (14d) 22C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.09067858744774224	1	34	4431
+SRR15737004_avg2	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.6_humidity	H3K27me3	Repressive-associated histone marks	ENCFF282TMZ	CHIP:H3K36me3:spinal cord female embryo (113 days)	H3K36me3	Active-associated histone PTM	0.09839151408852505	1	35	1704
+SRR15737012_avg2	CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.95_humidity	H3K27me3	Repressive-associated histone marks	ENCFF479QQQ	CHIP:H3K4me1:spinal cord female embryo (108 days)	H3K4me1	Active-associated histone PTM	0.06575911025708389	1	36	4117
+SRR31537757_avg2	CHIP:H3K36me3:seedling (14d) 16_8h 22C	H3K36me3	Active-associated histone marks	ENCFF592MXT	CHIP:H3K27ac:endocrine pancreas adult (59 years)	H3K27ac	Active-associated histone PTM	0.1830934779828112	1	37	2970
+SRR31537811_avg2	CHIP:H2AZ:seedling (14d) 16_8h 22C	H2A.Z	H2A.Z	ENCFF033QAN	CHIP:ZBTB33:K562	ZBTB33	TF / cofactor	0.20704503787074033	1	38	4151
+SRR32962267_avg2	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1754008531826207	1	39	4431
+SRR32962274_avg2	ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.15739161994104564	1	40	4431
+SRR32962271_avg2	ATAC:seedling (12d) 16_8h 23C 2d_strat_4C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1624784378477289	1	41	4431
+SRR31283454_avg2	CHIP:H3K4me3:seedling (11d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.26669600811986766	1	42	3987
+SRR30853441_avg2	CHIP:H3K27me3:leaf (21d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF897UZP	CHIP:H2AFZ:bipolar neuron originated from GM23338 treated with 0.5 ug/mL doxycycline hyclate for 4 days	H2AFZ	Histone variant	0.10395452547057694	1	43	4464
+SRR30678077_avg4	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.22082106680429844	1	44	3438
+SRR30678084_avg2	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C	H3K4me3	Active-associated histone marks	ENCFF079OZR	CHIP:H3K79me2:GM23338 male adult (53 years) originated from GM23248	H3K79me2	Active-associated histone PTM	0.20065005960306778	1	45	1932
+SRR28352223_avg2	CHIP:H3K27me3:seed aChIP dry_seed_cells	H3K27me3	Repressive-associated histone marks	ENCFF009LSV	CHIP:TRIM28:K562	TRIM28	TF / cofactor	0.1635276003611871	1	46	1385
+SRR28352221_avg2	CHIP:H3K4me3: seed aChIP dry_seed_cells	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.22875060907907177	1	47	3987
+SRR27927418_avg2	CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2553375591945348	1	48	3987
+SRR27927417_avg2	CHIP:H3K27me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.21985621283774884	1	49	760
+SRR27927424_avg2	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2543679072274312	1	50	3987
+SRR27927423_avg2	CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.2188376304267557	1	51	760
+SRR27927421_avg2	CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.23275701996308962	1	52	3438
+SRR27927420_avg2	CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.22147533449665732	1	53	760
+SRR27227496_avg2	ATAC:seedling 57h_light	ATAC	Accessibility	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.11861142920935865	1	54	792
+SRR27227501_avg2	ATAC:seed dry	ATAC	Accessibility	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.20050022592446173	1	55	792
+SRR27227500_avg2	ATAC:germinating_seed 6h_light	ATAC	Accessibility	GSM1684639	CHIP:H3K27Ac:ChIP-seq, H3K27Ac_HighDensity_noDMI / hMSC / Human Mesenchymal Stem Cells	H3K27Ac	Active-associated histone PTM	0.11048344609082511	1	56	4645
+SRR27227498_avg2	ATAC:germinating_seed 26h_light	ATAC	Accessibility	GSM2543091	ATAC:BM0828-MEGA1-A-151109 / Bone Marrow CD34+ / Mega	ATAC	Accessibility	0.10098913392896865	1	57	676
+SRR26666725_avg2	CHIP:H3K27me3:seedling (3d_after_imbibition)	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.2109851893329213	1	58	760
+SRR26666726_avg2	CHIP:H3K27me3:seedling (1d_after_imbibition)	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.20124523093116525	1	59	760
+SRR26589612_avg2	CHIP:H3K4me1:seedling (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.3073435284528768	1	60	792
+SRR26589633_avg2	CHIP:H3K36me3:seedling (14d) 16_8h 22C	H3K36me3	Active-associated histone marks	ENCFF592MXT	CHIP:H3K27ac:endocrine pancreas adult (59 years)	H3K27ac	Active-associated histone PTM	0.211646236727536	1	61	2970
+SRR26589629_avg2	CHIP:H3K4me1:seedling (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.29863489119163383	1	62	792
+SRR26589402_avg2	CHIP:H3K4me1:seedling (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.3040938304126817	1	63	792
+SRR26589412_avg2	CHIP:H3K36me3:seedling (14d) 16_8h 22C	H3K36me3	Active-associated histone marks	ENCFF592MXT	CHIP:H3K27ac:endocrine pancreas adult (59 years)	H3K27ac	Active-associated histone PTM	0.22123776470535134	1	64	2970
+SRR26589464_avg2	CHIP:H3K36me3:seedling (14d) 16_8h 22C	H3K36me3	Active-associated histone marks	ENCFF592MXT	CHIP:H3K27ac:endocrine pancreas adult (59 years)	H3K27ac	Active-associated histone PTM	0.1941486982192262	1	65	2970
+SRR26589516_avg2	CHIP:H3K36me3:seedling (14d) 16_8h 22C	H3K36me3	Active-associated histone marks	ENCFF592MXT	CHIP:H3K27ac:endocrine pancreas adult (59 years)	H3K27ac	Active-associated histone PTM	0.21287615350954503	1	66	2970
+SRR26589532_avg2	CHIP:H3K4me1:seedling (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.25620858898212995	1	67	792
+SRR26098075_avg3	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.15525715736185858	1	68	4431
+SRR26098079_avg3	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light	ATAC	Accessibility	ENCFF777EGG	CHIP:H3K27me3:CD14-positive monocyte male adult (21 year)	H3K27me3	Repressive-associated histone PTM	0.16223541040172804	1	69	1696
+SRR26098090_avg3	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	ATAC	Accessibility	ENCFF677COF	CHIP:MYC:K562	MYC	TF / cofactor	0.14983966134814933	1	70	1344
+SRR26098088_avg3	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.15841920739730164	1	71	4431
+SRR26098095_avg4	ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.14275967145136428	1	72	4431
+SRR26098094_avg3	ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.15889210479771207	1	73	4431
+SRR26098100_avg4	ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.14076553465225863	1	74	4431
+SRR26098115_avg3	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.18304872557213794	1	75	4431
+SRR26098113_avg3	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.177418048134813	1	76	4431
+SRR26098120_avg3	ATAC:root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light	ATAC	Accessibility	ENCFF515UNC	DNASE:K562 G2 phase	DNASE	Accessibility	0.17678833495177335	1	77	34
+SRR26098119_avg3	ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light	ATAC	Accessibility	ENCFF777EGG	CHIP:H3K27me3:CD14-positive monocyte male adult (21 year)	H3K27me3	Repressive-associated histone PTM	0.1672443430622562	1	78	1696
+SRR26098125_avg2	ATAC:seedling 12_12h 22C 0.65_humidity 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.170871351241639	1	79	4431
+SRR26098124_avg2	ATAC:seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.17256905257903435	1	80	4431
+SRR25249657_avg2	CHIP:H3K27me3:seedling (7d) 16_8h 23C 2d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF485BCI	CHIP:H3K9me3:HepG2	H3K9me3	Repressive-associated histone PTM	0.2350990542679024	1	81	830
+SRR24877655_avg2	CHIP:H3K27me3:seedling (7d)	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.145342818922988	1	82	760
+SRR24744704_avg2	ATAC:shoots (14d) 16_8h 22C	ATAC	Accessibility	ENCFF276SWS	CHIP:eGFP-POLR2H:K562 genetically modified using stable transfection	eGFP-POLR2H	RNA polymerase / transcription machinery	0.06485818227196401	1	83	2664
+SRR24636308_avg2	CHIP:H3K27me3:seedling (12d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.18036096984847866	1	84	760
+SRR23719447_avg2	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_9h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.21989078284959232	1	85	4431
+SRR23719451_avg2	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.21499081304759018	1	86	4431
+SRR23719420_avg2	ATAC:leaf (30d) 12_12h 22C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.2024433784239817	1	87	4431
+SRR23719439_avg2	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_4h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1944159667033049	1	88	4431
+SRR23719443_avg2	ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_6h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.22262070685544988	1	89	4431
+SRR23719427_avg2	ATAC:leaf (30d) 12_12h 22C DC3000_infected_6h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.20642782531396534	1	90	4431
+SRR23719431_avg2	ATAC:leaf (30d) 12_12h 22C DC3000_infected_9h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.21144669014646872	1	91	4431
+SRR23719435_avg2	ATAC:leaf (30d) 12_12h 22C DC3000_infected_24h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.20064055065397535	1	92	4431
+SRR23719416_avg2	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_24h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1530664384532807	1	93	4431
+SRR23719423_avg2	ATAC:leaf (30d) 12_12h 22C DC3000_infected_4h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.20632150706130056	1	94	4431
+SRR23719404_avg3	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_4h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.18158256422892421	1	95	4431
+SRR23719408_avg3	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_6h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1686746624395889	1	96	4431
+SRR23719412_avg3	ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_9h	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.16059060666491223	1	97	4431
+SRR22881553_avg2	ATAC:flower (28d) 16_8h unopened_buds	ATAC	Accessibility	GSM1208631	CHIP:.:batch1_chrom1_LoVo_HINFP_Goat_PassedQC / LoVo / colon adenocarcinoma	.	Other / unclassified	0.3585601273618866	1	98	4542
+SRR22306265_avg2	CHIP:H2AZ:seedling (12d) 16_8h 22C	H2A.Z	H2A.Z	ENCFF728OAR	CHIP:EHMT2:K562	EHMT2	Chromatin remodeler / epigenetic regulator	0.19107861808301024	1	99	1995
+SRR22306264_avg2	ATAC:seedling (12d) 16_8h 22C ddm1	ATAC	Accessibility	ENCFF067FRC	CHIP:ZNF24:MCF-7	ZNF24	TF / cofactor	0.033759117565685275	1	100	3013
+SRR22306262_avg2	ATAC:seedling (12d) 16_8h 22C	ATAC	Accessibility	ENCFF067FRC	CHIP:ZNF24:MCF-7	ZNF24	TF / cofactor	0.03937764035124003	1	101	3013
+SRR22306274_avg2	CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712	H2A.Z	H2A.Z	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.26934508117474976	1	102	3438
+SRR22306278_avg2	CHIP:H2AZ:seedling (12d) 16_8h 22C ddm1	H2A.Z	H2A.Z	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.22026989496081648	1	103	792
+SRR22123979_avg2	CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.24075132624724424	1	104	3987
+SRR21456840_avg2	ATAC:flower (35d-42d) 16_8h 22C	ATAC	Accessibility	GSM1208631	CHIP:.:batch1_chrom1_LoVo_HINFP_Goat_PassedQC / LoVo / colon adenocarcinoma	.	Other / unclassified	0.1629432716002814	1	105	4542
+SRR19375287_avg2	CHIP:H3K27me3: seedling (14-21d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.195377859688213	1	106	760
+SRR19375310_avg2	CHIP:H3K4me3: seedling (14-21d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.24018005153016922	1	107	3987
+SRR18534270_avg2	CHIP:H3K9ac:seedling (12d) 16_8h 22C	H3K9ac	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.21755561029348908	1	108	3438
+SRR17535797_avg2	ATAC:seedling (12d) 16_8h 22C 3d_strat_4C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1695766842147612	1	109	4431
+SRR17488636_avg2	CHIP:H3K27me3:seedling (10d) 16_8h 23C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.1506342682261027	1	110	760
+SRR17488650_avg2	CHIP:H3K36me3:seedling (10d) 16_8h 23C	H3K36me3	Active-associated histone marks	ENCFF079OZR	CHIP:H3K79me2:GM23338 male adult (53 years) originated from GM23248	H3K79me2	Active-associated histone PTM	0.17871318594925592	1	111	1932
+SRR17488663_avg2	CHIP:H3K4me3:seedling (10d) 16_8h 23C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.21082492924211993	1	112	3987
+SRR16892891_avg2	ATAC:flower (35-42d) 16_8h 22C	ATAC	Accessibility	ENCFF585VWJ	CHIP:H3K79me1:IMR-90	H3K79me1	Active-associated histone PTM	0.22700250292555335	1	113	3151
+SRR16131156_avg2	CHIP:H3K27me3:seedling (14d) 22C 2d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.06839583001917748	1	114	760
+SRR15853578_avg2	CHIP:H3K9ac:leaf (35d) 16_8h 22C	H3K9ac	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.2772486586388548	1	115	3438
+SRR15853579_avg2	CHIP:H3K27ac:leaf (35d) 16_8h 22C	H3K27ac	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2740313637596452	1	116	3987
+SRR15853575_avg2	CHIP:H3K4me1:leaf (35d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.2706175705660727	1	117	792
+SRR15853571_avg2	CHIP:H3K4me3:leaf (35d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.25244871426862125	1	118	3438
+SRR15853528_avg2	CHIP:H3K4me1:shoot (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.2521340011200507	1	119	792
+SRR15853529_avg2	CHIP:H3K9ac:shoot (14d) 16_8h 22C	H3K9ac	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.24715860916275775	1	120	3438
+SRR15853531_avg2	CHIP:H3K27ac:shoot (14d) 16_8h 22C	H3K27ac	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.2483633973098911	1	121	3987
+SRR15853523_avg2	CHIP:H3K4me3:shoot (14d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.21552203151998053	1	122	3438
+SRR15376079_avg2	ATAC:leaf (28d) 12_12h 21C 0.45_humidity	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.12106309654022683	1	123	4431
+SRR15322708_avg2	CHIP:H3K27me3:seedling (6d) 16_8h 22C 3d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.08776245883370519	1	124	760
+SRR14368901_avg2	CHIP:H3K27me3:seedling (11d) 16_8h 23C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.151718770218901	1	125	760
+SRR13866939_avg3	ATAC:root (7d) 130um_root_tip	ATAC	Accessibility	ENCFF786NJZ	CHIP:H3K79me2:B cell female adult (27 years)	H3K79me2	Active-associated histone PTM	0.3955988605856744	1	126	1606
+SRR13700608_avg2	ATAC:seedling (10d) 16_8h 23C 0.5_humidity	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.1554768643586565	1	127	4431
+SRR13344685_avg4	ATAC:leaf 22C	ATAC	Accessibility	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.3413435924025373	1	128	792
+SRR13344631_avg4	ATAC:leaf 22C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.14708017539339155	1	129	4431
+SRR13195596_avg2	ATAC:pollen_sperm_cell (mature) pollinated_styles_PGM_6h	ATAC	Accessibility	ENCFF127KLE	CHIP:H3K4me1:lung female embryo (85 days)	H3K4me1	Active-associated histone PTM	0.23781949950317555	1	130	4373
+SRR13195594_avg2	ATAC:pollen vegetative cell (mature) pollinated_styles_PGM_6h	ATAC	Accessibility	ENCFF783KDZ	CHIP:H3K27me3:CD8-positive, alpha-beta T cell male adult (21 year)	H3K27me3	Repressive-associated histone PTM	0.28451479585148426	1	131	3424
+SRR13085090_avg3	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF695WLT	DNASE:BE2C	DNASE	Accessibility	0.04340225594266023	1	132	54
+SRR13085083_avg3	CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C	H3K27me3	Repressive-associated histone marks	ENCFF695WLT	DNASE:BE2C	DNASE	Accessibility	0.0840946223548795	1	133	54
+SRR13067375_avg2	CHIP:H3K9ac:seedling 16_8h 22C	H3K9ac	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.17433705014051668	1	134	3438
+SRR12343565_avg3	ATAC:microspore	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.13194136260839165	1	135	4431
+SRR12340627_avg4	ATAC:root (7d) 16_8h 25C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.2475897915989262	1	136	4431
+SRR12207910_avg4	CHIP:H3K4me1:seedling (14d) 16_8h 22C	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.1886201411778403	1	137	792
+SRR11680171_avg2	CHIP:H2AZ:seedling (14d) 27C	H2A.Z	H2A.Z	ENCFF268XHZ	DNASE:right kidney male embryo (91 day)	DNASE	Accessibility	0.2511396869100909	1	138	550
+SRR11680167_avg2	CHIP:H2AZ:seedling (14d) 22C	H2A.Z	H2A.Z	ENCFF745RLH	DNASE:H9	DNASE	Accessibility	0.23505928239364976	1	139	624
+SRR11206337_avg2	CHIP:H3K27ac:leaf (21d) 16_8h	H3K27ac	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.28310037423138384	1	140	3987
+SRR10881986_avg3	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_30min	CAGE	Transcription	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.1058455733811804	1	141	3987
+SRR10881981_avg3	CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_10min	CAGE	Transcription	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.1023498562184637	1	142	3987
+SRR10423069_avg2	CHIP:H3K27me3:seedling (14d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF009LSV	CHIP:TRIM28:K562	TRIM28	TF / cofactor	0.12146770535912488	1	143	1385
+SRR10423065_avg2	CHIP:H3K4me3:seedling (14d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.24969059334967192	1	144	3987
+SRR10376691_avg2	CHIP:H3K4me3:seedling (10d) 16_8h 23C	H3K4me3	Active-associated histone marks	ENCFF079OZR	CHIP:H3K79me2:GM23338 male adult (53 years) originated from GM23248	H3K79me2	Active-associated histone PTM	0.09400047799167238	1	145	1932
+SRR10045005_avg3	CAGE:seedling (14d) 16_8h 21C 3d_strat_4C	CAGE	Transcription	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.10053795773172321	1	146	3987
+SRR8955910_avg2	CHIP:H3K27me3:seedling (10d) vernalization_40d_of_8_16h_4C_then_10d_of_16_8h_22C	H3K27me3	Repressive-associated histone marks	ENCFF091QTN	CHIP:H3K9me3:DND-41	H3K9me3	Repressive-associated histone PTM	0.1569806857566578	1	147	809
+SRR8955908_avg2	CHIP:H3K27me3:seedling (7d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.12212356563502742	1	148	792
+SRR8955909_avg2	CHIP:H3K27me3:seedling (47d) vernalization_7d_of_16_8h_22C_then_40d_of_8_16h_4C	H3K27me3	Repressive-associated histone marks	ENCFF091QTN	CHIP:H3K9me3:DND-41	H3K9me3	Repressive-associated histone PTM	0.1577824500951461	1	149	809
+SRR8742423_avg2	ATAC:leaf (7d) 24_0h 25C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.2205064261831363	1	150	4431
+SRR8367101_avg2	CHIP:H3K4me3:seedling (6d) 16_8h 23C 8ZT	H3K4me3	Active-associated histone marks	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.21031990936317707	1	151	3438
+SRR7945262_avg3	CHIP:H3K4me3:sperm_cell_nuclei	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.19147027478632092	1	152	3987
+SRR7945259_avg2	CHIP:H3K27me3:sperm_cell_nuclei	H3K27me3	Repressive-associated histone marks	ENCFF999OEJ	DNASE:PC-3	DNASE	Accessibility	0.026838184586815767	1	153	190
+SRR7945248_avg3	CHIP:H3K27ac:sperm_cell_nuclei	H3K27ac	Active-associated histone marks	ENCFF461COG	DNASE:heart female embryo (147 days)	DNASE	Accessibility	0.1309698670132233	1	154	434
+SRR7242010_avg2	CHIP:H2AZ:seedling (7d) 22C 35S_SUC2	H2A.Z	H2A.Z	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.29348643309317546	1	155	3438
+SRR7224597_avg2	CHIP:H3K27me3:seedling (10d) 16_8h 23C	H3K27me3	Repressive-associated histone marks	ENCFF033QAN	CHIP:ZBTB33:K562	ZBTB33	TF / cofactor	0.14428363269198366	1	156	4151
+SRR6410823_avg2	ATAC:seedling (12-14d) constant_light	ATAC	Accessibility	GSM1684639	CHIP:H3K27Ac:ChIP-seq, H3K27Ac_HighDensity_noDMI / hMSC / Human Mesenchymal Stem Cells	H3K27Ac	Active-associated histone PTM	0.19535160336613241	1	157	4645
+SRR5996715_avg2	CHIP:H3K27me3:shoot (3w) 18_6h 23C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.10500330539262136	1	158	760
+SRR5829242_avg2	ATAC:root_hair (7d)	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.2087407830892204	1	159	4431
+SRR5829231_avg2	ATAC:root_tip (7d) 16_8h 20C	ATAC	Accessibility	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.25975088195285323	1	160	792
+SRR5829232_avg2	ATAC:root_tip (7d) 16_8h 20C crude	ATAC	Accessibility	GSM1684639	CHIP:H3K27Ac:ChIP-seq, H3K27Ac_HighDensity_noDMI / hMSC / Human Mesenchymal Stem Cells	H3K27Ac	Active-associated histone PTM	0.21513806259978138	1	161	4645
+SRR5829240_avg2	ATAC:root (7d) non_hair	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.20106666636467838	1	162	4431
+SRR30420603_avg2	CHIP:H3K27me3:whole_rossette (21d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.20722846108855286	1	163	760
+SRR29564189_avg2	CHIP:H3K4me3:seedling (15d) 16_8h 22C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.20134627516554038	1	164	3987
+SRR29564191_avg2	CHIP:H2AZ:seedling (15d) 16_8h 22C	H2A.Z	H2A.Z	ENCFF745GLK	CHIP:SMARCA4:K562	SMARCA4	Chromatin remodeler / epigenetic regulator	0.16505109899815798	1	165	3438
+SRR29487847_avg2	CHIP:H3K27me3:seedling (11d) 16_8h 22C	H3K27me3	Repressive-associated histone marks	ENCFF494WCA	CHIP:H2AFZ:K562	H2AFZ	Histone variant	0.14503023936578416	1	166	760
+SRR28617214_avg2	ATAC:seedling	ATAC	Accessibility	ENCFF067FRC	CHIP:ZNF24:MCF-7	ZNF24	TF / cofactor	0.03794887532319161	1	167	3013
+SRR28617233_avg4	CHIP:H3K4me1:seedling	H3K4me1	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.2721249768908475	1	168	792
+SRR28617243_avg4	CHIP:H3K27me3:seedling	H3K27me3	Repressive-associated histone marks	GSM1920693	CHIP:CLOCK:CLOCK_6AN_ChIPSeq / U2OS cells stably expressing Bmal1:Luc / osteosarcoma cell line U2OS stably expressing Bmal1:Luc	CLOCK	TF / cofactor	0.14691936699882713	1	169	4662
+SRR28617275_avg2	CHIP:H3K36me3:germination	H3K36me3	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.26391208369528824	1	170	792
+SRR28617280_avg2	CHIP:H3K36me3:cauline leaf 	H3K36me3	Active-associated histone marks	ENCFF366DMT	CHIP:H3K4me1:heart male embryo (91 day)	H3K4me1	Active-associated histone PTM	0.15801250611689932	1	171	3536
+SRR28617284_avg2	CHIP:H3K36me3:pollen	H3K36me3	Active-associated histone marks	ENCFF146IXR	CHIP:H3K79me2:DND-41	H3K79me2	Active-associated histone PTM	0.2176686567912814	1	172	792
+SRR27793028_avg2	ATAC:flower (28d) 2d_strat_4C 16_8h 23C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.178703960496294	1	173	4431
+SRR26457584_avg2	CHIP:H3K4me3:leaf (28-35d) 16_8h 25C	H3K4me3	Active-associated histone marks	ENCFF394UYP	CHIP:RNF2:K562	RNF2	Chromatin remodeler / epigenetic regulator	0.24010829966832292	1	174	3987
+SRR22081695_avg2	ATAC:seedling (14d) 12_12h 22C	ATAC	Accessibility	ENCFF662IZN	CHIP:H3K4me1:foreskin melanocyte male newborn	H3K4me1	Active-associated histone PTM	0.19693194890591728	1	175	4431

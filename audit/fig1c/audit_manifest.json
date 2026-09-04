@@ -1,0 +1,15 @@
+{
+  "figure1_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260903_v3",
+  "manifest": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+  "manifest_sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+  "matrix_sha256": "e524509eef98c8cd914196cd189f5fb3e4ea5e81f332d5d3ef0ac1376598b04e",
+  "pairwise_sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+  "null_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_audit/fig1a_zero_spike/empirical_null_pearson_matrix.npy",
+  "null_sha256": "c32afceee7c0ce1337684c6fb99255c1c2d2bccdbbe4423cb1dc4d65c3752fb7",
+  "dimensions": {
+    "human": 5313,
+    "plant": 176,
+    "pairs": 935088
+  },
+  "assertions": "PASS"
+}

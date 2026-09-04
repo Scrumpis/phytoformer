@@ -1,0 +1,3 @@
+identifier	assay	region	bins	below_threshold_bins	above_threshold_bins	max_abs_rebuilt_vs_h5	max_abs_derived_vs_h5
+SRR1162931_avg2	CHIP	scaffold_3:764544-879232	896	896	0	0.0	0.02880859375
+SRR1162929_avg2	CHIP	scaffold_3:764544-879232	896	896	0	0.0	0.0299072265625

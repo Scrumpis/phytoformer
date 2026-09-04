@@ -1,6 +1,219 @@
 # Phytoformer publication-readiness status
 
-Last updated: 2026-09-02
+Last updated: 2026-09-04
+
+## Canonical publication checkpoint prepared, 2026-09-04
+
+- On branch `publication-audit-hpc`, prepared a scoped canonical repository
+  checkpoint from parent commit `00ea925273ae1e73b6330e69519c705425fc5248`.
+  The checkpoint contains the audited Figure 1 production workflow, the
+  Figure 3 H2A.Z terminology correction and validation contract, and the
+  associated cross-figure, Figure 1a, Figure 1c, and transferability audit
+  code/reports/tables.
+- Submission-canonical outputs remain external and immutable: Figure 1 is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v7`;
+  Figure 2 is
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`;
+  and Figure 3 is
+  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_publication_context_dependent_20260904`.
+- Validation executed immediately before the checkpoint: `pytest` over the
+  focused Figure 1 and Figure 3 publication modules (18 passed), `py_compile`
+  over all changed/audit Python entry points, `bash -n` over the Figure 1
+  launcher, and `git diff --check` over the production-code changes (all
+  passed). A whole staged-tree whitespace check additionally reports expected
+  trailing delimiters for missing terminal fields in generated TSV records and
+  Markdown hard-break spaces; these are data/report formatting, not source-code
+  whitespace defects. An initial pytest command
+  named a nonexistent `test_figure3_publication.py` and therefore collected no
+  tests; it was corrected to the two actual Figure 3 modules before validation.
+- Deliberately excluded from the checkpoint: approximately 8.2 GB of
+  historical `publication_controls_20260727` run outputs, archived/intermediate
+  figure directories, generated audit previews, Python caches, `.uuid` files,
+  and ignored large numerical artifacts. Their authoritative hashes and HPC
+  paths remain recorded in the committed provenance reports.
+- Unresolved manuscript action is unchanged: the only located manuscript is a
+  non-editable PDF. Apply `audit/fig1c_stats/MANUSCRIPT_FIG1C_AMENDMENTS.md`
+  after the editable source is supplied. No additional model run, data
+  regeneration, or figure regeneration is required for this checkpoint.
+
+## Figure 1 observed-versus-shuffled refinement completed, 2026-09-04
+
+- Produced the final immutable Figure 1 package at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v7`.
+  Panel a now overlays the audited 935,088-value whole-window shuffled null
+  behind observed blue using identical histogram breaks and raw counts, with
+  one compact borderless legend. Panel b overlays the 176 max-selected null
+  values, using the identical maximum-over-5,313 procedure, and labels its
+  gray median line at `0.053`.
+- Panel c retains the audited category partition and correlations but uses the
+  requested horizontal two-line display labels: Active histone (56), H2A.Z
+  (11), Accessibility (64), Repressive histone (41), and Transcription (3).
+  The lone total-H3 target remains asserted and excluded; transcription points
+  and median remain visible without a KDE violin. Panel d inputs, ordering,
+  coordinates, and local correlations are byte-identical to v4.
+- The observed all-pairs median is `0.0248546373`; shuffled all-pairs median
+  `-0.0000416162`; observed best-match median `0.1961549043`; and identically
+  max-selected shuffled median `0.0530645705`. The canonical validator passed
+  these values and the 56/11/64/41/3 plus excluded-one count contract.
+- Full source paths, hashes, plotted values, code paths, and output validation
+  are recorded in `audit/FIG1_NULL_OVERLAY_AND_LABEL_REFINEMENT_20260904.md`.
+  PDF inspection confirms 518 x 447 pt (~183 x 158 mm), embedded Arial/Arial
+  Bold, and zero raster images. Visual inspection confirmed horizontal labels
+  and the final compact legend are legible.
+- Commands actually executed: focused Figure 1 tests (13 passed); three
+  immutable generation/validation passes (v5 and v6 preserved as intermediates,
+  v7 final); direct SHA-256/source-identity checks; `pdfinfo`, `pdffonts`,
+  `pdfimages`; visual PNG inspection; and `git diff --check` (passed). No data
+  regeneration, model inference, GPU, network, or cluster job was used.
+
+## Figure 1c transferability statistics and corrected production figures completed, 2026-09-04
+
+- On branch `publication-audit-hpc` at commit
+  `00ea925273ae1e73b6330e69519c705425fc5248`, completed the target-level
+  transferability analysis in `audit/fig1c_stats/`. The authoritative table
+  contains 175 eligible targets and joins observed maxima, identically
+  max-selected whole-window shuffled-null values, and independently pooled
+  fine-tuned correlations over the same 46 x 896 = 41,216 bins.
+- All identity assertions passed. The fine-tuned archive SHA-256 is
+  `780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50`,
+  its canonical target manifest is `90b6a1ed...`, and its selected checkpoint
+  is `52a66b1b...`. Recomputed fine-tuned correlations agree with the retained
+  evaluator table within `2.31e-7`.
+- Recipient medians differ globally (100,000-label permutation P `5.0e-5`).
+  After Holm correction, active-associated marks exceed accessibility by
+  median r `0.0545` (95% target-bootstrap CI `0.0328–0.0812`, adjusted P
+  `1.0e-4`) and H3K27me3 by `0.0627` (`0.0234–0.0949`, adjusted P `1.0e-4`).
+  No other pairwise median contrast passes correction; transcription n=3 is
+  descriptive only.
+- Above-max-null transfer is supported for active-associated marks, H2A.Z,
+  accessibility, and H3K27me3 (Holm sign-test P from `1.84e-13` to
+  `9.77e-4`). All three CAGE targets exceed their null values, but n=3 gives
+  adjusted exact P `0.125`. The available null is one deterministic
+  whole-window permutation, not a formal multi-permutation null ensemble.
+- Zero-shot performance correlates with plant fine-tuned predictability
+  (Pearson r `0.580`; Spearman rho `0.536`). Recipient category adds no
+  explanatory power after Fisher-z adjustment for fine-tuned predictability
+  and shuffled maximum (partial F(4,168) `0.728`; Freedman–Lane permutation P
+  `0.563`; 100,000 permutations). The manuscript must therefore use Case B:
+  raw transferability varies, but much of the hierarchy reflects intrinsic
+  target predictability; disproportionate active-associated transfer is not
+  supported after adjustment.
+- Generated corrected immutable Figure 1 at
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v4`.
+  Panel c now shows 56 active-associated marks, 11 H2A.Z, 64 accessibility,
+  41 H3K27me3, and three transcription points without a KDE. The lone total-H3
+  target is explicitly asserted and excluded. The canonical validator passed;
+  the pairwise matrix/table and every panel-d source artifact are byte-identical
+  to v3, so panels a, b, and d are scientifically unchanged.
+- Generated terminology-corrected immutable Figure 3 at
+  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_publication_context_dependent_20260904`.
+  `Dual-role` is now `Context-dependent`; the full validator and layout-only
+  audit pass, and all 11 scientific/provenance artifacts are byte-identical to
+  the previous canonical Figure 3.
+- The only located manuscript artifact is the non-editable
+  `/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer_paper_NP.pdf`; it was
+  not overwritten. Exact conservative caption, Results, Discussion, Methods,
+  and Figure 3 terminology replacements are preserved in
+  `audit/fig1c_stats/MANUSCRIPT_FIG1C_AMENDMENTS.md`. Applying them requires
+  the editable manuscript source.
+- Commands actually executed include the statistical script with 50,000
+  bootstrap draws and 100,000 permutations; immutable Figure 1 and Figure 3
+  workflows; both canonical validators; Figure 3 layout-only identity audit;
+  visual inspection of Figure 1; `pdfinfo`; `py_compile`; three focused test
+  modules (18 passed); and `git diff --check` (passed). Two intermediate
+  statistical-script runs failed before final outputs because the first was
+  computationally inefficient and the second exposed a pandas index error;
+  both defects were corrected and the complete deterministic script reran
+  successfully. One unprivileged Figure 3 layout-audit attempt failed only
+  because its output directory was read-only, then passed with approved write
+  access.
+- Remaining action: supply the editable manuscript source and apply the exact
+  amendments. A defensible study-cluster bootstrap also remains unavailable
+  because local metadata do not map SRR runs reliably to study accessions.
+
+## Figure 1c biological-category and best-match audit completed, 2026-09-04
+
+- On branch `publication-audit-hpc` at commit
+  `00ea925273ae1e73b6330e69519c705425fc5248`, completed a read-only-first
+  audit of the immutable current Figure 1 v3 source artifacts. No production
+  figure, source table, target archive, or plotting script was changed by the
+  audit. The report and machine-readable outputs are in `audit/fig1c/`.
+- Fail-closed assertions verified the complete 5,313 x 176 Cartesian product
+  (935,088 unique finite correlations), exact matrix/TSV ordering, and one
+  unique independently reproduced argmax winner per plant target. The
+  production panel groups by plant recipient, not human donor; each point is
+  the maximum human-channel Pearson correlation for one plant target over
+  46 x 896 = 41,216 held-out bins.
+- Confirmed that the plotted n=175 results from filtering exactly one generic
+  total-H3 target (`SRR9119433_avg2`, index 27). Current n=67 `Active histone`
+  combines 56 active-associated PTM tracks with 11 H2A.Z tracks. The audit
+  therefore recommends a required category-only correction: separate H2A.Z
+  as a context-dependent histone variant and disclose exclusion of the lone
+  total-H3 track. The correlations themselves require no recomputation.
+- The donor/recipient audit does not support a general “like transfers to
+  like” interpretation. Plant ATAC is most often won by human active-associated
+  histone PTMs; active plant marks split between active PTMs and chromatin
+  regulators; H3K27me3 is frequently won by human H2AFZ; H2A.Z is
+  heterogeneous; and all three plant CAGE targets are won by RNF2 rather than
+  human CAGE. Full availability-normalized and top-k tables are preserved.
+- Applied the same maximum-over-5,313 operation to the independently generated
+  whole-window permutation null. Observed/null median maxima are 0.1962/0.0531,
+  and observed exceeds paired null for 93.2% of targets. This is a diagnostic
+  single-permutation null, not a formal multi-permutation test.
+- Commands actually executed: `/mnt/home/john7932/anaconda3/envs/enformer/bin/python
+  audit/fig1c/run_audit.py`; independent pandas summaries; direct matrix tie
+  check; `python -m py_compile audit/fig1c/run_audit.py`; and `git diff
+  --check -- audit/fig1c PUBLICATION_STATUS.md`. All audit assertions and
+  validation passed. System `python3` was attempted first and failed before
+  data access because NumPy is unavailable; the existing Enformer environment
+  succeeded. No GPU, model inference, container, network, or HPC job was used.
+- Unresolved presentation actions require user approval: update Figure 1c's
+  category parser/labels, omit KDE for CAGE n=3 while retaining points, add an
+  explicit total-H3 exclusion note, and optionally change Figure 3's
+  `Dual-role` browser bracket to `Context-dependent`. The smallest next action
+  is review of `audit/fig1c/AUDIT_FIG1C.md` and its audit-only candidate plots.
+
+## Figure 1 canonical-data and Nature Plants formatting refinement completed, 2026-09-03
+
+- On branch `publication-audit-hpc` at commit
+  `00ea925273ae1e73b6330e69519c705425fc5248`, regenerated Figure 1 from
+  submission-canonical dataset `dataset_403c3e65774b1253`: sum statistic,
+  scale 1, and procedural soft clips ATAC 256, CAGE 64, and ChIP 608. The
+  authoritative dataset manifest is
+  `revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json`;
+  canonical `targets.txt` SHA-256 is
+  `90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d`.
+- Reused the hash-bound human-head zero-shot prediction tensor because Figure
+  2's data contract proves byte-identical test sequences, but replaced the old
+  target tensor and recomputed the complete 5,313 x 176 Pearson matrix. Panel-a
+  median changed from 0.0208457511 to 0.0248546373 and panel-b median changed
+  from 0.1790948884 to 0.1961549043. Panel-c membership is now 64
+  Accessibility, 67 Active histone, 41 Repressive histone, 3 Transcription,
+  and 1 Other ChIP.
+- Panel d now contains three independently paired, exact 25-kb held-out
+  examples selected by a recorded programmatic scan. Window correlations are
+  0.8400915508, 0.4986631896, and 0.0292026141. The scan requires finite,
+  variable signals and maximum single-bin variance leverage below 0.20; the
+  selected values are 0.0520, 0.0223, and 0.0222. The top ten candidates per
+  regime are preserved in `source_data/fig1d_ranked_candidates.tsv`.
+- Adopted the shared Figure 2/3 Arial theme, 5--7-pt hierarchy, shared strokes,
+  lowercase unpunctuated panel keys, italic lowercase Pearson *r*, continuous
+  vector track polygons, and midpoint/range browser coordinates. Final output
+  is 183 x 158 mm. SVG/PDF contain no raster images; PDF embeds Arial and Arial
+  Bold, and panel keys remain editable vector text.
+- Final package:
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260903_v2`.
+  Commands actually executed include the canonical wrapper; the independent
+  Figure 1 validator (PASS); `pdfinfo`, `pdffonts`, and `pdfimages`; and
+  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q
+  tests/publication_readiness/test_fig1_human_zero_shot.py
+  tests/publication_readiness/test_zero_shot_evaluator.py` (16 passed).
+  `git diff --check` passed. No GPU inference or cluster job was required.
+- Remaining presentation note: Figure 1 is 183 mm wide like Figure 2, whereas
+  finalized Figure 3 is 180 mm wide; this preserves the shared manuscript
+  theme while following the repository's current Nature double-column width
+  constant. The smallest next action is manuscript placement review of the
+  regenerated PNG.
 
 ## Canonical-paper repository handoff validated, 2026-09-02
 
@@ -3885,3 +4098,39 @@ recording a target-scale-aware LR comparison).
 - This is a delivery copy only. The submission-canonical authority remains the
   frozen v3 root and `CANONICAL_NATURE_PLANTS_FIG2.json`; no scientific output
   or canonical figure was modified.
+## Figures 1–3 fail-closed TFR cross-figure provenance audit, 2026-09-03
+
+- Branch/commit frozen before audit: `publication-audit-hpc` / `00ea925273ae1e73b6330e69519c705425fc5248`; initial worktree captured in `publication_audit/tfr_cross_figure_audit/GIT_STATUS.txt`.
+- Completed independent lineage, hashes, target-order assertions, upstream numeric preprocessing spot checks, cache audit, and 18 clean-room Pearson reproductions for Figures 1–3.
+- Command executed successfully: `/mnt/home/john7932/anaconda3/envs/enformer/bin/python publication_audit/tfr_cross_figure_audit/run_audit.py`.
+- Result: fail closed. Figures 1/2 share A. thaliana dataset `dataset_403c3e65774b1253` and manifest SHA-256 `90b6a1ed...`, with sum/scale1/softclip ATAC256/CAGE64/ChIP608. Figure 3 uses the validated regenerated A. lyrata dataset, but its procedural ChIP threshold is 192 rather than the requested 608.
+- Figure 1 changes are explained: old panels 1a–c consumed superseded hard-clipped/mean×2 targets; current values independently reproduce from the Fig2 canonical archive. Panel 1d additionally changed intentionally to new displayed-window-specific 25-kb examples.
+- Preserved report/provenance: `PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md` and `publication_audit/tfr_cross_figure_audit/`. No figure was regenerated or overwritten.
+- Unresolved material issue: decide whether A. lyrata must use the A. thaliana numeric ChIP threshold 608 or its species-specific procedurally derived 192 threshold. Smallest next action is a scientific contract decision; if 608 is required, regenerate A. lyrata in a new immutable root and only then regenerate Figure 3 and rerun assertions.
+
+### Amendment: species-specific clipping contract confirmed, 2026-09-03
+
+- The scientific contract was clarified: sum aggregation, scale 1, and the programmatic soft-clipping procedure are invariant across species; numerical thresholds are dataset/species/assay-specific. The preceding universal-608 concern is therefore resolved and superseded.
+- Independently reran `derive_alyrata_softclip.py` from the two upstream A. lyrata ChIP BigWigs over all 761 training windows. Per-track candidates 312.67705572743 and 81.35966853960616 yielded assay median 197.01836213351808 and nearest-32 threshold 192.
+- The fresh per-track thresholds, assay summary, and final target-manifest TSVs were byte-identical to the preserved 20260831 outputs. Assertions linked that manifest (SHA-256 `587e7f9d...`) through regenerated TFR coverage and exact observed BigWigs to the paths consumed by Figure 3.
+- Revised result: Figures 1–3 all PASS the cross-species methodological contract. The 192-versus-608 difference is dynamic-range compression, not scaling; both species use scale 1. The previous Figure 1 remains correctly classified as superseded preprocessing.
+- Updated `PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md`, `AUDIT_SUMMARY.json`, duplicate-dataset status, audit assertions, and added `ALYRATA_THRESHOLD_REAUDIT.json`. No figure output was regenerated or modified.
+
+## Figure 1a near-zero Pearson spike audit, 2026-09-03
+
+- Independently reproduced the complete canonical 5,313 × 176 Pearson matrix (935,088 pairs; 46 held-out windows and 41,216 bins per track) with maximum absolute difference `1.69e-14` from the Figure 1 source matrix.
+- The spike is continuous: zero exact-zero correlations, 189,169 distinct values among the 189,169 pairs with `|r|<0.01`, no nonfinite inputs/results, and no constant or near-constant tracks. Low-variance/sparsity QC retained 97.86% of pairs and left the median essentially unchanged.
+- The positive tail is strongly asymmetric and alignment-dependent: 9.374% versus 0.894% beyond ±0.1; whole-window shuffling reduced `r>0.1` to 0.00941% and eliminated `r>0.2` in 935,088 null pairs.
+- Assay composition matters: mammalian CAGE supplies 45.30% of the central `|r|<0.01` component despite 12.01% of pairs; mammalian ChIP supplies 83.91% of `r>0.1`; plant ATAC supplies 53.42% of `r>0.1` and 82.15% of `r>0.2`.
+- The upstream basewise `<0.003` floor cannot be exactly reversed from retained averaged BigWigs. It creates neither exact-zero correlations nor constant tracks; there is no evidence it strongly drives the spike, but its exact contribution to central width remains unquantified.
+- Report: `publication_audit/FIG1A_ZERO_SPIKE_AUDIT.md`; machine-readable outputs and audit-only plots: `publication_audit/fig1a_zero_spike/`. Command executed successfully: `env MPLCONFIGDIR=/tmp/phytoformer_mplconfig /mnt/home/john7932/anaconda3/envs/enformer/bin/python publication_audit/fig1a_zero_spike/run_audit.py`.
+- No publication figure, canonical target, prediction, or source table was changed. Smallest next action: review the qualified biological wording; no recomputation is required by this audit.
+
+## Figure 1 targeted labeling/category/browser refinement, 2026-09-03
+
+- On branch `publication-audit-hpc` at frozen starting commit `00ea925273ae1e73b6330e69519c705425fc5248`, generated a new immutable Figure 1 package at `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260903_v3`; the preceding v2 package was not overwritten.
+- Panel 1a y-axis is now `All comparisons`; panel 1b is `Best-matched comparisons`. Panel 1c omits the one-target `Other ChIP` display category and orders retained violins by descending median: Active histone 0.221238, Accessibility 0.171720, Repressive histone 0.163528, Transcription 0.102350. The underlying 176-target statistics remain unchanged.
+- Panel 1d fixes human channel 550 (`ENCFF268XHZ`, DNase) and all four tracks to `Chr1:16803840-16828840`. Top-to-bottom: zero-shot DNase; observed H2A.Z `r=0.8400915508`; observed root ATAC `r=0.5333841960`; observed leaf H3K9ac `r=0.0354872151`. Each correlation independently validates over the same 196 displayed 128-bp values.
+- Exact outputs: SVG SHA-256 `d65aabd5c90d3ac6e564f423a40957766fa7dc06a6f53afc2ba8dbc84f00168c`; PDF `6ec59b1e006eedfa48dc600c05d3e516ba6cccc52f12457bba5fa591bb943b99`; PNG `dae296bc5f3e54d6196a112228472137b4f434446341bcbdd08fd7a9c48c4b2f`.
+- Commands executed: publication wrapper to fresh `/tmp` candidates and final v3; independent validator (PASS); `pytest -q tests/publication_readiness/test_fig1_human_zero_shot.py tests/publication_readiness/test_zero_shot_evaluator.py` (17 passed); `pdfinfo`, `pdffonts`, `pdfimages`, and `git diff --check` (PASS). PDF is one 518 × 447 pt page, embeds subsetted Arial/Arial Bold, and contains no raster images.
+- Remaining issue: none identified. Smallest next action is manuscript placement review of v3.
