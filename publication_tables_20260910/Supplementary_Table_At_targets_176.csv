@@ -1,0 +1,177 @@
+target_index,species,identifier,assay,description,source_genome_index,source_bigwig,sum_stat,scale,soft_clip
+0,A. thaliana,SRR31357441_avg2,ChIP,CHIP:H3K36me3:seedling (14d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357441_avg2.dedup.bw,sum,1,608
+1,A. thaliana,SRR31357461_avg2,ChIP,CHIP:H3K27ac:seedling (14d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357461_avg2.dedup.bw,sum,1,608
+2,A. thaliana,SRR31357470_avg2,ChIP,CHIP:H3K36me3:seedling,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31357470_avg2.dedup.bw,sum,1,608
+3,A. thaliana,SRR28566021_avg2,ChIP,CHIP:H2AZ:rosette_leaf (3rd-4th pair) 16_8h 20C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28566021_avg2.dedup.bw,sum,1,608
+4,A. thaliana,SRR27441436_avg2,ATAC,ATAC:seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27441436_avg2.dedup.bw,sum,1,256
+5,A. thaliana,SRR24717967_avg3,ChIP,CHIP:H3K27me3:seedling (7d) 8_16h 22C ZT0,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24717967_avg3.dedup.bw,sum,1,608
+6,A. thaliana,SRR23350414_avg2,ChIP,CHIP:H3K9ac:endosperm,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23350414_avg2.dedup.bw,sum,1,608
+7,A. thaliana,SRR22253154_avg2,ChIP,CHIP:H2AZ:seedling,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22253154_avg2.dedup.bw,sum,1,608
+8,A. thaliana,SRR21449906_avg3,ChIP,CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449906_avg3.dedup.bw,sum,1,608
+9,A. thaliana,SRR21449910_avg3,ChIP,CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449910_avg3.dedup.bw,sum,1,608
+10,A. thaliana,SRR21449916_avg3,ChIP,CHIP:H3K4me3:leaf (14d) 21C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449916_avg3.dedup.bw,sum,1,608
+11,A. thaliana,SRR19784279_avg5,ChIP,CHIP:H3K4me3:seedling 16_8h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19784279_avg5.dedup.bw,sum,1,608
+12,A. thaliana,SRR16770536_avg2,ChIP,CHIP:H3K4me3:seedling (12d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16770536_avg2.dedup.bw,sum,1,608
+13,A. thaliana,SRR16134571_avg3,ChIP,CHIP:H3K4me3:seedling (5d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16134571_avg3.dedup.bw,sum,1,608
+14,A. thaliana,SRR16134565_avg3,ChIP,CHIP:H3K27me3:seedling (5d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16134565_avg3.dedup.bw,sum,1,608
+15,A. thaliana,SRR15853573_avg2,ChIP,CHIP:H3K27me3:leaf (35d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853573_avg2.dedup.bw,sum,1,608
+16,A. thaliana,SRR15853525_avg2,ChIP,CHIP:H3K27me3:shoot (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853525_avg2.dedup.bw,sum,1,608
+17,A. thaliana,SRR15525949_avg3,ChIP,CHIP:H3K27me3:seedling (10d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15525949_avg3.dedup.bw,sum,1,608
+18,A. thaliana,SRR13520467_avg2,ChIP,CHIP:H3K27me3:seedling 16_8h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13520467_avg2.dedup.bw,sum,1,608
+19,A. thaliana,SRR13169678_avg2,ChIP,CHIP:H3K4me3:seedling (14d) 8_16h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169678_avg2.dedup.bw,sum,1,608
+20,A. thaliana,SRR13169673_avg3,ChIP,CHIP:H3K4me3:seedling (11d) 16_8h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169673_avg3.dedup.bw,sum,1,608
+21,A. thaliana,SRR12362023_avg4,ATAC,ATAC:flower (28d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12362023_avg4.dedup.bw,sum,1,256
+22,A. thaliana,SRR12265344_avg2,ATAC,ATAC:seedling (10d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12265344_avg2.dedup.bw,sum,1,256
+23,A. thaliana,SRR12265325_avg2,ChIP,CHIP:H3K27me3:seedling (10d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12265325_avg2.dedup.bw,sum,1,608
+24,A. thaliana,SRR11685306_avg2,ChIP,CHIP:H2AZ:seedling (14d) 0.75_alcohol_20min,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11685306_avg2.dedup.bw,sum,1,608
+25,A. thaliana,SRR11095969_avg2,ChIP,CHIP:H3K27me3:seedling (14d) 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11095969_avg2.dedup.bw,sum,1,608
+26,A. thaliana,SRR9119436_avg2,ChIP,CHIP:H3K27me3:rosette_leaf (33d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR9119436_avg2.dedup.bw,sum,1,608
+27,A. thaliana,SRR9119433_avg2,ChIP,CHIP:H3:rosette_leaf (33d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR9119433_avg2.dedup.bw,sum,1,608
+28,A. thaliana,SRR29487817_avg2,ATAC,ATAC:seedling (11d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29487817_avg2.dedup.bw,sum,1,256
+29,A. thaliana,SRR28124855_avg4,ATAC,ATAC:seedling (12d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28124855_avg4.dedup.bw,sum,1,256
+30,A. thaliana,SRR29042753_avg2,ChIP,CHIP:H3K4me3:seedling (14d) 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29042753_avg2.dedup.bw,sum,1,608
+31,A. thaliana,SRR29042759_avg2,ChIP,CHIP:H3K27me3:seedling (5d) 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29042759_avg2.dedup.bw,sum,1,608
+32,A. thaliana,SRR18908786_avg2,ChIP,CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908786_avg2.dedup.bw,sum,1,608
+33,A. thaliana,SRR18908798_avg2,ChIP,CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C K27,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908798_avg2.dedup.bw,sum,1,608
+34,A. thaliana,SRR18901373_avg5,ATAC,ATAC:seedling (14d) 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18901373_avg5.dedup.bw,sum,1,256
+35,A. thaliana,SRR15737004_avg2,ChIP,CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.6_humidity,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737004_avg2.dedup.bw,sum,1,608
+36,A. thaliana,SRR15737012_avg2,ChIP,CHIP:H3K27me3:leaf (28d) 12_12h 22C 0.95_humidity,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15737012_avg2.dedup.bw,sum,1,608
+37,A. thaliana,SRR31537757_avg2,ChIP,CHIP:H3K36me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31537757_avg2.dedup.bw,sum,1,608
+38,A. thaliana,SRR31537811_avg2,ChIP,CHIP:H2AZ:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31537811_avg2.dedup.bw,sum,1,608
+39,A. thaliana,SRR32962267_avg2,ATAC,ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962267_avg2.dedup.bw,sum,1,256
+40,A. thaliana,SRR32962274_avg2,ATAC,ATAC:flower (28-35d) 16_8h 23C 2d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962274_avg2.dedup.bw,sum,1,256
+41,A. thaliana,SRR32962271_avg2,ATAC,ATAC:seedling (12d) 16_8h 23C 2d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR32962271_avg2.dedup.bw,sum,1,256
+42,A. thaliana,SRR31283454_avg2,ChIP,CHIP:H3K4me3:seedling (11d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31283454_avg2.dedup.bw,sum,1,608
+43,A. thaliana,SRR30853441_avg2,ChIP,CHIP:H3K27me3:leaf (21d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30853441_avg2.dedup.bw,sum,1,608
+44,A. thaliana,SRR30678077_avg4,ChIP,CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678077_avg4.dedup.bw,sum,1,608
+45,A. thaliana,SRR30678084_avg2,ChIP,CHIP:H3K4me3:leaf (28-35d) 16_8h 25C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678084_avg2.dedup.bw,sum,1,608
+46,A. thaliana,SRR28352223_avg2,ChIP,CHIP:H3K27me3:seed aChIP dry_seed_cells,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28352223_avg2.dedup.bw,sum,1,608
+47,A. thaliana,SRR28352221_avg2,ChIP,CHIP:H3K4me3: seed aChIP dry_seed_cells,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28352221_avg2.dedup.bw,sum,1,608
+48,A. thaliana,SRR27927418_avg2,ChIP,CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927418_avg2.dedup.bw,sum,1,608
+49,A. thaliana,SRR27927417_avg2,ChIP,CHIP:H3K27me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927417_avg2.dedup.bw,sum,1,608
+50,A. thaliana,SRR27927424_avg2,ChIP,CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927424_avg2.dedup.bw,sum,1,608
+51,A. thaliana,SRR27927423_avg2,ChIP,CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927423_avg2.dedup.bw,sum,1,608
+52,A. thaliana,SRR27927421_avg2,ChIP,CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927421_avg2.dedup.bw,sum,1,608
+53,A. thaliana,SRR27927420_avg2,ChIP,CHIP:H3K27me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927420_avg2.dedup.bw,sum,1,608
+54,A. thaliana,SRR27227496_avg2,ATAC,ATAC:seedling 57h_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27227496_avg2.dedup.bw,sum,1,256
+55,A. thaliana,SRR27227501_avg2,ATAC,ATAC:seed dry,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27227501_avg2.dedup.bw,sum,1,256
+56,A. thaliana,SRR27227500_avg2,ATAC,ATAC:germinating_seed 6h_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27227500_avg2.dedup.bw,sum,1,256
+57,A. thaliana,SRR27227498_avg2,ATAC,ATAC:germinating_seed 26h_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27227498_avg2.dedup.bw,sum,1,256
+58,A. thaliana,SRR26666725_avg2,ChIP,CHIP:H3K27me3:seedling (3d_after_imbibition),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26666725_avg2.dedup.bw,sum,1,608
+59,A. thaliana,SRR26666726_avg2,ChIP,CHIP:H3K27me3:seedling (1d_after_imbibition),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26666726_avg2.dedup.bw,sum,1,608
+60,A. thaliana,SRR26589612_avg2,ChIP,CHIP:H3K4me1:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589612_avg2.dedup.bw,sum,1,608
+61,A. thaliana,SRR26589633_avg2,ChIP,CHIP:H3K36me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589633_avg2.dedup.bw,sum,1,608
+62,A. thaliana,SRR26589629_avg2,ChIP,CHIP:H3K4me1:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589629_avg2.dedup.bw,sum,1,608
+63,A. thaliana,SRR26589402_avg2,ChIP,CHIP:H3K4me1:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589402_avg2.dedup.bw,sum,1,608
+64,A. thaliana,SRR26589412_avg2,ChIP,CHIP:H3K36me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589412_avg2.dedup.bw,sum,1,608
+65,A. thaliana,SRR26589464_avg2,ChIP,CHIP:H3K36me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589464_avg2.dedup.bw,sum,1,608
+66,A. thaliana,SRR26589516_avg2,ChIP,CHIP:H3K36me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589516_avg2.dedup.bw,sum,1,608
+67,A. thaliana,SRR26589532_avg2,ChIP,CHIP:H3K4me1:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26589532_avg2.dedup.bw,sum,1,608
+68,A. thaliana,SRR26098075_avg3,ATAC,ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098075_avg3.dedup.bw,sum,1,256
+69,A. thaliana,SRR26098079_avg3,ATAC,ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098079_avg3.dedup.bw,sum,1,256
+70,A. thaliana,SRR26098090_avg3,ATAC,ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098090_avg3.dedup.bw,sum,1,256
+71,A. thaliana,SRR26098088_avg3,ATAC,ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098088_avg3.dedup.bw,sum,1,256
+72,A. thaliana,SRR26098095_avg4,ATAC,ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098095_avg4.dedup.bw,sum,1,256
+73,A. thaliana,SRR26098094_avg3,ATAC,ATAC:guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098094_avg3.dedup.bw,sum,1,256
+74,A. thaliana,SRR26098100_avg4,ATAC,ATAC:mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098100_avg4.dedup.bw,sum,1,256
+75,A. thaliana,SRR26098115_avg3,ATAC,ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098115_avg3.dedup.bw,sum,1,256
+76,A. thaliana,SRR26098113_avg3,ATAC,ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098113_avg3.dedup.bw,sum,1,256
+77,A. thaliana,SRR26098120_avg3,ATAC,ATAC:root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098120_avg3.dedup.bw,sum,1,256
+78,A. thaliana,SRR26098119_avg3,ATAC,ATAC:root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098119_avg3.dedup.bw,sum,1,256
+79,A. thaliana,SRR26098125_avg2,ATAC,ATAC:seedling 12_12h 22C 0.65_humidity 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098125_avg2.dedup.bw,sum,1,256
+80,A. thaliana,SRR26098124_avg2,ATAC,ATAC:seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26098124_avg2.dedup.bw,sum,1,256
+81,A. thaliana,SRR25249657_avg2,ChIP,CHIP:H3K27me3:seedling (7d) 16_8h 23C 2d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR25249657_avg2.dedup.bw,sum,1,608
+82,A. thaliana,SRR24877655_avg2,ChIP,CHIP:H3K27me3:seedling (7d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24877655_avg2.dedup.bw,sum,1,608
+83,A. thaliana,SRR24744704_avg2,ATAC,ATAC:shoots (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24744704_avg2.dedup.bw,sum,1,256
+84,A. thaliana,SRR24636308_avg2,ChIP,CHIP:H3K27me3:seedling (12d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR24636308_avg2.dedup.bw,sum,1,608
+85,A. thaliana,SRR23719447_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_9h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719447_avg2.dedup.bw,sum,1,256
+86,A. thaliana,SRR23719451_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_24h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719451_avg2.dedup.bw,sum,1,256
+87,A. thaliana,SRR23719420_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719420_avg2.dedup.bw,sum,1,256
+88,A. thaliana,SRR23719439_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_4h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719439_avg2.dedup.bw,sum,1,256
+89,A. thaliana,SRR23719443_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C avrRpm1_infected_6h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719443_avg2.dedup.bw,sum,1,256
+90,A. thaliana,SRR23719427_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C DC3000_infected_6h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719427_avg2.dedup.bw,sum,1,256
+91,A. thaliana,SRR23719431_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C DC3000_infected_9h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719431_avg2.dedup.bw,sum,1,256
+92,A. thaliana,SRR23719435_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C DC3000_infected_24h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719435_avg2.dedup.bw,sum,1,256
+93,A. thaliana,SRR23719416_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_24h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719416_avg2.dedup.bw,sum,1,256
+94,A. thaliana,SRR23719423_avg2,ATAC,ATAC:leaf (30d) 12_12h 22C DC3000_infected_4h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719423_avg2.dedup.bw,sum,1,256
+95,A. thaliana,SRR23719404_avg3,ATAC,ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_4h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719404_avg3.dedup.bw,sum,1,256
+96,A. thaliana,SRR23719408_avg3,ATAC,ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_6h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719408_avg3.dedup.bw,sum,1,256
+97,A. thaliana,SRR23719412_avg3,ATAC,ATAC:leaf (30d) 12_12h 22C AvrRpt2_infected_9h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR23719412_avg3.dedup.bw,sum,1,256
+98,A. thaliana,SRR22881553_avg2,ATAC,ATAC:flower (28d) 16_8h unopened_buds,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22881553_avg2.dedup.bw,sum,1,256
+99,A. thaliana,SRR22306265_avg2,ChIP,CHIP:H2AZ:seedling (12d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306265_avg2.dedup.bw,sum,1,608
+100,A. thaliana,SRR22306264_avg2,ATAC,ATAC:seedling (12d) 16_8h 22C ddm1,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306264_avg2.dedup.bw,sum,1,256
+101,A. thaliana,SRR22306262_avg2,ATAC,ATAC:seedling (12d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306262_avg2.dedup.bw,sum,1,256
+102,A. thaliana,SRR22306274_avg2,ChIP,CHIP:H2AZ:seedling (12d) 16_8h 22C hta6712,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306274_avg2.dedup.bw,sum,1,608
+103,A. thaliana,SRR22306278_avg2,ChIP,CHIP:H2AZ:seedling (12d) 16_8h 22C ddm1,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22306278_avg2.dedup.bw,sum,1,608
+104,A. thaliana,SRR22123979_avg2,ChIP,CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22123979_avg2.dedup.bw,sum,1,608
+105,A. thaliana,SRR21456840_avg2,ATAC,ATAC:flower (35d-42d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21456840_avg2.dedup.bw,sum,1,256
+106,A. thaliana,SRR19375287_avg2,ChIP,CHIP:H3K27me3: seedling (14-21d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375287_avg2.dedup.bw,sum,1,608
+107,A. thaliana,SRR19375310_avg2,ChIP,CHIP:H3K4me3: seedling (14-21d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375310_avg2.dedup.bw,sum,1,608
+108,A. thaliana,SRR18534270_avg2,ChIP,CHIP:H3K9ac:seedling (12d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18534270_avg2.dedup.bw,sum,1,608
+109,A. thaliana,SRR17535797_avg2,ATAC,ATAC:seedling (12d) 16_8h 22C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17535797_avg2.dedup.bw,sum,1,256
+110,A. thaliana,SRR17488636_avg2,ChIP,CHIP:H3K27me3:seedling (10d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488636_avg2.dedup.bw,sum,1,608
+111,A. thaliana,SRR17488650_avg2,ChIP,CHIP:H3K36me3:seedling (10d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488650_avg2.dedup.bw,sum,1,608
+112,A. thaliana,SRR17488663_avg2,ChIP,CHIP:H3K4me3:seedling (10d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488663_avg2.dedup.bw,sum,1,608
+113,A. thaliana,SRR16892891_avg2,ATAC,ATAC:flower (35-42d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16892891_avg2.dedup.bw,sum,1,256
+114,A. thaliana,SRR16131156_avg2,ChIP,CHIP:H3K27me3:seedling (14d) 22C 2d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16131156_avg2.dedup.bw,sum,1,608
+115,A. thaliana,SRR15853578_avg2,ChIP,CHIP:H3K9ac:leaf (35d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853578_avg2.dedup.bw,sum,1,608
+116,A. thaliana,SRR15853579_avg2,ChIP,CHIP:H3K27ac:leaf (35d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853579_avg2.dedup.bw,sum,1,608
+117,A. thaliana,SRR15853575_avg2,ChIP,CHIP:H3K4me1:leaf (35d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853575_avg2.dedup.bw,sum,1,608
+118,A. thaliana,SRR15853571_avg2,ChIP,CHIP:H3K4me3:leaf (35d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853571_avg2.dedup.bw,sum,1,608
+119,A. thaliana,SRR15853528_avg2,ChIP,CHIP:H3K4me1:shoot (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853528_avg2.dedup.bw,sum,1,608
+120,A. thaliana,SRR15853529_avg2,ChIP,CHIP:H3K9ac:shoot (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853529_avg2.dedup.bw,sum,1,608
+121,A. thaliana,SRR15853531_avg2,ChIP,CHIP:H3K27ac:shoot (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853531_avg2.dedup.bw,sum,1,608
+122,A. thaliana,SRR15853523_avg2,ChIP,CHIP:H3K4me3:shoot (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853523_avg2.dedup.bw,sum,1,608
+123,A. thaliana,SRR15376079_avg2,ATAC,ATAC:leaf (28d) 12_12h 21C 0.45_humidity,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15376079_avg2.dedup.bw,sum,1,256
+124,A. thaliana,SRR15322708_avg2,ChIP,CHIP:H3K27me3:seedling (6d) 16_8h 22C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15322708_avg2.dedup.bw,sum,1,608
+125,A. thaliana,SRR14368901_avg2,ChIP,CHIP:H3K27me3:seedling (11d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR14368901_avg2.dedup.bw,sum,1,608
+126,A. thaliana,SRR13866939_avg3,ATAC,ATAC:root (7d) 130um_root_tip,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13866939_avg3.dedup.bw,sum,1,256
+127,A. thaliana,SRR13700608_avg2,ATAC,ATAC:seedling (10d) 16_8h 23C 0.5_humidity,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13700608_avg2.dedup.bw,sum,1,256
+128,A. thaliana,SRR13344685_avg4,ATAC,ATAC:leaf 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13344685_avg4.dedup.bw,sum,1,256
+129,A. thaliana,SRR13344631_avg4,ATAC,ATAC:leaf 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13344631_avg4.dedup.bw,sum,1,256
+130,A. thaliana,SRR13195596_avg2,ATAC,ATAC:pollen_sperm_cell (mature) pollinated_styles_PGM_6h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13195596_avg2.dedup.bw,sum,1,256
+131,A. thaliana,SRR13195594_avg2,ATAC,ATAC:pollen vegetative cell (mature) pollinated_styles_PGM_6h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13195594_avg2.dedup.bw,sum,1,256
+132,A. thaliana,SRR13085090_avg3,ChIP,CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13085090_avg3.dedup.bw,sum,1,608
+133,A. thaliana,SRR13085083_avg3,ChIP,CHIP:H3K27me3:seedling (7d) 12_12h 23C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13085083_avg3.dedup.bw,sum,1,608
+134,A. thaliana,SRR13067375_avg2,ChIP,CHIP:H3K9ac:seedling 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13067375_avg2.dedup.bw,sum,1,608
+135,A. thaliana,SRR12343565_avg3,ATAC,ATAC:microspore,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12343565_avg3.dedup.bw,sum,1,256
+136,A. thaliana,SRR12340627_avg4,ATAC,ATAC:root (7d) 16_8h 25C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12340627_avg4.dedup.bw,sum,1,256
+137,A. thaliana,SRR12207910_avg4,ChIP,CHIP:H3K4me1:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR12207910_avg4.dedup.bw,sum,1,608
+138,A. thaliana,SRR11680171_avg2,ChIP,CHIP:H2AZ:seedling (14d) 27C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11680171_avg2.dedup.bw,sum,1,608
+139,A. thaliana,SRR11680167_avg2,ChIP,CHIP:H2AZ:seedling (14d) 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11680167_avg2.dedup.bw,sum,1,608
+140,A. thaliana,SRR11206337_avg2,ChIP,CHIP:H3K27ac:leaf (21d) 16_8h,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11206337_avg2.dedup.bw,sum,1,608
+141,A. thaliana,SRR10881986_avg3,CAGE,CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_30min,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881986_avg3.dedup.bw,sum,1,64
+142,A. thaliana,SRR10881981_avg3,CAGE,CAGE:seedling (14d) 16_8h 3d_strat_4C flg22_10min,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10881981_avg3.dedup.bw,sum,1,64
+143,A. thaliana,SRR10423069_avg2,ChIP,CHIP:H3K27me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10423069_avg2.dedup.bw,sum,1,608
+144,A. thaliana,SRR10423065_avg2,ChIP,CHIP:H3K4me3:seedling (14d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10423065_avg2.dedup.bw,sum,1,608
+145,A. thaliana,SRR10376691_avg2,ChIP,CHIP:H3K4me3:seedling (10d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10376691_avg2.dedup.bw,sum,1,608
+146,A. thaliana,SRR10045005_avg3,CAGE,CAGE:seedling (14d) 16_8h 21C 3d_strat_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10045005_avg3.dedup.bw,sum,1,64
+147,A. thaliana,SRR8955910_avg2,ChIP,CHIP:H3K27me3:seedling (10d) vernalization_40d_of_8_16h_4C_then_10d_of_16_8h_22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8955910_avg2.dedup.bw,sum,1,608
+148,A. thaliana,SRR8955908_avg2,ChIP,CHIP:H3K27me3:seedling (7d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8955908_avg2.dedup.bw,sum,1,608
+149,A. thaliana,SRR8955909_avg2,ChIP,CHIP:H3K27me3:seedling (47d) vernalization_7d_of_16_8h_22C_then_40d_of_8_16h_4C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8955909_avg2.dedup.bw,sum,1,608
+150,A. thaliana,SRR8742423_avg2,ATAC,ATAC:leaf (7d) 24_0h 25C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8742423_avg2.dedup.bw,sum,1,256
+151,A. thaliana,SRR8367101_avg2,ChIP,CHIP:H3K4me3:seedling (6d) 16_8h 23C 8ZT,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8367101_avg2.dedup.bw,sum,1,608
+152,A. thaliana,SRR7945262_avg3,ChIP,CHIP:H3K4me3:sperm_cell_nuclei,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945262_avg3.dedup.bw,sum,1,608
+153,A. thaliana,SRR7945259_avg2,ChIP,CHIP:H3K27me3:sperm_cell_nuclei,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945259_avg2.dedup.bw,sum,1,608
+154,A. thaliana,SRR7945248_avg3,ChIP,CHIP:H3K27ac:sperm_cell_nuclei,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945248_avg3.dedup.bw,sum,1,608
+155,A. thaliana,SRR7242010_avg2,ChIP,CHIP:H2AZ:seedling (7d) 22C 35S_SUC2,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7242010_avg2.dedup.bw,sum,1,608
+156,A. thaliana,SRR7224597_avg2,ChIP,CHIP:H3K27me3:seedling (10d) 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7224597_avg2.dedup.bw,sum,1,608
+157,A. thaliana,SRR6410823_avg2,ATAC,ATAC:seedling (12-14d) constant_light,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR6410823_avg2.dedup.bw,sum,1,256
+158,A. thaliana,SRR5996715_avg2,ChIP,CHIP:H3K27me3:shoot (3w) 18_6h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5996715_avg2.dedup.bw,sum,1,608
+159,A. thaliana,SRR5829242_avg2,ATAC,ATAC:root_hair (7d),2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5829242_avg2.dedup.bw,sum,1,256
+160,A. thaliana,SRR5829231_avg2,ATAC,ATAC:root_tip (7d) 16_8h 20C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5829231_avg2.dedup.bw,sum,1,256
+161,A. thaliana,SRR5829232_avg2,ATAC,ATAC:root_tip (7d) 16_8h 20C crude,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5829232_avg2.dedup.bw,sum,1,256
+162,A. thaliana,SRR5829240_avg2,ATAC,ATAC:root (7d) non_hair,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR5829240_avg2.dedup.bw,sum,1,256
+163,A. thaliana,SRR30420603_avg2,ChIP,CHIP:H3K27me3:whole_rossette (21d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30420603_avg2.dedup.bw,sum,1,608
+164,A. thaliana,SRR29564189_avg2,ChIP,CHIP:H3K4me3:seedling (15d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29564189_avg2.dedup.bw,sum,1,608
+165,A. thaliana,SRR29564191_avg2,ChIP,CHIP:H2AZ:seedling (15d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29564191_avg2.dedup.bw,sum,1,608
+166,A. thaliana,SRR29487847_avg2,ChIP,CHIP:H3K27me3:seedling (11d) 16_8h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29487847_avg2.dedup.bw,sum,1,608
+167,A. thaliana,SRR28617214_avg2,ATAC,ATAC:seedling,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617214_avg2.dedup.bw,sum,1,256
+168,A. thaliana,SRR28617233_avg4,ChIP,CHIP:H3K4me1:seedling,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617233_avg4.dedup.bw,sum,1,608
+169,A. thaliana,SRR28617243_avg4,ChIP,CHIP:H3K27me3:seedling,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617243_avg4.dedup.bw,sum,1,608
+170,A. thaliana,SRR28617275_avg2,ChIP,CHIP:H3K36me3:germination,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617275_avg2.dedup.bw,sum,1,608
+171,A. thaliana,SRR28617280_avg2,ChIP,CHIP:H3K36me3:cauline leaf ,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617280_avg2.dedup.bw,sum,1,608
+172,A. thaliana,SRR28617284_avg2,ChIP,CHIP:H3K36me3:pollen,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28617284_avg2.dedup.bw,sum,1,608
+173,A. thaliana,SRR27793028_avg2,ATAC,ATAC:flower (28d) 2d_strat_4C 16_8h 23C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27793028_avg2.dedup.bw,sum,1,256
+174,A. thaliana,SRR26457584_avg2,ChIP,CHIP:H3K4me3:leaf (28-35d) 16_8h 25C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26457584_avg2.dedup.bw,sum,1,608
+175,A. thaliana,SRR22081695_avg2,ATAC,ATAC:seedling (14d) 12_12h 22C,2,/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22081695_avg2.dedup.bw,sum,1,256

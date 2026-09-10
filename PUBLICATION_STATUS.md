@@ -1,5 +1,80 @@
 # Phytoformer publication-readiness status
 
+## Extended Data paired-delta labels clarified, 2026-09-10
+
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Updated only manuscript-facing
+  Extended_Data_Table_scratch_vs_pretraining TSV/CSV/MD/HTML and supporting
+  generation/provenance/validation documentation/checksums.
+- Replaced the ambiguous adjacent Paired difference column with separate
+  condition-summary rows, mean/median per-track delta rows, and explicitly
+  labelled differences between condition medians. Now 33 rows; original
+  condition and paired-delta values preserved exactly. Pearson median
+  subtraction is 0.10340684652328491 versus median per-track delta
+  0.08832001686096191; corresponding Spearman/NLL distinctions are explicit.
+- Added clarify_extended_data.py and validate_extended_data.py; updated the
+  full generator for future reproduction without executing it. Focused
+  validator first failed on the old layout and passed after clarification.
+  Executed clarification script, focused validator and validate_release.py.
+  All checks PASS, including independently recomputed statistics, disjoint
+  condition/comparison cells, TSV/CSV equality and MD/HTML labels/values.
+- All nine protected supplementary-table files and all 52 canonical source
+  files remain byte-identical. No training, inference, canonical artifact,
+  other table or manuscript text was modified. Evidence remains under
+  publication_tables_20260910/: clarification_baseline.json, validation.json,
+  release_validation.json, PROVENANCE.md and refreshed SHA256SUMS.
+- Next action: user review of the clarified Extended Data layout; no scientific
+  blocker or new HPC action required.
+
+## Canonical manuscript tables generated, 2026-09-10
+
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Created isolated
+  `publication_tables_20260910/` with descriptively named, unnumbered tables.
+  No manuscript text, canonical figure/data/model/evaluation output changed;
+  no retraining, inference or Candidate A test evaluation was performed.
+- Recovered completed scratch candidate B, seed42, random initialization,
+  LR1e-4, best epoch72, stopping epoch80. Validation-only selection and initial
+  learned-weight-free proof verified. Rehashed scratch checkpoint
+  `5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e`
+  and canonical pretrained checkpoint `52a66b1b...eecb4`, both evaluation
+  archives, canonical At manifest and dataset files.
+- Extended_Data_Table_scratch_vs_pretraining.tsv: 15 descriptive summary rows;
+  random/pretrained mean Pearson 0.6225478738885034 / 0.7372829224914312;
+  mean paired difference 0.11473504860292781; median paired difference
+  0.08832001686096191; Pearson better/equal/worse 176/0/0. Paired median delta
+  is explicitly distinguished from difference of condition medians. NLL uses
+  existing per-track comparison values, preserving full precision and its
+  documented sub-1e-6 reduction-order difference from evaluator scalar NLL.
+- Supplementary_Table_At176_scratch_vs_pretrained.tsv: 176 ordered paired rows;
+  all Pearson/Spearman/NLL values finite, deltas exactly recomputed, all Pearson
+  differences positive. Supplementary_Table_At_targets_176.tsv: 176 canonical
+  tracks (ATAC64/ChIP109/CAGE3), exact target metadata and sum/scale1/softclip
+  256/608/64. Identifier uniqueness and source metadata one-to-one joins pass.
+- Supplementary_Table_Alyrata_targets.tsv: exactly two observed ChIP tracks,
+  SRR1162931_avg2/H3K27me3 then SRR1162929_avg2/H3K4me3. Traced final Figure 3
+  `figure3_final_canonical_ath_checkpoint_20260904_v2` to validated canonical
+  sum/scale1/clip192 targets and exact-extremeclip observed manifest. Its
+  observed_reader_sum_stat=mean refers only to reading pretransformed bins.
+  Both selector choices independently reproduced from validation metrics;
+  four current provenance/metric files match the sealed final inventory.
+- TSVs have identical-value CSV companions for journal-compatible supplementary
+  upload, Markdown previews with captions/definitions, and an editable/printable
+  HTML compact summary. Names deliberately have no manuscript ordinal numbers.
+  Nature Plants and Nature Genetics official formatting guidance was checked;
+  final numbering/document placement remains a later editorial assembly step.
+- Executed `python3 publication_tables_20260910/generate_tables.py`: PASS,
+  1667 checks and 50 source files. Executed `python3
+  publication_tables_20260910/validate_release.py`: PASS; unchanged sources,
+  selector reproduction, output round-trip/order/uniqueness/deltas. Final
+  source inventory includes two additional validation inputs (52 total).
+- Provenance/checksums: PROVENANCE.md, source_files.json, validation.json,
+  release_validation.json, SHA256SUMS, plus both reproducible Python scripts.
+  Canonical descriptions are retained verbatim; absent structured tissue,
+  strand and full replicate-accession lists were not guessed. No unresolved
+  scientific source ambiguity. TABLES READY FOR MANUSCRIPT. Next action is
+  user review and eventual assignment of submission order/citations.
+
 Last updated: 2026-09-04
 
 ## Canonical publication checkpoint prepared, 2026-09-04
