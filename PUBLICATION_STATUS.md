@@ -1,3 +1,11 @@
+## Canonical manuscript Figure 1 freeze — 2026-10-04
+
+- User-approved canonical artwork: `manuscript/figure1_canonical_20261004/`, exact SVG/PDF/PNG copies of `publication_figures_20261004_fig1_key_spacing_v8/`. Authority: `CANONICAL_MANUSCRIPT_FIG1.md` and `.json`; earlier artwork preserved.
+- Frozen `FIG1C_MANUSCRIPT_CLAIMS_AUDIT.md`: category-label P reproduced as 4.999950000499995e-5 (4/100000 exceedances plus-one); assay technology differs for 71/176 targets. Broad-class counts among 175: 30 same, 143 known different, 2 unresolved. Definitions and limitations retained; no scientific values changed.
+- Full plotting TSV inputs, code (including historical layout reference), per-target identity audit, supporting evidence and SHA256SUMS included. Canonical figure c uses observed and max-selected shuffled best matches; all-pair mean/variance conclusions apply to a.
+- Branch `publication-audit-hpc`, starting commit `11bb642ebe9b1d897c22149f474cad4e9004e0fc`. Executed Enformer Python `verify_freeze.py`: PASS for artifact/package hashes, complete observed/shuffled maxima and audited identity counts. Original read-only audit reproduced category permutation in memory; freeze introduced no recomputation of correlations or artwork.
+- Commit authorized by user; no push performed. Unrelated working-tree edits and previous candidates remain outside this freeze commit. Smallest next action: user push and use frozen artwork/audit for manuscript; no HPC job required.
+
 # Phytoformer publication-readiness status
 
 ## Extended Data paired-delta labels clarified, 2026-09-10

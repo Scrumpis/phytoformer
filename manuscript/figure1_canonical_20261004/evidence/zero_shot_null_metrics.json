@@ -1,0 +1,40 @@
+{
+  "seed": 20260727,
+  "permutations": 100,
+  "spatial": [
+    {
+      "statistic": "best_match_mean",
+      "observed": 0.21405865086490472,
+      "null_mean": 0.011846856192259603,
+      "null_ci025": 0.008309581959470602,
+      "null_ci975": 0.015558955011680963,
+      "empirical_p": 0.009900990099009901,
+      "permutations": 100
+    },
+    {
+      "statistic": "best_match_max",
+      "observed": 0.4577874412913834,
+      "null_mean": 0.2633990226676611,
+      "null_ci025": 0.25584283576042727,
+      "null_ci975": 0.2713306891862662,
+      "empirical_p": 0.009900990099009901,
+      "permutations": 100
+    },
+    {
+      "statistic": "best_match_q90",
+      "observed": 0.3191303434360534,
+      "null_mean": 0.08728142094560981,
+      "null_ci025": 0.08132211229438892,
+      "null_ci975": 0.09309757306416352,
+      "empirical_p": 0.009900990099009901,
+      "permutations": 100
+    }
+  ],
+  "assay_label": {
+    "observed": 0.010178734700422801,
+    "null_mean": 0.00783024643539638,
+    "empirical_p": 0.009900990099009901
+  },
+  "pairs": 935088,
+  "best_targets": 176
+}

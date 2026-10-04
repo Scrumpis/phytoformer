@@ -1,0 +1,15 @@
+{
+  "status": "CANONICAL MANUSCRIPT FIGURE 1",
+  "frozen_date": "2026-10-04",
+  "root": "manuscript/figure1_canonical_20261004",
+  "approved_candidate": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261004_fig1_key_spacing_v8",
+  "source_data_origin": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v7/source_data",
+  "starting_commit": "11bb642ebe9b1d897c22149f474cad4e9004e0fc",
+  "audit": "manuscript/figure1_canonical_20261004/FIG1C_MANUSCRIPT_CLAIMS_AUDIT.md",
+  "figure_files": {
+    "Fig1.svg": "00551680ea22497cdfa7460d82947b9e63af42c6bca0623618b8ca812eb9c2ed",
+    "Fig1.pdf": "6460aa8ce899252865113465d52a5c77c970197e131dbb2e25c82ff7e10115a3",
+    "Fig1.png": "c707df304d093a837dd597db2ff08b00827b023e142c228d1e0d9ffc3c562aaf"
+  },
+  "note": "Artwork is an exact copy of approved v8. Earlier canonical artwork is retained as history; v7 data identity remains authoritative. Panel c is observed and shuffled target-level maxima, not all-pair distributions."
+}
