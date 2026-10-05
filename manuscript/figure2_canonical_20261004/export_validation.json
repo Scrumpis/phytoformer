@@ -1,0 +1,32 @@
+[
+  {
+    "stem": "Fig2",
+    "pdf_page_points": [
+      518.74,
+      423.02
+    ],
+    "png_pixels": [
+      3242,
+      2644
+    ],
+    "dpi": 450,
+    "source_svg_unchanged": true,
+    "pdf_sha256": "b3ab9f2ff4943e26e9785dd58f442efaba0f2492627edc5b4b06482d9c7449a8",
+    "png_sha256": "2bf5ed741a55e18369b78ed2efdac4e95b6c38afba27deed34be010f452e2d37"
+  },
+  {
+    "stem": "Fig2c",
+    "pdf_page_points": [
+      507.4,
+      244.44
+    ],
+    "png_pixels": [
+      3171,
+      1528
+    ],
+    "dpi": 450,
+    "source_svg_unchanged": true,
+    "pdf_sha256": "9e6bd29059f27918381afeeb93f5ffa8d4998f2c00ffbea2420bc9f491068fbe",
+    "png_sha256": "58ee5f89d40ad2fe3c172305919a771a86a75d94d1973d525aa8d701323e3b7b"
+  }
+]

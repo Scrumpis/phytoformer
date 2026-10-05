@@ -4,8 +4,8 @@
   "frozen": true,
   "submission_target": "Nature Plants",
   "figure": "Figure 2",
-  "canonicalization_date": "2026-08-31",
-  "canonical_output_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3",
+  "canonicalization_date": "2026-10-04",
+  "canonical_output_root": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004",
   "dataset_id": "dataset_403c3e65774b1253",
   "dataset_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap",
   "test_geometry": {
@@ -59,9 +59,9 @@
     }
   },
   "canonical_artifacts": {
-    "Fig2.svg": "b29e937c156d7452ed8c7f1dc46a08770626d258b18f9ecebdcd58ae3a068a8a",
-    "Fig2.pdf": "9f5ff85001e579e5f65e807e6ae356ecabc966f53dfbebe9628230b1dacfeca2",
-    "Fig2.png": "6b7b9ba494e9ae38c69a59be69bbcfef5e12e16d015f51d1afc9e50585713237",
+    "Fig2.svg": "beb9a599d5595cefe7728e18c20aaea15958fd67a63271b0b53f6e5fae793ae0",
+    "Fig2.pdf": "b3ab9f2ff4943e26e9785dd58f442efaba0f2492627edc5b4b06482d9c7449a8",
+    "Fig2.png": "2bf5ed741a55e18369b78ed2efdac4e95b6c38afba27deed34be010f452e2d37",
     "source_data/fig2a_per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
     "source_data/fig2b_subset_aggregate_metrics.tsv": "03861a43c41249f7f7186952f4174b7519cc9266e4c2b8a1efe21a6a97e4d34a",
     "source_data/fig2b_subset_cell_metrics.tsv": "40d324344a6d10451b4a69b4395e26721dc4e3b6c3d6df354ef3e221dc026148",
@@ -69,7 +69,7 @@
     "FIG2_RESULTS_DATA_SUMMARY.tsv": "7ed04343af55e7a66b5af110e8262761257e3ae90026f41756fa39f87454a4ab",
     "FIG2_RESULTS_DATA_SUMMARY.md": "5fc1037da3694ca40379689095b00a6cc96f547024b0cd428f10d43402c3861f",
     "figure2_source_manifest.json": "4a4f2bb7af929b1480d1d528fd5b1b701e1f08343647922be0c9526e00011460",
-    "artwork_validation.json": "38763a849a943aba6eb8b4a2bd57438ae56223569b0aad263d75caf5fb6ad30c"
+    "artwork_validation.json": "eae701f587cc935463e6629c5e486e3a8d7682218e4295f2bb75e4d099ec3bc7"
   },
   "generation_code": {
     "branch": "publication-audit-hpc",
@@ -90,7 +90,16 @@
     "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_globalplant_final",
     "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_shared_locus_final_v3",
     "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final",
-    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v2"
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v2",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3"
   ],
-  "policy": "Only canonical_output_root and the hashes in this contract may be used as Nature Plants Figure 2 or its Results values. Other Figure 2 directories are preserved provenance and are noncanonical unless this contract is explicitly superseded by a new audited canonicalization record."
+  "policy": "Only canonical_output_root and the hashes in this contract may be used as Nature Plants Figure 2 or its Results values. Other Figure 2 directories are preserved provenance and are noncanonical unless this contract is explicitly superseded by a new audited canonicalization record.",
+  "presentation_update": {
+    "change": "Panel c Observed \u2192 Measured only",
+    "approved_candidate": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261004_fig2c_measured_v1",
+    "export_script": "manuscript/figure2_canonical_20261004/export_formats.py",
+    "previous_manifest": "manuscript/figure2_canonical_20261004/previous_canonical_manifest.json",
+    "starting_commit": "5e52bb6e8796fc4939f85f061304c26c540d4c95",
+    "note": "Original generation_code and scientific identities retained as source provenance; no model, data or statistic changed."
+  }
 }

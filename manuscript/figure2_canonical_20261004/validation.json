@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "only_change": "Observed to Measured in two text elements: visible y-label and existing invisible duplicate; every other SVG byte unchanged",
+  "canonical_source_preserved": true,
+  "files": [
+    {
+      "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.svg",
+      "output": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261004_fig2c_measured_v1/Fig2.svg",
+      "labels_replaced": 2,
+      "source_sha256": "b29e937c156d7452ed8c7f1dc46a08770626d258b18f9ecebdcd58ae3a068a8a",
+      "output_sha256": "beb9a599d5595cefe7728e18c20aaea15958fd67a63271b0b53f6e5fae793ae0"
+    },
+    {
+      "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/panels/Fig2c.svg",
+      "output": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261004_fig2c_measured_v1/Fig2c.svg",
+      "labels_replaced": 2,
+      "source_sha256": "54cdff7fe978cf64e7f88f9b9c9d228c524524d7fb81cb5563c7275a69cfac75",
+      "output_sha256": "94fd382ea24835c55788b8faaaf5764b75bd67a4b98413bd63065297acc5134f"
+    }
+  ]
+}

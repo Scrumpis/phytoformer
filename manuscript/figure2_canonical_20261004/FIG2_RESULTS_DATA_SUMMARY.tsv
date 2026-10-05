@@ -1,0 +1,53 @@
+section	metric	value	n	definition
+full_model	mean Pearson R	0.7372829224914312	176	mean of 176 per-track Pearson correlations over 46 x 896 held-out bins
+full_model	median Pearson R	0.748722106218338	176	median of 176 per-track Pearson correlations over 46 x 896 held-out bins
+full_model	mean Spearman rho	0.7069162976701905	176	mean of 176 per-track Spearman correlations over 46 x 896 held-out bins
+full_model	median Spearman rho	0.7219973701038447	176	median of 176 per-track Spearman correlations over 46 x 896 held-out bins
+full_model	Pearson R range	0.422479897737503-0.869599997997284	176	minimum-maximum per-track held-out Pearson R
+zero_shot_comparison	best-matched zero-shot median Pearson R	0.19615490429706514	176	median across plant tracks after selecting each track's highest-Pearson human channel over the complete test set
+zero_shot_comparison	difference of global medians	0.5525672019212728	176	fine-tuned median Pearson R minus best-matched zero-shot median Pearson R
+zero_shot_comparison	mean paired improvement	0.5480114467783107	176	mean per-track fine-tuned minus best-matched zero-shot Pearson R
+zero_shot_comparison	median paired improvement	0.5405751719394637	176	median per-track fine-tuned minus best-matched zero-shot Pearson R
+full_model_assay	ATAC mean Pearson R	0.7062542787753046	64	mean per-track held-out Pearson R within assay
+full_model_assay	ATAC median Pearson R	0.7255598902702332	64	median per-track held-out Pearson R within assay
+full_model_assay	CAGE mean Pearson R	0.6023858586947123	3	mean per-track held-out Pearson R within assay
+full_model_assay	CAGE median Pearson R	0.5994970202445984	3	median per-track held-out Pearson R within assay
+full_model_assay	CHIP mean Pearson R	0.7592143389063144	109	mean per-track held-out Pearson R within assay
+full_model_assay	CHIP median Pearson R	0.7668955326080322	109	median per-track held-out Pearson R within assay
+figure2c	ATAC zero-shot local Pearson R	0.07767034370140849	119	displayed Chr4 bins; plant SRR12362023_avg4; human ENCFF133IZI
+figure2c	ATAC fine-tuned local Pearson R	0.9603113683760415	119	displayed Chr4 bins; plant SRR12362023_avg4
+figure2c_context	ATAC fine-tuned whole-test Pearson R	0.790911853313446	41216	same plant track across 46 x 896 held-out bins
+figure2c	CAGE zero-shot local Pearson R	0.10893527622141921	119	displayed Chr4 bins; plant SRR10881981_avg3; human ENCFF006FZE
+figure2c	CAGE fine-tuned local Pearson R	0.7392911714580331	119	displayed Chr4 bins; plant SRR10881981_avg3
+figure2c_context	CAGE fine-tuned whole-test Pearson R	0.6090901494026184	41216	same plant track across 46 x 896 held-out bins
+figure2c	ChIP zero-shot local Pearson R	0.19529603484113367	119	displayed Chr4 bins; plant SRR31357470_avg2; human ENCFF967TSR
+figure2c	ChIP fine-tuned local Pearson R	0.8312159637299039	119	displayed Chr4 bins; plant SRR31357470_avg2
+figure2c_context	ChIP fine-tuned whole-test Pearson R	0.8300707936286926	41216	same plant track across 46 x 896 held-out bins
+figure2b	finetuned 2 tracks mean median Pearson R	0.669086366891861	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 2 tracks SE	0.06402665742016815	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 4 tracks mean median Pearson R	0.7257564067840576	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 4 tracks SE	0.028701370047512543	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 8 tracks mean median Pearson R	0.7290358344713846	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 8 tracks SE	0.009191508697028214	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 16 tracks mean median Pearson R	0.731261134147644	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 16 tracks SE	0.0037823090315697193	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 32 tracks mean median Pearson R	0.6979713439941406	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 32 tracks SE	0.005889917760449497	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 64 tracks mean median Pearson R	0.6919944882392883	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 64 tracks SE	0.016787716282791583	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	finetuned 128 tracks mean median Pearson R	0.697280764579773	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	finetuned 128 tracks SE	0.010093797197441905	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 2 tracks mean median Pearson R	0.4430459340413411	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 2 tracks SE	0.03839505226184827	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 4 tracks mean median Pearson R	0.5199913581212362	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 4 tracks SE	0.011496030079415328	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 8 tracks mean median Pearson R	0.5338767766952515	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 8 tracks SE	0.018216201011928727	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 16 tracks mean median Pearson R	0.5190878311793009	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 16 tracks SE	0.005259181540068829	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 32 tracks mean median Pearson R	0.5110262632369995	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 32 tracks SE	0.003077333083552172	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 64 tracks mean median Pearson R	0.5049507816632589	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 64 tracks SE	0.0020839971277591724	3	plotted sample SD/sqrt(3) across independently selected target subsets
+figure2b	linear_probe 128 tracks mean median Pearson R	0.5090895096460978	3	plotted mean of three replicate-run median per-track Pearson R values
+figure2b	linear_probe 128 tracks SE	7.667876227010087e-05	3	plotted sample SD/sqrt(3) across independently selected target subsets

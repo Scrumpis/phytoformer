@@ -1,3 +1,9 @@
+## Canonical manuscript Figure 2 freeze — 2026-10-04
+
+- User-approved Measured-label Fig2 frozen at `manuscript/figure2_canonical_20261004/`: full SVG/PDF/PNG and standalone c exact copies of the approved candidate. Existing Figure 2 canonical JSON/Markdown authority updated; prior external package preserved.
+- Verified: only Observed→Measured in c y-label changes original SVG; all source tables and numerical results byte-identical. Full package SHA256SUMS retained; embedded Arial PDF/450-dpi PNG export records included. No figure regeneration or scientific changes during freeze.
+- Branch publication-audit-hpc; starting commit 5e52bb6. Freeze preparation assertions passed for candidate equality, prior canonical SVG hash, exact text-only replacement and source identity. Commit authorized; no push requested. Unrelated work remains unstaged. Next: use frozen exports for manuscript.
+
 ## Canonical manuscript Figure 1 freeze — 2026-10-04
 
 - User-approved canonical artwork: `manuscript/figure1_canonical_20261004/`, exact SVG/PDF/PNG copies of `publication_figures_20261004_fig1_key_spacing_v8/`. Authority: `CANONICAL_MANUSCRIPT_FIG1.md` and `.json`; earlier artwork preserved.

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "approved_candidate_exact_copy": true,
+  "only_svg_change": "Observed to Measured in panel c visible y label and existing invisible duplicate",
+  "source_tables_byte_identical": true,
+  "previous_canonical_preserved": true,
+  "PDF_PNG": "Exported from updated SVG; PDF Arial embedded, PNG 450 dpi"
+}

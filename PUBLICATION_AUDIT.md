@@ -1,3 +1,7 @@
+# Current canonical manuscript Figure 2 — 2026-10-04
+
+The approved Measured-label Figure 2 is frozen in `manuscript/figure2_canonical_20261004/`. The authoritative `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json` now points there. This is a label-only artwork promotion; data and statistics remain the August 31 canonical analysis. The older submission-canonical section below is historical and its artwork path is superseded; its scientific provenance remains valid.
+
 # Phytoformer publication-readiness audit
 
 ## SUBMISSION-CANONICAL Nature Plants Figure 2 (frozen 2026-08-31)
