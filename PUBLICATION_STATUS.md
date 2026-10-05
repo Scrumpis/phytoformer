@@ -1,3 +1,24 @@
+## Canonical manuscript Extended Data Fig. 2 freeze — 2026-10-04
+
+- User-approved final v3 (CAGE-seq legend) frozen in `manuscript/extended_data_figure2_canonical_20261004/`; SVG/PDF/450-dpi PNG exact copies. Authority: `CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json` and `.md`. Prior candidates and main figures preserved.
+- Branch `publication-audit-hpc`, starting commit `566d6ebc66719c41ec49f9e180c9209a77d3af8b`. Source data/statistics unchanged; all 176 improve, displayed mean Δr 0.115. Freeze includes complete plotted table, provenance, environment record, code, historical references and SHA256SUMS.
+- Executed package hash checks, `python3 manuscript/extended_data_figure2_canonical_20261004/code/verify_freeze.py`, and staged whitespace checks excluding byte-preserved CRLF TSVs/R session record: PASS. Final requested CAGE→CAGE-seq legend edit and its text width were the only additional SVG changes; exports regenerated using existing librsvg/Cairo. No inference or scientific changes during freeze. Current package edit/export code uses archived v1 artwork and local font configuration. Executed v3 code/render.sh, legend reversibility validation and visual PNG review: PASS.
+- User authorized canonical freeze and commit; no push requested. Commit records this entry; unrelated working-tree changes excluded. No unresolved issue or HPC action. Smallest next action: use frozen exports for manuscript.
+
+## Extended Data Fig. 2 panel-b axes and outer margins — 2026-10-04
+
+- Branch `publication-audit-hpc`, commit `566d6ebc66719c41ec49f9e180c9209a77d3af8b`.
+- New exports in `publication_figures_20261004_extended_data_fig2_axes_margins_v2/`: zero reference line removed, panel b x-axis restored, left/right canvas trimmed to 4.403-mm margins (average of unchanged top/bottom). No scaling; all other SVG content and all data/statistics unchanged. v1 preserved.
+- Executed package code/render.sh (revise_svg.py plus existing system librsvg/Cairo export), pdffonts, pdfimages, Cairo raster-margin assertions and git diff --check: PASS. Final PNG visually reviewed. A default-Python Pillow measurement failed due to absent Pillow; Cairo measurement passed. Final formats vector SVG/PDF and 450-dpi PNG (2930 × 1470); canvas 468.82 × 235.28 pt.
+- validation.json proves exact parent recovery after reversing authorized edits; margin_validation.json records measured 78/86/78/70 pixel margins; source/provenance copies and SHA256SUMS retained. No unresolved issue or HPC action. Smallest next action: user review/use revised exports. No commit or push.
+
+## Extended Data Fig. 2 requested publication polish — 2026-10-04
+
+- Branch `publication-audit-hpc`, commit `566d6ebc66719c41ec49f9e180c9209a77d3af8b`.
+- Revised only Extended Data Fig. 2 in `publication_figures_20261004_extended_data_fig2_polish_v1/`: teal ATAC squares, purple ChIP circles, golden-brown CAGE triangles, matching legend and requested possessive axis titles without colons. All other SVG elements byte-identical; input table/statistics unchanged; 176/176 and mean Δr 0.115 preserved.
+- Executed existing-SIF render.sh (sandbox extraction failed; approved retry passed), preserve_geometry.py (PASS), system-Python export_formats.py (PASS), pdffonts/pdfimages and git diff --check (PASS); final PNG visually reviewed. Formats SVG/PDF/450-dpi PNG; original 183 × 83 mm geometry retained via original-SVG coordinate preservation. Code, source copies, parent provenance, validation and hashes in output package.
+- Prior exports and main figures preserved. No unresolved issue, HPC job, commit or push. Smallest next action: use/review the revised exports.
+
 ## Canonical manuscript Figure 2 freeze — 2026-10-04
 
 - User-approved Measured-label Fig2 frozen at `manuscript/figure2_canonical_20261004/`: full SVG/PDF/PNG and standalone c exact copies of the approved candidate. Existing Figure 2 canonical JSON/Markdown authority updated; prior external package preserved.
