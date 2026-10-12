@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "checks": [
+    "package hashes: /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure1_canonical_20261004",
+    "package hashes: /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004",
+    "package hashes: /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/extended_data_figure2_canonical_20261004",
+    "package hashes: /mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure",
+    "sealed Figure 3 analysis-code hashes match current scripts",
+    "95 distinct unchanged test windows; all full inputs disjoint across/within splits",
+    "independent validation-only selector reproduces channels 42/81",
+    "all seven Figure 3b local correlations independently recomputed from exact-coordinate BigWigs; used BWs rehashed",
+    "24 retrieval summary formulas and exact saved BED intersections verified",
+    "Figure 1d and Figure 2c local correlations independently reproduced from plotted arrays",
+    "Figure 2b all 42 subset runs/provenance and 14 mean/SE aggregates verified",
+    "supplementary metadata/CSV identity and Extended Data paired differences verified"
+  ],
+  "coverage": {
+    "test_windows": 95,
+    "validation_windows": 92,
+    "test_bins": 85120,
+    "nonredundant_evaluated_bp": 10895360,
+    "nonredundant_test_input_bp": 18677760,
+    "test_scaffolds": [
+      "scaffold_1",
+      "scaffold_13",
+      "scaffold_14",
+      "scaffold_2",
+      "scaffold_3",
+      "scaffold_5",
+      "scaffold_6",
+      "scaffold_7",
+      "scaffold_8",
+      "scaffold_9"
+    ],
+    "all_frozen_test_windows_used": true,
+    "full_input_overlap_pairs": 0,
+    "initial_counts": {
+      "train": 818,
+      "valid": 94,
+      "test": 95
+    },
+    "final_counts": {
+      "train": 761,
+      "valid": 92,
+      "test": 95
+    }
+  },
+  "fig1": {
+    "observed_best_median": 0.19615490429706514,
+    "shuffled_best_median": 0.05306457051619304,
+    "all_pair_median": 0.02485463731785468,
+    "category_permutation_P": 4.999950000499995e-05,
+    "category_P_scope": "175 observed recipient maxima across five classes; not observed-vs-null"
+  },
+  "fig2": {
+    "n_tracks": 176,
+    "windows": 46,
+    "bins_per_window": 896,
+    "mean_pearson": 0.7372829224914312,
+    "median_pearson": 0.748722106218338,
+    "min_pearson": 0.422479897737503,
+    "max_pearson": 0.8695999979972839
+  },
+  "hashed_artifacts": 400,
+  "limitations": [
+    "no current editable manuscript",
+    "epoch44 attribution unresolved",
+    "no model execution; prior strict-loading evidence retained",
+    "no homology or genome representativeness test"
+  ]
+}

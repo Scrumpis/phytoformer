@@ -1,0 +1,34 @@
+--- a/PUBLICATION_PATHS.local.yaml
++++ b/PUBLICATION_PATHS.local.yaml
+@@ -1,3 +1,5 @@
++# Submission authority is CANONICAL_SCIENTIFIC_MANIFEST.json (Nature Genetics).
++# Legacy source-only/ Nature Plants entries remain below for historical context.
+ # Local locations of Phytoformer publication artifacts
+ 
+ #
+@@ -47,21 +49,21 @@
+ alyrata_averaged_bigwig_root: "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws"
+ 
+ checkpoints:
+-athaliana_full_finetuned: "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth"
++athaliana_full_finetuned: "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth"
+ minimal_track_checkpoint_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
+ 
+ predictions:
+ human_to_athaliana_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/predictions"
+-athaliana_to_alyrata_root: "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions"
++athaliana_to_alyrata_root: "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions"
+ 
+ figures:
+ figure1_result_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/eval_zero_shot"
+ figure2_full_finetuning_result_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune"
+ figure2_minimal_track_result_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
+-figure3_result_root: "/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/eval_zero_shot/per_target"
++figure3_result_root: "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2"
+ 
+ manuscript:
+-current_draft: "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer_paper_NP.pdf"
++current_draft: "" # Current editable draft not located; NP PDF is obsolete history.
+ 
+ submission_canonical:
+   nature_plants_figure2_root: "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3"

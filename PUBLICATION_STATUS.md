@@ -1,3 +1,40 @@
+## Figure3a requested alignment v16 — 2026-10-12
+
+- Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. Created new-only `publication_figures_20261012_fig3a_alignment_v16/`; v15 and frozen Figure2 preserved. Title x15.97pt matches3b Active; matrix right504.26pt matches3c axes. Row labels/matrix shifted right; tile widths2.386875pt; associated label and legend centers adjusted. Vertical geometry/typography unchanged.
+- Existing code/build.py with repository fontconfig and librsvg/Cairo rendered saved352correlations; enformer Python code/validate.py PASS: all176tracks, cell colors/order, row bytes and text preserved; exact lower b/c SVG and PNG pixels unchanged. FullPNG visually reviewed; git diff --check and manifest verification PASS. No inference/statistical recomputation, jobs, installs, commit/push or scientific lineage changes.
+- Central manifest/active candidate references now v16, explicitly UNFROZEN. Saved code diff, input/provenance hashes, SVG/PDF/450dpiPNG, independent alignment checks and SHA256SUMS. Smallest next action: user review v16; further edits/freeze only as directed. No HPC action required.
+
+## Approved Figure 2 freeze; Figure 3 heatmap working candidate — 2026-10-12
+
+- Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; user explicitly approved recovered Figure2 and requested freeze. Canonical manuscript package now `manuscript/figure2_canonical_20261012/`; SVG/PDF/PNG and panel files copied exactly from approved recovery without rendering. Both176-track distributions, final refined style and Measured label retained. All historical packages preserved, no commit/push requested or performed.
+- Central manifest and Figure2 component JSON/Markdown now point to the October12 package, exact scratch-overlay assembler, SVG edit/export scripts, paired176 table/bin counts, scratch model and statistics. Freeze record, SHA256SUMS and verify_freeze.py guard approved hashes plus expected panels/series/medians. README/readable authority/QC point to current package; October4 package remains recoverable historical artwork.
+- User requested heatmap for3a and explicitly withheld Figure3 freeze. Latest v15 `publication_figures_20261005_fig3a_finishing_v15/` is active manuscript candidate (standalone heatmap and full composite); its existing hashes verified and bound in manifest. All176outputs/352correlations including H3n1; prior validator PASS preserved. September4v2 scientific model/data/statistics remain canonical. Sealed violin artwork retained as historical presentation/scientific reference. No Figure3 edits, regeneration, inference or new analysis.
+- Executed `python3 -B audit/figure2_recovery_20261012/freeze_approved.py` (PASS); `python3 -B manuscript/figure2_canonical_20261012/verify_freeze.py` (PASS); `python3 -B audit/manuscript_freeze_20261012/verify_manifest.py` (PASS,437small hashes/all sizes); approved-source equality checks and `git diff --check` (PASS). Exact freeze approval and historical authority snapshots in new package.
+- Smallest next action: user-directed Figure3 heatmap edits/review, then explicit artwork-freeze approval. Current editable manuscript remains separate submission dependency. Figure2 artwork final; no HPC/user action needed for its scientific result. No cleanup, jobs, package installs or shared environment changes.
+
+## Figure 2 regression recovery — 2026-10-12
+
+- Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; existing dirty changes preserved. No commit/push/jobs/cleanup.
+- Recovered finalized scratch-overlay composite in `publication_figures_20260910_scratch_comparison/`, including final histogram and panel-b title refinements. October4 `update_labels.py` selected August31 v3 artwork, not this revision; commit `566d6eb` froze the wrong-parent output. Direct bytes prove the October edit only changed its chosen parent's text; loss is source-selection/artwork regression, not a changed analysis or missing input. The earlier final audit correctly hashed the recorded October package but failed to reconcile the newer saved scratch revision; artwork-final recommendation superseded.
+- Proposed recovery `publication_figures_20261012_fig2_recovered_measured_v1/`: full and standalone c SVG/PDF/450-dpi PNG plus a/b SVG, small source tables, exact assembler snapshot, hashes and validations. Complete source SVG identical to finalized scratch revision except two Observed→Measured nodes. Original/current outputs untouched. Four original input TSVs byte-identical; all176 track identities and metric pairs verified, both independently reconstructed histograms sum176. Correct final epoch66 full model and validated scratch seed42 control preserved; same46 test windows/896bins/176tracks. Panel b title regression also restored; other b non-text elements identical; c SVG identical to current approved Measured panel.
+- Successful commands: `python3 -B audit/figure2_recovery_20261012/recover.py`; `env -u LD_LIBRARY_PATH /usr/bin/python3 -B publication_figures_20261012_fig2_recovered_measured_v1/export_formats.py`; `check_artwork.py` label-only/expected-series check (PASS); unchanged Figure1/3 reference comparisons; `python3 -B audit/manuscript_freeze_20261012/verify_manifest.py`; `pdffonts`, `pdfimages -list`, `git diff --check`. Regression gate demonstrably rejects October4 missing-scratch SVG and synthetic stroke change. Default renderer probes failed (missing gi/Cairo library-path conflict), documented existing system renderer with child-process cleared library path passed. No installs/environment edits.
+- Rendered old SVG in `/tmp/phytoformer_fig2_recovery_reference_20261012` using identical renderer; Pillow/NumPy comparison (existing enformer environment) PASS: pixel differences confined to Measured label, full bbox[134,2224,167,2413], c bbox[0,1142,24,1331]. Exported PNG inspected; embedded Arial/vector PDF confirmed. Source SVG hash14565e97915943b38ee1b66f08b8cba21685d894edb689d0a80c2b46400786d8. Original R previews may rasterize italics/dashes differently; same-renderer preservation is exact outside approved label.
+- Durable audit `audit/figure2_recovery_20261012/REPORT.md`, explicit diffs, lightweight FIGURE_QC.json/.md and strict read-only complete-SVG checker. Central manifest adds explicit Figure2 artwork-freeze hold, retains current paths/hashes, records candidate as proposed only. User approval required before promotion of visually/scientifically different frozen artwork.
+- Smallest next action: user visually approve recovery, then promote existing candidate and update sole canonical hashes/expected scratch requirement together. No scientific reanalysis/HPC action needed. Current editable manuscript remains a separate submission dependency. Figures1/3/supplementary artwork unchanged; scientific analyses remain final, Figure2 artwork freeze pending.
+
+## Final scientific reconciliation and canonical lineage — 2026-10-12
+
+- Branch `publication-audit-hpc`; starting/current commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. Pre-existing dirty files and all scientific outputs preserved. No commit/push requested or performed.
+- User accepted recommendation B from `audit/figure3_canonical_choice_20261005/REPORT.md`: September 4 v2 is canonical for **all Figure 3 panels and associated statistics**, based on model identity, final preprocessing, Figure 2 consistency and selection/evaluation separation. August 31 downstream outputs are historical; its corrected target dataset remains canonical. Existing sealed violin artwork retained; October 5 heatmap v15 remains an unpromoted presentation candidate.
+- Created sole cross-figure authority `CANONICAL_SCIENTIFIC_MANIFEST.json` and readable `.md`, covering all ten main panels, exact scripts/results/figures/hashes, split/configuration/model evidence, 42 Figure 2b run identities, limitations and superseded Figure 3 sources. Component contracts now delegate to it and name Nature Genetics. No duplicate datasets/checkpoints or regenerated scientific results.
+- Figure 3c: all 95 original/frozen test windows, 85,120 bins, 10,895,360 nonredundant evaluated bp, ten scaffolds; no scaffold 4 test window. All full-context within/cross-split overlap counts independently zero. Validation-only selection reproduces channels 42/81 from 92 valid windows (27/41 same-mark candidates). All 24 formula summaries and exact saved BED intersections verified. Metric is cumulative top-q predicted/observed bin-overlap enrichment over analytical random-set expectation, not called-peak recovery. At 1%: H3K4me3 12.868468× (110 overlaps; precision0.128806/recall0.129108), H3K27me3 13.359537× (115;0.133721/0.134977). Both have zero overlap at0.1%; monotonic higher-confidence recovery is unsupported. Retain panel with precise proof-of-concept wording; no new experiment needed.
+- Final Figure 2/3 checkpoint rehashed: `52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`, epoch66 selected/74 stopped, actual FP16/Adam2e-4/625warmup/max100 protocol. Found epoch44 stopping in two distinct subset runs (selected36,32/128outputs); exact historical manuscript attribution unresolved, not a blocker for the identified final model. Original frozen Figure2 plotting script located/hash verified despite current optional-overlay edits.
+- Checked frozen Figure1/Figure2/ExtendedData2/Figure3 package hashes; directly reproduced Figure1d/Figure2c local correlations and all seven Figure3b local r values from exact BigWigs; checked Figure2b 14 mean/SE aggregates and 42 run/subset records; rehashed probe heads; verified supplementary metadata, CSV equality and paired differences. H2A.Z global/category/local scopes reconciled; Figure3a violin excludes TotalH3n1 (175 displayed of176 computed per target). Supplementary generation-time Figure2 contract bytes found unchanged in previous_canonical_manifest.json.
+- Successful commands: `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -B audit/manuscript_freeze_20261012/collect.py`; same Python `-B manuscript/figure1_canonical_20261004/verify_freeze.py`; `python3 -B manuscript/extended_data_figure2_canonical_20261004/code/verify_freeze.py`; `python3 -B audit/manuscript_freeze_20261012/verify_manifest.py`; `git diff --check`. Collector PASS,400 bound artifact hashes; manifest verifier PASS,392 small hashes/all sizes. Audit-code schema assumptions were corrected before final successful run; no production defect inferred from them. No inference/model execution, GPU, Slurm, installs or new statistical tests.
+- Preserved paths: Figure1/2/ExtendedData2 October4 frozen packages; Figure3 `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2`; audit diagnostics/report/proposed exact text/diffs under `audit/manuscript_freeze_20261012/`. Local obsolete checkpoint/prediction/result/manuscript aliases corrected; historical wrappers explicitly classified in README; local-path file remains machine-specific and ignored.
+- **Remaining submission dependency:** current editable manuscript and current supplementary text/package not located after searches across repository/adjacent project roots; obsolete NP PDF is explicitly not authoritative. Precise proposed Results/Methods/legend corrections are ready in `MANUSCRIPT_CORRECTIONS.md`; no manuscript or figure file was edited. Cannot certify current writing or a complete manuscript freeze without that source.
+- Freeze recommendation: existing analyses can be scientifically final with the documented restrained claims. Smallest next action: locate current editable draft/supplementary writing, apply only needed prepared corrections and seal source/submission exports. No HPC job required. Optional broader retrieval, additional nulls/homology work and unresolved historical epoch44 attribution are not new-experiment submission blockers.
+
 ## Canonical manuscript Extended Data Fig. 2 freeze — 2026-10-04
 
 - User-approved final v3 (CAGE-seq legend) frozen in `manuscript/extended_data_figure2_canonical_20261004/`; SVG/PDF/450-dpi PNG exact copies. Authority: `CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json` and `.md`. Prior candidates and main figures preserved.
@@ -33,7 +70,200 @@
 - Branch `publication-audit-hpc`, starting commit `11bb642ebe9b1d897c22149f474cad4e9004e0fc`. Executed Enformer Python `verify_freeze.py`: PASS for artifact/package hashes, complete observed/shuffled maxima and audited identity counts. Original read-only audit reproduced category permutation in memory; freeze introduced no recomputation of correlations or artwork.
 - Commit authorized by user; no push performed. Unrelated working-tree edits and previous candidates remain outside this freeze commit. Smallest next action: user push and use frozen artwork/audit for manuscript; no HPC job required.
 
+## Figure 1c fixed-y strip refinement, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- New publication_figures_20260923_fig1c_fixed_strips_v1/ contains full/standalone
+  SVG/PDF/PNG and audit. Only plotting logic changed: all 15 strips now have one
+  fixed y, 0.14 strip spacing, common 0.75-mm circles, gray/blue/best opacity
+  0.35/0.45/0.90. No jitter; transcription's raw dots naturally partially overlap.
+- Parent quantile/raw dot table, sources, categories and statistics byte-identical.
+  validate.py passed fixed-y/order/count/size checks, independent quantile and
+  summary checks, hashes, a/b/d SVG equality and unchanged pixels outside c.
+  Existing-SIF render passed after approved sandbox-extraction retry. Embedded
+  Arial/vector PDF checks, standalone visual review and whitespace checks passed.
+- No canonical/prior overwrite or other panel change. Next action: user review.
+
+## Figure 1c compact quantile-dot candidate, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- Created publication_figures_20260923_fig1c_quantile_dots_v1/ with full/standalone
+  SVG/PDF/PNG, exact source/statistic copies, plotted-dot table, audit and hashes.
+- Each category has tightly grouped Shuffled / All comparisons / Best matches
+  strips: 100 equally weighted empirical quantiles per pairwise strip at
+  0.5th–99.5th percentiles; every best match remains a raw dot. Transcription has
+  three explicit raw salmon dots. Small vertical visibility offsets only; no
+  smoothing, stacking, x jitter or summary glyphs. Strip spacing reduced .31→.17.
+- prepare_quantiles.py reproduced all 15 descriptive summaries; render.sh passed
+  in existing SIF after approved sandbox-extraction retry; validate.py passed
+  independent sorted-array quantile checks, 175 exact raw values, categories,
+  common built x limits, all 1,175 dots, source/statistic/prior-candidate hashes.
+  a/b/d SVGs byte-identical; full-figure pixels outside c unchanged. PDF Arial/
+  vector checks and visual panel review passed. No fallback for this request.
+- No canonical overwrite, scientific change, other-panel edit or HPC job.
+  Next action: user visual review of quantile-dot candidate.
+
+## Figure 1c dot candidate and authorized summary fallback, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- Created publication_figures_20260923_fig1c_dots_v1/ and
+  publication_figures_20260923_fig1c_dots_summary_v1/ (full/standalone SVG/PDF/PNG).
+- Primary: common 0.01 bins; circles only; full pairwise dot = 20,000 correlations,
+  fractional remainder encoded by opacity; best-match dot = one target. Three
+  transcription best matches retain raw x values. All 549 dots conserve bin mass.
+  Different dot units explicitly documented in audit/caption; small pairwise
+  samples are visually faint. No KDE/smoothing or statistical/data modifications.
+- Visual limitation triggered authorized fallback: median circles, IQR segments,
+  5th–95th whiskers on the identical grouped/shared axis. This is clearer for small
+  samples; quantile whiskers are descriptive, not confidence intervals.
+- Added 15 n/mean/median/SD/IQR/Q05/Q95 summaries, plus Q25/Q75; independently
+  verified from canonical arrays. Population SD ddof=0. Existing stats unchanged.
+- Ran prepare.py, make_dots.py, both existing-SIF render.sh scripts and validate.py
+  for both candidates; PDF and visual checks passed. Sandbox extraction retries
+  approved. Initial bin-center clipping fixed using unchanged expanded axis limits.
+  Final source/prior-output hashes, a/b/d SVGs and pixels outside c unchanged.
+- Audit, full precision TSVs, count/dot tables and hashes retained. No canonical
+  overwrite, HPC job or other figure change. Next: review candidates/dot encoding.
+
+## Figure 1c 5 × 3 matrix candidate, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- Created publication_figures_20260923_fig1c_matrix_v1/ with full/standalone
+  SVG/PDF/PNG, source/statistic copies, code, audit, hashes and validation.
+- Five category rows × Shuffled / All comparisons / Best matches columns;
+  one normalized density per cell with median markers. Transcription best matches
+  use three exact-value ticks, no KDE. No legend, gridlines, overlays or footer.
+- All 15 cells use identical built x limits [-0.31132372061993535,
+  0.4464371406719249], preserving the preceding range/expansion. Original
+  typography/colors/dimensions and a/b/d device geometry retained.
+- render.sh passed in existing SIF after sandbox extraction failure/approved retry.
+  validate.py passed all input/prior-candidate hashes, source/statistic copies,
+  categories/counts/medians, common scales, 14 normalized KDEs and n=3 exception.
+  a/b/d SVGs byte-identical; full-figure pixel changes confined to c. PDF Arial/
+  vector checks and visual standalone PNG review passed.
+- No canonical or reviewed-candidate overwrite, scientific recomputation, other
+  panel changes or HPC job. Next action: user visual review of matrix candidate.
+
+## Figure 1c stacked three-subrow candidate, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- New publication_figures_20260923_fig1c_stacked_v1/ contains full Figure 1 and
+  standalone c SVG/PDF/PNG, exact source/statistic copies, code, hashes and audit.
+- Each of five ordered category blocks has top gray Shuffled density, middle
+  blue All comparisons density, bottom colored Best matches points and black
+  median tick. Equal density height, separate bands, larger intercategory gaps,
+  original shared Pearson-r limits, fonts/colors/dimensions; no best-match KDE.
+- Existing SIF render.sh passed after approved retry of sandbox extraction failure.
+  validate.py passed input/prior-candidate hashes, unchanged statistics, 175 best
+  points/medians, counts, equal heights, disjoint subrows/order and common scale.
+  a/b/d SVGs byte-identical; full-figure pixel changes confined to c. Embedded
+  Arial/vector PDF checks and visual standalone panel inspection passed.
+- No canonical or prior candidate overwrite, scientific recomputation, other
+  panel changes or HPC job. Smallest next action: user visual review.
+
+## Figure 1c horizontal-row candidate, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- Created publication_figures_20260923_fig1c_horizontal_v1/ with full and standalone
+  c SVG/PDF/PNG, code, copied sources/statistics, README, hashes and validation.
+  Previous split/nested designs abandoned as options but preserved on disk.
+- Five horizontal category rows: equal-peak gray/blue pairwise densities, colored
+  best-match point strips and short black median ticks; shared Pearson-r x-axis,
+  required legend, no best-match KDE or shuffled-best marker, no grids/prose.
+- Rendered in existing SIF after approved sandbox retry. Fixed assembler alignment
+  by replacing only c's drawing in the original device-specific gtable. Final
+  render passed without warnings; source/statistic hashes and a/b/d SVGs unchanged.
+  Full-figure pixel differences confined to c; medians, points, counts, density
+  heights and Pearson range validated by validate.py. PDF font/vector checks and
+  visual full-figure inspection passed. Intermediate layout failures documented.
+- No scientific recomputation, canonical overwrite, or other figure changes.
+  Next action: user review; no HPC or unresolved scientific action required.
+
+## Figure 1c two-design comparison, 2026-09-23
+
+- Branch publication-audit-hpc, commit 11bb642ebe9b1d897c22149f474cad4e9004e0fc.
+- Created publication_figures_20260923_fig1c_comparison_v1/ with nested_violins
+  and best_match_points candidates (full figure and standalone c SVG/PDF/PNG).
+  compare.html provides side-by-side panels; README.md includes caption wording.
+- Split pairwise half-violins restore one center/category. A overlays narrow
+  best-match violins; B overlays best-match points and shuffled-best median ticks.
+  Required legend wording, category colors/order, no footer/gridlines, original
+  dimensions and y limits preserved. Transcription best matches remain points.
+- Both render.sh commands succeeded in the existing SIF after approved retries
+  for sandbox extraction failure. validate.py passed exact source/statistics and
+  a/b/d SVG preservation, old/canonical hash checks, medians and y-range checks,
+  PDF font/vector inspection. Both panel PNGs visually inspected successfully.
+- No scientific recomputation, other-panel redesign, canonical overwrite, jobs,
+  or unresolved numerical issues. Next action: user chooses preferred design.
+
+## Figure 1 collaborator distribution candidate, 2026-09-14
+
+- Branch `publication-audit-hpc`, base commit `11bb642ebe9b1d897c22149f474cad4e9004e0fc`.
+- Created `publication_figures_20260914_fig1_collaborator_v1/`: full SVG/PDF/PNG,
+  isolated pipeline snapshot, byte-identical canonical v7 source copies, full-precision
+  overall/category tables, target-level shuffled-max QC, 10,000 bootstrap draws,
+  input hashes, validation.json and AUDIT.md. Canonical files remain unchanged.
+- Verified complete unique 176 × 5,313 matrices, exact TSV/binary and best-hit
+  equality, canonical category counts 56/11/64/41/3 and explicit total-H3 exclusion.
+  Panel a/b/d SVGs are byte-identical to v7. No established numerical discrepancy.
+- Panel c adds offset gray null / blue total / category-colored best-hit densities;
+  equal maximum widths, median bars, common Pearson scale, no grids. Existing
+  transcription best-hit points retained. No fourth distribution plotted.
+- Mean difference 0.028730342517585 (paired target-block 95% CI
+  0.02355838133580545–0.033860833470708895); population variance ratio
+  15.571128709674873 (13.626519264651916–17.80570833627527).
+  Seed 20260914; 10,000 draws, all 176 tracks, complete paired human-output blocks.
+  Intervals are conditional on the single canonical shuffle, not study-level CIs.
+- Executed existing Enformer Python on code/prepare.py and code/report.py;
+  bash code/render.sh in the existing plotting SIF; pdfinfo/pdffonts/pdfimages;
+  visual PNG inspection. All final checks passed. Initial sandbox container
+  extraction failed; approved retry succeeded. Report sidecar enumeration was
+  corrected and validation rerun successfully. No models, jobs, or other figures.
+- Smallest next action: collaborator visual review of candidate; no canonical
+  promotion or further HPC action performed or required.
+
 # Phytoformer publication-readiness status
+
+## Figure 2b label refinement, 2026-09-10
+
+- Branch publication-audit-hpc, base commit 11bb642. Changed panel-b y-axis
+  to Median Pearson's r (mean ± SE), retaining italic r. Rendered using
+  assemble_fig2_vector.R in plotting SIF; validate.py PASS. Source metrics
+  and panel c unchanged. Updated code snapshots, audit and checksums in
+  publication_figures_20260910_scratch_comparison/; previous artwork preserved
+  in previous_panel_b_label/. Next action: user visual review.
+
+## Figure 2 label refinement, 2026-09-10
+
+- Branch publication-audit-hpc, base commit 11bb642. Aligned median labels
+  and used Pearson's r (italic r) for the comparison histogram x-axis.
+- Ran assemble_fig2_vector.R in the plotting SIF and validate.py: PASS.
+  Exact SVG y-coordinate equality and possessive title/italic r checks pass.
+- Outputs remain publication_figures_20260910_scratch_comparison/; prior
+  artwork preserved in previous_histogram_labels/. Refreshed provenance and
+  checksums. No numerical or Extended Data changes. Next: user visual review.
+
+## Figure 2 scratch overlay and paired Extended Data, 2026-09-10
+
+- Branch `publication-audit-hpc`, base commit `11bb642`. Updated only the
+  optional panel-a overlay path in plots/assemble_fig2_vector.R; added
+  plots/extended_data_scratch_comparison.R and revalidation/figure2_scratch_comparison/.
+- Output: publication_figures_20260910_scratch_comparison/ (SVG/PDF/PNG for
+  both figures, exact source copies, statistics, code snapshots, AUDIT.md,
+  input_hashes.json, validation.json, FIGURE2_REVISION.json and SHA256SUMS).
+  The frozen August parent and its contract remain intact; the new revision
+  records the requested Figure 2 artwork update without changing model results.
+- Executed prepare.py, render.sh in the existing plotting SIF, and validate.py.
+  PASS: 176 matched tracks, canonical fine-tuning mean/median .7372829224914312 /
+  .748722106218338, scratch .6225478738885034 / .6453152596950531; all 176 improve,
+  mean delta .11473504860292781. Shared histogram edges and independently counted
+  bins pass. Panels b/c SVGs and local-correlation table remain byte-identical.
+  All 19 recorded source hashes unchanged. Embedded Arial, vector panels and
+  visual PNG review pass. No training, inference, jobs, or source-result edits.
+- Axis exception: left limit extended to .25 to include scratch minimum .276;
+  original bin lattice retained/extended. Full details and commands in AUDIT.md.
+- Next action: visual manuscript review of the new versioned artwork. No HPC
+  computation or unresolved scientific discrepancy remains.
 
 ## Extended Data paired-delta labels clarified, 2026-09-10
 
@@ -109,6 +339,260 @@
   strand and full replicate-accession lists were not guessed. No unresolved
   scientific source ambiguity. TABLES READY FOR MANUSCRIPT. Next action is
   user review and eventual assignment of submission order/citations.
+
+## Standalone native SIF scratch control verified, 2026-09-09
+
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Supersedes the prior host-only
+  launch recommendation. The user explicitly required native container Python,
+  with no host Conda binding/invocation. All new runtime checks complied.
+- Existing SIF `/mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif`,
+  SHA-256 `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c`,
+  passed native equivalence. No rebuild, replacement, registry pull/push,
+  Candidate A/B launch, SLURM job or held-out evaluation was performed.
+- Native Python is 3.10.12 versus canonical 3.10.8; core numerical/model/TFR
+  versions and every originally locked Enformer/Adam/scheduler/GradScaler
+  source byte match. Three full native CPU constructions reproduce prior host
+  state hashes exactly (42,42,43), with 572 keys and the correct 176-track head.
+- Modified isolated control.py to use sys.executable and installed package
+  resources; retained learned-weight guards. Converted source-lock package
+  paths to location-independent entries with unchanged expected hashes.
+  Added a strict evidence-bound native-SIF environment profile (exact image,
+  Python, package/CUDA versions and proof hashes). launch.py records native
+  launcher command and actual image SHA. Numerical trainer, diagnostics,
+  configs, evaluator, baseline, canonical data/checkpoints remain unchanged.
+- Added standalone_equivalence.py, tests/test_standalone_runtime.py,
+  run_native_sif.sh, STANDALONE_SIF.md; updated README and supersession note
+  in EXECUTION_ENVIRONMENT.md. Full commands and environment differences are
+  in STANDALONE_SIF.md; old locks/evidence preserved under standalone_sif_evidence.
+- Executed native SIF construction/semantic phases. CPU full/partial groups
+  match canonical across 627 attempted boundaries with four injected skips.
+  GPU H200 synthetic FP16 tests match for six attempted boundaries, five
+  successful updates and one injected overflow per implementation. Tiny
+  checkpoint round-trip and BF16 linear/FP32 stored-rate checks pass. Initial
+  GPU assertion incorrectly expected Softplus output to remain BF16; fixed
+  test expectation only, with no production numerical change.
+- Final --containall --cleanenv native runtime confirmed host Conda absent.
+  Six stdlib runtime tests PASS, including real canonical train/valid TFR
+  decoding/RC/jitter parity and negative environment gates. Unmodified CPU
+  preflight.py --output preflight_native_sif_release PASS for architecture,
+  guards, fresh BN, hashes, counts and stage isolation. Its source-lock digest
+  matches current source_lock.json. Final verify_sources/verify_environment
+  and launch.py --help passed. Existing pytest suite was not run natively:
+  pytest is absent, and no packages were installed to obtain it.
+- Evidence under publication_controls/canonical_scratch_20260909/:
+  standalone_sif_evidence/{construction,semantics,package_comparison,final_runtime_gate}.json,
+  runtime_tests_final.log, release_preflight.log, and preflight_native_sif_release/.
+  Container commands used native python and only explicit repo, data, cache,
+  and image binds; final wrapper preserves allocated CUDA_VISIBLE_DEVICES.
+- SIF labels identify docker://scrumpis/enformer-pytorch:0.2. Registry digest
+  not recovered; mutable tag is not an immutable publication pin. Maintained
+  Dockerfile differs from this older image (e.g. pytest addition). Approval
+  applies to the verified SIF bytes, not an untested future Docker rebuild.
+- STANDALONE SIF READY TO LAUNCH. Next action is user manual A/B execution
+  using the standalone commands in a suitable GPU allocation. Full 150-epoch
+  numerical trajectory was not tested or claimed deterministic. No candidate
+  outputs, selection or held-out evaluation directories exist.
+
+## Current frozen Figure 2 provenance re-audit, 2026-09-09
+
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. User requested an urgent
+  read-only audit of the current Chr4-restored v3 figure; no figure, source
+  data, model, prediction, production code or canonical contract was changed.
+- Current root remains
+  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`.
+  Frozen verifier passed all 11 artifacts, generation-code and audit hashes.
+  Panel-a TSV is byte-identical to the canonical evaluator TSV: all 176
+  ordered Pearson values identical, zero differing tracks, maximum delta 0.
+  Mean 0.7372829224914312, median 0.748722106218338; median=0.749 is correct.
+  Independent SciPy Pearson calculations from retained FP32 arrays also match
+  all 176 entries exactly. Little-endian float64 vector SHA-256:
+  `5e0c34e3403029bbcdbd935754ca44a27b81ca9c5bc800a9b255bf274f764896`.
+- Independently verified every panel-c source score against source arrays,
+  decoded canonical TFRecord record 5, proved target equality and historical
+  zero-shot encoded-sequence equality, and reproduced all six displayed r
+  values. Rehashed canonical data, checkpoint, prediction archive and human
+  zero-shot tensor. Panel-b 42 cell metrics, selected target ordering and
+  preprocessing, and 14 mean/SE aggregates passed; probe test-target cache
+  equals canonical full-model targets. Train/valid feature-cache provenance
+  is hash-linked to canonical data. Fine-tuned subset checkpoint binaries
+  were not all rehashed; recorded evaluator identities were checked.
+- 0.731261134147644 is the 16-track fine-tuned mean of three subset medians;
+  it rounds to 0.7313 and is distinct from the full-176 mean 0.7372829225.
+  Panel c intentionally uses preserved illustrative human channels, not
+  current rank-1 channels. Panel b uses three subset draws, all seed42,
+  balanced ATAC/ChIP only; it is not three independent training seeds.
+- Commands executed: `python3 revalidation/figure2_publication/verify_canonical_nature_plants_fig2.py`;
+  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python audit/figure2_current_20260909/check_values.py`;
+  same Python on `audit/figure2_current_20260909/check_provenance.py`; read-only
+  rg searches and cache/SVG checks. All substantive checks PASS. No model
+  inference, training, figure generation or SLURM submission occurred.
+- New evidence and exact paths: `audit/figure2_current_20260909/AUDIT.md`,
+  `panel_a_176_row_comparison.tsv`, `panel_b_42_cell_trace.tsv`,
+  `panel_c_recomputed.tsv`, hashes, historical summaries and numeric-search
+  inventories. Verdict: FIGURE 2 FULLY CANONICAL against frozen contract.
+  No correction required; next action is manuscript wording review to keep
+  mean/median, subset-draw SE and illustrative zero-shot channels distinct.
+
+## Canonical scratch execution environment verified, 2026-09-09
+
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Recovered canonical training
+  and evaluation wrappers activate host `Conda/3` / `enformer`; evaluation
+  provenance explicitly records the absolute Conda Python. No canonical SIF
+  launch command was recovered. Scratch `launch.py` never enters a container.
+- Current image `/mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif`
+  SHA-256 `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c`
+  was built August 28 at 13:45 EDT, after canonical training/evaluation.
+  Its native Python 3.10.12 differs from canonical 3.10.8.
+- Executed image `sha256sum`, `singularity inspect`, native clean-container
+  version/import probes and CPU preflight. Native preflight failed closed on
+  the pinned Python version, before model construction. Full CPU preflight
+  inside the SIF with canonical Conda bound read-only PASSED: random-load
+  guards, seeds, all 572 keys/shapes and canonical data contracts. No forward,
+  optimizer step, checkpoint, GPU job or held-out evaluation occurred.
+- Evidence: `publication_controls/canonical_scratch_20260909/EXECUTION_ENVIRONMENT.md`
+  contains the exact successful container command and provenance paths;
+  `preflight_sif_bound_canonical_conda/results.json` in that package preserves
+  the new PASS evidence. Clean-container pytest was unavailable (no pytest);
+  earlier host tests used module-provided pytest. No packages were installed.
+  Clean host Conda `verify_sources()` and core imports passed using
+  `env -u PYTHONPATH -u PYTHONHOME` with the pinned Python executable.
+- README manual commands now clean inherited Python paths and retain canonical
+  host Conda. No trainer, source lock, image or canonical artifact changed.
+  READY TO LAUNCH on the documented host environment; native SIF is not a
+  drop-in match. GPU execution remains untested in this pass. Smallest next
+  action is user manual Candidate A/B execution in a suitable GPU allocation.
+
+## Canonical attempted-boundary warmup restored, 2026-09-09
+
+- At the user's final pre-launch instruction, restored the isolated scratch
+  trainer's exact preserved warmup callsites: increment global_step after each
+  attempted full or partial optimizer boundary, including GradScaler-suppressed
+  updates; advance LambdaLR through boundary 625. This supersedes the earlier
+  successful-update clock documented below. Plateau gating uses the same
+  canonical attempted counter. No other optimizer, scheduler, accumulation,
+  checkpoint-save or early-stopping behavior was changed in this revision.
+- Separate attempted/successful/suppressed, overflow and nonfinite diagnostics
+  remain active. Resume global_step now preserves the attempted counter;
+  successful updates remain a separate diagnostic field. Both candidate
+  configs, README, source hashes and the canonical trainer diff were updated.
+- Branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Canonical data, checkpoint,
+  preserved code and historical outputs remain unchanged.
+- New regression tests first failed for the intended old warmup mismatch.
+  After the fix, the CPU suite passed 14 tests. Full and partial accumulation
+  fixtures compare extracted scratch and preserved canonical code over 627
+  attempted boundaries, injecting four GradScaler suppressions including near
+  boundary 625. LR trajectories, model tensors, Adam moments and scaler state
+  match exactly; counters independently report 627 attempted, 623 successful,
+  four suppressed. Two expected scheduler warnings arise from deliberately
+  suppressing the first optimizer call while preserving canonical warmup.
+- Executed:
+  `CUDA_VISIBLE_DEVICES='' /mnt/home/john7932/anaconda3/envs/enformer/bin/python
+  -m pytest -q publication_controls/canonical_scratch_20260909/tests/test_control.py`;
+  and the same environment's Python on
+  `publication_controls/canonical_scratch_20260909/preflight.py --output
+  publication_controls/canonical_scratch_20260909/preflight_attempted_boundary`.
+  CPU full-size construction, learned-load guards, same-seed hash equality,
+  changed-seed inequality, all 572 keys/shapes and canonical data checks passed.
+  New evidence preserves prior preflight directories. Source-lock and whitespace
+  checks passed; run, selection and test-evaluation output directories remain
+  absent. No Enformer training, forward pass, GPU job or test evaluation ran.
+- READY TO LAUNCH. Manual Candidate A/B commands in the package README are
+  unchanged. Next action remains user execution in a suitable GPU allocation;
+  no outstanding implementation blocker or new permission request.
+
+## Canonical scratch-control implementation and CPU preflight, 2026-09-09
+
+- Implemented the user-approved isolated package at
+  `publication_controls/canonical_scratch_20260909/` on branch
+  `publication-audit-hpc`, HEAD `72bbb14680dc55e894288e7f0fbb80a5e5765f98`.
+  Preserved pre-existing worktree changes, canonical experiments/TFRs,
+  historical scratch outputs and preserved historical code.
+- Copied the exact comparator trainer/utilities from `d79f9033...`, with a
+  reviewable `CANONICAL_TRAINER_DIFF.patch`; copied the canonical evaluator
+  from evaluation commit `14fda541...`. Added guarded config-only random
+  initialization, frozen data/source/environment checks, seed42 FP16 LR
+  candidates A=2e-4 and B=1e-4 (150 maximum epochs), observational diagnostics,
+  complete epoch-boundary resume state, validation-only selection and separate
+  selected-checkpoint evaluation/comparison. Canonical min_delta saving remains.
+- Explicit requested behavior correction: warmup advances on successful
+  optimizer calls, whereas the preserved comparator counted attempted
+  boundaries. Severe repeated FP16 failures stop without BF16 fallback;
+  incomplete/nonfinite validation cannot select a checkpoint.
+- CPU preflight constructed full-size models only in memory: both seed42
+  states hashed to `f748f69972ecbf61bad92324847d74c5f18908a1bff36b34253a8e4ffb182d83`;
+  seed43 differed. All 572 keys/shapes matched the canonical checkpoint,
+  176-by-3072 adapter and fresh BatchNorm buffers passed, and learned-model
+  loader/state-dict/file-access guards rejected all deliberate attempts.
+  All seven canonical dataset hashes, manifest, 473/46/46 counts and zero
+  input overlaps passed. Initial and subsequent source-bound results are
+  preserved under the package's `preflight_results/`, `preflight_final/`,
+  and final `preflight_release/` evidence directories.
+- Executed the Enformer environment's Python on `preflight.py` and repeated
+  it after final source changes with new output directories. Ran
+  `CUDA_VISIBLE_DEVICES='' /mnt/home/john7932/anaconda3/envs/enformer/bin/python
+  -m pytest -q publication_controls/canonical_scratch_20260909/tests/test_control.py`:
+  13 passed. Tests cover selection/ties, partial groups, baseline AST parity,
+  analytical NLL, corrupted data refusal, actual CPU GradScaler suppression,
+  successful-update warmup, and tiny-fixture resume serialization. Earlier
+  collection intentionally failed before the helper existed; an intermediate
+  11-test run reported an NVML warning, removed by explicitly disabling CUDA
+  for the final CPU tests. No Enformer forward/backward or training occurred.
+- Exact manual A/B, selection and evaluation commands and output locations
+  are in the package README. Runs, selection and evaluation output directories
+  remain absent. GPU memory/FP16 dynamics and GPU evaluation remain unexecuted;
+  no Slurm/GPU allocation was requested. Next action: user manually runs A and
+  B in an H200 allocation, selects by saved-checkpoint validation NLL only
+  (exact tie A), then separately evaluates the selected model. No test-based LR
+  selection or across-seed statistical test is introduced.
+
+## Scratch versus canonical full-176 audit completed, 2026-09-09
+
+- Audited on branch `publication-audit-hpc`, commit
+  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`; preserved the pre-existing dirty
+  worktree. Report and new audit-only evidence are in
+  `audit/scratch_control_20260909/AUDIT.md`, with expanded artifact inventory,
+  original resolved commands, hashes, trajectories, metric checks and checkpoint
+  structure checks in that directory.
+- Recovered three completed genuine random-initialization full-176 controls
+  (seeds 42/43/44), plus the interrupted first seed-42 attempt and distinct
+  four-track pilots. Completed scratch runs early-stopped at 71/86/70 epochs,
+  with 2130/2580/2100 successful optimizer updates. Their old-data metrics must
+  not be contrasted directly with the final canonical-data checkpoint.
+- Verified all seven files in frozen `dataset_403c3e65774b1253` by SHA-256;
+  independently checked 473/46/46 windows and zero expanded input overlaps;
+  verified unchanged 176 identifiers/order/source paths. Old targets differ
+  materially: hard clipping for all assays, and ChIP mean-times-two rather than
+  canonical sum-times-one with soft clipping.
+- Verified canonical checkpoint `52a66b1b...`, its log and prediction archive,
+  all six old full-width control checkpoint hashes, and independent Pearson
+  recomputation from all seven retained prediction archives (maximum discrepancy
+  below 2.4e-7). CPU-loaded scratch states all have the same 572 keys/shapes as
+  canonical, 176-by-3072 adapter weights, and finite state tensors.
+- Confirmed final comparator is FP16/Adam-2e-4, maximum 100 epochs, best 66,
+  stop 74, BF16 held-out evaluation. Its historical log contains two skipped
+  nonfinite training batches. Approximately 2220 optimizer boundaries are
+  reconstructable; actual successful GradScaler parameter updates are not.
+  The old scratch recipe was BF16/Adam-1e-4 with maximum 150 epochs. A clean
+  first-class random-initialization option and numerical/selection protocol
+  alignment are proposed, not implemented.
+- Commands actually run: existing Enformer-environment Python on
+  `audit/scratch_control_20260909/collect_evidence.py` (all assertions passed);
+  inline CPU-only checkpoint key/shape/finiteness inspection and independent
+  historical pretrained seed-42 hash/Pearson check (passed); explicit
+  `sha256sum` of the named target manifest and pinned trainer (matched);
+  Git status/revision/diff, filesystem/content searches, source/log reads,
+  and audit whitespace checks. No training, fresh model construction, inference,
+  cluster job, package installation, canonical-file edit or historical-output
+  overwrite occurred. Spearman/NLL were read from reports, not recomputed.
+- Verdict: READY AFTER MINOR UPDATES, meaning a small implementation/configuration
+  update followed by a full new experiment, not readiness to execute an existing
+  launcher. Smallest next action: user review of the report and precision/save-rule
+  recommendation, then implement and validate a new isolated launcher. Training
+  and any GPU validation remain explicitly unlaunched and require authorization.
 
 Last updated: 2026-09-04
 
@@ -4244,3 +4728,218 @@ recording a target-scale-aware LR comparison).
 - Exact outputs: SVG SHA-256 `d65aabd5c90d3ac6e564f423a40957766fa7dc06a6f53afc2ba8dbc84f00168c`; PDF `6ec59b1e006eedfa48dc600c05d3e516ba6cccc52f12457bba5fa591bb943b99`; PNG `dae296bc5f3e54d6196a112228472137b4f434446341bcbdd08fd7a9c48c4b2f`.
 - Commands executed: publication wrapper to fresh `/tmp` candidates and final v3; independent validator (PASS); `pytest -q tests/publication_readiness/test_fig1_human_zero_shot.py tests/publication_readiness/test_zero_shot_evaluator.py` (17 passed); `pdfinfo`, `pdffonts`, `pdfimages`, and `git diff --check` (PASS). PDF is one 518 × 447 pt page, embeds subsetted Arial/Arial Bold, and contains no raster images.
 - Remaining issue: none identified. Smallest next action is manuscript placement review of v3.
+# 2026-09-04 — Figure 3 regenerated with final canonical A. thaliana checkpoint
+
+- Branch/commit at launch: `publication-audit-hpc` / `72bbb14680dc55e894288e7f0fbb80a5e5765f98` (working tree changes captured in run provenance).
+- New immutable result root: `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2`.
+- Regenerated 176 genome-wide A. lyrata prediction BigWigs in BF16 using only checkpoint SHA-256 `52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`; strict load reported zero missing/unexpected keys.
+- Recomputed the whole-genome 176 x 2 metric grid against canonical sum/scale1/clip192 observations.
+- Figure 3c methodology changed to validation-only same-mark channel selection (92 windows) followed by independent test-window retrieval (95 windows; 85,120 bins). No A. lyrata optimizer/training step was run.
+- Regenerated and validated `Fig3.svg`, `Fig3.pdf`, and source/provenance tables. Final chain audit excludes historical checkpoint/prediction paths.
+- Commands executed successfully: `bash revalidation/run_fig3_final_canonical_checkpoint.sh prepare|predict|evaluate|retrieve|figure|audit|seal`; focused test command `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q tests/publication_readiness/test_fig3_regeneration_contract.py` (`7 passed`); `bash -n ...`; `git diff --check`.
+- Preserved failed preflight only (no predictions): `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904`; it mislabeled the observed-manifest expected hash and is not part of the final chain.
+- Remaining manuscript action: update Figure 3c Methods/caption to state validation-window channel selection and held-out test-window retrieval; old and new retrieval numbers are not like-for-like because their evaluated regions and selection rules differ.
+- Smallest next action: use only the `_v2` root for manuscript/source-data review and Zenodo manifest preparation; exclude checkpoint SHA `243084606d092a8b53426bc5a8a9457f85b420392f2f2dc33f7509a3e4468c1a` and all A. lyrata-fine-tuned checkpoints.
+
+## 2026-10-01 — Figure 1c equal larger dots, two-line labels, wider axis candidate
+
+- Branch/commit: `publication-audit-hpc` / `11bb642ebe9b1d897c22149f474cad4e9004e0fc`; existing working-tree changes preserved.
+- New candidate only: `publication_figures_20261001_fig1c_larger_wider_v1/`; SVG/PDF/PNG complete. Equal ggplot size 0.75→1.30, fixed-y strips preserved, centered two-line category/n labels. Full-figure c x-axis 76.95–269.16→58.17–269.16 SVG pt (9.77% wider), identical numerical limits. Panels a/b/d unchanged.
+- Actual gray/blue rendering audited: 100 deterministic linear empirical quantiles per category at probabilities (i+0.5)/100; full canonical category-specific pairwise tables, not shuffled maxima or random samples. Raw colored points are exact observed maxima per target. Counts/category mapping/source hashes/statistics unchanged. Three transcription points overlap because their exact x values are close.
+- Commands executed: candidate `code/render.sh` (sandbox container extraction failed; approved external rerun succeeded); Enformer environment Python `validate.py` and `code/audit_layers.py` (PASS). Full and isolated c PNG visually inspected. Validation checks canonical byte identity, complete pair grids, independent quantile interpolation, all 15 summaries, 15 fixed-y strips, size equality, a/b/d SVG byte equality and unchanged pixels outside c, vector PDF/embedded Arial.
+- Provenance: candidate `AUDIT.md`, `GRAY_BLUE_BEST_AUDIT.tsv`, `axis_geometry.json`, `validation.json`, retained full statistics and input/preserved hashes. No canonical/prior candidate overwritten; no statistics recalculated for production or inference changed.
+- Remaining note: caption should distinguish quantile dots from raw best matches; current annotation retained. Smallest next action: user review at publication size; no HPC job needed.
+
+## 2026-10-01 — Figure 1 observed-versus-null mean/variance analysis
+
+- Branch/commit: `publication-audit-hpc` / `11bb642ebe9b1d897c22149f474cad4e9004e0fc`; existing working-tree changes preserved.
+- New analysis-only package: `FIG1_OBSERVED_VS_NULL_STATS_20261001/`. Used full v7 canonical observed/shuffled pairwise tables (935,088 each), observed/shuffled best-match tables, and unchanged canonical categories; no quantile dots used for statistics and no figures/manuscript edited.
+- Observed/shuffled mean 0.02983701970037738 / 0.001106677182792377; delta 0.028730342517585. Population variance 0.0027635097786444375 / 0.00017747652274734422; ratio 15.571128709674873. IQR ratio 4.280566060038094. All five classes have larger observed means, medians, variances and IQRs; active histone has the smallest center shift.
+- Broadening is not mainly confined to r>0.1: that region contributes 35.77% of observed variance; negative and central portions also broaden. Full tail, quantile and variance-decomposition diagnostics retained. Transcription still comprises only three plant datasets.
+- All 14 requested Results claims reproduced at stated rounding. Reconstructed existing 100,000-label category-median permutation using canonical 175-target inputs and historical RNG sequence: four exceedances, P=4.999950000499995e-5. No new all-pairs significance framework. Existing September 14 paired target-block bootstrap CIs verified against archived replicates and reused, not re-estimated.
+- Commands successfully executed using `/mnt/home/john7932/anaconda3/envs/enformer/bin/python`: new directory `analyze.py`, `validate_independently.py`, `write_reports.py`. Checks passed: complete unique finite pair grids, exact matrix and maxima equality, categories, independent math.fsum moments/sorted quantiles/counts, all 15 prior summaries, preserved canonical and candidate hashes.
+- Outputs: requested OVERALL/CATEGORY TSVs, CLAIM_VERIFICATION.tsv, RESULTS_TEXT_OPTIONS.md, ANALYSIS_SUMMARY.md, scripts, diagnostics, validation/provenance and hashes. Current `publication_figures_20261001_fig1c_larger_wider_v1/` unchanged in full.
+- Smallest next action: review proposed Results/caption wording; quantile-explicit header recommended but not applied. Limitations: one genomic shuffle, shared outputs/targets and uncertain study independence; no HPC job or further figure action required.
+
+## 2026-10-04 — Corrected Figure 1c best-match versus matched-selection null candidate
+
+- New candidate `publication_figures_20261004_fig1c_best_match_null_v1/` contains full Figure 1 SVG/PDF/PNG and standalone c. The interrupted `publication_figures_20261004_fig1c_paired_violins_v1/` all-pairs attempt is abandoned: wrong statistic for the user's corrected intent; no exports were present at correction.
+- Panel c now uses only canonical observed best matches and shuffled best matches, joined by target index AND identifier: 56/11/64/41/3 per layer. Grouped violins gray left/category-color right; all raw points, black medians, two-line n labels. Transcription uses points/medians without KDE. No all-pair or quantile-dot layer in c.
+- Commands: candidate `code/render.sh` (sandbox failed; approved external run succeeded), Enformer Python `validate.py` PASS. Both observed and shuffled values exactly reproduce maxima of the full 5,313-output grids. Plotted values/medians/category counts unchanged; canonical/prior hashes unchanged; a/b/d SVGs and full-figure pixels outside c unchanged; Arial embedded. Full PNG visually inspected.
+- Source/provenance: candidate AUDIT.md, source_data copies, plotted_best_match_values.tsv, best_match_summary.tsv, validation.json, preserved/output hashes. Only panel c presentation and required status entry changed; no manuscript or other figure edits.
+- Existing all-pair mean/variance conclusions remain applicable to panel a, not the quantity displayed in revised c. Next: review candidate and corresponding caption. No HPC computation needed.
+
+## 2026-10-04 — Figure 1 presentation polish v2
+
+- New candidate `publication_figures_20261004_fig1_polish_v2/`: c uses shared Arial 6-pt y title/5-pt assay labels and black dotted zero line; a legend lowered and stacked Observed above Shuffled; b shuffled-median annotation raised to align with observed median. User's reference to those labels in c was interpreted as b and stated before implementation.
+- No source/statistical/category changes; d SVG unchanged; parent preserved. Existing plotting-container render succeeded after sandbox extraction failure and approved external rerun. `python3 publication_figures_20261004_fig1_polish_v2/validate.py` PASS: preserved hashes, byte-identical sources/plotted values/summaries, annotation alignment and legend order. Full PNG visually inspected.
+- Exports SVG/PDF/PNG and AUDIT.md/validation.json in new candidate. Next: user review; no HPC computation needed.
+
+## 2026-10-04 — Figure 1 legend spacing and paired-violin key v3
+
+- New candidate `publication_figures_20261004_fig1_legend_key_v3/` (SVG/PDF/PNG). Panel a legend baseline gap 4.63→8.62 pt; c text header replaced with compact inside-panel gray-left/green-right Shuffled/Observed schematic violin key.
+- Exact c data violin/point/line/text positions preserved (blank subtitle retains layout); data and statistics unchanged. b/d SVGs byte-identical to parent. Parent and canonical outputs preserved.
+- Existing-container render succeeded with approved external execution after sandbox extraction failure; `python3 publication_figures_20261004_fig1_legend_key_v3/validate.py` PASS; full PNG visually inspected. Audit, validation and parent hashes retained in candidate. Next: user review.
+
+## 2026-10-04 — Figure 1c smaller paired-violin key v4
+
+- New `publication_figures_20261004_fig1_legend_key_v4/` SVG/PDF/PNG: only c schematic key refined, smaller lobed/tapered violin shapes, closer spacing, black internal median bars; Shuffled left, Observed right.
+- Exact main c data geometry/text retained; a/b/d SVGs byte-identical, source/plotted values/statistics unchanged, parent preserved. Existing-container render succeeded after sandbox failure and approved external retry; `python3 publication_figures_20261004_fig1_legend_key_v4/validate.py` PASS. Panel PNG visually inspected. Audit/provenance retained; next action user review.
+
+## 2026-10-04 — Figure 1 legends and Measured track labels v5
+
+- New `publication_figures_20261004_fig1_legends_measured_v5/` full SVG/PDF/PNG: b copies a Observed/Shuffled legend styling and normalized (.80,.77) position; c key separation .56→.48; d three Observed labels changed to Measured. a unchanged; data/statistics preserved.
+- Existing-container render succeeded after sandbox extraction failure and approved external retry. `python3 publication_figures_20261004_fig1_legends_measured_v5/validate.py` PASS: preserved hashes/sources, plotted-value identity, a SVG identity, unchanged b histogram/c data/d track geometry, aligned a/b legend y/style, Measured labels. Full PNG visually inspected.
+- Candidate audit and validation retained; previous/canonical outputs untouched. Next: user review.
+
+## 2026-10-04 — Compact c key and no-legend b, v6
+
+- New `publication_figures_20261004_fig1_compact_key_v6/` full SVG/PDF/PNG. c schematic icons brought substantially closer (.48→.22), shifted down, labels above with .48 separation; same small icons/black bars. b redundant legend removed by restoring v4 b script. a/d unchanged.
+- Data/statistics/main c geometry preserved; source/parent hashes unchanged; a/d SVGs byte-identical, b SVG byte-identical to pre-legend v4. Existing-container render succeeded after sandbox failure and approved retry; python3 candidate validate.py PASS. Full PNG visually inspected. Audit retained; next user review.
+
+## 2026-10-04 — Final c legend gap alignment v7
+
+- New `publication_figures_20261004_fig1_key_alignment_v7/` SVG/PDF/PNG. Right-anchored Shuffled and left-anchored Observed symmetrically about icon-gap center; no icon/data/main-layout movement.
+- Existing-container render passed after sandbox failure/approved retry; python3 candidate validate.py PASS. Text/icon gap centers agree within 0.005 SVG pt rounding. All c geometry unchanged; a/b/d SVGs byte-identical; parent hashes/plotted values/statistics preserved. Audit retained. Next: user review.
+
+## 2026-10-04 — Figure 1c text-gap spacing v8
+
+- New `publication_figures_20261004_fig1_key_spacing_v8/`: text gap widened symmetrically .036→.076 category units, center fixed at 4.47. Icons, bars and data geometry unchanged. Full SVG/PDF/PNG exports; parent preserved.
+- Existing-container render used approved external execution after sandbox extraction failure; validation script checks hashes, unchanged a/b/d, c geometry and aligned gap centers. Next: review wider text spacing.
+
+## 2026-10-04 — Figure 2c label-only Measured SVG
+
+- Updated copy `publication_figures_20261004_fig2c_measured_v1/Fig2.svg` and standalone Fig2c.svg. Only Observed→Measured in c y-label text (visible plus existing invisible duplicate); every other SVG byte unchanged. Canonical August 31 v3 source hash verified and original preserved.
+- `python3 publication_figures_20261004_fig2c_measured_v1/update_labels.py` PASS for exact inverse replacement/source preservation. No re-rendering, data changes, or other panel edits. Audit/validation saved; no commit requested. Next: use updated SVG.
+
+## 2026-10-04 — Figure 2 Measured-label PDF/PNG exports
+
+- Added `publication_figures_20261004_fig2c_measured_v1/Fig2.pdf` and `Fig2.png`, plus standalone c PDF/PNG, from the unchanged label-edited SVG. System librsvg/Cairo with existing Arial font configuration; PNG 450 dpi (3242×2644), PDF 518.74×423.02 pt with embedded Arial.
+- Executed `env -u LD_LIBRARY_PATH /usr/bin/python3 publication_figures_20261004_fig2c_measured_v1/export_formats.py` successfully after resolving a child-process Cairo library-path conflict; pdfinfo/pdffonts verified; full PNG visually inspected. Source SVGs and canonical originals unchanged. No commit requested.
+
+## 2026-10-04 — Exploratory Figure 3a metadata heatmap v1
+
+- Branch/commit: `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; pre-existing worktree changes preserved.
+- New candidate only: `publication_figures_20261004_fig3a_metadata_heatmap_v1/`; standalone panel and composite SVG/PDF/450-dpi PNG, complete `rows.tsv`, `ambiguities.tsv`, `AUDIT.md`, input snapshots, provenance hashes, code, and validation record.
+- All 352 existing `pearson_raw` values reused exactly from final canonical checkpoint whole-genome rankings. No statistics/inference recomputed. Fixed assay blocks, focal marks sorted by matching column; other assays by maximum; index tie-breaker; no metadata sorting/clustering/testing. Preserved the additional H3 channel in n=1 block to retain all 176 outputs.
+- Conservative description-only annotation with per-row assignment reasons and ambiguity flags; guard cell/mesophyll/whole rosette remain other; germination alone unknown. Explicit ambiguous experimental shorthand remains unclear. Standard means no explicit perturbation, not verified untreated control.
+- Current Fig3 and all source files hash-unchanged. Original b/c SVG artwork embedded with unchanged vector coordinates/styles/labels and scale, translated 180 pt. Same-renderer lower-panel pixel check: all pixels identical except 878 within italic-r annotation glyph bounds (translation antialiasing); raster identity is not claimed. Composite is taller (180 × 229.50 mm); exploratory rather than submission size.
+- Commands executed successfully: `FONTCONFIG_FILE="$PWD/plots/fontconfig-phytoformer.conf" python3 publication_figures_20261004_fig3a_metadata_heatmap_v1/code/build.py`; `/mnt/home/john7932/anaconda3/envs/enformer/bin/python publication_figures_20261004_fig3a_metadata_heatmap_v1/code/validate.py` (PASS); `fc-match`, `pdfinfo`, `pdffonts`, SVG parse/source checks, pixel comparison, and visual inspection. Initial R rsvg/cairosvg/fitz dependency probes failed; used existing system librsvg/Cairo instead, no installs.
+- Qualitative view: assay contrast visible; metadata strips heterogeneous/unbalanced, no obvious additional pattern established. Source model/metric scientific correctness inherited from canonical provenance rather than independently revalidated here.
+- Smallest next action: compare candidate with current violin at publication size; no HPC job or user authorization needed for remaining technical work. No canonical promotion performed.
+
+## 2026-10-04 — Compact Figure 3a tissue heatmap v2
+
+- Branch/commit: `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; pre-existing worktree retained. New-only `publication_figures_20261004_fig3a_tissue_heatmap_v2/`: standalone/full SVG/PDF/450-dpi PNG, exact inherited rows.tsv, audit, input snapshots, full parent/canonical hashes and validation.
+- Horizontal 180 × 52.21 mm panel: concise observed-MN47-young-leaf super-header, two mark headers, wider contiguous matrix, one narrow Tissue strip, integrated right-side legends. Experimental strip/title/growth sentence/bottom legends removed. No ordering/classification/data changes or metadata tests.
+- Shared zero-centered limits −0.65/+0.65, maximum absolute observed r rounded upward to 0.05 (observed −0.1202987193/+0.6297852342). No clipped values. All 176 outputs including H3 retained; 352 exact source values verified.
+- Full copy 180 × 168.82 mm. Original b/c vector artwork unchanged in scale/content, translated down 8 pt; same-renderer lower-panel pixel comparison at 450 dpi is exactly identical (zero differences). Current/prior artifacts hash-unchanged.
+- Successfully ran candidate `code/build.py` with existing fontconfig, existing Enformer Python `code/validate.py` (PASS), pdfinfo/pdffonts/fc-match, source/SVG checks and visual inspection. Initial inherited v1 raster-difference expectation failed because actual v2 pixels were equal; corrected check requires zero. No HPC jobs/packages/production changes/commits.
+- Next: assess candidate at publication width beside violin and review caption. Tissue remains qualitative context; no tissue-effect inference. No technical blocker or HPC action remains.
+
+## 2026-10-05 — Figure 3a saturated PuOr typography polish v3
+
+- Branch/commit: `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; existing worktree retained. New-only `publication_figures_20261005_fig3a_puor_heatmap_v3/` includes panel/full SVG/PDF/450-dpi PNG, exact rows.tsv, audit/provenance, snapshots, checksums and validation.
+- True global r minimum −0.12029871926759503, maximum +0.629785234172928; shared normalization exactly ±0.629785234172928 (no rounded limit or independent stretch). Requested #542788/#F7F7F7/#E66101 interpolation; zero neutral. Endpoint display rounded to 10 decimals; unobtrusive observed-range note to 3 decimals.
+- Exact assay-matched target header colors, italic A. lyrata/r, Arial 7-pt bold a/6-pt headers/5-pt labels, narrower closer Tissue strip and aligned right legends. Data, tissue, ordering, grouping, biology and wide geometry unchanged. No metadata tests or inference.
+- Successful commands: candidate `code/build.py` with existing fontconfig; Enformer Python `code/validate.py` (PASS), pdfinfo/pdffonts, visual inspection, checksums and git diff check. Initial syntax error corrected before successful exports. Independent color/limit verification; all 352 source values and 176 rows exact; prior/canonical hashes preserved; lower b/c pixels exactly unchanged under aligned same-renderer comparison.
+- Next: review v3 against violin at publication size. No HPC work, source modifications or canonical promotion.
+
+## 2026-10-05 — Transposed Figure 3a heatmap v4
+
+- Branch/commit: `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. New `publication_figures_20261005_fig3a_transposed_heatmap_v4/`: panel/full SVG/PDF/450-dpi PNG, identical rows.tsv, column_geometry.json, audit, snapshots/hashes/validation. Original/prior artifacts preserved.
+- Two observed A. lyrata target rows × 176 A. thaliana output columns; exact prior grouping/order/values/tissues/colors. Separate species headings, rectangular 9 pt-high horizontal tissue cells, centered vertical colored assay/n labels, A. thaliana tissue legend, ticks −0.630/0/0.630; range note removed. Exact limits ±0.629785234172928 and PuOr palette unchanged.
+- Existing-fontconfig build and Enformer Python validator passed; per-cell transpose/target/ID/tissue checks and independent colors passed. SVG b/c content/scale unchanged; same-renderer raster comparison differs at only 79 pixels, documented rather than claiming pixel identity. Initial inherited exact-pixel check failed and bounded check records the difference. pdfinfo/pdffonts/visual inspection/checksums/git diff checks completed.
+- Geometry stays 180 × 168.82 mm full figure. No source/statistical changes, jobs, installs or canonical promotion. Next: publication-size visual review and caption update for inherited range/normalization; no HPC action needed.
+
+## 2026-10-05 — Figure 3a diagonal charcoal labels / explicit tissue audit v5
+
+- Branch/commit `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; new-only `publication_figures_20261005_fig3a_diagonal_heatmap_v5/` panel/full SVG/PDF/450-dpi PNG, audit TSV, rows, provenance/snapshots/code/validation. Original/prior hashes preserved.
+- Removed top title and MN47; conventional −90° italic-species y-axis title A. lyrata (young leaf), charcoal −58° two-line assay/n labels. Legends tightened; all heatmap/tissue geometry/colors and 176-track order unchanged; H3 n=1 included. Exact r values/normalization unchanged.
+- Printed/saved pre-recoding audit of eight other tracks. Explicit metadata supports guard cell (5), mesophyll (2), whole rosette (1); three specific categories, no guessed leaf source or age-based identity. All eight original gray colors retained under explicitly named shared-gray key; unknown retained. No generic other category remains.
+- Build and independent validator passed: every source cell/ID/order, controlled metadata differences, all correlation/tissue SVG cell attributes exactly equal parent, n sum176, H3 n1, intact b/c SVG and parent hashes. Lower raster differs at79 pixels, recorded; no exact raster identity claim. Full geometry 180 ×164.03 mm; b/c unscaled, moved upward with reduced panel whitespace.
+- Actual commands: existing-fontconfig candidate code/build.py; Enformer Python code/validate.py; pdfinfo/pdffonts, visual inspection, checksums and git diff check. No scientific recomputation, installs, jobs, production changes, commits or canonical promotion. Next: final-width visual/caption review, no HPC work required.
+
+## 2026-10-05 — Figure 3a enlarged matrix / top legends v6
+
+- Branch/commit `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. New-only `publication_figures_20261005_fig3a_top_legends_heatmap_v6/`: panel/full SVG/PDF/PNG, rows/reclassification table, column geometry, audits/provenance/snapshots/checksums/code/validation; originals/prior files hash-preserved.
+- Top tissue key in two tidy rows with top-right Pearson bar; bottom keys removed. Centered two-line −58° assay/n labels, black5pt row labels, explicit italic-species strip label. Matrix starts x65 instead of80; cells2.35 instead of2.25pt wide and23 instead of14pt tall. All separators, assay/column order,176 tracks and352 values/colors preserved; H3n1 retained.
+- User-directed broad display merge leaf/rosette leaf37 + whole rosette1 → rosette38 (original descriptions preserved; not an assertion all sampled leaves were rosette leaves). Separate guard cell5 brown and mesophyll2 yellow-green; shoot9, seedling91, root10, reproductive/seed20, unknown1. No other/shared-gray key. Audit explicitly documents display alias and original metadata.
+- Existing-fontconfig build and Enformer Python validator PASS for exact correlations/order/colors, authorized metadata edits, per-track tissue mapping, centered labels/counts, parent hashes, b/c SVG identity. Lower raster differences79 recorded. pdfinfo/pdffonts, visual inspection, checksums/git diff checks completed. Full geometry180×168.82mm; no HPC jobs/installs/production changes/commits/canonical promotion.
+- Next: publication-size top-key/label review and caption wording for broad rosette class. No HPC work required.
+
+## 2026-10-05 — Figure 3a specific tissue identities / grid legend v7
+
+- Branch/commit `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; new-only `publication_figures_20261005_fig3a_specific_tissues_heatmap_v7/` panel/full SVG/PDF/PNG, rows/source-context recoding table, geometry, audit, provenance/checksums/code/validation; current/prior artifacts preserved.
+-23 original-description classes, with separate leaf/cauline leaf/rosette leaf/rosette; seed/germinating seed/endosperm; flower/bud; pollen/sperm cell types/microspore; root subtypes; guard cell/mesophyll; shoot/seedling/unknown. Only obvious naming normalization, no age-based inference or external metadata lookup; no coarse reproductive or leafcatch-all grouping.
+- Regular5-column grid aligned with matrix left edge; stacked italic-species/tissue strip label; top-rightPearson bar aligned with header. Matrix moved left5pt, width enlarged to2.38pt/cell, same23pt row heights, labels moved to accommodate grid. SAME v6 panel/full dimensions (180×52.21 /180×168.82mm), Arial hierarchy, assay gaps/order/counts and all352 values/heatmap colors; H3n1 retained.
+- Build and independent validator PASS, including explicit metadata sentinels,23 unique classes/colors, all176 columns, canonical value strings, parent hashes and original b/c SVG. Lower raster79differences documented; pdfinfo/pdffonts/visual inspection/checksums/gitdiff checks completed.23-color discrimination limitations disclosed; no unsupported formal accessibility claim.
+- Next: final-width23-category key/caption review; no HPC/installation/production changes/commit/canonical promotion.
+
+## 2026-10-05 — Figure 3a muted broad tissue groups v8
+
+- Branch/commit `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; new-only `publication_figures_20261005_fig3a_broad_tissues_heatmap_v8/` panel/full SVG/PDF/PNG, per-track recoding/rows, audit/provenance/snapshots/geometry/code/validation/checksums. Original/prior sources/artifacts preserved.
+- Exactly requested11 classes: leaf37 (incl cauline/rosette leaf), whole rosette1, shoot9, seedling91, root10(incl non-hair), flower7, seed6, pollen7, guard cell5, mesophyll2, unknown1. Muted colors; seedling sage not orange; tissue qualitative only. No biological inference beyond explicit user display merges.
+- Four-column three-row top key aligned x55 to matrix, upper-right Pearson unchanged. Left margin reduced5pt; column width2.4084,23pt rows, same2.8pt assay gaps; diagonal centered5pt labels unchanged. Panel shortened4pt to144pt; full180×167.41mm. All176 outputs/H3n1 and352 original r values/colors/order preserved.
+- Successful existing-fontconfig build and Enformer validator; explicit full mapping/sentinels, exact source strings/IDs/order/colors, parent hashes and b/c SVG preserved; lower raster79differences documented. pdfinfo/pdffonts, visual inspection, checksums/git diff checked. No source changes/statistical recomputation/installs/jobs/commits/canonical promotion. Next: publication-size review and broad-group caption wording; no HPC needed.
+
+## 2026-10-05 — Figure 3a bottom annotation hierarchy v9
+
+- Branch/commit `publication-audit-hpc` / `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; new-only `publication_figures_20261005_fig3a_bottom_annotations_heatmap_v9/` panel/full SVG/PDF/PNG, byte-identical rows, geometry, audit/provenance/input snapshots/code/validation/checksums; sources/prior artifacts preserved.
+- Matrix expands left x55→50pt,width454.0768pt; unchanged2.8pt assay gaps/176column order,23pt rows. Data moved to top;10pt tissue strip directly below. Centered diagonal assay/n labels, centered italic A. thaliana x-title, two-row compact bottom tissue key and91pt bottom-right Pearson bar with centered title and close edge/midpoint ticks. No strip label/redundant annotations.
+- All352 values/heatmap fills,11 tissue assignments/colors/counts remain exact; H3n1 retained. Actual limits±0.629785234172928 (±0.630 display only). Full180×166mm, b/c original SVG intact/unscaled at original positions;79raster differences reported rather than claiming exact raster identity.
+- Existing-fontconfig build and Enformer validator PASS, including byte-table identity, source strings/order/colors, below-strip placement and title/legend geometry, original/prior hashes. pdfinfo/pdffonts/visual inspection/checksums/git diff complete. No metric recomputation/recoding/installs/jobs/commits/canonical promotion. Next: final-width bottom-hierarchy/caption review; no HPC needed.
+
+## 2026-10-05 — Fig. 3a single top legend candidate v10
+
+Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. Created `publication_figures_20261005_fig3a_single_top_legend_v10/` without overwriting canonical or prior figures. All 11 tissue keys now occupy one compact top row beside the compact Pearson bar. Expanded-left matrix, below-matrix tissue strip, diagonal centered assay/count labels, and italic bottom species title are preserved; body moved down 18 pt with unchanged panel dimensions.
+
+Executed the candidate `code/build.py` with repository fontconfig and `code/validate.py` using the existing Enformer environment: PASS; exact correlations, track ordering, tissue assignments, colors, and 176 tracks including H3 n=1 preserved. Input hashes/snapshots, row table, geometry, audit, validation, and SVG/PDF/PNG panel/full-figure outputs are retained in the candidate directory. Canonical lower SVG remains intact/unscaled; raster comparison has 79 differing pixels, so pixel identity is not claimed. No scientific calculations changed. Next action: visual review of candidate; no HPC work required.
+
+## 2026-10-05 — Fig. 3a centered frequency-ordered top legend v11
+
+Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. Created `publication_figures_20261005_fig3a_centered_top_legend_v11/`, preserving canonical/prior outputs. Added italic-species tissue heading, sorted legend keys by descending frequency (stable ties), doubled legend/bar separation to32pt and centered combined composition across510.24pt width. Canonical shared-theme legend title6pt/entry5pt; panel key7pt explicitly preserved per user. All body geometry,176tracks/H3n1,352correlations, colors/assignments/order unchanged.
+
+Executed existing-fontconfig build and Enformer validator: PASS. PDF size/font checks and panel visual inspection completed. Original b/c SVG intact/unscaled;79lower-raster differences inherited, pixel identity not claimed. Audit, source/theme snapshots/hashes, rows/geometry/provenance/validation and panel/full SVG/PDF/PNG retained. No scientific changes or unresolved computational blockers. Next: visual review; no HPC work required.
+
+## 2026-10-05 — Fig. 3a distinct tissue palette / optical alignment v12
+
+Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. New-only `publication_figures_20261005_fig3a_distinct_tissues_v12/` panel/full SVG/PDF/PNG, audit, source snapshots/hashes, rows/geometry/provenance/validation/checksums. User selected optical alignment: tissue legend shifted right12pt to leave20pt gap before fixed Pearson bar; heading centered over tissue keys. Exact requested11-color palette applied to legend and strip, unknown darker gray. Canvas/body/fonts, all176tracks including H3n1,352correlations, ordering/assignments/group boundaries and heatmap colors unchanged.
+
+Executed existing-fontconfig build and Enformer validator: PASS. Panel visually inspected; pdfinfo/pdffonts confirm existing dimensions and embedded non-Type-3 fonts; git diff check passed. Original b/c vector content intact/unscaled;79lower-raster differences inherited and disclosed. No scientific recomputation, canonical promotion, installs or jobs. Next: candidate visual review; no HPC work required.
+
+## 2026-10-05 — Fig. 3a pastel tissue colors v13
+
+Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. New-only publication_figures_20261005_fig3a_pastel_tissues_v13/ with panel/full SVG/PDF/PNG, audit, inputs, provenance/geometry/rows/validation/checksums. Tissue colors softened by25% white blend; hue families retained and unknown gray. All176tracks/H3n1,352Pearson values, order/assignments/boundaries, heatmap colors, typography and geometry unchanged. Existing-fontconfig build and Enformer validator PASS; panel visually inspected; original lower SVG intact/unscaled with79inherited raster differences disclosed. No scientific changes/jobs/installs/canonical promotion. Next: visual review; no HPC required.
+
+## 2026-10-05 — Fig. 3a right-aligned assay labels v14
+
+Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. New-only publication_figures_20261005_fig3a_right_aligned_labels_v14/ panel/full SVG/PDF/PNG with audit/provenance/inputs/rows/geometry/validation/checksums. Two-line −58° assay labels right-align as blocks at assay midpoint, baseline95pt (six below strip), retaining centered n; shorter labels now sit close to strip. All176tracks/H3n1,352correlations, pastel colors/assignments/order/matrix geometry and remaining artwork unchanged. Existing-system-Python build and Enformer validator PASS; visual inspection completed. Initial Enformer render library-discovery failure corrected using established system renderer; no environment changes. Original b/c vector intact/unscaled,79inherited raster differences. Next: visual review; no HPC required.
+
+## 2026-10-05 — Fig. 3 draft finishing v15
+
+Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. New-only publication_figures_20261005_fig3a_finishing_v15/ panel/full SVG/PDF/PNG with audit/inputs/rows/provenance/geometry/validation/checksums. Matrix expands from same upper-left: columns2.4668pt(+1.23%), rows25pt(+8.7%), strip11pt. Top combined legend centered over matrix,20pt gap preserved. Group-label positions updated; H3 inset4pt avoids clipping. X-title moves up3pt; row/y-title positions recentered. All176tracks/H3n1,352values, order/boundaries/assignments/colors/fonts unchanged; b/c original vectors and positions intact,79inherited raster differences disclosed. Existing-fontconfig build and Enformer validator PASS; final panel visually inspected; no scientific recalculation/jobs/installs/promotion. Next: draft review; no HPC required.
+
+## 2026-10-05 — Figure 3 all-panel provenance audit; cosmetic work stopped
+
+- Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`; pre-existing dirty state preserved. Audit only: no canonical input/result/artwork, production code, configuration, checkpoint or remote changed; no rendering/inference/Slurm job/commit/freeze.
+- Evidence/report: `audit/figure3_provenance_20261005/REPORT.md`; individual source paths/UTC mtimes/sizes/SHA256 in `file_inventory.tsv`; matrix entries/groups, independently reconstructed browser arrays/correlations, all recovered enrichment summaries/implementations, BED-set checks and pre-touch comparison retained alongside audit scripts.
+- User-specified violin fingerprints identify August31 `figure3_canonical_targets_20260831` results and `canonical_figure3_sum1_softclip192_20260831` artwork. Heatmap v1–v15 explicitly inherited September4 `figure3_final_canonical_ath_checkpoint_20260904_v2`, previously designated canonical by repository status. This is an unresolved scientific authority conflict, not permission to silently revert/promote either result set.
+- Panel a: same176 IDs/two targets, all352 correlations unequal; maximum absolute difference0.3088363466976425. Heatmap parsed float64 values exactly equal September4 rankings. Reference matched H3K4me3 median0.5185897464; H3K27ac0.5373165222, H3K9ac0.4597887160, H3K36me3 0.3518095323;21/176 >0.5. H3K27me3 median0.3450090862/max0.4323219426. Supplied H2A.Z0.31–0.33 does NOT match reference median0.133946/max0.255955; September4 selected-track value0.315354 must not be mixed into reference assertions.
+- Panel b: independently reproduced seven old/new local correlations directly from BWs to <5.56e-16. Same scaffold4 inclusive21900000–21950000 and2001 display bins; all prediction bins differ for six distinct channels, observed arrays identical. Cause: checkpoint/prediction replacement (recorded old243084… vs new52a66…). Browser input BWs match archived prediction hashes.
+- Panel c: reference whole-genome channels164/33,1,546,064 bins gives H3K4me3 84.085253/29.996112/22.412613/16.294413 at0.1/0.5/1/2%; H3K27me3 0/8.225827/11.803892/10.056180. Current validation-selected channels42/81 on95 held-out test windows,85,120 bins gives H3K4me3 0/6.097556/12.868468/13.463565. Checkpoint/channel/population all differ.98 recovered overlap-enrichment rows checked independently from counts;48 plotted summary BED sets/intersections validated.4/8/16/32% absent; no interpolation or generation.
+- Root cause: explicit source-root choice following earlier canonical-status promotion, not latest-file/mtime discovery. Lower heatmap SVG structurally equals September4 archived artwork.397 sources match pre-touch hashes/sizes despite changed September28 timestamps; historical source chronology retained in audit. Latent first-existing-path, broad c-summary regex and insufficient threshold-cache provenance risks documented separately.
+- Commands executed successfully: existing Enformer Python `-B audit/figure3_provenance_20261005/{audit,supplement,chronology,report}.py`; read-only git/rg/cat/head/sed/ls and inline CSV/JSON analysis. Full checkpoint/model loading, all176 BW-to-Pearson recalculation, whole-genome rank/quantile recalculation, preprocessing/TFRecords and cache contents were not rerun. No pytest/figure regeneration claim.
+- Smallest next action: review recovered reference versus documented September4 scientific authority change and resolve intended H2A.Z statistic before selecting/freezing any inputs. No HPC job required for review. Cosmetic editing remains stopped; no production fix or canonical freeze implemented.
+- Final audit-only verification executed: existing Enformer Python `-B audit/figure3_provenance_20261005/verify.py`: PASS (352 matrix entries,7 browser comparisons,98 enrichment rows,48 BED checks,412 source hashes/sizes stable). Audit package SHA256SUMS written. Historical code checksum comparison retains14 entries/3 mismatches; current dirty scripts are not treated as exact historical revisions.
+
+## 2026-10-05 — Scientific Fig3 canonical-choice audit (no promotion)
+
+- Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. New audit only: `audit/figure3_canonical_choice_20261005/REPORT.md`, authority occurrences/git evidence, source hashes, independent validation-channel choice, historical median-channel/H2A.Z rows, verification and package checksums. No pointers, production plotting scripts, figures, result files, manuscript or checkpoints changed; no regeneration/inference/Slurm/commit.
+- Recommendation B: September4 scientific lineage for all3panels because its52a66… checkpoint is byte-identical to finalFig2 model; Aug31 uses separate July27 training run243084… with old mean/scale2/hard-clipped ChIP targets. Recomputed both complete checkpoint hashes. Final frozenFig2a 176-row table is byte-identical to designated Aug28 evaluation. New model selectedepoch66/completed74; historical epoch32/completed40. Performance/date/canonical filename was not the selection criterion.
+- Promotion records: Sep4 status explicitly chooses_v2/excludes old checkpoint; untracked final wrapper encodes exact model/manifest and validation→test stages; run identity created2026-09-04T21:44:41Z. Status promotion is uncommitted, not attributed to launch-base commit72bbb…. Committed Sep10 table provenance11bb642 explicitly endorses_v2. Stale target-preprocessing README still callsAug31 downstream canonical. Intentional scientific implementation is evidenced; original human approval/rationale prose is not recovered.
+- Panelc: historical manuscript note says median-representative same-mark outputs; channels164/33 independently equal medians in pre-Aug26 table. Aug31 inherited those IDs although actual median channels changed144/23. Sep4 deliberately optimizes validationPearson among27/41same-mark candidates and evaluates85,120bins in95test windows; independent selector reproduces42/81. It is held-out signal retrieval, not genome-wide retrieval scoring or median-output performance. Model weights are zero-shot, but output selection uses A.lyrata validation observations and must be disclosed.
+- H2A.Z origin recovered: historical zero_shot/eval_zero_shot/pairwise_metrics.tsv, individualindex139/SRR11680167_avg2 givesactive0.3120985909/repressive0.3306716361. Copied legacyR script has literal0.31/0.33; git label present at3eda127(June23). Values are not category medians or proven locus correlations. Earliest original checkpoint/region identity remains unsealed; currentSep4global0.315354 is a separate value, not origin ofJune label.
+- User clarified supplied manuscriptPDF is obsolete. It is retained only as historical evidence of median-channel rationale/H2A.Z wording; no current manuscript inconsistency asserted. Updated manuscript alignment remains unverified. RecommendationB follows model/design evidence independently of thatPDF; actual protocol finalAdam2e-4/FP16/warmup625/max100epochs should be used when reviewing current manuscript.
+- Executed pdftotext extraction, sha256sum of both checkpoints, git/rg/context/source inspection and existing EnformerPython `-B audit/figure3_canonical_choice_20261005/collect.py` and `verify.py`. VerificationPASS: modelhashes, finalFig2table equality, epoch66/74, selector42/81, historicalH2A.Z values and184unchanged source hashes. No pytest/model-execution claim. Preserved earlier numerical audit unchanged.
+- Next smallest action: review recommendationB and updated manuscript's retrieval objective/wording before canonical freeze. No HPCjob needed for review. If median-representative whole-genome retrieval is still required, separately authorize a newfinal-model analysis; do not mix oldmodelc with finalmodela/b. Canonical promotion and cosmetic work remain stopped.

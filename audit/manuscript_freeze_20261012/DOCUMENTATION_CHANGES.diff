@@ -1,0 +1,132 @@
+diff --git a/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json b/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json
+index 246bd06..81c16f9 100644
+--- a/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json
++++ b/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json
+@@ -27,5 +27,7 @@
+     1470
+   ],
+   "png_dpi": 450,
+-  "note": "Exact approved v3 artwork; assay palette/shapes and titles revised in v1; v2 removes zero reference line, adds histogram x-axis and trims outer side margins. Final requested legend correction uses CAGE-seq. All scientific values unchanged. Main Figure 2 authority is separate."
++  "note": "Exact approved v3 artwork; assay palette/shapes and titles revised in v1; v2 removes zero reference line, adds histogram x-axis and trims outer side margins. Final requested legend correction uses CAGE-seq. All scientific values unchanged. Main Figure 2 authority is separate.",
++  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
++  "submission_target": "Nature Genetics"
+ }
+diff --git a/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md b/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md
+index 64fef6f..b2903f5 100644
+--- a/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md
++++ b/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md
+@@ -1,3 +1,5 @@
++> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
++
+ # Canonical manuscript Extended Data Fig. 2
+ 
+ The user-approved scatter/histogram of the paired 176-track scratch versus fine-tuning comparison is frozen at `manuscript/extended_data_figure2_canonical_20261004/`. Machine-readable authority: `CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json`.
+diff --git a/CANONICAL_MANUSCRIPT_FIG1.json b/CANONICAL_MANUSCRIPT_FIG1.json
+index 5aaa609..fe66b49 100644
+--- a/CANONICAL_MANUSCRIPT_FIG1.json
++++ b/CANONICAL_MANUSCRIPT_FIG1.json
+@@ -11,5 +11,7 @@
+     "Fig1.pdf": "6460aa8ce899252865113465d52a5c77c970197e131dbb2e25c82ff7e10115a3",
+     "Fig1.png": "c707df304d093a837dd597db2ff08b00827b023e142c228d1e0d9ffc3c562aaf"
+   },
+-  "note": "Artwork is an exact copy of approved v8. Earlier canonical artwork is retained as history; v7 data identity remains authoritative. Panel c is observed and shuffled target-level maxima, not all-pair distributions."
++  "note": "Artwork is an exact copy of approved v8. Earlier canonical artwork is retained as history; v7 data identity remains authoritative. Panel c is observed and shuffled target-level maxima, not all-pair distributions.",
++  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
++  "submission_target": "Nature Genetics"
+ }
+diff --git a/CANONICAL_MANUSCRIPT_FIG1.md b/CANONICAL_MANUSCRIPT_FIG1.md
+index 1684b17..86d8de1 100644
+--- a/CANONICAL_MANUSCRIPT_FIG1.md
++++ b/CANONICAL_MANUSCRIPT_FIG1.md
+@@ -1,3 +1,5 @@
++> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
++
+ # Canonical manuscript Figure 1 — frozen 2026-10-04
+ 
+ The approved manuscript Figure 1 is frozen at [manuscript/figure1_canonical_20261004](manuscript/figure1_canonical_20261004/), promoted without artwork changes from `publication_figures_20261004_fig1_key_spacing_v8/`.
+diff --git a/PUBLICATION_AUDIT.md b/PUBLICATION_AUDIT.md
+index 9a3443e..9036c58 100644
+--- a/PUBLICATION_AUDIT.md
++++ b/PUBLICATION_AUDIT.md
+@@ -1,3 +1,5 @@
++> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
++
+ # Current canonical manuscript Figure 2 — 2026-10-04
+ 
+ The approved Measured-label Figure 2 is frozen in `manuscript/figure2_canonical_20261004/`. The authoritative `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json` now points there. This is a label-only artwork promotion; data and statistics remain the August 31 canonical analysis. The older submission-canonical section below is historical and its artwork path is superseded; its scientific provenance remains valid.
+diff --git a/README.md b/README.md
+index d886167..43c91c6 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,5 @@
++> Publication artifacts and scientific lineage: see [CANONICAL_SCIENTIFIC_MANIFEST.md](CANONICAL_SCIENTIFIC_MANIFEST.md) and its JSON authority. Use those exact files for the Nature Genetics submission.
++
+ # Containerized Enformer Workflow
+ An end-to-end Enformer workflow for predicting and analyzing cis-regulatory patterns in any eukaryotic data.
+ <p align="center">
+diff --git a/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json b/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json
+index 9d21303..bdb26af 100644
+--- a/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json
++++ b/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json
+@@ -2,7 +2,7 @@
+   "record_type": "nature_plants_submission_canonical_figure",
+   "canonical": true,
+   "frozen": true,
+-  "submission_target": "Nature Plants",
++  "submission_target": "Nature Genetics",
+   "figure": "Figure 2",
+   "canonicalization_date": "2026-10-04",
+   "canonical_output_root": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004",
+@@ -93,7 +93,7 @@
+     "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v2",
+     "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3"
+   ],
+-  "policy": "Only canonical_output_root and the hashes in this contract may be used as Nature Plants Figure 2 or its Results values. Other Figure 2 directories are preserved provenance and are noncanonical unless this contract is explicitly superseded by a new audited canonicalization record.",
++  "policy": "Use canonical_output_root and artifact hashes under the cross-figure authority CANONICAL_SCIENTIFIC_MANIFEST.json for the Nature Genetics submission. Legacy Nature Plants naming is retained for compatibility; older artifacts remain historical.",
+   "presentation_update": {
+     "change": "Panel c Observed \u2192 Measured only",
+     "approved_candidate": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261004_fig2c_measured_v1",
+@@ -101,5 +101,6 @@
+     "previous_manifest": "manuscript/figure2_canonical_20261004/previous_canonical_manifest.json",
+     "starting_commit": "5e52bb6e8796fc4939f85f061304c26c540d4c95",
+     "note": "Original generation_code and scientific identities retained as source provenance; no model, data or statistic changed."
+-  }
++  },
++  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json"
+ }
+diff --git a/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.md b/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.md
+index 7463182..8675b9e 100644
+--- a/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.md
++++ b/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.md
+@@ -1,3 +1,5 @@
++> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
++
+ # Canonical manuscript Figure 2 — frozen 2026-10-04
+ 
+ Use `manuscript/figure2_canonical_20261004/Fig2.svg`, `Fig2.pdf`, or `Fig2.png`. Authority: `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json`.
+diff --git a/revalidation/figure3_target_preprocessing/README.md b/revalidation/figure3_target_preprocessing/README.md
+index 1eede14..5976551 100644
+--- a/revalidation/figure3_target_preprocessing/README.md
++++ b/revalidation/figure3_target_preprocessing/README.md
+@@ -1,5 +1,11 @@
+ # Canonical A. lyrata target correction for Figure 3
+ 
++**Current authority (12 October 2026):** `CANONICAL_SCIENTIFIC_MANIFEST.json`.
++The target dataset described here remains canonical. September 4 v2 now
++supplies all downstream Figure 3 panels/statistics. The August 31 downstream
++results and reproduction command below are historical and must not supply
++submission values. See `revalidation/figure3_publication/README.md`.
++
+ This workflow matches the canonical A. thaliana fine-tuning target semantics:
+ training-only procedural clipping, 128-bp `sum`, scale 1, Basenji's operation
+ order and float dtypes, and leakage-safe sequence windows. The immutable result
+@@ -26,7 +32,7 @@ PHYTOFORMER_FIG3_OUTPUT_ROOT=/path/to/new/figure \
+ bash revalidation/figure3_target_preprocessing/run_corrected_figure3.sh all
+ ```
+ 
+-The canonical downstream result root is
++The historical, superseded downstream result root is
+ `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831`;
+-the canonical artwork is
++the historical, superseded artwork is
+ `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.

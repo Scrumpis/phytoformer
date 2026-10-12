@@ -1,0 +1,55 @@
+--- publication_figures_20261005_fig3a_finishing_v15/code/build.py
++++ publication_figures_20261012_fig3a_alignment_v16/code/build.py
+@@ -2,7 +2,7 @@
+ import csv, json, hashlib, re, shutil, html, collections, ctypes as C, ctypes.util
+ ROOT=Path(__file__).resolve().parents[1]; REPO=ROOT.parent
+ CAN=Path('/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2')
+-PARENT=REPO/'publication_figures_20261005_fig3a_right_aligned_labels_v14'
++PARENT=REPO/'publication_figures_20261005_fig3a_finishing_v15'
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ protected=list(PARENT.rglob('*')); initial={str(p):sha(p) for p in protected if p.is_file()}
+ prior=json.loads((PARENT/'provenance.json').read_text());initial.update(prior['sources_sha256'])
+@@ -33,10 +33,11 @@
+  a=(247,247,247); b=(84,39,136) if v<0 else (230,97,1)
+  return '#'+''.join(f'{round(x+abs(v)/limit*(y-x)):02x}' for x,y in zip(a,b))
+ rect(0,0,W,H,'white');text(2.3,8.45,'a',7,bold=True)
+-svg.append('<text x="7" y="56" transform="rotate(-90 7 56)" text-anchor="middle" font-family="Arial" font-size="6"><tspan font-style="italic">A. lyrata</tspan> (young leaf)</text>')
+-text(45,44.5,'H3K4me3',5,anchor='end')
+-text(45,70.5,'H3K27me3',5,anchor='end')
+-x=50;cw=2.4668;gap=2.8
++svg.append('<text x="15.97" y="56" transform="rotate(-90 15.97 56)" text-anchor="middle" font-family="Arial" font-size="6"><tspan font-style="italic">A. lyrata</tspan> (young leaf)</text>')
++text(53.97,44.5,'H3K4me3',5,anchor='end')
++text(53.97,70.5,'H3K27me3',5,anchor='end')
++matrix_start=58.97; matrix_right=504.26
++x=matrix_start;cw=(matrix_right-matrix_start-9*2.8)/176;gap=2.8
+ column_geometry=[]
+ label_widths=json.loads((ROOT/'inputs/assay_label_widths.json').read_text())
+ for assay,co in zip(assays,ac):
+@@ -54,7 +55,7 @@
+   column_geometry.append({'track_index':int(r['track_index']),'column_order':int(r['final_row_order']),'x_pt':x,'width_pt':cw});x+=cw
+  x+=gap
+ matrix_end=x-gap
+-text((50+matrix_end)/2,130,'<tspan font-style="italic">A. thaliana</tspan>',6,anchor='middle',rich=True)
++text((matrix_start+matrix_end)/2,130,'<tspan font-style="italic">A. thaliana</tspan>',6,anchor='middle',rich=True)
+ # Text widths measured from repository Arial at the unchanged 5 pt key size.
+ legend_text_widths=[8.06,15.29,12.23,18.62,8.62,13.34,10.84,13.34,21.68,22.51,20.01]
+ # Read canonical legend typography from the shared manuscript theme.
+@@ -67,7 +68,7 @@
+ legend_width=sum(5+width_by_tissue[t] for t in tissues)+6*(len(tissues)-1)
+ separation=20
+ parent_legend=json.loads((PARENT/'legend_geometry.json').read_text())
+-legend_start=(50+matrix_end)/2-(legend_width+separation+91)/2
++legend_start=(matrix_start+matrix_end)/2-(legend_width+separation+91)/2
+ legend_x=legend_start
+ text(legend_start+legend_width/2,8,'<tspan font-style="italic">A. thaliana</tspan> tissues',title_size,anchor='middle',rich=True)
+ for t in legend_order:
+@@ -112,7 +113,7 @@
+   if ext=='png':assert png(surface,str(out).encode())==0
+   finish(surface);destroy(ctx);sdestroy(surface)
+ assert all(sha(Path(p))==v for p,v in initial.items())
+-(ROOT/'provenance.json').write_text(json.dumps({'sources_sha256':initial,'sorting':'assay order fixed; H3K4me3 by column 1 descending; H3K27me3 by column 2 descending; all others by maximum descending; ties by channel index','limits':[-limit,limit],'observed_range':[min(values),max(values)],'palette':['#542788','#F7F7F7','#E66101'],'normalization':'symmetric linear about zero; abs(r)/max(abs(global min),abs(global max))','parent':str(PARENT),'canonical_lower_crop_pt':cut,'panel_height_pt':H,'orientation':'2 target rows x 176 output columns','tissue_cell_height_pt':11,'column_width_pt':2.4668,'heatmap_row_height_pt':25,'heatmap_start_x_pt':50,'tissue_colors':dict(zip(tissues,tc)),'row_counts':dict(collections.Counter(r['assay_class'] for r in rows)),'tissue_counts':dict(collections.Counter(r['tissue_context'] for r in rows))},indent=2))
++(ROOT/'provenance.json').write_text(json.dumps({'sources_sha256':initial,'sorting':'assay order fixed; H3K4me3 by column 1 descending; H3K27me3 by column 2 descending; all others by maximum descending; ties by channel index','limits':[-limit,limit],'observed_range':[min(values),max(values)],'palette':['#542788','#F7F7F7','#E66101'],'normalization':'symmetric linear about zero; abs(r)/max(abs(global min),abs(global max))','parent':str(PARENT),'canonical_lower_crop_pt':cut,'panel_height_pt':H,'orientation':'2 target rows x 176 output columns','tissue_cell_height_pt':11,'column_width_pt':cw,'heatmap_row_height_pt':25,'heatmap_start_x_pt':matrix_start,'heatmap_right_x_pt':matrix_right,'y_title_x_pt':15.97,'tissue_colors':dict(zip(tissues,tc)),'row_counts':dict(collections.Counter(r['assay_class'] for r in rows)),'tissue_counts':dict(collections.Counter(r['tissue_context'] for r in rows))},indent=2))
+ print('Tissue categories/counts:',dict(collections.Counter(r['tissue_context'] for r in rows)))
+-print('Updated display palette only; tissue identities unchanged. Finishing pass: tiles widened to 2.4668 pt, rows 25 pt, strip 11 pt; legends centered over matrix.')
++print('Alignment pass: y-title x=15.97 pt; matrix 58.97–504.26 pt; tile width=',cw,'pt. Colors and values unchanged.')
+ print('PASS: 176 unique rows, 352 unchanged pearson_raw values, exact ID/description joins, original inputs unchanged')

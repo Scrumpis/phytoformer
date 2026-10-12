@@ -1,3 +1,5 @@
+> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
+
 # Canonical manuscript Figure 1 — frozen 2026-10-04
 
 The approved manuscript Figure 1 is frozen at [manuscript/figure1_canonical_20261004](manuscript/figure1_canonical_20261004/), promoted without artwork changes from `publication_figures_20261004_fig1_key_spacing_v8/`.

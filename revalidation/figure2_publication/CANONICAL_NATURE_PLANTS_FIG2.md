@@ -1,7 +1,16 @@
-# Canonical manuscript Figure 2 — frozen 2026-10-04
+# Canonical manuscript Figure 2 — frozen 12 October 2026
 
-Use `manuscript/figure2_canonical_20261004/Fig2.svg`, `Fig2.pdf`, or `Fig2.png`. Authority: `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json`.
+Use `manuscript/figure2_canonical_20261012/Fig2.{svg,pdf,png}`.
+Sole scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (Nature Genetics).
+The user explicitly approved the recovered finalized scratch-overlay version.
+Approved SVG/PDF/450-dpi PNG are exact copies, with Measured in panel c.
+Both fine-tuning and scratch-training distributions (176 tracks each) are required.
+Final epoch66 model, matched held-out evaluation and all numerical results retained.
 
-This promotes the approved `publication_figures_20261004_fig2c_measured_v1/` exports unchanged. The only SVG change from the August 31 canonical figure is panel c’s Observed→Measured y-label. PDF and PNG were exported from that SVG with embedded Arial and 450-dpi PNG resolution. Source tables, scientific results, geometry and other labels are unchanged.
-
-The previous external canonical package is preserved at `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`; its contract is retained in the new package as `previous_canonical_manifest.json`. It remains the scientific source, but its artwork is superseded for manuscript use. Do not overwrite the frozen package; use a new version for future changes.
+October4 artwork is superseded: it selected the older August parent and omitted
+the requested scratch overlay. Every historical package remains preserved.
+Full explanation: `audit/figure2_recovery_20261012/REPORT.md`.
+Verify: `python3 -B manuscript/figure2_canonical_20261012/verify_freeze.py`.
+Future changes require a separate candidate and explicit approval before replacement.
+Figure3 scientific lineage remains September4v2; its active v15 heatmap manuscript
+candidate is explicitly unfrozen. See the central manifest for exact paths/hashes.

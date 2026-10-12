@@ -1,3 +1,7 @@
+> Publication artifacts and scientific lineage: see [CANONICAL_SCIENTIFIC_MANIFEST.md](CANONICAL_SCIENTIFIC_MANIFEST.md) and its JSON authority. Use those exact files for the Nature Genetics submission.
+
+> Figure 2: frozen approved scratch-overlay artwork in `manuscript/figure2_canonical_20261012/`. Figure 3: active v15 heatmap candidate, **unfrozen**. Follow the manifest; preserve historical packages.
+
 # Containerized Enformer Workflow
 An end-to-end Enformer workflow for predicting and analyzing cis-regulatory patterns in any eukaryotic data.
 <p align="center">

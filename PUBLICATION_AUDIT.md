@@ -1,3 +1,5 @@
+> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
+
 # Current canonical manuscript Figure 2 — 2026-10-04
 
 The approved Measured-label Figure 2 is frozen in `manuscript/figure2_canonical_20261004/`. The authoritative `revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json` now points there. This is a label-only artwork promotion; data and statistics remain the August 31 canonical analysis. The older submission-canonical section below is historical and its artwork path is superseded; its scientific provenance remains valid.
@@ -725,3 +727,8 @@ Exploratory checks that failed without changing files were also retained in the 
 - Consequently, checkpoint loading, architecture/key identity, exact dependency behavior, TFRecord decoding, split leakage, numerical metrics, cross-species predictions, retrieval curves, and displayed values could not be run or validated.
 - R and shell files were syntax-checked only; plots were not rendered because their input artifacts and package/container environment are absent.
 - The exact archived Zenodo contents, manuscript text, and publication container source/digests were unavailable.
+> Update 12 October 2026: user-approved recovered Figure 2 is frozen in
+> `manuscript/figure2_canonical_20261012/`, retaining both176-track distributions
+> and Measured in c. The October4 single-distribution artwork is historical.
+> Figure3 v15 heatmap is the active manuscript candidate, explicitly **unfrozen**;
+> September4v2 remains its scientific lineage. Follow the central manifest.

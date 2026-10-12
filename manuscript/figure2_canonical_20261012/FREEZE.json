@@ -1,0 +1,16 @@
+{
+  "status": "FROZEN_USER_APPROVED",
+  "approval": "User: That Fig 2 is perfect in the proposed final files of 5. Freeze that and make sure it stays canonical manuscript version.",
+  "approved_source": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261012_fig2_recovered_measured_v1",
+  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "expected_series": [
+    "Fine-tuning",
+    "Scratch training"
+  ],
+  "tracks_per_distribution": 176,
+  "overwrite_policy": "New candidate directory and explicit approval required before replacement",
+  "historical_packages": [
+    "manuscript/figure2_canonical_20261004",
+    "publication_figures_20260910_scratch_comparison"
+  ]
+}

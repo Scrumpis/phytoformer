@@ -1,0 +1,165 @@
+{
+  "authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "replacement_policy": "Explicit user approval required; this file promotes no candidate",
+  "figures": {
+    "1": {
+      "canonical_outputs": [
+        {
+          "path": "manuscript/figure1_canonical_20261004/Fig1.svg",
+          "sha256": "00551680ea22497cdfa7460d82947b9e63af42c6bca0623618b8ca812eb9c2ed",
+          "bytes": 274269
+        },
+        {
+          "path": "manuscript/figure1_canonical_20261004/Fig1.pdf",
+          "sha256": "6460aa8ce899252865113465d52a5c77c970197e131dbb2e25c82ff7e10115a3",
+          "bytes": 91835
+        },
+        {
+          "path": "manuscript/figure1_canonical_20261004/panels/Fig1a.svg",
+          "sha256": "869a820267325d9a149b24889f3a59d73443abf869a519339ec92165a200ea55",
+          "bytes": 50439
+        }
+      ],
+      "panel_ids": [
+        "1a",
+        "1b",
+        "1c",
+        "1d"
+      ],
+      "scientific_source": "Read scripts, model and input records for these panels in the sole authority manifest",
+      "comparison": "check_artwork.py compares complete SVG bytes, preserving all panels, series, labels, geometry and styles",
+      "freeze_status": "existing artifact unchanged"
+    },
+    "2": {
+      "canonical_outputs": [
+        {
+          "path": "manuscript/figure2_canonical_20261012/Fig2.svg",
+          "sha256": "14565e97915943b38ee1b66f08b8cba21685d894edb689d0a80c2b46400786d8",
+          "bytes": 68937
+        },
+        {
+          "path": "manuscript/figure2_canonical_20261012/Fig2.pdf",
+          "sha256": "6d8963ea55a8aa24e773f4c1c2e6f5e80ef346d23d6b03bb7bf25f9779210e27",
+          "bytes": 40120
+        },
+        {
+          "path": "manuscript/figure2_canonical_20261012/Fig2.png",
+          "sha256": "34ccbb47c2bbc6e5c66d6c3cb03417f6317c65369a87fae9e2f9787ec1f10b81",
+          "bytes": 201430
+        }
+      ],
+      "panel_ids": [
+        "2a",
+        "2b",
+        "2c"
+      ],
+      "scientific_source": "Read scripts, model and input records for these panels in the sole authority manifest",
+      "comparison": "check_artwork.py compares complete SVG bytes, preserving all panels, series, labels, geometry and styles",
+      "freeze_status": "FROZEN_USER_APPROVED",
+      "required_series": [
+        "Fine-tuning",
+        "Scratch training",
+        "Fine-tuned",
+        "Linear probe"
+      ],
+      "verification": "python3 -B manuscript/figure2_canonical_20261012/verify_freeze.py"
+    },
+    "3": {
+      "canonical_outputs": [
+        {
+          "path": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.svg",
+          "sha256": "fefde3dd53b0428ee7b0a9816a789cbfbcdbec5e9f6e2bb876bd702889fc1495",
+          "bytes": 960373
+        },
+        {
+          "path": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.pdf",
+          "sha256": "0dbf5c5206c49a1b1b5b28ccc8c287589949c565ced89fdef71484d04ca305ab",
+          "bytes": 188525
+        },
+        {
+          "path": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.png",
+          "sha256": "ba74839e891afb9861530b85437267f46b02dffb77fd3682f0f4d6569f733785",
+          "bytes": 512550
+        }
+      ],
+      "panel_ids": [
+        "3a",
+        "3b",
+        "3c"
+      ],
+      "scientific_source": "Read scripts, model and input records for these panels in the sole authority manifest",
+      "comparison": "check_artwork.py compares complete SVG bytes, preserving all panels, series, labels, geometry and styles",
+      "freeze_status": "UNFROZEN_ACTIVE_HEATMAP_CANDIDATE",
+      "active_manuscript_candidate": {
+        "status": "UNFROZEN_ACTIVE_MANUSCRIPT_CANDIDATE",
+        "panel3a": "Use v16 aligned heatmap as active manuscript artwork candidate; v15 preserved",
+        "scientific_lineage": "September4v2 remains canonical for all Figure3 science/statistics",
+        "candidate_root": "publication_figures_20261012_fig3a_alignment_v16",
+        "artifacts": [
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3a_heatmap.svg",
+            "sha256": "49f61dae1ebd259a787d54fa027b4286e04f5227705fe29293b2385b44e368ad",
+            "bytes": 100035
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3a_heatmap.pdf",
+            "sha256": "166d3ecf69fbd80f1bc5f1f5170e574b63bd12733c2c06b0ad009e917e8201da",
+            "bytes": 40180
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3a_heatmap.png",
+            "sha256": "7c5e7f068ac80f4d0c03b8fdbb86847b9f4b4217a3f5397f97a96e418827fe04",
+            "bytes": 137191
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3_heatmap_candidate.svg",
+            "sha256": "fa5ec49cc0c65c61561e2a907aa7e304cb0f590a8a679b1450c3cf9a632188ff",
+            "bytes": 1060509
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3_heatmap_candidate.pdf",
+            "sha256": "a325d9f247ce86a2e6cba04ae425ae4899dbcb48318b3aaca98127de631bf9c5",
+            "bytes": 106350
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3_heatmap_candidate.png",
+            "sha256": "89d54625a0f35b2bd53271ba612539b473ebc8c648860bf41fd16096f2fef07d",
+            "bytes": 448058
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/rows.tsv",
+            "sha256": "9ed0335ae754828499a550ccd0b033f5eb18743f3b9a68560d98a9c99dcd2440",
+            "bytes": 57386
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/provenance.json",
+            "sha256": "1c7b4d364eb844260454b296ed1d8a5e2584b31c641af7dce7e2ed43f3fe3092",
+            "bytes": 85088
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/validation.json",
+            "sha256": "22f4ad99e9abb2a8b47c5b8ccce30ce172ac850cca3f71dac5d84abc1c8cf996",
+            "bytes": 358
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/code/build.py",
+            "sha256": "3f0bbf3b5950d7e19fa14eb4976e3822e29b97933d4b2207fee8a38a3230bc77",
+            "bytes": 10568
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/code/validate.py",
+            "sha256": "9f857be862ec78a267ef3e0d78cd3d8839e207f5b59dba9ca08c5b7fd522581d",
+            "bytes": 2787
+          },
+          {
+            "path": "publication_figures_20261012_fig3a_alignment_v16/AUDIT.md",
+            "sha256": "8ecf49da14405785f94d859d4501533d9b73966e8ee615faf71003cd2198a1b5",
+            "bytes": 1125
+          }
+        ],
+        "approval": "User requested alignment edits; Figure3 remains unfrozen",
+        "previous_candidate_root": "publication_figures_20261005_fig3a_finishing_v15"
+      }
+    }
+  }
+}

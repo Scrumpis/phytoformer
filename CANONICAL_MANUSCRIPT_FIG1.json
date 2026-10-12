@@ -11,5 +11,7 @@
     "Fig1.pdf": "6460aa8ce899252865113465d52a5c77c970197e131dbb2e25c82ff7e10115a3",
     "Fig1.png": "c707df304d093a837dd597db2ff08b00827b023e142c228d1e0d9ffc3c562aaf"
   },
-  "note": "Artwork is an exact copy of approved v8. Earlier canonical artwork is retained as history; v7 data identity remains authoritative. Panel c is observed and shuffled target-level maxima, not all-pair distributions."
+  "note": "Artwork is an exact copy of approved v8. Earlier canonical artwork is retained as history; v7 data identity remains authoritative. Panel c is observed and shuffled target-level maxima, not all-pair distributions.",
+  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "submission_target": "Nature Genetics"
 }

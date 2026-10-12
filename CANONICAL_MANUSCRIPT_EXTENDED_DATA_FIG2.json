@@ -27,5 +27,7 @@
     1470
   ],
   "png_dpi": 450,
-  "note": "Exact approved v3 artwork; assay palette/shapes and titles revised in v1; v2 removes zero reference line, adds histogram x-axis and trims outer side margins. Final requested legend correction uses CAGE-seq. All scientific values unchanged. Main Figure 2 authority is separate."
+  "note": "Exact approved v3 artwork; assay palette/shapes and titles revised in v1; v2 removes zero reference line, adds histogram x-axis and trims outer side margins. Final requested legend correction uses CAGE-seq. All scientific values unchanged. Main Figure 2 authority is separate.",
+  "scientific_authority": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "submission_target": "Nature Genetics"
 }

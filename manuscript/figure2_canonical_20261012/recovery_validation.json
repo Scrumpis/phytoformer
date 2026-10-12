@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "candidate_status": "PROPOSED_NOT_CANONICAL",
+  "historical_source": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison",
+  "regression_source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3",
+  "current": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004",
+  "fine_tuned_checkpoint": {
+    "run_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100",
+    "checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+    "checkpoint_sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+    "evaluation": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400"
+  },
+  "scratch_checkpoint_sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+  "paired_tracks": 176,
+  "fine_tuned_median": 0.748722106218338,
+  "scratch_median": 0.6453152596950531,
+  "all_four_original_tables_byte_identical": true,
+  "independent_histogram_counts_pass": true,
+  "old_to_recovered_only_change": "Two Observed text nodes to Measured; all other SVG bytes identical",
+  "october4_to_its_source_only_change": "Two Observed text nodes to Measured; wrong historical source chosen",
+  "original_verified_inputs": {
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.svg": "b29e937c156d7452ed8c7f1dc46a08770626d258b18f9ecebdcd58ae3a068a8a",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.pdf": "9f5ff85001e579e5f65e807e6ae356ecabc966f53dfbebe9628230b1dacfeca2",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.png": "6b7b9ba494e9ae38c69a59be69bbcfef5e12e16d015f51d1afc9e50585713237",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2a_per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2b_subset_aggregate_metrics.tsv": "03861a43c41249f7f7186952f4174b7519cc9266e4c2b8a1efe21a6a97e4d34a",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2b_subset_cell_metrics.tsv": "40d324344a6d10451b4a69b4395e26721dc4e3b6c3d6df354ef3e221dc026148",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2c_track_values.tsv": "a275595b73ce4548ff95759435b97cf7c957b25cdc57bbc43631d6f574bd9c97",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.tsv": "7ed04343af55e7a66b5af110e8262761257e3ae90026f41756fa39f87454a4ab",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.md": "5fc1037da3694ca40379689095b00a6cc96f547024b0cd428f10d43402c3861f",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/figure2_source_manifest.json": "4a4f2bb7af929b1480d1d528fd5b1b701e1f08343647922be0c9526e00011460",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/artwork_validation.json": "38763a849a943aba6eb8b4a2bd57438ae56223569b0aad263d75caf5fb6ad30c",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/comparison_selected/paired_176_tracks.tsv": "0d09e4fa9d79417b0381da01c59ecb86ed4b7137d81d5aa74ce243c01d67f7e2",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/evaluation_selected/per_track_metrics.tsv": "bd505062282d2d51d56eec8cad8b81f111d2cfc037300eed374b59a935f7f72d",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/evaluation_selected/provenance.json": "ad399dae5510117a2ae80ff59ac2334b4b7fdfa81fecc218ad8cfa36f5fb0971",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/initialization_proof.json": "14bb773e4943531543099653dbab3a5037709a5913fb1b72673f028dbc436be7",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/comparison_selected/provenance.json": "059cce4d413c2747d63e3cbe867c2b5ef63c69b329f563b002a88d1dc6169a73"
+  },
+  "historical_artifacts": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Extended_Data_scratch_vs_fine_tuning.png": "39c904dd3c527829802e8999deb1dac4833368982eb5bca03f2f3283af583b64",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Fig2.png": "82482ef2286f2339050af09254eae1549b4179fad3c050b5ec51525a7479ddd1",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Extended_Data_scratch_vs_fine_tuning.svg": "ac3c54da03d69c469efe0d6769581950f44f6b35e395b6f5e9d651b774b71faf",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Fig2.svg": "4600bbd95b499edb20595a13003cb5c53220736ba5a49e6dd058e0ae92ceb3b5",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Extended_Data_scratch_vs_fine_tuning.pdf": "af2c627a082289c4827a1a0de662eb63370b5739e8fc8488ed613bb8919b640e",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/Fig2.pdf": "9816a0d0dc35aa265d821283bb97891e24b336bfce7b6e98501c5f5694a3bc2f"
+  },
+  "current_artifacts": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2c.png": "58ee5f89d40ad2fe3c172305919a771a86a75d94d1973d525aa8d701323e3b7b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2c.svg": "94fd382ea24835c55788b8faaaf5764b75bd67a4b98413bd63065297acc5134f",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2c.pdf": "9e6bd29059f27918381afeeb93f5ffa8d4998f2c00ffbea2420bc9f491068fbe",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2.png": "2bf5ed741a55e18369b78ed2efdac4e95b6c38afba27deed34be010f452e2d37",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2.svg": "beb9a599d5595cefe7728e18c20aaea15958fd67a63271b0b53f6e5fae793ae0",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure2_canonical_20261004/Fig2.pdf": "b3ab9f2ff4943e26e9785dd58f442efaba0f2492627edc5b4b06482d9c7449a8"
+  },
+  "unapproved_replacement_forbidden": true
+}

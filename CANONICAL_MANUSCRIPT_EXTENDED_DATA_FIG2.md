@@ -1,3 +1,5 @@
+> Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
+
 # Canonical manuscript Extended Data Fig. 2
 
 The user-approved scatter/histogram of the paired 176-track scratch versus fine-tuning comparison is frozen at `manuscript/extended_data_figure2_canonical_20261004/`. Machine-readable authority: `CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json`.
