@@ -1,5 +1,7 @@
 # Phytoformer submission scientific authority — 12 October 2026
 
+Current additional analyses: see [CURRENT_ANALYSIS_RESULTS.md](CURRENT_ANALYSIS_RESULTS.md) and its [machine-readable registry](CURRENT_ANALYSIS_RESULTS.json) for the 22 October H2A.Z, full176 seed-repeat, Fig1 donor-structure and runtime results. Small numerical records and hashes are committed under `analysis_records/20261022/`. These are current reviewed supplementary candidates; they do not replace approved main-figure/checkpoint decisions or imply automatic manuscript inclusion.
+
 **The sole cross-figure scientific-lineage index is `CANONICAL_SCIENTIFIC_MANIFEST.json`.**
 Submission target: **Nature Genetics**.
 

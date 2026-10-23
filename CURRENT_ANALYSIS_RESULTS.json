@@ -1,0 +1,44 @@
+{
+  "authority": "Current reviewed additional analyses from 2026-10-22; separate from approved main-manuscript results",
+  "status": "completed and reviewed; manuscript selection pending",
+  "index": "CURRENT_ANALYSIS_RESULTS.md",
+  "portable_record": "analysis_records/20261022/RECORD_MANIFEST.json",
+  "verify": "analysis_records/20261022/verify_record.py",
+  "h2az": {
+    "current_summary": "experiments/h2az_only/runs/three_single_track_summary_v1/summary.json",
+    "current_figure": "experiments/h2az_only/runs/three_single_track_summary_v1/Supplement_H2AZ_three_single_track.pdf",
+    "portable_tables": "analysis_records/20261022/h2az",
+    "replicate_unit": "three disjoint one-track datasets; same training seed42",
+    "interpretation": "Both only-mark contexts associated after promoter-distance/GC matching; no context discrimination or pretraining attribution established",
+    "pending": ["matched scratch/frozen-trunk controls", "direct A.lyrata H2A.Z observations unavailable"],
+    "deferred": "three tracks per run, three disjoint runs; not launched"
+  },
+  "full176": {
+    "current_summary": "experiments/full176_seed_repeats/runs/seed41_42_43_summary_v1/summary.json",
+    "portable_tables": "analysis_records/20261022/full176",
+    "seeds": [41, 42, 43],
+    "paper_reference_seed": 42,
+    "paper_reference_checkpoint_sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+    "paper_median_pearson": 0.748722106218338,
+    "paper_mean_pearson": 0.7372829224914312,
+    "selection": "canonical seed42 preserved; all repeats reported; no test-based model replacement",
+    "superseded_as_matched_controls": "older publication_controls_20260727 seeds43/44: different targets and protocol"
+  },
+  "fig1_donor_structure": {
+    "report": "revalidation/fig1_donor_structure_20261022/REPORT_final_v2.md",
+    "results": "revalidation/fig1_donor_structure_20261022/results_v2",
+    "robustness": "revalidation/fig1_donor_structure_20261022/robustness_v1",
+    "figures": "revalidation/fig1_donor_structure_20261022/figures_v4",
+    "portable_tables": "analysis_records/20261022/fig1",
+    "interpretation": "Recipient/donor variation and count-controlled cross-class associations; single genomic shuffle, no new empirical class-enrichment P values",
+    "superseded": ["REPORT.md", "REPORT_final.md", "figures_v1", "figures_v2", "figures_v3"],
+    "main_figure_changed": false
+  },
+  "runtime": {
+    "current_inventory": "experiments/full176_seed_repeats/runs/seed41_42_43_summary_v1/runtime_inventory",
+    "current_figure": "experiments/full176_seed_repeats/runs/seed41_42_43_summary_v1/runtime_table_artwork/Supplementary_runtime_table.pdf",
+    "portable_tables": "analysis_records/20261022/runtime",
+    "caveat": "Older subset times are lower bounds; protocols/stopping differ. One-output genome-wide inference is not a timing estimate for human5313 outputs."
+  },
+  "preservation": "Raw datasets, checkpoints, predictions and logs remain at recorded HPC paths, excluded from Git; Git snapshot is not a backup of these large artifacts"
+}

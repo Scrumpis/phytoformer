@@ -1,0 +1,52 @@
+{
+  "experiment": "h2az_only_col0_22C_seed42_v1",
+  "python": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+  "base_model": "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+  "base_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+  "data": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap",
+  "data_hashes": {
+    "targets.txt": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+    "sequences.bed": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+    "statistics.json": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+  },
+  "ath_fasta": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa",
+  "replicate_metadata": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/replicate_groups_to_curate_man.tsv",
+  "source_index": 139,
+  "identifier": "SRR11680167_avg2",
+  "replicates": ["SRR11680167", "SRR11680168"],
+  "selection_reason": "Wild-type Col-0 14-day seedlings at 22 C; one standard-condition averaged H2A.Z track; fixed from biological metadata before any A. lyrata evaluation.",
+  "training": {
+    "seed": 42,
+    "batch_size": 2,
+    "accum_steps": 8,
+    "epochs": 100,
+    "patience": 8,
+    "min_delta": 0.001,
+    "warmup_steps": 625,
+    "jitter_bp": 3,
+    "learning-rate": 0.0002,
+    "gradient-clip-max-norm": 0.2,
+    "amp-mode": "fp16",
+    "nonfinite-policy": "fail"
+  },
+  "aly_fasta": "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffolds1_15.fa",
+  "aly_gff": "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v2.1.gene_scaffs1-8.gff3",
+  "aly_dataset": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_dataset",
+  "observed_manifest": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/canonical_observed_targets.tsv",
+  "observed_manifest_sha256": "25746ac257cc742ee5280585da056054b165c34d95733e1010e5700b2db40f28",
+  "full_checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+  "full_checkpoint_sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+  "full_prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR11680167_avg2.pred.bin128.bw",
+  "full_prediction_manifest": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/provenance/prediction_bigwigs.sha256",
+  "analysis": {
+    "primary_mark_fraction": 0.1,
+    "sensitivity_mark_fractions": [0.05, 0.2],
+    "high_prediction_fraction": 0.1,
+    "distance_edges_bp": [500, 1000, 2000, 5000, 10000],
+    "gc_edges": [0.3, 0.35, 0.4, 0.45, 0.5],
+    "block_bp": 1000064,
+    "bootstrap_replicates": 200,
+    "seed": 42,
+    "locus": ["scaffold_4", 21900000, 21950000]
+  }
+}

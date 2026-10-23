@@ -1,0 +1,76 @@
+{
+  "created_utc": "2026-10-22T23:34:50.550181+00:00",
+  "canonical_seed": 42,
+  "new_flanking_seeds": [
+    41,
+    43
+  ],
+  "canonical_checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+  "canonical_checkpoint_sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+  "canonical_log_sha256": "61e72f9fed604224a9f424e8e3cb7871981a778353d6c64a0ee7fa75cba1da0a",
+  "canonical_log_observations": {
+    "checkpoint_epoch_one_based": 66,
+    "validation_poisson_nll_rounded_from_log": 8.3791,
+    "termination_epoch_one_based": 74,
+    "early_stopping_triggered": true,
+    "skipped_nonfinite_training_batches": 2,
+    "skipped_nonfinite_validation_batches": 0,
+    "oom_batches": 0
+  },
+  "prior_full_model_seeds": [
+    {
+      "seed": 43,
+      "root": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43",
+      "provenance_sha256": "84319d369493c952953773f15e69b16d540ea88c4731f75dfd6333645708cd8f",
+      "dataset_hashes_recorded": {
+        "targets.txt": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543",
+        "sequences.bed": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+        "statistics.json": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+        "tfrecords/test-0.tfr": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a"
+      },
+      "matching_current_dataset": false,
+      "why_not_matched": "Old mean/scale2/clip32 targets and TFR content; BF16/LR1e-4/max150; BED/statistics match leakage-safe split",
+      "launch_command": "command=singularity exec --nv --bind /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer:/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer --bind /mnt/gs21/scratch/john7932/enformer/athaliana:/mnt/gs21/scratch/john7932/enformer/athaliana --bind /mnt/home/john7932/.cache/huggingface:/mnt/home/john7932/.cache/huggingface --bind /mnt/home/john7932/anaconda3/envs/enformer:/mnt/home/john7932/anaconda3/envs/enformer /mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif /mnt/home/john7932/anaconda3/envs/enformer/bin/python -u /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/finetune/finetune_enformer.py --base_model /mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c --train_glob /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-\\*.tfr --valid_glob /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/valid-\\*.tfr --save_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth --input_num_tracks 176 --num_tracks 176 --batch_size 2 --accum_steps 8 --epochs 150 --patience 8 --min_delta 0.001 --warmup_steps 625 --jitter_bp 3 --seed 43 --learning-rate 1e-4 --gradient-clip-max-norm 0.2 --amp-mode bf16 --gradient-diagnostics boundary --diagnostics_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/diagnostics.jsonl --checkpoint_metadata_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/checkpoint_metadata.json --training_summary_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/training_summary.json --nonfinite-policy fail"
+    },
+    {
+      "seed": 44,
+      "root": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44",
+      "provenance_sha256": "ed5c3b11c302f773f8d58594606a2dde4437d9d662c7d5bb6bb60938ddee9727",
+      "dataset_hashes_recorded": {
+        "targets.txt": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543",
+        "sequences.bed": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+        "statistics.json": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+        "tfrecords/test-0.tfr": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a"
+      },
+      "matching_current_dataset": false,
+      "why_not_matched": "Old mean/scale2/clip32 targets and TFR content; BF16/LR1e-4/max150; BED/statistics match leakage-safe split",
+      "launch_command": "command=singularity exec --nv --bind /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer:/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer --bind /mnt/gs21/scratch/john7932/enformer/athaliana:/mnt/gs21/scratch/john7932/enformer/athaliana --bind /mnt/home/john7932/.cache/huggingface:/mnt/home/john7932/.cache/huggingface --bind /mnt/home/john7932/anaconda3/envs/enformer:/mnt/home/john7932/anaconda3/envs/enformer /mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif /mnt/home/john7932/anaconda3/envs/enformer/bin/python -u /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/finetune/finetune_enformer.py --base_model /mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c --train_glob /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-\\*.tfr --valid_glob /mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/valid-\\*.tfr --save_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/pretrained_all_176_seed44.pth --input_num_tracks 176 --num_tracks 176 --batch_size 2 --accum_steps 8 --epochs 150 --patience 8 --min_delta 0.001 --warmup_steps 625 --jitter_bp 3 --seed 44 --learning-rate 1e-4 --gradient-clip-max-norm 0.2 --amp-mode bf16 --gradient-diagnostics boundary --diagnostics_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/diagnostics.jsonl --checkpoint_metadata_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/checkpoint_metadata.json --training_summary_path /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/training_summary.json --nonfinite-policy fail"
+    }
+  ],
+  "candidate_artifacts": [
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_matched_subset_bf16_lr1e-4/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_matched_subset_bf16_lr1e-4/training_summary.json",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/training_summary.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/training_summary.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/training_summary.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed42/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/training_summary.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/training_summary.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/checkpoint_metadata.json",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/training_summary.json"
+  ],
+  "discovery_scope": [
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_matched_subset_bf16_lr1e-4",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727"
+  ],
+  "conclusion": "No matched seed41/43 repeats established in the canonical full-model roots; old seed43/44 are not substitutes. Queue41/43, retain42 as reference.",
+  "caveat": "No claim that old43/44 had split leakage: recorded BED is already the leakage-safe split; target preprocessing and training protocol are obsolete."
+}

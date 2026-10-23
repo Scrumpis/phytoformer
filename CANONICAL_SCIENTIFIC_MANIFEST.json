@@ -1,5 +1,11 @@
 {
   "authority": "Sole submission scientific-lineage index; component contracts are evidence, not competing choices",
+  "current_reviewed_additional_analyses": {
+    "index": "CURRENT_ANALYSIS_RESULTS.json",
+    "readable_index": "CURRENT_ANALYSIS_RESULTS.md",
+    "portable_record_manifest": "analysis_records/20261022/RECORD_MANIFEST.json",
+    "status": "Current reviewed H2A.Z, full176 seed, Fig1 donor and runtime analyses; not automatic manuscript inclusion or replacement of approved main figures"
+  },
   "submission_target": "Nature Genetics",
   "decision_date": "2026-10-12",
   "branch": "publication-audit-hpc",

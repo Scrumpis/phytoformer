@@ -1,0 +1,16 @@
+{
+  "checkpoint_epoch_one_based": 40,
+  "validation_poisson_nll_rounded_from_log": 8.7299,
+  "termination_epoch_one_based": 48,
+  "early_stopping_triggered": true,
+  "skipped_nonfinite_training_batches": 0,
+  "skipped_nonfinite_validation_batches": 0,
+  "oom_batches": 0,
+  "status": "clean_complete",
+  "seed": 41,
+  "checkpoint_sha256": "590f448c052ca6001f7e5448c8cc03b325843b1e9ab7ae614bbababa75c1a63b",
+  "checkpoint_selection": "Archived canonical rule: validation loss improves saved best by strictly more than0.001; same rule controls early stopping",
+  "validation_values_precision": "rounded4dp in archived trainer log",
+  "training_launcher_wall_seconds": 1974.109317954164,
+  "completion_time_utc": "2026-10-23T00:37:43.596906+00:00"
+}

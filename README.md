@@ -1,5 +1,7 @@
 > Publication artifacts and scientific lineage: see [CANONICAL_SCIENTIFIC_MANIFEST.md](CANONICAL_SCIENTIFIC_MANIFEST.md) and its JSON authority. Use those exact files for the Nature Genetics submission.
 
+> Current reviewed additional analyses (H2A.Z, full-model seed repeats, Fig1 donor structure, runtimes): [CURRENT_ANALYSIS_RESULTS.md](CURRENT_ANALYSIS_RESULTS.md). Includes Git-tracked numerical records, provenance, final HPC output paths, and explicit manuscript-selection status.
+
 > Figure 2: frozen approved scratch-overlay artwork in `manuscript/figure2_canonical_20261012/`. Figure 3: active v15 heatmap candidate, **unfrozen**. Follow the manifest; preserve historical packages.
 
 # Containerized Enformer Workflow

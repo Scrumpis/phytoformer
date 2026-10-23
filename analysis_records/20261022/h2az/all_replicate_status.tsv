@@ -1,0 +1,4 @@
+replicate	source_index	identifier	job_id	path	state	error	elapsed_seconds
+1	139	SRR11680167_avg2	19650537	experiments/h2az_only/runs/primary_seed42_bf16_v3	complete		1822.3429093769519
+2	38	SRR31537811_avg2	19650750	experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1	complete		1360.7301721461117
+3	99	SRR22306265_avg2	19650751	experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1	complete		1776.6263946599793

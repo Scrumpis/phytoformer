@@ -1,0 +1,2 @@
+# Preserve byte-identical source tables, including CRLF and empty final fields.
+*.tsv -text whitespace=-blank-at-eol,cr-at-eol

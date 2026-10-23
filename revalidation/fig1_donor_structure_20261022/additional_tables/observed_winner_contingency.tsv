@@ -1,0 +1,7 @@
+class	Active histone	H2A.Z	H3.3	Accessibility	Repressive histone	CAGE	Chromatin regulators	Architectural	Transcription machinery	RNA processing	Other protein ChIP	Unclassified ChIP
+Active histone	24	0	0	1	0	0	30	0	1	0	0	0
+H2A.Z	1	0	0	2	0	0	5	0	0	0	3	0
+Accessibility	49	0	0	3	5	0	0	0	1	0	4	2
+Repressive histone	4	24	0	3	3	0	0	0	0	1	6	0
+CAGE	0	0	0	0	0	0	3	0	0	0	0	0
+Total H3	1	0	0	0	0	0	0	0	0	0	0	0

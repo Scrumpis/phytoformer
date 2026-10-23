@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "created_utc": "2026-10-23T00:07:56.011303+00:00",
+  "source_sha256": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/primary_seed42_bf16_v3/analysis/metrics.tsv": "59c64dc9b4d5947a42939497c06ca39398f709e77dbe990b55d9509cc4b07042",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/primary_seed42_bf16_v3/analysis/enrichment.tsv": "be2ffefcfcccc3b3d1e3e81f5874fd614dd14ef88769fd4601b643ea8f77eb23",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/primary_seed42_bf16_v3/analysis/bins.tsv.gz": "bc032d2704a74369ff0029a36506e320fe2d7e4dcf45895876ad952820ea1a01",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/primary_seed42_bf16_v3/analysis/illustrative_locus.tsv": "fda0fff4e2509472d50a66176edb26549748cf557c52b296ac5ec1a3c26467ff",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/primary_seed42_bf16_v3/analysis/analysis_provenance.json": "a0b172f4d2e3ef01718c58406103864b4d7c189df5ba6b8c55cbd485c5f8f8b6",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/analysis/metrics.tsv": "c3e5b786bbc9e242510a532ac776a867059c11972737c57cec3de85abe427230",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/analysis/enrichment.tsv": "633e28188e4a4ad0ed585503a218e4fcc8d36214eacc0e230a4fc49fb99f1e28",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/analysis/bins.tsv.gz": "61449d6c3cb262bc0319459b8490f3a1072d5afe5766179bb7ab88525854bbf6",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/analysis/illustrative_locus.tsv": "438fe758740aea4be7cf747b4b4538bf144adccde423696f0c3fc91f5d827ef1",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/analysis/analysis_provenance.json": "c9bf45f68d5a1b9bd5d2eec5d018bb33be7af5ec3679be1ebdc33d1bc1dd07f3",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/analysis/metrics.tsv": "01db828e0cdf81109b2ed530689bdc747168cd3792e4c01fbc1008028d0dc682",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/analysis/enrichment.tsv": "bcb09691d5d72e327c1f6f9af9a9132abb985b203aa0ede79c79bfcdb1f4ee81",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/analysis/bins.tsv.gz": "f0b5fe10262723433568a41c11a3f50962424a8883404848755061373ca65a53",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/analysis/illustrative_locus.tsv": "a71af794a894dfbe4a68a7d47877e3baf8b994df42ef595b7c5977ffbd615c87",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/analysis/analysis_provenance.json": "0565c928f5f4861835209db1d058d16619c3383698553d02311b222799822697"
+  },
+  "n_common_bins": 76958,
+  "support_by_dataset": [
+    {
+      "replicate": 1,
+      "identifier": "SRR11680167_avg2",
+      "both_contexts_pass_gate": true
+    },
+    {
+      "replicate": 2,
+      "identifier": "SRR31537811_avg2",
+      "both_contexts_pass_gate": true
+    },
+    {
+      "replicate": 3,
+      "identifier": "SRR22306265_avg2",
+      "both_contexts_pass_gate": true
+    }
+  ],
+  "datasets_passing": 3,
+  "dataset_replicates": 3,
+  "gate": "Both only-mark categories: mean-difference lower95% block CI>0; high-enrichment lower95% CI>1; shared-support fraction>=0.8",
+  "interpretation": "One output per model is H2A.Z; cross-feature association only. Three different assay datasets are not random-seed replicates. No direct H3K4me3/H3K27me3 prediction or context-discrimination claim; pretraining contribution requires matched controls."
+}

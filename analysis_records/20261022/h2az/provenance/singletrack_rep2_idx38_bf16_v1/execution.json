@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-10-22T23:03:48.098198+00:00",
+  "state": "complete",
+  "stage": "figure",
+  "completed_stages": [
+    "training",
+    "learning_curves",
+    "ath_test",
+    "prediction",
+    "analysis",
+    "figure"
+  ],
+  "pid": 2896987,
+  "host": "nfh-000",
+  "slurm_job_id": "19650750",
+  "smoke_only": false,
+  "stage_started_utc": "2026-10-22T23:26:25.328328+00:00",
+  "finished_utc": "2026-10-22T23:26:28.830849+00:00",
+  "checkpoint_sha256": "f34f0e6e3885e49a688944f67b64c29bb9cc31da55a0cc336409e455734add0a",
+  "controls": "Not launched: Phase 2 requires review of primary associations and available resources",
+  "elapsed_seconds": 1360.7301721461117
+}

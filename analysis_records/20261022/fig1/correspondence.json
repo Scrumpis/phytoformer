@@ -1,0 +1,6 @@
+{
+  "availability_weighted_same_class_expectation": 0.15498911026861337,
+  "observed_same_class_fraction": 0.17142857142857143,
+  "shuffled_same_class_fraction": 0.32,
+  "note": "Availability fraction is descriptive, not a selection-aware null. One shuffled winner table is selection-aware but has no empirical P."
+}

@@ -1,0 +1,160 @@
+{
+  "record_type": "publication_held_out_test_evaluation",
+  "start_time_utc": "2026-10-23T01:10:56.475070+00:00",
+  "completion_time_utc": "2026-10-23T01:11:13.760748+00:00",
+  "final_exit_status": 0,
+  "command": [
+    "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/evaluate_publication_checkpoint.py",
+    "--checkpoint",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/model.pth",
+    "--checkpoint-sha256",
+    "09cd77537e8288290bf653fccfca11421c662a78e551c04b25f7f10b8ff0bd9e",
+    "--base-model-dir",
+    "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+    "--base-model-sha256",
+    "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+    "--test-glob",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-*.tfr",
+    "--statistics",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/statistics.json",
+    "--sequences-bed",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+    "--targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+    "--outdir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation",
+    "--repo-root",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+    "--batch-size",
+    "2",
+    "--seed",
+    "43",
+    "--rc-tta",
+    "--training-amp-mode",
+    "fp16",
+    "--model-selection-statement",
+    "Archived canonical rule: validation loss improves saved best by strictly more than0.001; same rule controls early stopping; no held-out test/A.lyrata selection"
+  ],
+  "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/model.pth",
+  "checkpoint_sha256": "09cd77537e8288290bf653fccfca11421c662a78e551c04b25f7f10b8ff0bd9e",
+  "checkpoint_strict_load": {
+    "succeeded": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "base_model_identifier": "EleutherAI/enformer-official-rough",
+  "base_model_revision": "affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_directory": "/mnt/ffs24/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+  "repository": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+  "git_branch": "publication-audit-hpc",
+  "git_commit": "38a8d56bafe2d44caa7dac1dceecf0bda8d2114b",
+  "git_status_short": "M PUBLICATION_STATUS.md\n M annotation/regulatory_retrieval_metrics.py\n M plots/assemble_fig2_vector.R\n M plots/fig3c_threshold_recovery.R\n M revalidation/figure3_target_preprocessing/audit_corrected_figure3.py\n M revalidation/run_retrieval_threshold_grid.py\n M tests/publication_readiness/test_fig3_regeneration_contract.py\n?? FIG1_OBSERVED_VS_NULL_STATS_20261001/\n?? PRE_TOUCH_PROVENANCE_AUDIT_20260928/\n?? Rplots.pdf\n?? audit/fig1c/plots/\n?? audit/fig1c_stats/plots/\n?? audit/figure2_current_20260909/\n?? audit/figure3_canonical_choice_20261005/\n?? audit/figure3_provenance_20261005/\n?? audit/scratch_control_20260909/\n?? experiments/\n?? plots/extended_data_scratch_comparison.R\n?? publication_audit/fig1a_zero_spike/fig1a_zero_spike_diagnostics.pdf\n?? publication_audit/fig1a_zero_spike/fig1a_zero_spike_diagnostics.png\n?? publication_controls/\n?? publication_controls_20260727/README.md\n?? publication_controls_20260727/STATUS.json\n?? publication_controls_20260727/figures/\n?? publication_controls_20260727/report/\n?? publication_controls_20260727/results/\n?? publication_controls_20260727/run_manifest.json\n?? publication_controls_20260727/runs/\n?? publication_controls_20260727/scripts/evaluate_full176_seed_pair.sh\n?? publication_controls_20260727/scripts/run_full176_seed_pair.sh\n?? publication_controls_20260727/tables/\n?? publication_figures_20260910_scratch_comparison/\n?? publication_figures_20260914_fig1_collaborator_v1/\n?? publication_figures_20260923_fig1c_comparison_v1/\n?? publication_figures_20260923_fig1c_dots_summary_v1/\n?? publication_figures_20260923_fig1c_dots_v1/\n?? publication_figures_20260923_fig1c_fixed_strips_v1/\n?? publication_figures_20260923_fig1c_horizontal_v1/\n?? publication_figures_20260923_fig1c_matrix_v1/\n?? publication_figures_20260923_fig1c_quantile_dots_v1/\n?? publication_figures_20260923_fig1c_stacked_v1/\n?? publication_figures_20261001_fig1c_larger_wider_v1/\n?? publication_figures_20261004_extended_data_fig2_axes_margins_v2/\n?? publication_figures_20261004_extended_data_fig2_cage_seq_v3/\n?? publication_figures_20261004_extended_data_fig2_polish_v1/\n?? publication_figures_20261004_fig1_compact_key_v6/\n?? publication_figures_20261004_fig1_key_alignment_v7/\n?? publication_figures_20261004_fig1_key_spacing_v8/\n?? publication_figures_20261004_fig1_legend_key_v3/\n?? publication_figures_20261004_fig1_legend_key_v4/\n?? publication_figures_20261004_fig1_legends_measured_v5/\n?? publication_figures_20261004_fig1_polish_v2/\n?? publication_figures_20261004_fig1c_best_match_null_v1/\n?? publication_figures_20261004_fig1c_paired_violins_v1/\n?? publication_figures_20261004_fig2c_measured_v1/\n?? publication_figures_20261004_fig3a_metadata_heatmap_v1/\n?? publication_figures_20261004_fig3a_tissue_heatmap_v2/\n?? publication_figures_20261005_fig3a_bottom_annotations_heatmap_v9/\n?? publication_figures_20261005_fig3a_broad_tissues_heatmap_v8/\n?? publication_figures_20261005_fig3a_centered_top_legend_v11/\n?? publication_figures_20261005_fig3a_diagonal_heatmap_v5/\n?? publication_figures_20261005_fig3a_distinct_tissues_v12/\n?? publication_figures_20261005_fig3a_finishing_v15/\n?? publication_figures_20261005_fig3a_pastel_tissues_v13/\n?? publication_figures_20261005_fig3a_puor_heatmap_v3/\n?? publication_figures_20261005_fig3a_right_aligned_labels_v14/\n?? publication_figures_20261005_fig3a_single_top_legend_v10/\n?? publication_figures_20261005_fig3a_specific_tissues_heatmap_v7/\n?? publication_figures_20261005_fig3a_top_legends_heatmap_v6/\n?? publication_figures_20261005_fig3a_transposed_heatmap_v4/\n?? publication_figures_20261012_fig2_recovered_measured_v1/\n?? revalidation/clipping_audit_20260827/assay_class_vs_delta_pearson.pdf\n?? revalidation/clipping_audit_20260827/assay_class_vs_delta_pearson.svg\n?? revalidation/clipping_audit_20260827/canonical_pearson_vs_delta_pearson.pdf\n?? revalidation/clipping_audit_20260827/canonical_pearson_vs_delta_pearson.svg\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_high_correlation_identity_changed.pdf\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_high_correlation_identity_changed.svg\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_high_correlation_stable.pdf\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_high_correlation_stable.svg\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_large_pearson_change_good_rank_alignment.pdf\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_large_pearson_change_good_rank_alignment.svg\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_little_clipped_chip.pdf\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_little_clipped_chip.svg\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_substantially_clipped_atac.pdf\n?? revalidation/clipping_audit_20260827/fig1_softclip_followup/representative_substantially_clipped_atac.svg\n?? revalidation/clipping_audit_20260827/fraction_clipped_vs_delta_pearson.pdf\n?? revalidation/clipping_audit_20260827/fraction_clipped_vs_delta_pearson.svg\n?? revalidation/clipping_audit_20260827/maximum_target_vs_delta_pearson.pdf\n?? revalidation/clipping_audit_20260827/maximum_target_vs_delta_pearson.svg\n?? revalidation/clipping_equivalence_audit_20260827/assay_balance_by_chip_threshold.pdf\n?? revalidation/clipping_equivalence_audit_20260827/assay_balance_by_chip_threshold.svg\n?? revalidation/clipping_equivalence_audit_20260827/chip_64_vs_608_diagnostics.pdf\n?? revalidation/clipping_equivalence_audit_20260827/chip_64_vs_608_diagnostics.svg\n?? revalidation/fig1_donor_structure_20261022/\n?? revalidation/fig2c_revalidation_20260828/SHA256SUMS\n?? revalidation/fig2c_revalidation_20260828/ab_metric_summary.pdf\n?? revalidation/fig2c_revalidation_20260828/ab_metric_summary.png\n?? revalidation/fig2c_revalidation_20260828/ab_metric_summary.svg\n?? revalidation/fig2c_revalidation_20260828/fig2c_old_vs_new_comparison.pdf\n?? revalidation/fig2c_revalidation_20260828/fig2c_old_vs_new_comparison.png\n?? revalidation/fig2c_revalidation_20260828/fig2c_old_vs_new_comparison.svg\n?? revalidation/fig2c_revalidation_20260828/fig2c_revalidated_checkpoint.pdf\n?? revalidation/fig2c_revalidation_20260828/fig2c_revalidated_checkpoint.png\n?? revalidation/fig2c_revalidation_20260828/fig2c_revalidated_checkpoint.svg\n?? revalidation/fig2c_revalidation_20260828/strong_chip_old_vs_new_comparison.pdf\n?? revalidation/fig2c_revalidation_20260828/strong_chip_old_vs_new_comparison.png\n?? revalidation/fig2c_revalidation_20260828/strong_chip_old_vs_new_comparison.svg\n?? revalidation/figure2_publication/canonical_fig2c_bestmatch_20260831/\n?? revalidation/figure2_publication/canonical_fig2c_globalplant_20260831/\n?? revalidation/figure2_publication/canonical_fig2c_shared_locus_20260831/\n?? revalidation/figure2_publication/canonical_fig2c_shared_locus_20260831_v2/\n?? revalidation/figure2_publication/shared_locus_audit_20260831/\n?? revalidation/figure2_publication/shared_locus_audit_20260831_final/\n?? revalidation/figure2_publication/shared_locus_audit_20260831_final_v2/\n?? revalidation/figure2_scratch_comparison/\n?? revalidation/figure3_publication/README.md\n?? revalidation/figure3_publication/canonical_figure3_20260831/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_alignment_refinement_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_continuous_tracks_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_expanded_panel_c_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_final_microadjust_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_horizontal_violin_labels_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_layout_refinement_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_local_window_r/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_margin_stroke_refinement_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_targeted_geometry_20260902/\n?? revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_violin_spacing_refinement_20260902/\n?? revalidation/run_fig3_final_canonical_checkpoint.sh\n?? revalidation/runtime_supplement_20261022/\n?? revalidation/select_fig3c_channels.py\n?? revalidation/softclip_threshold_selection_20260827/atac_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_20260827/atac_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_20260827/atac_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_20260827/atac_threshold_diagnostics.svg\n?? revalidation/softclip_threshold_selection_20260827/cage_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_20260827/cage_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_20260827/cage_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_20260827/cage_threshold_diagnostics.svg\n?? revalidation/softclip_threshold_selection_20260827/chip_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_20260827/chip_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_20260827/chip_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_20260827/chip_threshold_diagnostics.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/SHA256SUMS\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/assay_signal_morphology.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/assay_signal_morphology.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_isolated_candidate.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_isolated_candidate.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_ordinary.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_ordinary.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_strong.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_strong.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_strongest.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/cage_locus_strongest.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/chip_locus_broad_H3K27ME3.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/chip_locus_broad_H3K27ME3.svg\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/chip_locus_narrow_H3K4ME3.pdf\n?? revalidation/softclip_threshold_selection_20260827/sparse_peak_validation/chip_locus_narrow_H3K4ME3.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/atac_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/atac_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/atac_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/atac_threshold_diagnostics.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/cage_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/cage_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/cage_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/cage_threshold_diagnostics.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/chip_neighbor_sensitivity.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/chip_neighbor_sensitivity.svg\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/chip_threshold_diagnostics.pdf\n?? revalidation/softclip_threshold_selection_sum_scale1_20260827/chip_threshold_diagnostics.svg\n?? revalidation/sumstat_scale_audit_20260827/SHA256SUMS\n?? tests/h2az_only/\n?? tests/publication_readiness/test_full176_seed_repeats.py",
+  "dataset": {
+    "test_glob": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-*.tfr",
+    "test_files": [
+      {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-0.tfr",
+        "sha256": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0"
+      }
+    ],
+    "statistics": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/statistics.json",
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+    },
+    "sequences_bed": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    "targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d"
+    },
+    "selected_targets": null
+  },
+  "software": {
+    "python": "3.10.8",
+    "torch": "2.7.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 90501,
+    "numpy": "1.26.4",
+    "scipy": "1.15.2"
+  },
+  "gpu": {
+    "name": "NVIDIA H200",
+    "count": 1,
+    "cuda_visible_devices": "0"
+  },
+  "architecture": {
+    "num_tracks": 176,
+    "post_transformer_embed": false,
+    "output_activation": "Softplus",
+    "sequence_length": 196608,
+    "target_length": 896
+  },
+  "evaluation": {
+    "test_examples": 46,
+    "target_bins": 896,
+    "tracks": 176,
+    "model_type": "finetuned",
+    "mean_pearson": 0.6900281301614913,
+    "median_pearson": 0.7033056020736694,
+    "finite_pearson_tracks": 176,
+    "mean_spearman": 0.6704852136079439,
+    "median_spearman": 0.6922231249424767,
+    "finite_spearman_tracks": 176,
+    "mean_poisson_nll_full": 8.840210263866535,
+    "undefined_pearson_tracks": 0,
+    "undefined_spearman_tracks": 0,
+    "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/per_track_metrics.tsv",
+    "minimum_pearson": 0.402853786945343,
+    "maximum_pearson": 0.837066650390625,
+    "minimum_spearman": 0.17026376210815072,
+    "maximum_spearman": 0.8314325415668624,
+    "assay_groups": {
+      "ATAC": {
+        "track_count": 64,
+        "mean_pearson": 0.6773716490715742,
+        "median_pearson": 0.6951875984668732,
+        "mean_spearman": 0.6359923466586794,
+        "median_spearman": 0.6738295350506054
+      },
+      "CAGE": {
+        "track_count": 3,
+        "mean_pearson": 0.5094653964042664,
+        "median_pearson": 0.5162809491157532,
+        "mean_spearman": 0.4140855458150588,
+        "median_spearman": 0.41196844004371336
+      },
+      "CHIP": {
+        "track_count": 109,
+        "mean_pearson": 0.7024290750332929,
+        "median_pearson": 0.7093831896781921,
+        "mean_spearman": 0.697794777719243,
+        "median_spearman": 0.7133748132772323
+      }
+    },
+    "rc_tta": true,
+    "model_selection_statement": "Archived canonical rule: validation loss improves saved best by strictly more than0.001; same rule controls early stopping; no held-out test/A.lyrata selection"
+  },
+  "numerical_precision": {
+    "training_amp_mode": "fp16",
+    "evaluation_autocast_enabled": true,
+    "evaluation_autocast_device_type": "cuda",
+    "evaluation_autocast_dtype": "bfloat16",
+    "prediction_tensor_dtype_after_autocast": "float32",
+    "poisson_nll_accumulation_input_dtype": "float32",
+    "numpy_storage_dtype": "float32",
+    "correlation_input_dtype": "float32",
+    "training_and_evaluation_precision_are_distinct": true
+  },
+  "activation_contract": {
+    "model_type": "finetuned",
+    "wrapper": "HeadAdapterWrapper",
+    "model_output": "nonnegative_poisson_rate",
+    "internal_activation": "Softplus",
+    "evaluator_side_activation": null,
+    "activation_count": 1
+  }
+}

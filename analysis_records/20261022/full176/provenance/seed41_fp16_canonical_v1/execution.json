@@ -1,0 +1,15 @@
+{
+  "state": "complete",
+  "started_utc": "2026-10-23T00:04:44.821228+00:00",
+  "seed": 41,
+  "stage": "evaluation",
+  "slurm_job_id": "19654342",
+  "completed_stages": [
+    "training",
+    "evaluation"
+  ],
+  "stage_started_utc": "2026-10-23T00:37:43.601281+00:00",
+  "checkpoint_sha256": "590f448c052ca6001f7e5448c8cc03b325843b1e9ab7ae614bbababa75c1a63b",
+  "finished_utc": "2026-10-23T00:38:11.918556+00:00",
+  "elapsed_seconds": 2007.0973645059858
+}

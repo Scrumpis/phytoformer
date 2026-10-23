@@ -1,0 +1,5 @@
+human_class	plant_class	targets	pooled_median_r	min_leave_one_window_out_median_r	max_leave_one_window_out_median_r	median_target_positive_window_fraction	note
+H2A.Z	Repressive histone	41	0.1517187702189044	0.14356398054822928	0.18888902229576038	0.8913043478260869	Global class-specific winners held fixed; descriptive leave-one-window-out sensitivity, not independent test or reselection-adjusted CI
+Accessibility	H2A.Z	11	0.18662510196574772	0.18113206682523098	0.26807454214918575	0.9782608695652174	Global class-specific winners held fixed; descriptive leave-one-window-out sensitivity, not independent test or reselection-adjusted CI
+Active histone	Accessibility	64	0.1717202019103357	0.16671354358567225	0.1798460622604072	0.9782608695652174	Global class-specific winners held fixed; descriptive leave-one-window-out sensitivity, not independent test or reselection-adjusted CI
+Chromatin regulators	Active histone	56	0.1699023406915891	0.16705525222883097	0.19778609363621438	0.9565217391304348	Global class-specific winners held fixed; descriptive leave-one-window-out sensitivity, not independent test or reselection-adjusted CI

@@ -1,0 +1,14 @@
+{
+  "source": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig1_donor_structure_20261022/results_v2",
+  "removed_human_indices": [
+    4431,
+    760,
+    3987,
+    792,
+    3438
+  ],
+  "script_sha256": "51a42ac4394ddf98f14001fa4ccfc2c186b0eb57a300195de94feb96e471a4b4",
+  "nulls": 1,
+  "genomic_sampling_unit": "one entire 114688-bp output window",
+  "winner_selection": "fixed pooled observed class-specific winner; no reselection or fitted classifier"
+}

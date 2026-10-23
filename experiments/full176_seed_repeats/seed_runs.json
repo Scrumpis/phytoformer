@@ -1,0 +1,8 @@
+{
+  "canonical_seed": 42,
+  "new_seeds": [41, 43],
+  "runs": [
+    {"seed": 41, "job_id": "19654342", "path": "experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1"},
+    {"seed": 43, "job_id": "19654351", "path": "experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1"}
+  ]
+}

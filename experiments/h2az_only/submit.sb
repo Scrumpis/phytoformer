@@ -1,0 +1,20 @@
+#!/usr/bin/bash --login
+# Submit a fully prepared run: sbatch experiments/h2az_only/submit.sb /absolute/run/path
+#SBATCH --job-name=phyto_h2az_primary
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=160G
+#SBATCH --partition=general-short
+#SBATCH --time=01:59:00
+#SBATCH --output=experiments/h2az_only/scheduler-%j.out
+#SBATCH --error=experiments/h2az_only/scheduler-%j.err
+set -euo pipefail
+run="${1:?Supply absolute prepared run directory}"
+test -s "$run/run_manifest.json"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONHASHSEED=42
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
+# No persistent shell/session is created. Slurm releases all resources on exit.
+exec /mnt/home/john7932/anaconda3/envs/enformer/bin/python -u \
+  "$run/code/experiments/h2az_only/run.py" --run "$run"

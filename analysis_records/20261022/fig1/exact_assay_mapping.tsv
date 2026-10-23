@@ -1,0 +1,792 @@
+technology	exact_target	class	fine_category	outputs
+ATAC	ATAC	Accessibility	Accessibility	10
+CAGE	CAGE	CAGE	Transcription / CAGE	638
+CHIP	.	Unclassified ChIP	Other / unclassified	120
+CHIP	3xFLAG-AHR	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ARID4B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-ATF1	Other protein ChIP	TF / cofactor	2
+CHIP	3xFLAG-ATF4	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-BCL6	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-CEBPA	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-CEBPG	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-CREB1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-DMAP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-DNMT3B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-DRAP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ELF3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ERF	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ETV5	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-FOXA3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-FOXP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-GABPA	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-GABPB1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-GATAD1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-GATAD2A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-GMEB2	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HBP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HHEX	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HLF	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HMG20A	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HMG20B	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-HOMEZ	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-IKZF5	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-IRF2	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-KAT7	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-KAT8	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-KDM1A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-KDM3A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-KDM6A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-KLF11	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-KLF16	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-KLF6	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-KLF9	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-KMT2B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-MBD1	Other protein ChIP	TF / cofactor	2
+CHIP	3xFLAG-MIER2	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MIER3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MIXL1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MLX	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MXD3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MXD4	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-MYRF	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NFIA	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NFIL3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NFKBIZ	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NFYC	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NR2F1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-NR2F6	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-PAF1	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	3xFLAG-PBX2	Other protein ChIP	TF / cofactor	2
+CHIP	3xFLAG-PHF5A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-PPARG	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RAD21	Architectural	Architectural / cohesin	2
+CHIP	3xFLAG-RARA	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RBPJ	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RCOR2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	3xFLAG-RERE	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RFX3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RFXANK	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-RXRB	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SAP130	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SLC30A9	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SMAD4	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SOX13	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SOX5	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SP5	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-SSRP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-TEAD1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-TEAD3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-TFE3	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-TGIF2	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-THAP11	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-THRB	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZBED5	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZBTB25	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZBTB26	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZFP1	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZFP64	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZGPAT	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZKSCAN8	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF146	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF205	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF3	Other protein ChIP	TF / cofactor	2
+CHIP	3xFLAG-ZNF48	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF511	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF580	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF614	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF639	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF644	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF652	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF7	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZNF792	Other protein ChIP	TF / cofactor	1
+CHIP	3xFLAG-ZSCAN9	Other protein ChIP	TF / cofactor	1
+CHIP	AFF1	Other protein ChIP	TF / cofactor	2
+CHIP	AGO1	Other protein ChIP	TF / cofactor	2
+CHIP	AGO2	Other protein ChIP	TF / cofactor	1
+CHIP	ARHGAP35	Other protein ChIP	TF / cofactor	1
+CHIP	ARID1B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	ARID2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	ARID3A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	ARNT	Other protein ChIP	TF / cofactor	6
+CHIP	ASH1L	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	ASH2L	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	ATF2	Other protein ChIP	TF / cofactor	4
+CHIP	ATF3	Other protein ChIP	TF / cofactor	7
+CHIP	ATF4	Other protein ChIP	TF / cofactor	6
+CHIP	ATF7	Other protein ChIP	TF / cofactor	4
+CHIP	ATM	Other protein ChIP	TF / cofactor	1
+CHIP	BACH1	Other protein ChIP	TF / cofactor	3
+CHIP	BATF	Other protein ChIP	TF / cofactor	1
+CHIP	BCL11A	Other protein ChIP	TF / cofactor	3
+CHIP	BCL3	Other protein ChIP	TF / cofactor	2
+CHIP	BCLAF1	Other protein ChIP	TF / cofactor	6
+CHIP	BCOR	Other protein ChIP	TF / cofactor	1
+CHIP	BHLHE40	Other protein ChIP	TF / cofactor	7
+CHIP	BMAL1	Other protein ChIP	TF / cofactor	2
+CHIP	BMI1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	BRCA1	Other protein ChIP	TF / cofactor	4
+CHIP	BRD4	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	BRD9	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	C11orf30	Other protein ChIP	TF / cofactor	1
+CHIP	CBFA2T2	Other protein ChIP	TF / cofactor	1
+CHIP	CBFA2T3	Other protein ChIP	TF / cofactor	1
+CHIP	CBFB	Other protein ChIP	TF / cofactor	1
+CHIP	CBX1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	CBX2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	CBX3	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	CBX5	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	CBX8	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	CC2D1A	Other protein ChIP	TF / cofactor	1
+CHIP	CCAR2	Other protein ChIP	TF / cofactor	2
+CHIP	CDC5L	Other protein ChIP	TF / cofactor	1
+CHIP	CEBPB	Other protein ChIP	TF / cofactor	6
+CHIP	CEBPZ	Other protein ChIP	TF / cofactor	3
+CHIP	CEBPb	Other protein ChIP	TF / cofactor	10
+CHIP	CHAMP1	Other protein ChIP	TF / cofactor	2
+CHIP	CHD1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	5
+CHIP	CHD2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	5
+CHIP	CHD4	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	CHD7	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	CLOCK	Other protein ChIP	TF / cofactor	4
+CHIP	COPS2	Other protein ChIP	TF / cofactor	2
+CHIP	CREB1	Other protein ChIP	TF / cofactor	5
+CHIP	CREB3L1	Other protein ChIP	TF / cofactor	1
+CHIP	CREBBP	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	CREM	Other protein ChIP	TF / cofactor	3
+CHIP	CSDE1	Other protein ChIP	TF / cofactor	3
+CHIP	CTBP1	Other protein ChIP	TF / cofactor	3
+CHIP	CTBP2	Other protein ChIP	TF / cofactor	1
+CHIP	CTCF	Architectural	Architectural / cohesin	205
+CHIP	CUX1	Other protein ChIP	TF / cofactor	3
+CHIP	DACH1	Other protein ChIP	TF / cofactor	1
+CHIP	DDX20	RNA processing	RNA-binding / splicing	2
+CHIP	DEAF1	Other protein ChIP	TF / cofactor	1
+CHIP	DEK	Other protein ChIP	TF / cofactor	1
+CHIP	DNMT1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	DPF2	Other protein ChIP	TF / cofactor	4
+CHIP	E2F1	Other protein ChIP	TF / cofactor	2
+CHIP	E2F4	Other protein ChIP	TF / cofactor	1
+CHIP	E2F6	Other protein ChIP	TF / cofactor	1
+CHIP	E2F7	Other protein ChIP	TF / cofactor	1
+CHIP	E2F8	Other protein ChIP	TF / cofactor	3
+CHIP	E4F1	Other protein ChIP	TF / cofactor	3
+CHIP	EBF1	Other protein ChIP	TF / cofactor	2
+CHIP	EED	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	EGR1	Other protein ChIP	TF / cofactor	7
+CHIP	EHMT2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	ELF1	Other protein ChIP	TF / cofactor	5
+CHIP	ELF4	Other protein ChIP	TF / cofactor	2
+CHIP	ELK1	Other protein ChIP	TF / cofactor	5
+CHIP	EP300	Chromatin regulators	Chromatin remodeler / epigenetic regulator	54
+CHIP	EP400	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	ESR1	Other protein ChIP	TF / cofactor	6
+CHIP	ESRRA	Other protein ChIP	TF / cofactor	5
+CHIP	ETS1	Other protein ChIP	TF / cofactor	5
+CHIP	ETV4	Other protein ChIP	TF / cofactor	1
+CHIP	ETV6	Other protein ChIP	TF / cofactor	4
+CHIP	EWSR1	Other protein ChIP	TF / cofactor	1
+CHIP	EZH2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	19
+CHIP	EZH2phosphoT487	Chromatin regulators	Chromatin remodeler / epigenetic regulator	15
+CHIP	FIP1L1	Other protein ChIP	TF / cofactor	2
+CHIP	FOS	Other protein ChIP	TF / cofactor	7
+CHIP	FOSL1	Other protein ChIP	TF / cofactor	2
+CHIP	FOSL2	Other protein ChIP	TF / cofactor	2
+CHIP	FOXA1	Other protein ChIP	TF / cofactor	11
+CHIP	FOXA2	Other protein ChIP	TF / cofactor	4
+CHIP	FOXK2	Other protein ChIP	TF / cofactor	6
+CHIP	FOXM1	Other protein ChIP	TF / cofactor	2
+CHIP	FOXP1	Other protein ChIP	TF / cofactor	1
+CHIP	FOXP2	Other protein ChIP	TF / cofactor	1
+CHIP	FUS	RNA processing	RNA-binding / splicing	2
+CHIP	GABPA	Other protein ChIP	TF / cofactor	9
+CHIP	GABPB1	Other protein ChIP	TF / cofactor	1
+CHIP	GATA1	Other protein ChIP	TF / cofactor	3
+CHIP	GATA2	Other protein ChIP	TF / cofactor	3
+CHIP	GATA3	Other protein ChIP	TF / cofactor	3
+CHIP	GATA4	Other protein ChIP	TF / cofactor	1
+CHIP	GATAD2A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	GATAD2B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	GMEB1	Other protein ChIP	TF / cofactor	1
+CHIP	GR	Other protein ChIP	TF / cofactor	1
+CHIP	GTF2F1	Transcription machinery	RNA polymerase / transcription machinery	8
+CHIP	H2AFZ	H2A.Z	Histone variant	45
+CHIP	H2AK5ac	Active histone	Active-associated histone PTM	7
+CHIP	H2AK9ac	Active histone	Active-associated histone PTM	1
+CHIP	H2BK120ac	Active histone	Active-associated histone PTM	7
+CHIP	H2BK12ac	Active histone	Active-associated histone PTM	7
+CHIP	H2BK15ac	Active histone	Active-associated histone PTM	6
+CHIP	H2BK20ac	Active histone	Active-associated histone PTM	3
+CHIP	H2BK5ac	Active histone	Active-associated histone PTM	7
+CHIP	H3F3A	H3.3	Histone variant	16
+CHIP	H3K14ac	Active histone	Active-associated histone PTM	7
+CHIP	H3K18ac	Active histone	Active-associated histone PTM	7
+CHIP	H3K23ac	Active histone	Active-associated histone PTM	8
+CHIP	H3K23me2	Unclassified ChIP	Other / unclassified	2
+CHIP	H3K27Ac	Active histone	Active-associated histone PTM	1
+CHIP	H3K27ac	Active histone	Active-associated histone PTM	228
+CHIP	H3K27me3	Repressive histone	Repressive-associated histone PTM	260
+CHIP	H3K36me3	Active histone	Active-associated histone PTM	269
+CHIP	H3K4ac	Active histone	Active-associated histone PTM	8
+CHIP	H3K4me1	Active histone	Active-associated histone PTM	259
+CHIP	H3K4me2	Active histone	Active-associated histone PTM	41
+CHIP	H3K4me3	Active histone	Active-associated histone PTM	338
+CHIP	H3K56ac	Active histone	Active-associated histone PTM	3
+CHIP	H3K79me1	Active histone	Active-associated histone PTM	8
+CHIP	H3K79me2	Active histone	Active-associated histone PTM	36
+CHIP	H3K9ac	Active histone	Active-associated histone PTM	98
+CHIP	H3K9me1	Unclassified ChIP	Other / unclassified	2
+CHIP	H3K9me2	Repressive histone	Repressive-associated histone PTM	16
+CHIP	H3K9me3	Repressive histone	Repressive-associated histone PTM	252
+CHIP	H3T11ph	Unclassified ChIP	Other / unclassified	1
+CHIP	H4K12ac	Active histone	Active-associated histone PTM	1
+CHIP	H4K20me1	Unclassified ChIP	Other / unclassified	36
+CHIP	H4K5ac	Active histone	Active-associated histone PTM	4
+CHIP	H4K8ac	Active histone	Active-associated histone PTM	8
+CHIP	H4K91ac	Unclassified ChIP	Other / unclassified	6
+CHIP	HCFC1	Other protein ChIP	TF / cofactor	4
+CHIP	HDAC1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	5
+CHIP	HDAC2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	9
+CHIP	HDAC3	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	HDAC6	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	HDGF	Other protein ChIP	TF / cofactor	5
+CHIP	HES1	Other protein ChIP	TF / cofactor	2
+CHIP	HLTF	Other protein ChIP	TF / cofactor	1
+CHIP	HMBOX1	Other protein ChIP	TF / cofactor	1
+CHIP	HNF1A	Other protein ChIP	TF / cofactor	1
+CHIP	HNF4A	Other protein ChIP	TF / cofactor	3
+CHIP	HNF4G	Other protein ChIP	TF / cofactor	2
+CHIP	HNRNPH1	RNA processing	RNA-binding / splicing	2
+CHIP	HNRNPK	RNA processing	RNA-binding / splicing	2
+CHIP	HNRNPL	RNA processing	RNA-binding / splicing	2
+CHIP	HNRNPLL	RNA processing	RNA-binding / splicing	2
+CHIP	HNRNPUL1	RNA processing	RNA-binding / splicing	2
+CHIP	HSF1	Other protein ChIP	TF / cofactor	2
+CHIP	IKZF1	Other protein ChIP	TF / cofactor	6
+CHIP	IKZF2	Other protein ChIP	TF / cofactor	2
+CHIP	ILF3	Other protein ChIP	TF / cofactor	1
+CHIP	IRF1	Other protein ChIP	TF / cofactor	4
+CHIP	IRF2	Other protein ChIP	TF / cofactor	1
+CHIP	IRF3	Other protein ChIP	TF / cofactor	3
+CHIP	IRF4	Other protein ChIP	TF / cofactor	1
+CHIP	IRF5	Other protein ChIP	TF / cofactor	1
+CHIP	JUN	Other protein ChIP	TF / cofactor	8
+CHIP	JUNB	Other protein ChIP	TF / cofactor	2
+CHIP	JUND	Other protein ChIP	TF / cofactor	14
+CHIP	KAT2A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	KAT2B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	KAT8	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	KDM1A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	6
+CHIP	KDM4A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	KDM4B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	KDM5A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	KDM5B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	KHSRP	RNA processing	RNA-binding / splicing	1
+CHIP	KLF16	Other protein ChIP	TF / cofactor	1
+CHIP	KLF5	Other protein ChIP	TF / cofactor	1
+CHIP	L3MBTL2	Other protein ChIP	TF / cofactor	2
+CHIP	LARP7	Other protein ChIP	TF / cofactor	3
+CHIP	LCORL	Other protein ChIP	TF / cofactor	1
+CHIP	LEF1	Other protein ChIP	TF / cofactor	3
+CHIP	MAFF	Other protein ChIP	TF / cofactor	3
+CHIP	MAFK	Other protein ChIP	TF / cofactor	9
+CHIP	MAX	Other protein ChIP	TF / cofactor	6
+CHIP	MAZ	Other protein ChIP	TF / cofactor	5
+CHIP	MBD2	Other protein ChIP	TF / cofactor	2
+CHIP	MCM2	Other protein ChIP	TF / cofactor	2
+CHIP	MCM3	Other protein ChIP	TF / cofactor	1
+CHIP	MCM5	Other protein ChIP	TF / cofactor	2
+CHIP	MCM7	Other protein ChIP	TF / cofactor	3
+CHIP	MEF2A	Other protein ChIP	TF / cofactor	2
+CHIP	MEF2B	Other protein ChIP	TF / cofactor	1
+CHIP	MEF2C	Other protein ChIP	TF / cofactor	1
+CHIP	MEIS2	Other protein ChIP	TF / cofactor	1
+CHIP	MGA	Other protein ChIP	TF / cofactor	1
+CHIP	MIER1	Other protein ChIP	TF / cofactor	1
+CHIP	MITF	Other protein ChIP	TF / cofactor	2
+CHIP	MLLT1	Other protein ChIP	TF / cofactor	4
+CHIP	MNT	Other protein ChIP	TF / cofactor	7
+CHIP	MTA1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	MTA2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	MTA3	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	MXI1	Other protein ChIP	TF / cofactor	4
+CHIP	MYB	Other protein ChIP	TF / cofactor	1
+CHIP	MYBL2	Other protein ChIP	TF / cofactor	1
+CHIP	MYC	Other protein ChIP	TF / cofactor	11
+CHIP	MYNN	Other protein ChIP	TF / cofactor	1
+CHIP	NANOG	Other protein ChIP	TF / cofactor	2
+CHIP	NBN	Other protein ChIP	TF / cofactor	4
+CHIP	NCOA1	Other protein ChIP	TF / cofactor	3
+CHIP	NCOA2	Other protein ChIP	TF / cofactor	2
+CHIP	NCOA3	Other protein ChIP	TF / cofactor	2
+CHIP	NCOA4	Other protein ChIP	TF / cofactor	1
+CHIP	NCOA6	Other protein ChIP	TF / cofactor	1
+CHIP	NCOR1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	NEUROD1	Other protein ChIP	TF / cofactor	2
+CHIP	NFATC1	Other protein ChIP	TF / cofactor	1
+CHIP	NFATC3	Other protein ChIP	TF / cofactor	3
+CHIP	NFE2	Other protein ChIP	TF / cofactor	2
+CHIP	NFE2L2	Other protein ChIP	TF / cofactor	4
+CHIP	NFIB	Other protein ChIP	TF / cofactor	2
+CHIP	NFIC	Other protein ChIP	TF / cofactor	2
+CHIP	NFRKB	Other protein ChIP	TF / cofactor	5
+CHIP	NFXL1	Other protein ChIP	TF / cofactor	3
+CHIP	NFYA	Other protein ChIP	TF / cofactor	1
+CHIP	NFYB	Other protein ChIP	TF / cofactor	1
+CHIP	NKRF	Other protein ChIP	TF / cofactor	2
+CHIP	NONO	RNA processing	RNA-binding / splicing	5
+CHIP	NR0B1	Other protein ChIP	TF / cofactor	1
+CHIP	NR2C1	Other protein ChIP	TF / cofactor	2
+CHIP	NR2C2	Other protein ChIP	TF / cofactor	2
+CHIP	NR2F1	Other protein ChIP	TF / cofactor	2
+CHIP	NR2F2	Other protein ChIP	TF / cofactor	3
+CHIP	NR2F6	Other protein ChIP	TF / cofactor	2
+CHIP	NR3C1	Other protein ChIP	TF / cofactor	10
+CHIP	NRF1	Other protein ChIP	TF / cofactor	8
+CHIP	NUFIP1	Other protein ChIP	TF / cofactor	1
+CHIP	PAX5	Other protein ChIP	TF / cofactor	3
+CHIP	PAX8	Other protein ChIP	TF / cofactor	2
+CHIP	PBX3	Other protein ChIP	TF / cofactor	1
+CHIP	PCBP1	RNA processing	RNA-binding / splicing	2
+CHIP	PCBP2	RNA processing	RNA-binding / splicing	2
+CHIP	PHB2	Other protein ChIP	TF / cofactor	2
+CHIP	PHF20	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	PHF21A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	PHF8	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	PKNOX1	Other protein ChIP	TF / cofactor	4
+CHIP	PLRG1	Other protein ChIP	TF / cofactor	1
+CHIP	PML	Other protein ChIP	TF / cofactor	1
+CHIP	POLR2A	Transcription machinery	RNA polymerase / transcription machinery	85
+CHIP	POLR2AphosphoS2	Transcription machinery	RNA polymerase / transcription machinery	4
+CHIP	POLR2AphosphoS5	Transcription machinery	RNA polymerase / transcription machinery	45
+CHIP	POLR2B	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	POLR2G	Transcription machinery	RNA polymerase / transcription machinery	2
+CHIP	POU2F2	Other protein ChIP	TF / cofactor	1
+CHIP	POU5F1	Other protein ChIP	TF / cofactor	2
+CHIP	PPP1R10	Other protein ChIP	TF / cofactor	1
+CHIP	PRDM10	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	PRPF4	RNA processing	RNA-binding / splicing	2
+CHIP	PTBP1	RNA processing	RNA-binding / splicing	2
+CHIP	PYGO2	Other protein ChIP	TF / cofactor	1
+CHIP	RAD21	Architectural	Architectural / cohesin	12
+CHIP	RAD51	Other protein ChIP	TF / cofactor	4
+CHIP	RB1	Other protein ChIP	TF / cofactor	2
+CHIP	RBBP5	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	RBFOX2	RNA processing	RNA-binding / splicing	2
+CHIP	RBM14	RNA processing	RNA-binding / splicing	1
+CHIP	RBM15	RNA processing	RNA-binding / splicing	1
+CHIP	RBM17	RNA processing	RNA-binding / splicing	1
+CHIP	RBM22	RNA processing	RNA-binding / splicing	2
+CHIP	RBM25	RNA processing	RNA-binding / splicing	1
+CHIP	RBM34	RNA processing	RNA-binding / splicing	1
+CHIP	RBM39	RNA processing	RNA-binding / splicing	2
+CHIP	RCOR1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	7
+CHIP	RELB	Other protein ChIP	TF / cofactor	1
+CHIP	REST	Other protein ChIP	TF / cofactor	20
+CHIP	RFX1	Other protein ChIP	TF / cofactor	5
+CHIP	RFX5	Other protein ChIP	TF / cofactor	7
+CHIP	RLF	Other protein ChIP	TF / cofactor	1
+CHIP	RNAPII	Transcription machinery	RNA polymerase / transcription machinery	4
+CHIP	RNF2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	7
+CHIP	RUNX1	Other protein ChIP	TF / cofactor	2
+CHIP	RUNX3	Other protein ChIP	TF / cofactor	1
+CHIP	RXRA	Other protein ChIP	TF / cofactor	5
+CHIP	SAFB	Other protein ChIP	TF / cofactor	1
+CHIP	SAFB2	Other protein ChIP	TF / cofactor	1
+CHIP	SAP30	Other protein ChIP	TF / cofactor	2
+CHIP	SETDB1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	SFPQ	RNA processing	RNA-binding / splicing	1
+CHIP	SIN3A	Chromatin regulators	Chromatin remodeler / epigenetic regulator	10
+CHIP	SIN3B	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	SIRT6	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	SIX4	Other protein ChIP	TF / cofactor	1
+CHIP	SIX5	Other protein ChIP	TF / cofactor	4
+CHIP	SKI	Other protein ChIP	TF / cofactor	1
+CHIP	SKIL	Other protein ChIP	TF / cofactor	2
+CHIP	SMAD1	Other protein ChIP	TF / cofactor	2
+CHIP	SMAD2	Other protein ChIP	TF / cofactor	1
+CHIP	SMAD5	Other protein ChIP	TF / cofactor	2
+CHIP	SMARCA4	Chromatin regulators	Chromatin remodeler / epigenetic regulator	4
+CHIP	SMARCA5	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	SMARCB1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	SMARCC2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	SMARCE1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	3
+CHIP	SMC3	Architectural	Architectural / cohesin	6
+CHIP	SNIP1	Other protein ChIP	TF / cofactor	2
+CHIP	SNRNP70	RNA processing	RNA-binding / splicing	2
+CHIP	SOX13	Other protein ChIP	TF / cofactor	1
+CHIP	SOX6	Other protein ChIP	TF / cofactor	2
+CHIP	SP1	Other protein ChIP	TF / cofactor	9
+CHIP	SPI1	Other protein ChIP	TF / cofactor	2
+CHIP	SREBF1	Other protein ChIP	TF / cofactor	3
+CHIP	SREBF2	Other protein ChIP	TF / cofactor	2
+CHIP	SRF	Other protein ChIP	TF / cofactor	4
+CHIP	SRSF1	RNA processing	RNA-binding / splicing	2
+CHIP	SRSF3	RNA processing	RNA-binding / splicing	1
+CHIP	SRSF4	RNA processing	RNA-binding / splicing	1
+CHIP	SRSF7	RNA processing	RNA-binding / splicing	1
+CHIP	SRSF9	RNA processing	RNA-binding / splicing	2
+CHIP	STAT1	Other protein ChIP	TF / cofactor	4
+CHIP	STAT2	Other protein ChIP	TF / cofactor	1
+CHIP	STAT3	Other protein ChIP	TF / cofactor	4
+CHIP	STAT5A	Other protein ChIP	TF / cofactor	2
+CHIP	SUPT20H	Transcription machinery	RNA polymerase / transcription machinery	2
+CHIP	SUPT5H	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	SUZ12	Chromatin regulators	Chromatin remodeler / epigenetic regulator	8
+CHIP	SYNCRIP	RNA processing	RNA-binding / splicing	1
+CHIP	TAF1	Transcription machinery	RNA polymerase / transcription machinery	11
+CHIP	TAF15	Transcription machinery	RNA polymerase / transcription machinery	2
+CHIP	TAF7	Transcription machinery	RNA polymerase / transcription machinery	2
+CHIP	TAF9B	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	TAL1	Other protein ChIP	TF / cofactor	2
+CHIP	TARDBP	RNA processing	RNA-binding / splicing	8
+CHIP	TBL1XR1	Other protein ChIP	TF / cofactor	4
+CHIP	TBP	Transcription machinery	RNA polymerase / transcription machinery	5
+CHIP	TBX21	Other protein ChIP	TF / cofactor	1
+CHIP	TBX3	Other protein ChIP	TF / cofactor	2
+CHIP	TCF12	Other protein ChIP	TF / cofactor	8
+CHIP	TCF7	Other protein ChIP	TF / cofactor	3
+CHIP	TCF7L2	Other protein ChIP	TF / cofactor	2
+CHIP	TEAD4	Other protein ChIP	TF / cofactor	1
+CHIP	TFAP4	Other protein ChIP	TF / cofactor	1
+CHIP	THAP1	Other protein ChIP	TF / cofactor	1
+CHIP	THRA	Other protein ChIP	TF / cofactor	1
+CHIP	THRAP3	Other protein ChIP	TF / cofactor	1
+CHIP	TOE1	Other protein ChIP	TF / cofactor	3
+CHIP	TRIM22	Other protein ChIP	TF / cofactor	4
+CHIP	TRIM24	Other protein ChIP	TF / cofactor	2
+CHIP	TRIM25	Other protein ChIP	TF / cofactor	2
+CHIP	TRIM28	Other protein ChIP	TF / cofactor	4
+CHIP	TRIP13	Other protein ChIP	TF / cofactor	1
+CHIP	U2AF1	RNA processing	RNA-binding / splicing	2
+CHIP	U2AF2	RNA processing	RNA-binding / splicing	2
+CHIP	UBTF	Other protein ChIP	TF / cofactor	4
+CHIP	USF1	Other protein ChIP	TF / cofactor	4
+CHIP	USF2	Other protein ChIP	TF / cofactor	6
+CHIP	WHSC1	Other protein ChIP	TF / cofactor	1
+CHIP	WRNIP1	Other protein ChIP	TF / cofactor	1
+CHIP	XRCC3	Other protein ChIP	TF / cofactor	1
+CHIP	XRCC5	Other protein ChIP	TF / cofactor	2
+CHIP	YBX1	Other protein ChIP	TF / cofactor	4
+CHIP	YBX3	Other protein ChIP	TF / cofactor	1
+CHIP	YY1	Other protein ChIP	TF / cofactor	13
+CHIP	ZBED1	Other protein ChIP	TF / cofactor	2
+CHIP	ZBTB1	Other protein ChIP	TF / cofactor	1
+CHIP	ZBTB11	Other protein ChIP	TF / cofactor	2
+CHIP	ZBTB2	Other protein ChIP	TF / cofactor	1
+CHIP	ZBTB33	Other protein ChIP	TF / cofactor	8
+CHIP	ZBTB40	Other protein ChIP	TF / cofactor	4
+CHIP	ZBTB5	Other protein ChIP	TF / cofactor	2
+CHIP	ZBTB7A	Other protein ChIP	TF / cofactor	2
+CHIP	ZBTB7B	Other protein ChIP	TF / cofactor	1
+CHIP	ZBTB8A	Other protein ChIP	TF / cofactor	1
+CHIP	ZC3H11A	Other protein ChIP	TF / cofactor	2
+CHIP	ZC3H8	Other protein ChIP	TF / cofactor	2
+CHIP	ZEB1	Other protein ChIP	TF / cofactor	1
+CHIP	ZEB2	Other protein ChIP	TF / cofactor	2
+CHIP	ZFP36	Other protein ChIP	TF / cofactor	5
+CHIP	ZFP91	Other protein ChIP	TF / cofactor	1
+CHIP	ZFX	Other protein ChIP	TF / cofactor	5
+CHIP	ZHX1	Other protein ChIP	TF / cofactor	2
+CHIP	ZHX2	Other protein ChIP	TF / cofactor	2
+CHIP	ZKSCAN1	Other protein ChIP	TF / cofactor	3
+CHIP	ZMIZ1	Other protein ChIP	TF / cofactor	1
+CHIP	ZMYM3	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF143	Architectural	Architectural / cohesin	4
+CHIP	ZNF184	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF207	Other protein ChIP	TF / cofactor	3
+CHIP	ZNF217	Other protein ChIP	TF / cofactor	3
+CHIP	ZNF24	Other protein ChIP	TF / cofactor	7
+CHIP	ZNF263	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF274	Other protein ChIP	TF / cofactor	4
+CHIP	ZNF280A	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF282	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF316	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF318	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF384	Other protein ChIP	TF / cofactor	4
+CHIP	ZNF407	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF444	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF507	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF512B	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF574	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF579	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF592	Other protein ChIP	TF / cofactor	4
+CHIP	ZNF622	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF639	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF687	Other protein ChIP	TF / cofactor	2
+CHIP	ZNF8	Other protein ChIP	TF / cofactor	1
+CHIP	ZNF830	Other protein ChIP	TF / cofactor	2
+CHIP	ZSCAN29	Other protein ChIP	TF / cofactor	3
+CHIP	ZZZ3	Other protein ChIP	TF / cofactor	2
+CHIP	abcam	Unclassified ChIP	Other / unclassified	4
+CHIP	active	Unclassified ChIP	Other / unclassified	4
+CHIP	eGFP-ADNP	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-AEBP2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ATF1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ATF2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ATF3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-BACH1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-BCL11A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-BCL11B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-BCL6B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-CEBPB	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-CEBPG	Other protein ChIP	TF / cofactor	3
+CHIP	eGFP-CREB3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-CTCF	Architectural	Architectural / cohesin	1
+CHIP	eGFP-CUX1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-DDX20	RNA processing	RNA-binding / splicing	1
+CHIP	eGFP-DIDO1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-E2F4	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-E2F5	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-EGR2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ELF1	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ETS2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ETV1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-FEZF1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-FOSL1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-FOSL2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-FOXJ2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GABPA	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-GATA2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GFI1B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GLI2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GLI4	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GLIS1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GLIS2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-GTF2A2	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	eGFP-GTF2E2	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	eGFP-HDAC8	Chromatin regulators	Chromatin remodeler / epigenetic regulator	2
+CHIP	eGFP-HIC1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-HINFP	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ID3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-IKZF3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ILK	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-INSM2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-IRF1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-IRF9	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF1	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-KLF10	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF13	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-KLF14	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF16	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF17	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF4	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF7	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF8	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-KLF9	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-MAFG	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-MAZ	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-MEF2D	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-MYNN	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-MZF1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-NFE2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-NFE2L1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-NR2C1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-NR2C2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-NR4A1	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-OSR2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-OVOL3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-PATZ1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-PBX2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-POLR2H	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	eGFP-PRDM1	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PRDM10	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PRDM12	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PRDM2	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PRDM4	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PRDM6	Chromatin regulators	Chromatin remodeler / epigenetic regulator	1
+CHIP	eGFP-PTRF	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-PTTG1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-PYGO2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-RBAK	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-RELA	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-REPIN1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-REST	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SALL1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SALL2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SCRT1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SCRT2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SP2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SP3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-SP7	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-TAF7	Transcription machinery	RNA polymerase / transcription machinery	1
+CHIP	eGFP-TEAD2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-TFDP1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-TSC22D4	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-TSHZ1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-USF2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-VEZF1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-WT1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-YY1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-YY2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB10	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB11	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZBTB12	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB17	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB20	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB21	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB26	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB40	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB44	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB48	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB49	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB6	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB7A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZBTB8A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZEB1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZEB2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFHX2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFP3	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFP37	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFP41	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFP64	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFP69B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZFX	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZIC2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZIK1	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZKSCAN8	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF10	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF101	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF112	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF114	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF121	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF132	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF133	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF138	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF140	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF146	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF148	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZNF155	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF157	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF16	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF169	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF174	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF175	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZNF18	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF184	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF189	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF19	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF195	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF197	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF2	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF202	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF211	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF213	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF214	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF221	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF223	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF23	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF239	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF24	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZNF248	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF26	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF266	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF274	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF280C	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF280D	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF292	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF300	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF302	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF311	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF324	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF331	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF335	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF34	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF341	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF350	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF354B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF354C	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF362	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF366	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF37A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF391	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF394	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF395	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF398	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF404	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF416	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF423	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF426	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF433	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF449	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF473	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF48	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF488	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF491	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF493	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF501	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF507	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF510	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF512	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF513	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF514	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF518A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF521	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF524	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF529	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF530	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF544	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF547	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF548	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF549	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF555	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF558	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF560	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF561	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF571	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF577	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF580	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF584	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF585B	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF589	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF596	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF600	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF610	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF621	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF623	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF624	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF629	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF639	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZNF644	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF645	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF654	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF658	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF660	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF662	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF664	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF670	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF677	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF680	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF692	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF697	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF701	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF704	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF707	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF740	Other protein ChIP	TF / cofactor	2
+CHIP	eGFP-ZNF747	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF76	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF766	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF768	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF770	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF776	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF777	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF781	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF785	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF791	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF792	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF83	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF837	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZNF843	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN16	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN18	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN21	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN23	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN26	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN30	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN4	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN5A	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZSCAN5C	Other protein ChIP	TF / cofactor	1
+CHIP	eGFP-ZXDB	Other protein ChIP	TF / cofactor	1
+CHIP	hBMAL1	Other protein ChIP	TF / cofactor	1
+CHIP	hHIF1A	Other protein ChIP	TF / cofactor	1
+DNASE	DNASE	Accessibility	Accessibility	674

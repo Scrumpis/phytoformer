@@ -1,0 +1,9 @@
+{
+  "design": "three disjoint one-track H2A.Z dataset replicates; fixed seed42; BF16",
+  "deferred": "three tracks per run across three runs; not launched",
+  "runs": [
+    {"replicate": 1, "source_index": 139, "identifier": "SRR11680167_avg2", "job_id": "19650537", "path": "experiments/h2az_only/runs/primary_seed42_bf16_v3"},
+    {"replicate": 2, "source_index": 38, "identifier": "SRR31537811_avg2", "job_id": "19650750", "path": "experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1"},
+    {"replicate": 3, "source_index": 99, "identifier": "SRR22306265_avg2", "job_id": "19650751", "path": "experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "plant_class_fraction": 0.2506218923764118,
+  "donor_class_fraction": 0.48035183676403675,
+  "interaction_fraction": 0.2690262708595514,
+  "meaning": "Weighted descriptive decomposition of unbalanced mean paired-delta cell matrix; not inference or causal variance partition"
+}

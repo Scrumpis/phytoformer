@@ -1,0 +1,8 @@
+{
+  "both_context_associations_pass_prespecified_descriptive_gate": true,
+  "gate": "Both only-mark categories: matched mean-difference 95% block-bootstrap lower bound >0, high-enrichment lower bound >1, shared-support fraction >=0.8",
+  "context_discrimination": "Not established by enrichment; TSS profiles descriptive only",
+  "direct_mark_prediction": "Only H2A.Z is produced; H3K4me3 and H3K27me3 are observed cross-feature associations",
+  "pretraining_contribution": "Unresolved until matched scratch/frozen-trunk controls",
+  "manuscript_inclusion": "Requires review of estimates, shared-support coverage, sensitivities and controls"
+}

@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "seeds": [
+    42,
+    41,
+    43
+  ],
+  "source_sha256": {
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/provenance.json": "7c6067c0a748fd4ebb4c838159b6e7a47cefcb9801e89b9c851b0612947dbd0e",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/summary.json": "4bfa7c1917099af1c7a1aba01b270470b25ff1d0cd8b8aff2b2172fc61ea80f0",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz": "780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/provenance.json": "3b0e300c03bfe3e3499b8a4a6a872a803d675f9166ebb1b01946c9b93f564a3b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/summary.json": "e18aa62c36c9a138d64539d1a74eaf407514df746d43d87ac97c9d790e9da9f4",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/per_track_metrics.tsv": "c9a5ace6131859197721512e7d3fd9f05f4325290b7678e780a0e116175c7cff",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/predictions_and_targets.npz": "4220062fd63aa8e8b8afefe5b57f5738aeb3c5adf135667b1dee9ea6bd10b24d",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/provenance.json": "c13b433c8dc7000864b604446004bd3ad4bad175b44073b8736f793ee08838fb",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/summary.json": "4fb7b453dad169b11c22fd305ec52124909cecaa845aedde67be81cb023762da",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/per_track_metrics.tsv": "9aa17f84a79ac07e7fb7f9059a8f84f9b46d28e1604a9dc1a960d547a9edb15f",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/predictions_and_targets.npz": "ff889db88a29357467d248ea4d9295f83cb734320a1b0e0b8b43f1d037fb0a42"
+  },
+  "target_arrays_equal": true,
+  "source_track_order_equal": true,
+  "interpretation": "Matched training-seed repeats41/42/43; canonical model/figures unchanged; no model selected using test performance"
+}

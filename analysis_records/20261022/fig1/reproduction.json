@@ -1,0 +1,20 @@
+{
+  "pair_count": 935088,
+  "all_pair_median": 0.02485463731785465,
+  "best_median": 0.1961549042970651,
+  "null_best_median": 0.053064570516192996,
+  "plant_class_best_medians": {
+    "Active histone": 0.2261928802024663,
+    "H2A.Z": 0.2098931438843431,
+    "Accessibility": 0.17172020191033666,
+    "Repressive histone": 0.1635276003611871,
+    "CAGE": 0.1023498562184637,
+    "Total H3": 0.164088989375353
+  },
+  "category_T": 0.16306288322852397,
+  "category_permutations": 100000,
+  "category_exceedances": 4,
+  "category_p": 4.999950000499995e-05,
+  "different_technology_all176": 71,
+  "same_regulatory_class_175": 30
+}

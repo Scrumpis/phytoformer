@@ -1,0 +1,45 @@
+{
+  "test_examples": 46,
+  "target_bins": 896,
+  "tracks": 176,
+  "model_type": "finetuned",
+  "mean_pearson": 0.6900281301614913,
+  "median_pearson": 0.7033056020736694,
+  "finite_pearson_tracks": 176,
+  "mean_spearman": 0.6704852136079439,
+  "median_spearman": 0.6922231249424767,
+  "finite_spearman_tracks": 176,
+  "mean_poisson_nll_full": 8.840210263866535,
+  "undefined_pearson_tracks": 0,
+  "undefined_spearman_tracks": 0,
+  "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/per_track_metrics.tsv",
+  "minimum_pearson": 0.402853786945343,
+  "maximum_pearson": 0.837066650390625,
+  "minimum_spearman": 0.17026376210815072,
+  "maximum_spearman": 0.8314325415668624,
+  "assay_groups": {
+    "ATAC": {
+      "track_count": 64,
+      "mean_pearson": 0.6773716490715742,
+      "median_pearson": 0.6951875984668732,
+      "mean_spearman": 0.6359923466586794,
+      "median_spearman": 0.6738295350506054
+    },
+    "CAGE": {
+      "track_count": 3,
+      "mean_pearson": 0.5094653964042664,
+      "median_pearson": 0.5162809491157532,
+      "mean_spearman": 0.4140855458150588,
+      "median_spearman": 0.41196844004371336
+    },
+    "CHIP": {
+      "track_count": 109,
+      "mean_pearson": 0.7024290750332929,
+      "median_pearson": 0.7093831896781921,
+      "mean_spearman": 0.697794777719243,
+      "median_spearman": 0.7133748132772323
+    }
+  },
+  "rc_tta": true,
+  "model_selection_statement": "Archived canonical rule: validation loss improves saved best by strictly more than0.001; same rule controls early stopping; no held-out test/A.lyrata selection"
+}

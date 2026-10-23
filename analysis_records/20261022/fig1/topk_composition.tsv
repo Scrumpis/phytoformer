@@ -1,0 +1,577 @@
+source	top_k	plant_class	human_class	count	fraction
+observed	1	Active histone	Active histone	24	0.42857142857142855
+observed	1	Active histone	H2A.Z	0	0.0
+observed	1	Active histone	H3.3	0	0.0
+observed	1	Active histone	Accessibility	1	0.017857142857142856
+observed	1	Active histone	Repressive histone	0	0.0
+observed	1	Active histone	CAGE	0	0.0
+observed	1	Active histone	Chromatin regulators	30	0.5357142857142857
+observed	1	Active histone	Architectural	0	0.0
+observed	1	Active histone	Transcription machinery	1	0.017857142857142856
+observed	1	Active histone	RNA processing	0	0.0
+observed	1	Active histone	Other protein ChIP	0	0.0
+observed	1	Active histone	Unclassified ChIP	0	0.0
+observed	1	H2A.Z	Active histone	1	0.09090909090909091
+observed	1	H2A.Z	H2A.Z	0	0.0
+observed	1	H2A.Z	H3.3	0	0.0
+observed	1	H2A.Z	Accessibility	2	0.18181818181818182
+observed	1	H2A.Z	Repressive histone	0	0.0
+observed	1	H2A.Z	CAGE	0	0.0
+observed	1	H2A.Z	Chromatin regulators	5	0.45454545454545453
+observed	1	H2A.Z	Architectural	0	0.0
+observed	1	H2A.Z	Transcription machinery	0	0.0
+observed	1	H2A.Z	RNA processing	0	0.0
+observed	1	H2A.Z	Other protein ChIP	3	0.2727272727272727
+observed	1	H2A.Z	Unclassified ChIP	0	0.0
+observed	1	Accessibility	Active histone	49	0.765625
+observed	1	Accessibility	H2A.Z	0	0.0
+observed	1	Accessibility	H3.3	0	0.0
+observed	1	Accessibility	Accessibility	3	0.046875
+observed	1	Accessibility	Repressive histone	5	0.078125
+observed	1	Accessibility	CAGE	0	0.0
+observed	1	Accessibility	Chromatin regulators	0	0.0
+observed	1	Accessibility	Architectural	0	0.0
+observed	1	Accessibility	Transcription machinery	1	0.015625
+observed	1	Accessibility	RNA processing	0	0.0
+observed	1	Accessibility	Other protein ChIP	4	0.0625
+observed	1	Accessibility	Unclassified ChIP	2	0.03125
+observed	1	Repressive histone	Active histone	4	0.0975609756097561
+observed	1	Repressive histone	H2A.Z	24	0.5853658536585366
+observed	1	Repressive histone	H3.3	0	0.0
+observed	1	Repressive histone	Accessibility	3	0.07317073170731707
+observed	1	Repressive histone	Repressive histone	3	0.07317073170731707
+observed	1	Repressive histone	CAGE	0	0.0
+observed	1	Repressive histone	Chromatin regulators	0	0.0
+observed	1	Repressive histone	Architectural	0	0.0
+observed	1	Repressive histone	Transcription machinery	0	0.0
+observed	1	Repressive histone	RNA processing	1	0.024390243902439025
+observed	1	Repressive histone	Other protein ChIP	6	0.14634146341463414
+observed	1	Repressive histone	Unclassified ChIP	0	0.0
+observed	1	CAGE	Active histone	0	0.0
+observed	1	CAGE	H2A.Z	0	0.0
+observed	1	CAGE	H3.3	0	0.0
+observed	1	CAGE	Accessibility	0	0.0
+observed	1	CAGE	Repressive histone	0	0.0
+observed	1	CAGE	CAGE	0	0.0
+observed	1	CAGE	Chromatin regulators	3	1.0
+observed	1	CAGE	Architectural	0	0.0
+observed	1	CAGE	Transcription machinery	0	0.0
+observed	1	CAGE	RNA processing	0	0.0
+observed	1	CAGE	Other protein ChIP	0	0.0
+observed	1	CAGE	Unclassified ChIP	0	0.0
+observed	1	Total H3	Active histone	1	1.0
+observed	1	Total H3	H2A.Z	0	0.0
+observed	1	Total H3	H3.3	0	0.0
+observed	1	Total H3	Accessibility	0	0.0
+observed	1	Total H3	Repressive histone	0	0.0
+observed	1	Total H3	CAGE	0	0.0
+observed	1	Total H3	Chromatin regulators	0	0.0
+observed	1	Total H3	Architectural	0	0.0
+observed	1	Total H3	Transcription machinery	0	0.0
+observed	1	Total H3	RNA processing	0	0.0
+observed	1	Total H3	Other protein ChIP	0	0.0
+observed	1	Total H3	Unclassified ChIP	0	0.0
+observed	5	Active histone	Active histone	131	0.46785714285714286
+observed	5	Active histone	H2A.Z	0	0.0
+observed	5	Active histone	H3.3	0	0.0
+observed	5	Active histone	Accessibility	13	0.04642857142857143
+observed	5	Active histone	Repressive histone	0	0.0
+observed	5	Active histone	CAGE	0	0.0
+observed	5	Active histone	Chromatin regulators	90	0.32142857142857145
+observed	5	Active histone	Architectural	0	0.0
+observed	5	Active histone	Transcription machinery	2	0.007142857142857143
+observed	5	Active histone	RNA processing	0	0.0
+observed	5	Active histone	Other protein ChIP	38	0.1357142857142857
+observed	5	Active histone	Unclassified ChIP	6	0.02142857142857143
+observed	5	H2A.Z	Active histone	3	0.05454545454545454
+observed	5	H2A.Z	H2A.Z	0	0.0
+observed	5	H2A.Z	H3.3	0	0.0
+observed	5	H2A.Z	Accessibility	16	0.2909090909090909
+observed	5	H2A.Z	Repressive histone	1	0.01818181818181818
+observed	5	H2A.Z	CAGE	0	0.0
+observed	5	H2A.Z	Chromatin regulators	18	0.32727272727272727
+observed	5	H2A.Z	Architectural	0	0.0
+observed	5	H2A.Z	Transcription machinery	0	0.0
+observed	5	H2A.Z	RNA processing	0	0.0
+observed	5	H2A.Z	Other protein ChIP	17	0.3090909090909091
+observed	5	H2A.Z	Unclassified ChIP	0	0.0
+observed	5	Accessibility	Active histone	130	0.40625
+observed	5	Accessibility	H2A.Z	0	0.0
+observed	5	Accessibility	H3.3	0	0.0
+observed	5	Accessibility	Accessibility	13	0.040625
+observed	5	Accessibility	Repressive histone	70	0.21875
+observed	5	Accessibility	CAGE	0	0.0
+observed	5	Accessibility	Chromatin regulators	14	0.04375
+observed	5	Accessibility	Architectural	0	0.0
+observed	5	Accessibility	Transcription machinery	3	0.009375
+observed	5	Accessibility	RNA processing	2	0.00625
+observed	5	Accessibility	Other protein ChIP	80	0.25
+observed	5	Accessibility	Unclassified ChIP	8	0.025
+observed	5	Repressive histone	Active histone	41	0.2
+observed	5	Repressive histone	H2A.Z	50	0.24390243902439024
+observed	5	Repressive histone	H3.3	0	0.0
+observed	5	Repressive histone	Accessibility	24	0.11707317073170732
+observed	5	Repressive histone	Repressive histone	27	0.13170731707317074
+observed	5	Repressive histone	CAGE	0	0.0
+observed	5	Repressive histone	Chromatin regulators	0	0.0
+observed	5	Repressive histone	Architectural	0	0.0
+observed	5	Repressive histone	Transcription machinery	2	0.00975609756097561
+observed	5	Repressive histone	RNA processing	2	0.00975609756097561
+observed	5	Repressive histone	Other protein ChIP	58	0.28292682926829266
+observed	5	Repressive histone	Unclassified ChIP	1	0.004878048780487805
+observed	5	CAGE	Active histone	9	0.6
+observed	5	CAGE	H2A.Z	0	0.0
+observed	5	CAGE	H3.3	0	0.0
+observed	5	CAGE	Accessibility	0	0.0
+observed	5	CAGE	Repressive histone	0	0.0
+observed	5	CAGE	CAGE	0	0.0
+observed	5	CAGE	Chromatin regulators	6	0.4
+observed	5	CAGE	Architectural	0	0.0
+observed	5	CAGE	Transcription machinery	0	0.0
+observed	5	CAGE	RNA processing	0	0.0
+observed	5	CAGE	Other protein ChIP	0	0.0
+observed	5	CAGE	Unclassified ChIP	0	0.0
+observed	5	Total H3	Active histone	5	1.0
+observed	5	Total H3	H2A.Z	0	0.0
+observed	5	Total H3	H3.3	0	0.0
+observed	5	Total H3	Accessibility	0	0.0
+observed	5	Total H3	Repressive histone	0	0.0
+observed	5	Total H3	CAGE	0	0.0
+observed	5	Total H3	Chromatin regulators	0	0.0
+observed	5	Total H3	Architectural	0	0.0
+observed	5	Total H3	Transcription machinery	0	0.0
+observed	5	Total H3	RNA processing	0	0.0
+observed	5	Total H3	Other protein ChIP	0	0.0
+observed	5	Total H3	Unclassified ChIP	0	0.0
+observed	10	Active histone	Active histone	277	0.49464285714285716
+observed	10	Active histone	H2A.Z	0	0.0
+observed	10	Active histone	H3.3	0	0.0
+observed	10	Active histone	Accessibility	36	0.06428571428571428
+observed	10	Active histone	Repressive histone	20	0.03571428571428571
+observed	10	Active histone	CAGE	0	0.0
+observed	10	Active histone	Chromatin regulators	107	0.19107142857142856
+observed	10	Active histone	Architectural	0	0.0
+observed	10	Active histone	Transcription machinery	13	0.023214285714285715
+observed	10	Active histone	RNA processing	2	0.0035714285714285713
+observed	10	Active histone	Other protein ChIP	82	0.14642857142857144
+observed	10	Active histone	Unclassified ChIP	23	0.04107142857142857
+observed	10	H2A.Z	Active histone	17	0.15454545454545454
+observed	10	H2A.Z	H2A.Z	0	0.0
+observed	10	H2A.Z	H3.3	0	0.0
+observed	10	H2A.Z	Accessibility	32	0.2909090909090909
+observed	10	H2A.Z	Repressive histone	9	0.08181818181818182
+observed	10	H2A.Z	CAGE	0	0.0
+observed	10	H2A.Z	Chromatin regulators	23	0.20909090909090908
+observed	10	H2A.Z	Architectural	0	0.0
+observed	10	H2A.Z	Transcription machinery	0	0.0
+observed	10	H2A.Z	RNA processing	0	0.0
+observed	10	H2A.Z	Other protein ChIP	29	0.2636363636363636
+observed	10	H2A.Z	Unclassified ChIP	0	0.0
+observed	10	Accessibility	Active histone	232	0.3625
+observed	10	Accessibility	H2A.Z	0	0.0
+observed	10	Accessibility	H3.3	0	0.0
+observed	10	Accessibility	Accessibility	25	0.0390625
+observed	10	Accessibility	Repressive histone	134	0.209375
+observed	10	Accessibility	CAGE	0	0.0
+observed	10	Accessibility	Chromatin regulators	58	0.090625
+observed	10	Accessibility	Architectural	0	0.0
+observed	10	Accessibility	Transcription machinery	5	0.0078125
+observed	10	Accessibility	RNA processing	3	0.0046875
+observed	10	Accessibility	Other protein ChIP	168	0.2625
+observed	10	Accessibility	Unclassified ChIP	15	0.0234375
+observed	10	Repressive histone	Active histone	101	0.24634146341463414
+observed	10	Repressive histone	H2A.Z	74	0.18048780487804877
+observed	10	Repressive histone	H3.3	0	0.0
+observed	10	Repressive histone	Accessibility	41	0.1
+observed	10	Repressive histone	Repressive histone	72	0.17560975609756097
+observed	10	Repressive histone	CAGE	0	0.0
+observed	10	Repressive histone	Chromatin regulators	0	0.0
+observed	10	Repressive histone	Architectural	1	0.0024390243902439024
+observed	10	Repressive histone	Transcription machinery	2	0.004878048780487805
+observed	10	Repressive histone	RNA processing	4	0.00975609756097561
+observed	10	Repressive histone	Other protein ChIP	110	0.2682926829268293
+observed	10	Repressive histone	Unclassified ChIP	5	0.012195121951219513
+observed	10	CAGE	Active histone	19	0.6333333333333333
+observed	10	CAGE	H2A.Z	0	0.0
+observed	10	CAGE	H3.3	0	0.0
+observed	10	CAGE	Accessibility	0	0.0
+observed	10	CAGE	Repressive histone	0	0.0
+observed	10	CAGE	CAGE	0	0.0
+observed	10	CAGE	Chromatin regulators	6	0.2
+observed	10	CAGE	Architectural	0	0.0
+observed	10	CAGE	Transcription machinery	0	0.0
+observed	10	CAGE	RNA processing	3	0.1
+observed	10	CAGE	Other protein ChIP	2	0.06666666666666667
+observed	10	CAGE	Unclassified ChIP	0	0.0
+observed	10	Total H3	Active histone	10	1.0
+observed	10	Total H3	H2A.Z	0	0.0
+observed	10	Total H3	H3.3	0	0.0
+observed	10	Total H3	Accessibility	0	0.0
+observed	10	Total H3	Repressive histone	0	0.0
+observed	10	Total H3	CAGE	0	0.0
+observed	10	Total H3	Chromatin regulators	0	0.0
+observed	10	Total H3	Architectural	0	0.0
+observed	10	Total H3	Transcription machinery	0	0.0
+observed	10	Total H3	RNA processing	0	0.0
+observed	10	Total H3	Other protein ChIP	0	0.0
+observed	10	Total H3	Unclassified ChIP	0	0.0
+observed	50	Active histone	Active histone	1304	0.4657142857142857
+observed	50	Active histone	H2A.Z	0	0.0
+observed	50	Active histone	H3.3	0	0.0
+observed	50	Active histone	Accessibility	204	0.07285714285714286
+observed	50	Active histone	Repressive histone	76	0.027142857142857142
+observed	50	Active histone	CAGE	1	0.00035714285714285714
+observed	50	Active histone	Chromatin regulators	307	0.10964285714285714
+observed	50	Active histone	Architectural	0	0.0
+observed	50	Active histone	Transcription machinery	47	0.016785714285714286
+observed	50	Active histone	RNA processing	26	0.009285714285714286
+observed	50	Active histone	Other protein ChIP	679	0.2425
+observed	50	Active histone	Unclassified ChIP	156	0.055714285714285716
+observed	50	H2A.Z	Active histone	85	0.15454545454545454
+observed	50	H2A.Z	H2A.Z	1	0.0018181818181818182
+observed	50	H2A.Z	H3.3	0	0.0
+observed	50	H2A.Z	Accessibility	185	0.33636363636363636
+observed	50	H2A.Z	Repressive histone	90	0.16363636363636364
+observed	50	H2A.Z	CAGE	0	0.0
+observed	50	H2A.Z	Chromatin regulators	50	0.09090909090909091
+observed	50	H2A.Z	Architectural	0	0.0
+observed	50	H2A.Z	Transcription machinery	4	0.007272727272727273
+observed	50	H2A.Z	RNA processing	1	0.0018181818181818182
+observed	50	H2A.Z	Other protein ChIP	134	0.24363636363636362
+observed	50	H2A.Z	Unclassified ChIP	0	0.0
+observed	50	Accessibility	Active histone	1040	0.325
+observed	50	Accessibility	H2A.Z	1	0.0003125
+observed	50	Accessibility	H3.3	0	0.0
+observed	50	Accessibility	Accessibility	141	0.0440625
+observed	50	Accessibility	Repressive histone	535	0.1671875
+observed	50	Accessibility	CAGE	0	0.0
+observed	50	Accessibility	Chromatin regulators	356	0.11125
+observed	50	Accessibility	Architectural	9	0.0028125
+observed	50	Accessibility	Transcription machinery	126	0.039375
+observed	50	Accessibility	RNA processing	35	0.0109375
+observed	50	Accessibility	Other protein ChIP	911	0.2846875
+observed	50	Accessibility	Unclassified ChIP	46	0.014375
+observed	50	Repressive histone	Active histone	571	0.2785365853658537
+observed	50	Repressive histone	H2A.Z	244	0.11902439024390243
+observed	50	Repressive histone	H3.3	7	0.0034146341463414634
+observed	50	Repressive histone	Accessibility	272	0.1326829268292683
+observed	50	Repressive histone	Repressive histone	559	0.2726829268292683
+observed	50	Repressive histone	CAGE	2	0.000975609756097561
+observed	50	Repressive histone	Chromatin regulators	30	0.014634146341463415
+observed	50	Repressive histone	Architectural	9	0.004390243902439025
+observed	50	Repressive histone	Transcription machinery	23	0.01121951219512195
+observed	50	Repressive histone	RNA processing	19	0.009268292682926829
+observed	50	Repressive histone	Other protein ChIP	285	0.13902439024390245
+observed	50	Repressive histone	Unclassified ChIP	29	0.014146341463414635
+observed	50	CAGE	Active histone	87	0.58
+observed	50	CAGE	H2A.Z	1	0.006666666666666667
+observed	50	CAGE	H3.3	0	0.0
+observed	50	CAGE	Accessibility	5	0.03333333333333333
+observed	50	CAGE	Repressive histone	10	0.06666666666666667
+observed	50	CAGE	CAGE	0	0.0
+observed	50	CAGE	Chromatin regulators	14	0.09333333333333334
+observed	50	CAGE	Architectural	0	0.0
+observed	50	CAGE	Transcription machinery	0	0.0
+observed	50	CAGE	RNA processing	9	0.06
+observed	50	CAGE	Other protein ChIP	21	0.14
+observed	50	CAGE	Unclassified ChIP	3	0.02
+observed	50	Total H3	Active histone	27	0.54
+observed	50	Total H3	H2A.Z	0	0.0
+observed	50	Total H3	H3.3	0	0.0
+observed	50	Total H3	Accessibility	0	0.0
+observed	50	Total H3	Repressive histone	1	0.02
+observed	50	Total H3	CAGE	0	0.0
+observed	50	Total H3	Chromatin regulators	2	0.04
+observed	50	Total H3	Architectural	0	0.0
+observed	50	Total H3	Transcription machinery	0	0.0
+observed	50	Total H3	RNA processing	1	0.02
+observed	50	Total H3	Other protein ChIP	18	0.36
+observed	50	Total H3	Unclassified ChIP	1	0.02
+shuffled	1	Active histone	Active histone	50	0.8928571428571429
+shuffled	1	Active histone	H2A.Z	0	0.0
+shuffled	1	Active histone	H3.3	0	0.0
+shuffled	1	Active histone	Accessibility	0	0.0
+shuffled	1	Active histone	Repressive histone	6	0.10714285714285714
+shuffled	1	Active histone	CAGE	0	0.0
+shuffled	1	Active histone	Chromatin regulators	0	0.0
+shuffled	1	Active histone	Architectural	0	0.0
+shuffled	1	Active histone	Transcription machinery	0	0.0
+shuffled	1	Active histone	RNA processing	0	0.0
+shuffled	1	Active histone	Other protein ChIP	0	0.0
+shuffled	1	Active histone	Unclassified ChIP	0	0.0
+shuffled	1	H2A.Z	Active histone	11	1.0
+shuffled	1	H2A.Z	H2A.Z	0	0.0
+shuffled	1	H2A.Z	H3.3	0	0.0
+shuffled	1	H2A.Z	Accessibility	0	0.0
+shuffled	1	H2A.Z	Repressive histone	0	0.0
+shuffled	1	H2A.Z	CAGE	0	0.0
+shuffled	1	H2A.Z	Chromatin regulators	0	0.0
+shuffled	1	H2A.Z	Architectural	0	0.0
+shuffled	1	H2A.Z	Transcription machinery	0	0.0
+shuffled	1	H2A.Z	RNA processing	0	0.0
+shuffled	1	H2A.Z	Other protein ChIP	0	0.0
+shuffled	1	H2A.Z	Unclassified ChIP	0	0.0
+shuffled	1	Accessibility	Active histone	53	0.828125
+shuffled	1	Accessibility	H2A.Z	0	0.0
+shuffled	1	Accessibility	H3.3	0	0.0
+shuffled	1	Accessibility	Accessibility	0	0.0
+shuffled	1	Accessibility	Repressive histone	4	0.0625
+shuffled	1	Accessibility	CAGE	0	0.0
+shuffled	1	Accessibility	Chromatin regulators	4	0.0625
+shuffled	1	Accessibility	Architectural	0	0.0
+shuffled	1	Accessibility	Transcription machinery	3	0.046875
+shuffled	1	Accessibility	RNA processing	0	0.0
+shuffled	1	Accessibility	Other protein ChIP	0	0.0
+shuffled	1	Accessibility	Unclassified ChIP	0	0.0
+shuffled	1	Repressive histone	Active histone	34	0.8292682926829268
+shuffled	1	Repressive histone	H2A.Z	0	0.0
+shuffled	1	Repressive histone	H3.3	0	0.0
+shuffled	1	Repressive histone	Accessibility	0	0.0
+shuffled	1	Repressive histone	Repressive histone	6	0.14634146341463414
+shuffled	1	Repressive histone	CAGE	0	0.0
+shuffled	1	Repressive histone	Chromatin regulators	1	0.024390243902439025
+shuffled	1	Repressive histone	Architectural	0	0.0
+shuffled	1	Repressive histone	Transcription machinery	0	0.0
+shuffled	1	Repressive histone	RNA processing	0	0.0
+shuffled	1	Repressive histone	Other protein ChIP	0	0.0
+shuffled	1	Repressive histone	Unclassified ChIP	0	0.0
+shuffled	1	CAGE	Active histone	2	0.6666666666666666
+shuffled	1	CAGE	H2A.Z	0	0.0
+shuffled	1	CAGE	H3.3	0	0.0
+shuffled	1	CAGE	Accessibility	0	0.0
+shuffled	1	CAGE	Repressive histone	0	0.0
+shuffled	1	CAGE	CAGE	0	0.0
+shuffled	1	CAGE	Chromatin regulators	0	0.0
+shuffled	1	CAGE	Architectural	0	0.0
+shuffled	1	CAGE	Transcription machinery	0	0.0
+shuffled	1	CAGE	RNA processing	0	0.0
+shuffled	1	CAGE	Other protein ChIP	1	0.3333333333333333
+shuffled	1	CAGE	Unclassified ChIP	0	0.0
+shuffled	1	Total H3	Active histone	1	1.0
+shuffled	1	Total H3	H2A.Z	0	0.0
+shuffled	1	Total H3	H3.3	0	0.0
+shuffled	1	Total H3	Accessibility	0	0.0
+shuffled	1	Total H3	Repressive histone	0	0.0
+shuffled	1	Total H3	CAGE	0	0.0
+shuffled	1	Total H3	Chromatin regulators	0	0.0
+shuffled	1	Total H3	Architectural	0	0.0
+shuffled	1	Total H3	Transcription machinery	0	0.0
+shuffled	1	Total H3	RNA processing	0	0.0
+shuffled	1	Total H3	Other protein ChIP	0	0.0
+shuffled	1	Total H3	Unclassified ChIP	0	0.0
+shuffled	5	Active histone	Active histone	218	0.7785714285714286
+shuffled	5	Active histone	H2A.Z	0	0.0
+shuffled	5	Active histone	H3.3	0	0.0
+shuffled	5	Active histone	Accessibility	0	0.0
+shuffled	5	Active histone	Repressive histone	62	0.22142857142857142
+shuffled	5	Active histone	CAGE	0	0.0
+shuffled	5	Active histone	Chromatin regulators	0	0.0
+shuffled	5	Active histone	Architectural	0	0.0
+shuffled	5	Active histone	Transcription machinery	0	0.0
+shuffled	5	Active histone	RNA processing	0	0.0
+shuffled	5	Active histone	Other protein ChIP	0	0.0
+shuffled	5	Active histone	Unclassified ChIP	0	0.0
+shuffled	5	H2A.Z	Active histone	55	1.0
+shuffled	5	H2A.Z	H2A.Z	0	0.0
+shuffled	5	H2A.Z	H3.3	0	0.0
+shuffled	5	H2A.Z	Accessibility	0	0.0
+shuffled	5	H2A.Z	Repressive histone	0	0.0
+shuffled	5	H2A.Z	CAGE	0	0.0
+shuffled	5	H2A.Z	Chromatin regulators	0	0.0
+shuffled	5	H2A.Z	Architectural	0	0.0
+shuffled	5	H2A.Z	Transcription machinery	0	0.0
+shuffled	5	H2A.Z	RNA processing	0	0.0
+shuffled	5	H2A.Z	Other protein ChIP	0	0.0
+shuffled	5	H2A.Z	Unclassified ChIP	0	0.0
+shuffled	5	Accessibility	Active histone	247	0.771875
+shuffled	5	Accessibility	H2A.Z	0	0.0
+shuffled	5	Accessibility	H3.3	0	0.0
+shuffled	5	Accessibility	Accessibility	4	0.0125
+shuffled	5	Accessibility	Repressive histone	38	0.11875
+shuffled	5	Accessibility	CAGE	2	0.00625
+shuffled	5	Accessibility	Chromatin regulators	11	0.034375
+shuffled	5	Accessibility	Architectural	0	0.0
+shuffled	5	Accessibility	Transcription machinery	12	0.0375
+shuffled	5	Accessibility	RNA processing	0	0.0
+shuffled	5	Accessibility	Other protein ChIP	6	0.01875
+shuffled	5	Accessibility	Unclassified ChIP	0	0.0
+shuffled	5	Repressive histone	Active histone	150	0.7317073170731707
+shuffled	5	Repressive histone	H2A.Z	0	0.0
+shuffled	5	Repressive histone	H3.3	0	0.0
+shuffled	5	Repressive histone	Accessibility	0	0.0
+shuffled	5	Repressive histone	Repressive histone	23	0.11219512195121951
+shuffled	5	Repressive histone	CAGE	0	0.0
+shuffled	5	Repressive histone	Chromatin regulators	29	0.14146341463414633
+shuffled	5	Repressive histone	Architectural	0	0.0
+shuffled	5	Repressive histone	Transcription machinery	0	0.0
+shuffled	5	Repressive histone	RNA processing	0	0.0
+shuffled	5	Repressive histone	Other protein ChIP	2	0.00975609756097561
+shuffled	5	Repressive histone	Unclassified ChIP	1	0.004878048780487805
+shuffled	5	CAGE	Active histone	11	0.7333333333333333
+shuffled	5	CAGE	H2A.Z	0	0.0
+shuffled	5	CAGE	H3.3	0	0.0
+shuffled	5	CAGE	Accessibility	0	0.0
+shuffled	5	CAGE	Repressive histone	0	0.0
+shuffled	5	CAGE	CAGE	0	0.0
+shuffled	5	CAGE	Chromatin regulators	1	0.06666666666666667
+shuffled	5	CAGE	Architectural	0	0.0
+shuffled	5	CAGE	Transcription machinery	0	0.0
+shuffled	5	CAGE	RNA processing	0	0.0
+shuffled	5	CAGE	Other protein ChIP	3	0.2
+shuffled	5	CAGE	Unclassified ChIP	0	0.0
+shuffled	5	Total H3	Active histone	5	1.0
+shuffled	5	Total H3	H2A.Z	0	0.0
+shuffled	5	Total H3	H3.3	0	0.0
+shuffled	5	Total H3	Accessibility	0	0.0
+shuffled	5	Total H3	Repressive histone	0	0.0
+shuffled	5	Total H3	CAGE	0	0.0
+shuffled	5	Total H3	Chromatin regulators	0	0.0
+shuffled	5	Total H3	Architectural	0	0.0
+shuffled	5	Total H3	Transcription machinery	0	0.0
+shuffled	5	Total H3	RNA processing	0	0.0
+shuffled	5	Total H3	Other protein ChIP	0	0.0
+shuffled	5	Total H3	Unclassified ChIP	0	0.0
+shuffled	10	Active histone	Active histone	422	0.7535714285714286
+shuffled	10	Active histone	H2A.Z	0	0.0
+shuffled	10	Active histone	H3.3	0	0.0
+shuffled	10	Active histone	Accessibility	7	0.0125
+shuffled	10	Active histone	Repressive histone	121	0.21607142857142858
+shuffled	10	Active histone	CAGE	0	0.0
+shuffled	10	Active histone	Chromatin regulators	5	0.008928571428571428
+shuffled	10	Active histone	Architectural	0	0.0
+shuffled	10	Active histone	Transcription machinery	0	0.0
+shuffled	10	Active histone	RNA processing	0	0.0
+shuffled	10	Active histone	Other protein ChIP	1	0.0017857142857142857
+shuffled	10	Active histone	Unclassified ChIP	4	0.007142857142857143
+shuffled	10	H2A.Z	Active histone	104	0.9454545454545454
+shuffled	10	H2A.Z	H2A.Z	0	0.0
+shuffled	10	H2A.Z	H3.3	0	0.0
+shuffled	10	H2A.Z	Accessibility	0	0.0
+shuffled	10	H2A.Z	Repressive histone	3	0.02727272727272727
+shuffled	10	H2A.Z	CAGE	0	0.0
+shuffled	10	H2A.Z	Chromatin regulators	0	0.0
+shuffled	10	H2A.Z	Architectural	0	0.0
+shuffled	10	H2A.Z	Transcription machinery	0	0.0
+shuffled	10	H2A.Z	RNA processing	0	0.0
+shuffled	10	H2A.Z	Other protein ChIP	0	0.0
+shuffled	10	H2A.Z	Unclassified ChIP	3	0.02727272727272727
+shuffled	10	Accessibility	Active histone	459	0.7171875
+shuffled	10	Accessibility	H2A.Z	0	0.0
+shuffled	10	Accessibility	H3.3	1	0.0015625
+shuffled	10	Accessibility	Accessibility	15	0.0234375
+shuffled	10	Accessibility	Repressive histone	101	0.1578125
+shuffled	10	Accessibility	CAGE	6	0.009375
+shuffled	10	Accessibility	Chromatin regulators	16	0.025
+shuffled	10	Accessibility	Architectural	0	0.0
+shuffled	10	Accessibility	Transcription machinery	23	0.0359375
+shuffled	10	Accessibility	RNA processing	0	0.0
+shuffled	10	Accessibility	Other protein ChIP	18	0.028125
+shuffled	10	Accessibility	Unclassified ChIP	1	0.0015625
+shuffled	10	Repressive histone	Active histone	254	0.6195121951219512
+shuffled	10	Repressive histone	H2A.Z	5	0.012195121951219513
+shuffled	10	Repressive histone	H3.3	1	0.0024390243902439024
+shuffled	10	Repressive histone	Accessibility	4	0.00975609756097561
+shuffled	10	Repressive histone	Repressive histone	33	0.08048780487804878
+shuffled	10	Repressive histone	CAGE	0	0.0
+shuffled	10	Repressive histone	Chromatin regulators	102	0.24878048780487805
+shuffled	10	Repressive histone	Architectural	0	0.0
+shuffled	10	Repressive histone	Transcription machinery	0	0.0
+shuffled	10	Repressive histone	RNA processing	1	0.0024390243902439024
+shuffled	10	Repressive histone	Other protein ChIP	6	0.014634146341463415
+shuffled	10	Repressive histone	Unclassified ChIP	4	0.00975609756097561
+shuffled	10	CAGE	Active histone	20	0.6666666666666666
+shuffled	10	CAGE	H2A.Z	0	0.0
+shuffled	10	CAGE	H3.3	0	0.0
+shuffled	10	CAGE	Accessibility	0	0.0
+shuffled	10	CAGE	Repressive histone	0	0.0
+shuffled	10	CAGE	CAGE	0	0.0
+shuffled	10	CAGE	Chromatin regulators	2	0.06666666666666667
+shuffled	10	CAGE	Architectural	0	0.0
+shuffled	10	CAGE	Transcription machinery	1	0.03333333333333333
+shuffled	10	CAGE	RNA processing	0	0.0
+shuffled	10	CAGE	Other protein ChIP	6	0.2
+shuffled	10	CAGE	Unclassified ChIP	1	0.03333333333333333
+shuffled	10	Total H3	Active histone	10	1.0
+shuffled	10	Total H3	H2A.Z	0	0.0
+shuffled	10	Total H3	H3.3	0	0.0
+shuffled	10	Total H3	Accessibility	0	0.0
+shuffled	10	Total H3	Repressive histone	0	0.0
+shuffled	10	Total H3	CAGE	0	0.0
+shuffled	10	Total H3	Chromatin regulators	0	0.0
+shuffled	10	Total H3	Architectural	0	0.0
+shuffled	10	Total H3	Transcription machinery	0	0.0
+shuffled	10	Total H3	RNA processing	0	0.0
+shuffled	10	Total H3	Other protein ChIP	0	0.0
+shuffled	10	Total H3	Unclassified ChIP	0	0.0
+shuffled	50	Active histone	Active histone	1771	0.6325
+shuffled	50	Active histone	H2A.Z	0	0.0
+shuffled	50	Active histone	H3.3	3	0.0010714285714285715
+shuffled	50	Active histone	Accessibility	73	0.026071428571428572
+shuffled	50	Active histone	Repressive histone	849	0.3032142857142857
+shuffled	50	Active histone	CAGE	0	0.0
+shuffled	50	Active histone	Chromatin regulators	30	0.010714285714285714
+shuffled	50	Active histone	Architectural	0	0.0
+shuffled	50	Active histone	Transcription machinery	0	0.0
+shuffled	50	Active histone	RNA processing	0	0.0
+shuffled	50	Active histone	Other protein ChIP	13	0.004642857142857143
+shuffled	50	Active histone	Unclassified ChIP	61	0.021785714285714287
+shuffled	50	H2A.Z	Active histone	420	0.7636363636363637
+shuffled	50	H2A.Z	H2A.Z	0	0.0
+shuffled	50	H2A.Z	H3.3	1	0.0018181818181818182
+shuffled	50	H2A.Z	Accessibility	8	0.014545454545454545
+shuffled	50	H2A.Z	Repressive histone	84	0.15272727272727274
+shuffled	50	H2A.Z	CAGE	0	0.0
+shuffled	50	H2A.Z	Chromatin regulators	17	0.03090909090909091
+shuffled	50	H2A.Z	Architectural	0	0.0
+shuffled	50	H2A.Z	Transcription machinery	0	0.0
+shuffled	50	H2A.Z	RNA processing	0	0.0
+shuffled	50	H2A.Z	Other protein ChIP	2	0.0036363636363636364
+shuffled	50	H2A.Z	Unclassified ChIP	18	0.03272727272727273
+shuffled	50	Accessibility	Active histone	1951	0.6096875
+shuffled	50	Accessibility	H2A.Z	1	0.0003125
+shuffled	50	Accessibility	H3.3	4	0.00125
+shuffled	50	Accessibility	Accessibility	195	0.0609375
+shuffled	50	Accessibility	Repressive histone	752	0.235
+shuffled	50	Accessibility	CAGE	29	0.0090625
+shuffled	50	Accessibility	Chromatin regulators	38	0.011875
+shuffled	50	Accessibility	Architectural	0	0.0
+shuffled	50	Accessibility	Transcription machinery	59	0.0184375
+shuffled	50	Accessibility	RNA processing	4	0.00125
+shuffled	50	Accessibility	Other protein ChIP	88	0.0275
+shuffled	50	Accessibility	Unclassified ChIP	79	0.0246875
+shuffled	50	Repressive histone	Active histone	791	0.3858536585365854
+shuffled	50	Repressive histone	H2A.Z	100	0.04878048780487805
+shuffled	50	Repressive histone	H3.3	29	0.014146341463414635
+shuffled	50	Repressive histone	Accessibility	77	0.037560975609756096
+shuffled	50	Repressive histone	Repressive histone	200	0.0975609756097561
+shuffled	50	Repressive histone	CAGE	0	0.0
+shuffled	50	Repressive histone	Chromatin regulators	468	0.22829268292682928
+shuffled	50	Repressive histone	Architectural	0	0.0
+shuffled	50	Repressive histone	Transcription machinery	6	0.002926829268292683
+shuffled	50	Repressive histone	RNA processing	44	0.021463414634146343
+shuffled	50	Repressive histone	Other protein ChIP	313	0.1526829268292683
+shuffled	50	Repressive histone	Unclassified ChIP	22	0.010731707317073172
+shuffled	50	CAGE	Active histone	63	0.42
+shuffled	50	CAGE	H2A.Z	0	0.0
+shuffled	50	CAGE	H3.3	0	0.0
+shuffled	50	CAGE	Accessibility	10	0.06666666666666667
+shuffled	50	CAGE	Repressive histone	6	0.04
+shuffled	50	CAGE	CAGE	0	0.0
+shuffled	50	CAGE	Chromatin regulators	16	0.10666666666666667
+shuffled	50	CAGE	Architectural	3	0.02
+shuffled	50	CAGE	Transcription machinery	14	0.09333333333333334
+shuffled	50	CAGE	RNA processing	2	0.013333333333333334
+shuffled	50	CAGE	Other protein ChIP	33	0.22
+shuffled	50	CAGE	Unclassified ChIP	3	0.02
+shuffled	50	Total H3	Active histone	33	0.66
+shuffled	50	Total H3	H2A.Z	0	0.0
+shuffled	50	Total H3	H3.3	1	0.02
+shuffled	50	Total H3	Accessibility	9	0.18
+shuffled	50	Total H3	Repressive histone	5	0.1
+shuffled	50	Total H3	CAGE	0	0.0
+shuffled	50	Total H3	Chromatin regulators	0	0.0
+shuffled	50	Total H3	Architectural	0	0.0
+shuffled	50	Total H3	Transcription machinery	0	0.0
+shuffled	50	Total H3	RNA processing	0	0.0
+shuffled	50	Total H3	Other protein ChIP	0	0.0
+shuffled	50	Total H3	Unclassified ChIP	2	0.04

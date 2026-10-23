@@ -1,0 +1,49 @@
+{
+  "n_common_valid_bins": 76958,
+  "regions": 95,
+  "settings": {
+    "primary_mark_fraction": 0.1,
+    "sensitivity_mark_fractions": [
+      0.05,
+      0.2
+    ],
+    "high_prediction_fraction": 0.1,
+    "distance_edges_bp": [
+      500,
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "gc_edges": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5
+    ],
+    "block_bp": 1000064,
+    "bootstrap_replicates": 200,
+    "seed": 42,
+    "locus": [
+      "scaffold_4",
+      21900000,
+      21950000
+    ]
+  },
+  "input_sha256": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/prediction/predictions/SRR31537811_avg2.pred.bin128.bw": "29d08c3a36133f2b0d7842945bce13adad8a7603892fa863e604b07151f7fb7e",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31537811_avg2.pred.bin128.bw": "4d63f4ade3a49724fcf0998f89b417d217ec8f6142afd081fddfbef3e00298c0",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw": "d274648c339e8d7a80582e4571f98eef2652994fd809a6a2ab1a255c6c4f4bce",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw": "9657246aeb1211162f8208b23f85376d694e4eed48abf3476501af160243c4f6"
+  },
+  "region_definition": "upper-tail canonical transformed 128-bp observed signal; all cutoff ties included; zero excluded; not called peaks",
+  "validity": "identical full-coverage mask across two models and two observations; ACGT-only bins; no annotation restriction on correlations",
+  "background": "neither-mark bins on same chromosome and prescribed promoter-distance / GC strata; unmatched targets reported",
+  "uncertainty": "95% percentile bootstrap, fixed approximately 1-Mb blocks resampled within chromosome; thresholds fixed across resamples",
+  "mappability": "No mappability track identified; ACGT-only mask is not a mappability correction",
+  "direct_h2az": "No observed A. lyrata H2A.Z in canonical manifest",
+  "interpretation": "Enrichment supports association only; TSS profiles are descriptive, not a fitted context discriminator",
+  "annotation_scope": "gene TSS from v2.1 annotation on v1 scaffold sequence as in canonical project; unannotated scaffolds retained in correlations but unsupported in promoter matching",
+  "bins_without_tss_annotation": 3176
+}
