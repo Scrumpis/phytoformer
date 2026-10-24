@@ -1,0 +1,18 @@
+{
+  "python": "3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]",
+  "isolation": "PYTHONPATH empty; PYTHONNOUSERSITE=1",
+  "packages": {
+    "torch": "2.7.0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.15.2",
+    "pytest": null,
+    "PyYAML": "6.0.2",
+    "pyBigWig": "0.3.22",
+    "enformer-pytorch": "0.8.10",
+    "tfrecord": "1.14.6",
+    "tensorflow": "2.11.0",
+    "protobuf": "4.21.12",
+    "tensorboard": "2.11.0"
+  }
+}

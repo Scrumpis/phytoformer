@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "parent_and_sources_unchanged": true,
+  "plotted_values_and_summaries_byte_identical": true,
+  "panels_abd_byte_identical": true,
+  "main_c_geometry_unchanged": true,
+  "only_two_key_shapes_labels_and_two_median_lines_changed": true
+}

@@ -1,0 +1,87 @@
+# Publication readiness — 23 October 2026
+
+The structural cleanup is reviewable. It does **not** certify all biological conclusions or a fresh
+end-to-end reproduction. Current manuscript PDF: `../phytoformer_manuscript.pdf`; identity is recorded
+in `reorganization/manuscript_identity.json`. Earlier registry statements that it is unavailable are stale.
+The draft was read through text extraction; final visual/editorial reconciliation remains necessary.
+
+## Findings ranked by scientific consequence
+
+1. **Quantitative Figure 3 text disagrees with current scientific lineage.** The draft Results reports
+   H3K27me3 same-mark median0.345 and H2A.Z medians0.285/0.134 against active/repressive observations.
+   Current v16 rows, independently summarized across the corresponding assay outputs, yield
+   H3K27me3→H3K27me3 median **0.395967**, H2A.Z→H3K4me3 **0.281221**, and
+   H2A.Z→H3K27me3 **0.245503**. These agree with the scientific registry. Draft same-mark
+   H3K4me3 median0.572 also differs from current **0.538720**. Current global source tables were
+   rehashed successfully. Evidence: `reorganization/figure3_summary_recheck.json`, PDF Results
+   around manuscript lines218–253, and manifest panel3a. This changes reported quantitative results;
+   no conclusion is declared reversed. Minimum detecting validation: independently aggregate the
+   artwork's176 identified channels and reconcile every printed value to the matching target/assay.
+   Do not alter approved sources to make them match draft numbers.
+2. **Methods misdescribe the actual training/evaluation protocol.** Draft lines429–438 say5131 human
+   outputs, genome-wide mammal-to-plant correlation,120000 warmup steps and maximum60 epochs.
+   Current provenance specifies **5313 outputs,46 test windows,625 optimizer-step warmup,max100**;
+   final checkpoint selected at66 and training stopped74 (also confirmed in the accessible training log).
+   Draft lines363–364 omit the distinction between196608-bp input and114688-bp target and describe
+   an80/10/10 split rather than the frozen473/46/46 filtered manifest. A direct read-only BED check confirmed zero cross-split full-context overlaps in both current
+   datasets (TAIR10473/46/46; A.lyrata761/92/95) and contiguous unique target indices176/2.
+   This does not establish absence of homologous sequence leakage or validate serialized sequence bytes.
+   These differences prevent faithful
+   reproduction and may misstate evaluation scope. Minimum check: compare published Methods to
+   dataset manifests, actual command/config and selected-run log, not generic trainer defaults.
+3. **Target-informed transfer selection must be explicit.** Figure3c uses A.lyrata validation labels
+   to choose channels42/81 before95-window test retrieval. Model weights are zero-shot; channel
+   selection is not label-free. Target-derived softclip192 preprocessing also needs disclosure.
+   Draft cross-species Methods are duplicated/incomplete and say evaluation procedures were the same.
+   Minimum check: assert selector inputs contain only92 validation windows; perturb test labels and
+   verify selected outputs do not change. Existing tests protect regeneration contracts, but this cleanup
+   did not rerun full original predictions/retrieval or an independent leakage challenge on real data.
+4. **Scientific controls remain limited.** One whole-window genomic null does not establish a broad
+   empirical null distribution; selected local browser examples are illustrative. H2A.Z context association
+   is not causal evidence, direct A.lyrata H2A.Z validation, or proof of pretraining benefit without matched
+   scratch/frozen-trunk controls. Subset SE is across three selections, not independent genomic replicates.
+   Full176 seed43 is weaker and must remain included. See current reviewed results and donor reports.
+   Minimum next validation: predeclared matched controls and multiple independent null realizations;
+   these need a separately authorized compute plan, not silent workflow changes.
+
+## Reproducibility and release blockers
+
+- Figure3 artwork remains unfrozen. Current PDF includes additional analyses, while their registry
+  retains candidate status. A human must reconcile inclusion and final supplemental panel numbering
+  (including Extended Data1 and S1–S3); no automatic canonical promotion was performed.
+- All631 explicit manifest `path` records existed in this environment when checked. This is **existence**,
+  not revalidation of all external bytes. Three Figure3 source tables were rehashed; no new full checkpoint,
+  TFRecord, raw-read, container, or whole-genome BigWig scientific validation is claimed. The local ignored
+  path file still has older scaffold1–8 entries: use the final wrapper's scaffolds1–15 reference for Figure3.
+- Existing component READMEs contain historical commands and should not override the new reproduction
+  guide. `finetune/README.md` includes old model examples and advice about restarting after nonfinite
+  losses; do not use that as a publication retry policy. Exact generation snapshots remain necessary.
+- Two pre-existing Python syntax failures remain: `triage/unknown/finetune/dev/finetune_enformer_pytorch.py`
+  line89 and `preprocess/scripts/optional/tfr_peek.py` line5. They are not promoted workflows; repairing them
+  requires first establishing intended behavior. Shell parsing passed all133 checked scripts.
+- No LICENSE or CITATION metadata was found by filename search. Owners must choose licensing and
+  approve citation metadata. This cleanup does not invent a license grant or release DOI content.
+- 108 files are≥10MB;2 tracked files are frozen Figure1 source tables (~28MB each). Preserve those
+  source tables or deliberately distribute them in a versioned archive with hashes. All106 originally untracked large files are now ignored at physical destinations, including exact-path
+  historical duplicates/archives; preserve them in a versioned reproducibility archive before public release. Do not rewrite history or remove artifacts during review.
+- A bounded secret-pattern scan found no private-key/AWS-access-key/GitHub-token signatures in scanned
+  small text files. This is not a comprehensive credentials or Git-history certification; inspect local paths
+  and historical commits before public release. Protected credential directories were excluded.
+- Preferred `.agents/skills/` discovery is blocked by the session's read-only permission rule. Five validated
+  skills are supplied under `skills/` with manual guidance. An authorized maintainer must install/discover them.
+- Root compatibility aliases preserve historical absolute HPC references. Physical files have moved, but
+  removing old root names is deferred until callers migrate. Archived builders retain historical root assumptions:
+  execute them only in a restored original-layout copy, not by assuming deprecated code is portable after a move.
+  Current research and active Figure3 root assumptions were repaired and tested.
+
+## Next actions before integration
+
+1. Review the relocation manifest, path-only source exceptions, preserved dirty work and compatibility policy.
+2. Correct manuscript numerical/protocol discrepancies from hash-bound records; decide supplement inclusion
+   and Figure3 artwork freeze. Review the current PDF visually against approved artwork.
+3. Resolve intended behavior for the two unpromoted syntax failures, optional historical-builder portability,
+   licensing/citation, public artifact packaging and external path portability. Install skills with authorized access.
+4. In the actual publication runtime, execute a separately recorded reproduction into new output roots and
+   run the independent scientific checks above. GPU/Slurm computation was not launched by this cleanup.
+5. Only after human review, integrate through the repository's chosen Git process. No branch switch, staging,
+   commit, push, merge or publication was performed.

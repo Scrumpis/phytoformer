@@ -1,0 +1,21 @@
+{
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/CANONICAL_NATURE_PLANTS_FIG2.json": "72c331b2a45eb3dfbb99c28392f38547464023f4099db0080d58a56f673557ca",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.svg": "b29e937c156d7452ed8c7f1dc46a08770626d258b18f9ecebdcd58ae3a068a8a",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.pdf": "9f5ff85001e579e5f65e807e6ae356ecabc966f53dfbebe9628230b1dacfeca2",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/Fig2.png": "6b7b9ba494e9ae38c69a59be69bbcfef5e12e16d015f51d1afc9e50585713237",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2a_per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2b_subset_aggregate_metrics.tsv": "03861a43c41249f7f7186952f4174b7519cc9266e4c2b8a1efe21a6a97e4d34a",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2b_subset_cell_metrics.tsv": "40d324344a6d10451b4a69b4395e26721dc4e3b6c3d6df354ef3e221dc026148",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/source_data/fig2c_track_values.tsv": "a275595b73ce4548ff95759435b97cf7c957b25cdc57bbc43631d6f574bd9c97",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.tsv": "7ed04343af55e7a66b5af110e8262761257e3ae90026f41756fa39f87454a4ab",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.md": "5fc1037da3694ca40379689095b00a6cc96f547024b0cd428f10d43402c3861f",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/figure2_source_manifest.json": "4a4f2bb7af929b1480d1d528fd5b1b701e1f08343647922be0c9526e00011460",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/artwork_validation.json": "38763a849a943aba6eb8b4a2bd57438ae56223569b0aad263d75caf5fb6ad30c",
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/comparison_selected/paired_176_tracks.tsv": "0d09e4fa9d79417b0381da01c59ecb86ed4b7137d81d5aa74ce243c01d67f7e2",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/evaluation_selected/per_track_metrics.tsv": "bd505062282d2d51d56eec8cad8b81f111d2cfc037300eed374b59a935f7f72d",
+  "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/evaluation_selected/provenance.json": "ad399dae5510117a2ae80ff59ac2334b4b7fdfa81fecc218ad8cfa36f5fb0971",
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/initialization_proof.json": "14bb773e4943531543099653dbab3a5037709a5913fb1b72673f028dbc436be7",
+  "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/comparison_selected/provenance.json": "059cce4d413c2747d63e3cbe867c2b5ef63c69b329f563b002a88d1dc6169a73"
+}

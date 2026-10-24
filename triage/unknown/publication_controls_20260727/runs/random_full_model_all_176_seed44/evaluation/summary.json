@@ -1,0 +1,45 @@
+{
+  "test_examples": 46,
+  "target_bins": 896,
+  "tracks": 176,
+  "model_type": "finetuned",
+  "mean_pearson": 0.5383135348727758,
+  "median_pearson": 0.542359322309494,
+  "finite_pearson_tracks": 176,
+  "mean_spearman": 0.6003222699330003,
+  "median_spearman": 0.6083451164981644,
+  "finite_spearman_tracks": 176,
+  "mean_poisson_nll_full": 2.093351403480885,
+  "undefined_pearson_tracks": 0,
+  "undefined_spearman_tracks": 0,
+  "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed44/evaluation/per_track_metrics.tsv",
+  "minimum_pearson": 0.1270047128200531,
+  "maximum_pearson": 0.7583719491958618,
+  "minimum_spearman": 0.11177687835146821,
+  "maximum_spearman": 0.7592972674771075,
+  "assay_groups": {
+    "ATAC": {
+      "track_count": 64,
+      "mean_pearson": 0.6632500947453082,
+      "median_pearson": 0.6769589483737946,
+      "mean_spearman": 0.6472715330594523,
+      "median_spearman": 0.6559067193693504
+    },
+    "CAGE": {
+      "track_count": 3,
+      "mean_pearson": 0.4938039282957713,
+      "median_pearson": 0.4920203387737274,
+      "mean_spearman": 0.370178298314156,
+      "median_spearman": 0.3719982108020869
+    },
+    "CHIP": {
+      "track_count": 109,
+      "mean_pearson": 0.4661813237524908,
+      "median_pearson": 0.489567369222641,
+      "mean_spearman": 0.5790899678666114,
+      "median_spearman": 0.5874219375948396
+    }
+  },
+  "rc_tta": true,
+  "model_selection_statement": "Random initialization; all 176 Arabidopsis tracks; seed 44; validation-selected checkpoint; early stopping triggered; held-out test excluded from training and model selection."
+}

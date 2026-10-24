@@ -1,0 +1,38 @@
+{
+  "test_examples": 46,
+  "target_bins": 896,
+  "tracks": 4,
+  "model_type": "finetuned",
+  "mean_pearson": 0.5728744268417358,
+  "median_pearson": 0.5745556056499481,
+  "finite_pearson_tracks": 4,
+  "mean_spearman": 0.6371503250308574,
+  "median_spearman": 0.6458486945199131,
+  "finite_spearman_tracks": 4,
+  "mean_poisson_nll_full": 2.5507711490370313,
+  "undefined_pearson_tracks": 0,
+  "undefined_spearman_tracks": 0,
+  "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_rep1/evaluation/per_track_metrics.tsv",
+  "minimum_pearson": 0.43288618326187134,
+  "maximum_pearson": 0.7095003128051758,
+  "minimum_spearman": 0.5768303571043958,
+  "maximum_spearman": 0.6800735539792077,
+  "assay_groups": {
+    "ATAC": {
+      "track_count": 2,
+      "mean_pearson": 0.7066144049167633,
+      "median_pearson": 0.7066144049167633,
+      "mean_spearman": 0.6479632643675785,
+      "median_spearman": 0.6479632643675785
+    },
+    "CHIP": {
+      "track_count": 2,
+      "mean_pearson": 0.4391344487667084,
+      "median_pearson": 0.4391344487667084,
+      "mean_spearman": 0.6263373856941363,
+      "median_spearman": 0.6263373856941363
+    }
+  },
+  "rc_tta": true,
+  "model_selection_statement": "Random initialization; checkpoint selected using validation loss only; test excluded from selection."
+}

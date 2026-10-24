@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "canonical_only": true,
+  "dataset_id": "dataset_403c3e65774b1253",
+  "panel_a_median": 0.02485463731785468,
+  "panel_a_shuffled_median": -4.1616247800827535e-05,
+  "panel_b_median": 0.19615490429706514,
+  "panel_b_shuffled_median": 0.05306457051619304,
+  "panel_c_category_counts": {
+    "Active-associated histone marks": 56,
+    "H2A.Z": 11,
+    "Accessibility": 64,
+    "H3K27me3": 41,
+    "Transcription": 3,
+    "Total H3": 1
+  },
+  "panel_d_display_pearson": {
+    "high": 0.8400915508468643,
+    "intermediate": 0.5333841960483521,
+    "near_zero": 0.035487215121204084
+  },
+  "outputs": {
+    "Fig1.pdf": {
+      "size": 72726,
+      "sha256": "ddd9aa0ed0050bb2e5cf5f1dec4c2796a48d149554dab9f8034b2376651cdc36"
+    },
+    "Fig1.svg": {
+      "size": 195833,
+      "sha256": "e13e8730c12fd3a9ae9b174fbe8335e8c7495b1ee49ab73ede3944a6011bd50a"
+    },
+    "Fig1.png": {
+      "size": 316469,
+      "sha256": "cf2129381bd10d83f4bc426630afc93bd2cfe3a71ce5f454dc728c8cb19ef3d5"
+    }
+  }
+}

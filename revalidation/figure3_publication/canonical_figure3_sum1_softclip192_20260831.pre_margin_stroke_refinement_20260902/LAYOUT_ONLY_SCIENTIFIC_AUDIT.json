@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "scientific_artifacts_identical": true,
+  "files": {
+    "EVALUATION_SUMMARY.json": "7bea090d547e4302c6fb04869448d3a415ed02f681d857e9c6056344a168f6f2",
+    "Fig3b_window_correlations.tsv": "26ffda93864bca34ced83beaad4f5d42515e612100adab879dcc9f4553ac618c",
+    "TARGET_VALIDATION.json": "9a07f4f733d9325ae6015f20d73a9f59da6e581e6fa8469378974261822239d2",
+    "all_pairwise_previous_vs_new.tsv": "168e489d486bc159fc2259a20a41450da9b47e3c31200205702f73d09442cafe",
+    "best_per_target_previous_vs_new.json": "6c4bd34552f92f7b0633c453e91e055fbca25b0429435eec195a57b4b0795c48",
+    "fig3a_group_summaries.tsv": "7c084c6c79ceea08bc2f87a5bcb5a42c0a8ac22f8db2888621823bfa655009f3",
+    "fig3b_previous_vs_new.tsv": "1ab8cffb673fa830d17933662c7f506147ead34c29204a10fb1753b76eb836e7",
+    "fig3c_all_values.tsv": "30e7a745031390dbeb7a3fa0c0ab4121839056850884e3fbe4914f24431141d6",
+    "fig3c_previous_vs_new.tsv": "36517ed9920fbbe5bb001c26901355671ee1fc290d42d3739f47c9f16783b74b",
+    "observed_bigwig_provenance.json": "7ffc9ac0e9a1a84eb1d1d786dc148b27b0bf4cae819aaa00e682e8648b70971e",
+    "threshold_selection_provenance.json": "ea538bc28424d2d0af1490b2f10c88e5751de8fd1be7e96189634f2111b3eaf1"
+  }
+}

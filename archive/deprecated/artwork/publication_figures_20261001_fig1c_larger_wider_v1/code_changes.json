@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/.uuid",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/assemble_fig1_vector.R",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/audit_layers.py",
+    "relative_to_parent": "added"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/fig1_theme.R",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/fig1a_overall_distribution_histogram.R",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/fig1b_best_match_histogram.R",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/fig1c_best_match_categories.R",
+    "relative_to_parent": "modified copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/fig1d_genomic_tracks.R",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/make_dots.py",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/prepare.py",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/prepare_quantiles.py",
+    "relative_to_parent": "unchanged copy"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20261001_fig1c_larger_wider_v1/code/render.sh",
+    "relative_to_parent": "modified copy"
+  }
+]

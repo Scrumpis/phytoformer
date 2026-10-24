@@ -1,0 +1,59 @@
+{
+  "athaliana": {
+    "bed": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+    "bed_sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+    "targets": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+    "targets_sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+    "counts": {
+      "train": 473,
+      "valid": 46,
+      "test": 46
+    },
+    "full_input_bp": 196608,
+    "target_bp": 114688,
+    "inputs_extending_left_of_reference": 5,
+    "padding_note": "Negative context starts require reader padding; this interval check does not verify padded sequence bytes",
+    "cross_split_input_overlaps": [],
+    "ordered_unique_target_channels": 176,
+    "chromosomes": [
+      "Chr1",
+      "Chr2",
+      "Chr3",
+      "Chr4",
+      "Chr5"
+    ]
+  },
+  "alyrata": {
+    "bed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_dataset/sequences.bed",
+    "bed_sha256": "0a1d413e55345fd52775574123cf9183d5f53253770696692af78c80af7b3154",
+    "targets": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_dataset/targets.txt",
+    "targets_sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+    "counts": {
+      "train": 761,
+      "valid": 92,
+      "test": 95
+    },
+    "full_input_bp": 196608,
+    "target_bp": 114688,
+    "inputs_extending_left_of_reference": 14,
+    "padding_note": "Negative context starts require reader padding; this interval check does not verify padded sequence bytes",
+    "cross_split_input_overlaps": [],
+    "ordered_unique_target_channels": 2,
+    "chromosomes": [
+      "scaffold_1",
+      "scaffold_10",
+      "scaffold_11",
+      "scaffold_13",
+      "scaffold_14",
+      "scaffold_15",
+      "scaffold_2",
+      "scaffold_3",
+      "scaffold_4",
+      "scaffold_5",
+      "scaffold_6",
+      "scaffold_7",
+      "scaffold_8",
+      "scaffold_9"
+    ]
+  }
+}

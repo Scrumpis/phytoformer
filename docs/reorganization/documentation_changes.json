@@ -1,0 +1,23 @@
+[
+  {
+    "path": "finetune/README.md",
+    "before_sha256": "958d9235489ac87dea13c80a6acfabeaa88d3a74f22315cbc418a56772f8adee",
+    "after_sha256": "ddf692704e616a198342b6f50c76875feec4db4cb9ad1601009e138f7e6aa837",
+    "original_preserved": "docs/reorganization/original_docs/finetune/README.md",
+    "reason": "Mark historical examples and route to current evidence"
+  },
+  {
+    "path": "zero_shot/README.md",
+    "before_sha256": "cf3a608de14dbb3b5292f02d795eb9ee7eafec6274fea2d07bfdcfe442b17849",
+    "after_sha256": "e9d4578122ada756bc9c060ad47ac577fc550762da5196257ad9cf946c0b446c",
+    "original_preserved": "docs/reorganization/original_docs/zero_shot/README.md",
+    "reason": "Mark historical examples and route to current evidence"
+  },
+  {
+    "path": "plots/README.md",
+    "before_sha256": "aa1714360daa8d5db9c81a7392cd2fb35d8cef1952249f2d56526d1d3d22fb35",
+    "after_sha256": "e1ab81d9f1bb14e282d9098f0b24820b93d144a2da7c33d36d17211db40b1f16",
+    "original_preserved": "docs/reorganization/original_docs/plots/README.md",
+    "reason": "Mark historical examples and route to current evidence"
+  }
+]

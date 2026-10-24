@@ -1,0 +1,19 @@
+{
+	"data": {
+		"attributes": {
+			"labels": {
+				"com.nvidia.cudnn.version": "9.5.1.17-1",
+				"maintainer": "NVIDIA CORPORATION \u003ccudatools@nvidia.com\u003e",
+				"org.label-schema.build-arch": "amd64",
+				"org.label-schema.build-date": "Friday_28_August_2026_13:45:26_EDT",
+				"org.label-schema.schema-version": "1.0",
+				"org.label-schema.usage.singularity.deffile.bootstrap": "docker",
+				"org.label-schema.usage.singularity.deffile.from": "scrumpis/enformer-pytorch:0.2",
+				"org.label-schema.usage.singularity.version": "4.1.2-jammy",
+				"org.opencontainers.image.ref.name": "ubuntu",
+				"org.opencontainers.image.version": "22.04"
+			}
+		}
+	},
+	"type": "container"
+}

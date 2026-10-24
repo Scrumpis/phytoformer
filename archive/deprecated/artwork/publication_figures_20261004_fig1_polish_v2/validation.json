@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "parent_and_sources_unchanged": true,
+  "plotted_values_and_summaries_byte_identical": true,
+  "panel_d_byte_identical": true,
+  "median_annotation_y": "19.34",
+  "legend_observed_above_shuffled": true,
+  "axis_title_pt": 6,
+  "assay_labels_pt": 5
+}

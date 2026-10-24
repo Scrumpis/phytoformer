@@ -1,0 +1,550 @@
+category	distribution	bin	x	y	alpha	mass	plant_target_index
+Active-associated histone marks	Shuffled	22	-0.07499999999999979	5.62	0.00015	3.0	-1
+Active-associated histone marks	Shuffled	23	-0.06499999999999978	5.62	0.0015	30.0	-1
+Active-associated histone marks	Shuffled	24	-0.05499999999999977	5.62	0.0075	150.0	-1
+Active-associated histone marks	Shuffled	25	-0.04499999999999976	5.62	0.03495	699.0	-1
+Active-associated histone marks	Shuffled	26	-0.034999999999999754	5.62	0.15495	3099.0	-1
+Active-associated histone marks	Shuffled	27	-0.024999999999999745	5.62	0.44565	8913.0	-1
+Active-associated histone marks	Shuffled	28	-0.014999999999999736	5.62	0.99865	19973.0	-1
+Active-associated histone marks	Shuffled	29	-0.004999999999999727	5.62	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	29	-0.004999999999999727	5.65	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	29	-0.004999999999999727	5.68	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	29	-0.004999999999999727	5.71	0.3357	6714.0	-1
+Active-associated histone marks	Shuffled	30	0.005000000000000282	5.62	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	30	0.005000000000000282	5.65	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	30	0.005000000000000282	5.68	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	30	0.005000000000000282	5.71	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	30	0.005000000000000282	5.74	0.9066	18132.0	-1
+Active-associated histone marks	Shuffled	31	0.015000000000000291	5.62	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	31	0.015000000000000291	5.65	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	31	0.015000000000000291	5.68	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	31	0.015000000000000291	5.71	0.2702	5404.0	-1
+Active-associated histone marks	Shuffled	32	0.0250000000000003	5.62	1.0	20000.0	-1
+Active-associated histone marks	Shuffled	32	0.0250000000000003	5.65	0.06335	1267.0	-1
+Active-associated histone marks	Shuffled	33	0.03500000000000031	5.62	0.3458	6916.0	-1
+Active-associated histone marks	Shuffled	34	0.04500000000000032	5.62	0.1515	3030.0	-1
+Active-associated histone marks	Shuffled	35	0.055000000000000326	5.62	0.08145	1629.0	-1
+Active-associated histone marks	Shuffled	36	0.06500000000000034	5.62	0.0456	912.0	-1
+Active-associated histone marks	Shuffled	37	0.07500000000000034	5.62	0.01945	389.0	-1
+Active-associated histone marks	Shuffled	38	0.08500000000000035	5.62	0.00755	151.0	-1
+Active-associated histone marks	Shuffled	39	0.09500000000000036	5.62	0.0022	44.0	-1
+Active-associated histone marks	Shuffled	40	0.10500000000000037	5.62	0.00165	33.0	-1
+Active-associated histone marks	Shuffled	41	0.11500000000000038	5.62	0.00065	13.0	-1
+Active-associated histone marks	Shuffled	42	0.1250000000000004	5.62	0.0007	14.0	-1
+Active-associated histone marks	Shuffled	43	0.1350000000000004	5.62	0.0003	6.0	-1
+Active-associated histone marks	Shuffled	44	0.1450000000000004	5.62	0.0002	4.0	-1
+Active-associated histone marks	Shuffled	45	0.15500000000000042	5.62	5e-05	1.0	-1
+Active-associated histone marks	Shuffled	46	0.16500000000000042	5.62	0.0001	2.0	-1
+Active-associated histone marks	All comparisons	6	-0.23499999999999993	5.31	5e-05	1.0	-1
+Active-associated histone marks	All comparisons	7	-0.22499999999999992	5.31	5e-05	1.0	-1
+Active-associated histone marks	All comparisons	8	-0.2149999999999999	5.31	0.00025	5.0	-1
+Active-associated histone marks	All comparisons	9	-0.2049999999999999	5.31	0.0002	4.0	-1
+Active-associated histone marks	All comparisons	10	-0.1949999999999999	5.31	0.00075	15.0	-1
+Active-associated histone marks	All comparisons	11	-0.1849999999999999	5.31	0.0014	28.0	-1
+Active-associated histone marks	All comparisons	12	-0.17499999999999988	5.31	0.00185	37.0	-1
+Active-associated histone marks	All comparisons	13	-0.16499999999999987	5.31	0.00375	75.0	-1
+Active-associated histone marks	All comparisons	14	-0.15499999999999986	5.31	0.0059	118.0	-1
+Active-associated histone marks	All comparisons	15	-0.14499999999999985	5.31	0.0099	198.0	-1
+Active-associated histone marks	All comparisons	16	-0.13499999999999984	5.31	0.0193	386.0	-1
+Active-associated histone marks	All comparisons	17	-0.12499999999999983	5.31	0.03635	727.0	-1
+Active-associated histone marks	All comparisons	18	-0.11499999999999982	5.31	0.04755	951.0	-1
+Active-associated histone marks	All comparisons	19	-0.10499999999999982	5.31	0.0703	1406.0	-1
+Active-associated histone marks	All comparisons	20	-0.0949999999999998	5.31	0.1035	2070.0	-1
+Active-associated histone marks	All comparisons	21	-0.0849999999999998	5.31	0.1576	3152.0	-1
+Active-associated histone marks	All comparisons	22	-0.07499999999999979	5.31	0.2279	4558.0	-1
+Active-associated histone marks	All comparisons	23	-0.06499999999999978	5.31	0.3316	6632.0	-1
+Active-associated histone marks	All comparisons	24	-0.05499999999999977	5.31	0.45145	9029.0	-1
+Active-associated histone marks	All comparisons	25	-0.04499999999999976	5.31	0.5918	11836.0	-1
+Active-associated histone marks	All comparisons	26	-0.034999999999999754	5.31	0.7047	14094.0	-1
+Active-associated histone marks	All comparisons	27	-0.024999999999999745	5.31	0.812	16240.0	-1
+Active-associated histone marks	All comparisons	28	-0.014999999999999736	5.31	0.92625	18525.0	-1
+Active-associated histone marks	All comparisons	29	-0.004999999999999727	5.31	1.0	20000.0	-1
+Active-associated histone marks	All comparisons	29	-0.004999999999999727	5.34	0.72485	14497.0	-1
+Active-associated histone marks	All comparisons	30	0.005000000000000282	5.31	1.0	20000.0	-1
+Active-associated histone marks	All comparisons	30	0.005000000000000282	5.34	0.62775	12555.0	-1
+Active-associated histone marks	All comparisons	31	0.015000000000000291	5.31	1.0	20000.0	-1
+Active-associated histone marks	All comparisons	31	0.015000000000000291	5.34	0.18755	3751.0	-1
+Active-associated histone marks	All comparisons	32	0.0250000000000003	5.31	1.0	20000.0	-1
+Active-associated histone marks	All comparisons	32	0.0250000000000003	5.34	0.0069	138.0	-1
+Active-associated histone marks	All comparisons	33	0.03500000000000031	5.31	0.89805	17961.0	-1
+Active-associated histone marks	All comparisons	34	0.04500000000000032	5.31	0.78315	15663.0	-1
+Active-associated histone marks	All comparisons	35	0.055000000000000326	5.31	0.6749	13498.0	-1
+Active-associated histone marks	All comparisons	36	0.06500000000000034	5.31	0.5669	11338.0	-1
+Active-associated histone marks	All comparisons	37	0.07500000000000034	5.31	0.46575	9315.0	-1
+Active-associated histone marks	All comparisons	38	0.08500000000000035	5.31	0.3761	7522.0	-1
+Active-associated histone marks	All comparisons	39	0.09500000000000036	5.31	0.29845	5969.0	-1
+Active-associated histone marks	All comparisons	40	0.10500000000000037	5.31	0.2293	4586.0	-1
+Active-associated histone marks	All comparisons	41	0.11500000000000038	5.31	0.17945	3589.0	-1
+Active-associated histone marks	All comparisons	42	0.1250000000000004	5.31	0.12735	2547.0	-1
+Active-associated histone marks	All comparisons	43	0.1350000000000004	5.31	0.08805	1761.0	-1
+Active-associated histone marks	All comparisons	44	0.1450000000000004	5.31	0.0556	1112.0	-1
+Active-associated histone marks	All comparisons	45	0.15500000000000042	5.31	0.0331	662.0	-1
+Active-associated histone marks	All comparisons	46	0.16500000000000042	5.31	0.0192	384.0	-1
+Active-associated histone marks	All comparisons	47	0.17500000000000043	5.31	0.01045	209.0	-1
+Active-associated histone marks	All comparisons	48	0.18500000000000044	5.31	0.00615	123.0	-1
+Active-associated histone marks	All comparisons	49	0.19500000000000045	5.31	0.0031	62.0	-1
+Active-associated histone marks	All comparisons	50	0.20500000000000046	5.31	0.00225	45.0	-1
+Active-associated histone marks	All comparisons	51	0.21500000000000047	5.31	0.0017	34.0	-1
+Active-associated histone marks	All comparisons	52	0.22500000000000048	5.31	0.0011	22.0	-1
+Active-associated histone marks	All comparisons	53	0.2350000000000005	5.31	0.001	20.0	-1
+Active-associated histone marks	All comparisons	54	0.2450000000000005	5.31	0.00115	23.0	-1
+Active-associated histone marks	All comparisons	55	0.2550000000000005	5.31	0.00055	11.0	-1
+Active-associated histone marks	All comparisons	56	0.2650000000000005	5.31	0.0007	14.0	-1
+Active-associated histone marks	All comparisons	57	0.2750000000000005	5.31	0.00035	7.0	-1
+Active-associated histone marks	All comparisons	58	0.28500000000000053	5.31	0.00045	9.0	-1
+Active-associated histone marks	All comparisons	59	0.29500000000000054	5.31	0.0001	2.0	-1
+Active-associated histone marks	All comparisons	60	0.30500000000000055	5.31	0.0002	4.0	-1
+Active-associated histone marks	All comparisons	61	0.31500000000000056	5.31	0.0001	2.0	-1
+Active-associated histone marks	All comparisons	62	0.32500000000000057	5.31	5e-05	1.0	-1
+Active-associated histone marks	All comparisons	64	0.3450000000000006	5.31	0.0001	2.0	-1
+Active-associated histone marks	All comparisons	67	0.3750000000000006	5.31	5e-05	1.0	-1
+Active-associated histone marks	All comparisons	71	0.41500000000000065	5.31	5e-05	1.0	-1
+Active-associated histone marks	Best matches	36	0.06500000000000034	5.0	1.0	1.0	10
+Active-associated histone marks	Best matches	36	0.06500000000000034	5.03	1.0	1.0	19
+Active-associated histone marks	Best matches	37	0.07500000000000034	5.0	1.0	1.0	9
+Active-associated histone marks	Best matches	39	0.09500000000000036	5.0	1.0	1.0	145
+Active-associated histone marks	Best matches	40	0.10500000000000037	5.0	1.0	1.0	8
+Active-associated histone marks	Best matches	43	0.1350000000000004	5.0	1.0	1.0	154
+Active-associated histone marks	Best matches	45	0.15500000000000042	5.0	1.0	1.0	171
+Active-associated histone marks	Best matches	47	0.17500000000000043	5.0	1.0	1.0	111
+Active-associated histone marks	Best matches	47	0.17500000000000043	5.03	1.0	1.0	134
+Active-associated histone marks	Best matches	48	0.18500000000000044	5.0	1.0	1.0	37
+Active-associated histone marks	Best matches	48	0.18500000000000044	5.03	1.0	1.0	137
+Active-associated histone marks	Best matches	49	0.19500000000000045	5.0	1.0	1.0	20
+Active-associated histone marks	Best matches	49	0.19500000000000045	5.03	1.0	1.0	65
+Active-associated histone marks	Best matches	49	0.19500000000000045	5.06	1.0	1.0	152
+Active-associated histone marks	Best matches	50	0.20500000000000046	5.0	1.0	1.0	45
+Active-associated histone marks	Best matches	50	0.20500000000000046	5.03	1.0	1.0	164
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.0	1.0	1.0	11
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.03	1.0	1.0	12
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.06	1.0	1.0	61
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.09	1.0	1.0	66
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.12	1.0	1.0	108
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.15	1.0	1.0	112
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.18	1.0	1.0	122
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.21	1.0	1.0	151
+Active-associated histone marks	Best matches	51	0.21500000000000047	5.24	1.0	1.0	172
+Active-associated histone marks	Best matches	52	0.22500000000000048	5.0	1.0	1.0	13
+Active-associated histone marks	Best matches	52	0.22500000000000048	5.03	1.0	1.0	44
+Active-associated histone marks	Best matches	52	0.22500000000000048	5.06	1.0	1.0	47
+Active-associated histone marks	Best matches	52	0.22500000000000048	5.09	1.0	1.0	64
+Active-associated histone marks	Best matches	53	0.2350000000000005	5.0	1.0	1.0	52
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.0	1.0	1.0	104
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.03	1.0	1.0	107
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.06	1.0	1.0	120
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.09	1.0	1.0	121
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.12	1.0	1.0	144
+Active-associated histone marks	Best matches	54	0.2450000000000005	5.15	1.0	1.0	174
+Active-associated histone marks	Best matches	55	0.2550000000000005	5.0	1.0	1.0	48
+Active-associated histone marks	Best matches	55	0.2550000000000005	5.03	1.0	1.0	50
+Active-associated histone marks	Best matches	55	0.2550000000000005	5.06	1.0	1.0	67
+Active-associated histone marks	Best matches	55	0.2550000000000005	5.09	1.0	1.0	118
+Active-associated histone marks	Best matches	55	0.2550000000000005	5.12	1.0	1.0	119
+Active-associated histone marks	Best matches	56	0.2650000000000005	5.0	1.0	1.0	30
+Active-associated histone marks	Best matches	56	0.2650000000000005	5.03	1.0	1.0	42
+Active-associated histone marks	Best matches	56	0.2650000000000005	5.06	1.0	1.0	170
+Active-associated histone marks	Best matches	57	0.2750000000000005	5.0	1.0	1.0	115
+Active-associated histone marks	Best matches	57	0.2750000000000005	5.03	1.0	1.0	116
+Active-associated histone marks	Best matches	57	0.2750000000000005	5.06	1.0	1.0	117
+Active-associated histone marks	Best matches	57	0.2750000000000005	5.09	1.0	1.0	168
+Active-associated histone marks	Best matches	58	0.28500000000000053	5.0	1.0	1.0	1
+Active-associated histone marks	Best matches	58	0.28500000000000053	5.03	1.0	1.0	6
+Active-associated histone marks	Best matches	58	0.28500000000000053	5.06	1.0	1.0	140
+Active-associated histone marks	Best matches	59	0.29500000000000054	5.0	1.0	1.0	62
+Active-associated histone marks	Best matches	60	0.30500000000000055	5.0	1.0	1.0	60
+Active-associated histone marks	Best matches	60	0.30500000000000055	5.03	1.0	1.0	63
+Active-associated histone marks	Best matches	67	0.3750000000000006	5.0	1.0	1.0	0
+Active-associated histone marks	Best matches	71	0.41500000000000065	5.0	1.0	1.0	2
+H2A.Z	Shuffled	26	-0.034999999999999754	4.62	5e-05	1.0	-1
+H2A.Z	Shuffled	27	-0.024999999999999745	4.62	0.0021	42.0	-1
+H2A.Z	Shuffled	28	-0.014999999999999736	4.62	0.0538	1076.0	-1
+H2A.Z	Shuffled	29	-0.004999999999999727	4.62	0.6081	12162.0	-1
+H2A.Z	Shuffled	30	0.005000000000000282	4.62	0.91535	18307.0	-1
+H2A.Z	Shuffled	31	0.015000000000000291	4.62	0.9823	19646.0	-1
+H2A.Z	Shuffled	32	0.0250000000000003	4.62	0.28685	5737.0	-1
+H2A.Z	Shuffled	33	0.03500000000000031	4.62	0.0553	1106.0	-1
+H2A.Z	Shuffled	34	0.04500000000000032	4.62	0.0133	266.0	-1
+H2A.Z	Shuffled	35	0.055000000000000326	4.62	0.00305	61.0	-1
+H2A.Z	Shuffled	36	0.06500000000000034	4.62	0.00115	23.0	-1
+H2A.Z	Shuffled	37	0.07500000000000034	4.62	0.0005	10.0	-1
+H2A.Z	Shuffled	38	0.08500000000000035	4.62	0.00015	3.0	-1
+H2A.Z	Shuffled	39	0.09500000000000036	4.62	5e-05	1.0	-1
+H2A.Z	Shuffled	41	0.11500000000000038	4.62	5e-05	1.0	-1
+H2A.Z	Shuffled	42	0.1250000000000004	4.62	5e-05	1.0	-1
+H2A.Z	All comparisons	11	-0.1849999999999999	4.31	5e-05	1.0	-1
+H2A.Z	All comparisons	12	-0.17499999999999988	4.31	0.00045	9.0	-1
+H2A.Z	All comparisons	13	-0.16499999999999987	4.31	0.00095	19.0	-1
+H2A.Z	All comparisons	14	-0.15499999999999986	4.31	0.0022	44.0	-1
+H2A.Z	All comparisons	15	-0.14499999999999985	4.31	0.00265	53.0	-1
+H2A.Z	All comparisons	16	-0.13499999999999984	4.31	0.00245	49.0	-1
+H2A.Z	All comparisons	17	-0.12499999999999983	4.31	0.00295	59.0	-1
+H2A.Z	All comparisons	18	-0.11499999999999982	4.31	0.004	80.0	-1
+H2A.Z	All comparisons	19	-0.10499999999999982	4.31	0.0042	84.0	-1
+H2A.Z	All comparisons	20	-0.0949999999999998	4.31	0.00575	115.0	-1
+H2A.Z	All comparisons	21	-0.0849999999999998	4.31	0.00995	199.0	-1
+H2A.Z	All comparisons	22	-0.07499999999999979	4.31	0.01125	225.0	-1
+H2A.Z	All comparisons	23	-0.06499999999999978	4.31	0.0148	296.0	-1
+H2A.Z	All comparisons	24	-0.05499999999999977	4.31	0.0193	386.0	-1
+H2A.Z	All comparisons	25	-0.04499999999999976	4.31	0.02405	481.0	-1
+H2A.Z	All comparisons	26	-0.034999999999999754	4.31	0.0305	610.0	-1
+H2A.Z	All comparisons	27	-0.024999999999999745	4.31	0.03835	767.0	-1
+H2A.Z	All comparisons	28	-0.014999999999999736	4.31	0.05365	1073.0	-1
+H2A.Z	All comparisons	29	-0.004999999999999727	4.31	0.1356	2712.0	-1
+H2A.Z	All comparisons	30	0.005000000000000282	4.31	0.26265	5253.0	-1
+H2A.Z	All comparisons	31	0.015000000000000291	4.31	0.15335	3067.0	-1
+H2A.Z	All comparisons	32	0.0250000000000003	4.31	0.12595	2519.0	-1
+H2A.Z	All comparisons	33	0.03500000000000031	4.31	0.12875	2575.0	-1
+H2A.Z	All comparisons	34	0.04500000000000032	4.31	0.1533	3066.0	-1
+H2A.Z	All comparisons	35	0.055000000000000326	4.31	0.16555	3311.0	-1
+H2A.Z	All comparisons	36	0.06500000000000034	4.31	0.1833	3666.0	-1
+H2A.Z	All comparisons	37	0.07500000000000034	4.31	0.2009	4018.0	-1
+H2A.Z	All comparisons	38	0.08500000000000035	4.31	0.2034	4068.0	-1
+H2A.Z	All comparisons	39	0.09500000000000036	4.31	0.18765	3753.0	-1
+H2A.Z	All comparisons	40	0.10500000000000037	4.31	0.17475	3495.0	-1
+H2A.Z	All comparisons	41	0.11500000000000038	4.31	0.1463	2926.0	-1
+H2A.Z	All comparisons	42	0.1250000000000004	4.31	0.1233	2466.0	-1
+H2A.Z	All comparisons	43	0.1350000000000004	4.31	0.0969	1938.0	-1
+H2A.Z	All comparisons	44	0.1450000000000004	4.31	0.07485	1497.0	-1
+H2A.Z	All comparisons	45	0.15500000000000042	4.31	0.0591	1182.0	-1
+H2A.Z	All comparisons	46	0.16500000000000042	4.31	0.04165	833.0	-1
+H2A.Z	All comparisons	47	0.17500000000000043	4.31	0.03165	633.0	-1
+H2A.Z	All comparisons	48	0.18500000000000044	4.31	0.0217	434.0	-1
+H2A.Z	All comparisons	49	0.19500000000000045	4.31	0.01335	267.0	-1
+H2A.Z	All comparisons	50	0.20500000000000046	4.31	0.00615	123.0	-1
+H2A.Z	All comparisons	51	0.21500000000000047	4.31	0.0023	46.0	-1
+H2A.Z	All comparisons	52	0.22500000000000048	4.31	0.00115	23.0	-1
+H2A.Z	All comparisons	53	0.2350000000000005	4.31	0.0005	10.0	-1
+H2A.Z	All comparisons	54	0.2450000000000005	4.31	0.00025	5.0	-1
+H2A.Z	All comparisons	55	0.2550000000000005	4.31	0.00015	3.0	-1
+H2A.Z	All comparisons	56	0.2650000000000005	4.31	0.0001	2.0	-1
+H2A.Z	All comparisons	58	0.28500000000000053	4.31	5e-05	1.0	-1
+H2A.Z	All comparisons	59	0.29500000000000054	4.31	5e-05	1.0	-1
+H2A.Z	Best matches	45	0.15500000000000042	4.0	1.0	1.0	3
+H2A.Z	Best matches	46	0.16500000000000042	4.0	1.0	1.0	165
+H2A.Z	Best matches	48	0.18500000000000044	4.0	1.0	1.0	24
+H2A.Z	Best matches	49	0.19500000000000045	4.0	1.0	1.0	99
+H2A.Z	Best matches	50	0.20500000000000046	4.0	1.0	1.0	7
+H2A.Z	Best matches	50	0.20500000000000046	4.03	1.0	1.0	38
+H2A.Z	Best matches	52	0.22500000000000048	4.0	1.0	1.0	103
+H2A.Z	Best matches	53	0.2350000000000005	4.0	1.0	1.0	139
+H2A.Z	Best matches	55	0.2550000000000005	4.0	1.0	1.0	138
+H2A.Z	Best matches	56	0.2650000000000005	4.0	1.0	1.0	102
+H2A.Z	Best matches	59	0.29500000000000054	4.0	1.0	1.0	155
+Accessibility	Shuffled	21	-0.0849999999999998	3.62	5e-05	1.0	-1
+Accessibility	Shuffled	23	-0.06499999999999978	3.62	0.0001	2.0	-1
+Accessibility	Shuffled	24	-0.05499999999999977	3.62	0.00155	31.0	-1
+Accessibility	Shuffled	25	-0.04499999999999976	3.62	0.01685	337.0	-1
+Accessibility	Shuffled	26	-0.034999999999999754	3.62	0.1648	3296.0	-1
+Accessibility	Shuffled	27	-0.024999999999999745	3.62	1.0	20000.0	-1
+Accessibility	Shuffled	27	-0.024999999999999745	3.65	0.00935	187.0	-1
+Accessibility	Shuffled	28	-0.014999999999999736	3.62	1.0	20000.0	-1
+Accessibility	Shuffled	28	-0.014999999999999736	3.65	1.0	20000.0	-1
+Accessibility	Shuffled	28	-0.014999999999999736	3.68	0.93845	18769.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.62	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.65	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.68	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.71	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.74	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.77	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.8000000000000003	1.0	20000.0	-1
+Accessibility	Shuffled	29	-0.004999999999999727	3.83	0.3203	6406.0	-1
+Accessibility	Shuffled	30	0.005000000000000282	3.62	1.0	20000.0	-1
+Accessibility	Shuffled	30	0.005000000000000282	3.65	1.0	20000.0	-1
+Accessibility	Shuffled	30	0.005000000000000282	3.68	1.0	20000.0	-1
+Accessibility	Shuffled	30	0.005000000000000282	3.71	1.0	20000.0	-1
+Accessibility	Shuffled	30	0.005000000000000282	3.74	0.0133	266.0	-1
+Accessibility	Shuffled	31	0.015000000000000291	3.62	1.0	20000.0	-1
+Accessibility	Shuffled	31	0.015000000000000291	3.65	0.0727	1454.0	-1
+Accessibility	Shuffled	32	0.0250000000000003	3.62	0.3047	6094.0	-1
+Accessibility	Shuffled	33	0.03500000000000031	3.62	0.09115	1823.0	-1
+Accessibility	Shuffled	34	0.04500000000000032	3.62	0.0353	706.0	-1
+Accessibility	Shuffled	35	0.055000000000000326	3.62	0.01715	343.0	-1
+Accessibility	Shuffled	36	0.06500000000000034	3.62	0.00965	193.0	-1
+Accessibility	Shuffled	37	0.07500000000000034	3.62	0.00365	73.0	-1
+Accessibility	Shuffled	38	0.08500000000000035	3.62	0.00135	27.0	-1
+Accessibility	Shuffled	39	0.09500000000000036	3.62	0.00065	13.0	-1
+Accessibility	Shuffled	40	0.10500000000000037	3.62	0.0003	6.0	-1
+Accessibility	Shuffled	41	0.11500000000000038	3.62	5e-05	1.0	-1
+Accessibility	Shuffled	42	0.1250000000000004	3.62	5e-05	1.0	-1
+Accessibility	Shuffled	43	0.1350000000000004	3.62	0.0001	2.0	-1
+Accessibility	Shuffled	45	0.15500000000000042	3.62	5e-05	1.0	-1
+Accessibility	All comparisons	2	-0.27499999999999997	3.31	0.0001	2.0	-1
+Accessibility	All comparisons	3	-0.26499999999999996	3.31	0.0001	2.0	-1
+Accessibility	All comparisons	4	-0.25499999999999995	3.31	0.0001	2.0	-1
+Accessibility	All comparisons	5	-0.24499999999999994	3.31	0.00015	3.0	-1
+Accessibility	All comparisons	6	-0.23499999999999993	3.31	0.0002	4.0	-1
+Accessibility	All comparisons	7	-0.22499999999999992	3.31	0.00025	5.0	-1
+Accessibility	All comparisons	8	-0.2149999999999999	3.31	0.0003	6.0	-1
+Accessibility	All comparisons	9	-0.2049999999999999	3.31	0.00045	9.0	-1
+Accessibility	All comparisons	10	-0.1949999999999999	3.31	0.00015	3.0	-1
+Accessibility	All comparisons	11	-0.1849999999999999	3.31	0.0004	8.0	-1
+Accessibility	All comparisons	12	-0.17499999999999988	3.31	0.0006	12.0	-1
+Accessibility	All comparisons	13	-0.16499999999999987	3.31	0.0007	14.0	-1
+Accessibility	All comparisons	14	-0.15499999999999986	3.31	0.0012	24.0	-1
+Accessibility	All comparisons	15	-0.14499999999999985	3.31	0.0014	28.0	-1
+Accessibility	All comparisons	16	-0.13499999999999984	3.31	0.00125	25.0	-1
+Accessibility	All comparisons	17	-0.12499999999999983	3.31	0.00185	37.0	-1
+Accessibility	All comparisons	18	-0.11499999999999982	3.31	0.00245	49.0	-1
+Accessibility	All comparisons	19	-0.10499999999999982	3.31	0.0036	72.0	-1
+Accessibility	All comparisons	20	-0.0949999999999998	3.31	0.0058	116.0	-1
+Accessibility	All comparisons	21	-0.0849999999999998	3.31	0.0082	164.0	-1
+Accessibility	All comparisons	22	-0.07499999999999979	3.31	0.0137	274.0	-1
+Accessibility	All comparisons	23	-0.06499999999999978	3.31	0.02205	441.0	-1
+Accessibility	All comparisons	24	-0.05499999999999977	3.31	0.04175	835.0	-1
+Accessibility	All comparisons	25	-0.04499999999999976	3.31	0.0786	1572.0	-1
+Accessibility	All comparisons	26	-0.034999999999999754	3.31	0.15905	3181.0	-1
+Accessibility	All comparisons	27	-0.024999999999999745	3.31	0.2929	5858.0	-1
+Accessibility	All comparisons	28	-0.014999999999999736	3.31	0.4731	9462.0	-1
+Accessibility	All comparisons	29	-0.004999999999999727	3.31	0.96715	19343.0	-1
+Accessibility	All comparisons	30	0.005000000000000282	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	30	0.005000000000000282	3.34	1.0	20000.0	-1
+Accessibility	All comparisons	30	0.005000000000000282	3.37	0.03775	755.0	-1
+Accessibility	All comparisons	31	0.015000000000000291	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	31	0.015000000000000291	3.34	0.38875	7775.0	-1
+Accessibility	All comparisons	32	0.0250000000000003	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	32	0.0250000000000003	3.34	0.16565	3313.0	-1
+Accessibility	All comparisons	33	0.03500000000000031	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	33	0.03500000000000031	3.34	0.2252	4504.0	-1
+Accessibility	All comparisons	34	0.04500000000000032	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	34	0.04500000000000032	3.34	0.2821	5642.0	-1
+Accessibility	All comparisons	35	0.055000000000000326	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	35	0.055000000000000326	3.34	0.27755	5551.0	-1
+Accessibility	All comparisons	36	0.06500000000000034	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	36	0.06500000000000034	3.34	0.22995	4599.0	-1
+Accessibility	All comparisons	37	0.07500000000000034	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	37	0.07500000000000034	3.34	0.1411	2822.0	-1
+Accessibility	All comparisons	38	0.08500000000000035	3.31	1.0	20000.0	-1
+Accessibility	All comparisons	38	0.08500000000000035	3.34	0.01225	245.0	-1
+Accessibility	All comparisons	39	0.09500000000000036	3.31	0.82255	16451.0	-1
+Accessibility	All comparisons	40	0.10500000000000037	3.31	0.6339	12678.0	-1
+Accessibility	All comparisons	41	0.11500000000000038	3.31	0.49195	9839.0	-1
+Accessibility	All comparisons	42	0.1250000000000004	3.31	0.36175	7235.0	-1
+Accessibility	All comparisons	43	0.1350000000000004	3.31	0.25895	5179.0	-1
+Accessibility	All comparisons	44	0.1450000000000004	3.31	0.1795	3590.0	-1
+Accessibility	All comparisons	45	0.15500000000000042	3.31	0.11785	2357.0	-1
+Accessibility	All comparisons	46	0.16500000000000042	3.31	0.0769	1538.0	-1
+Accessibility	All comparisons	47	0.17500000000000043	3.31	0.05205	1041.0	-1
+Accessibility	All comparisons	48	0.18500000000000044	3.31	0.036	720.0	-1
+Accessibility	All comparisons	49	0.19500000000000045	3.31	0.0279	558.0	-1
+Accessibility	All comparisons	50	0.20500000000000046	3.31	0.0227	454.0	-1
+Accessibility	All comparisons	51	0.21500000000000047	3.31	0.01955	391.0	-1
+Accessibility	All comparisons	52	0.22500000000000048	3.31	0.01285	257.0	-1
+Accessibility	All comparisons	53	0.2350000000000005	3.31	0.012	240.0	-1
+Accessibility	All comparisons	54	0.2450000000000005	3.31	0.01005	201.0	-1
+Accessibility	All comparisons	55	0.2550000000000005	3.31	0.00855	171.0	-1
+Accessibility	All comparisons	56	0.2650000000000005	3.31	0.00705	141.0	-1
+Accessibility	All comparisons	57	0.2750000000000005	3.31	0.00445	89.0	-1
+Accessibility	All comparisons	58	0.28500000000000053	3.31	0.00265	53.0	-1
+Accessibility	All comparisons	59	0.29500000000000054	3.31	0.00185	37.0	-1
+Accessibility	All comparisons	60	0.30500000000000055	3.31	0.00065	13.0	-1
+Accessibility	All comparisons	61	0.31500000000000056	3.31	0.0006	12.0	-1
+Accessibility	All comparisons	62	0.32500000000000057	3.31	0.0006	12.0	-1
+Accessibility	All comparisons	63	0.3350000000000006	3.31	0.0004	8.0	-1
+Accessibility	All comparisons	64	0.3450000000000006	3.31	0.0001	2.0	-1
+Accessibility	All comparisons	65	0.3550000000000006	3.31	0.00015	3.0	-1
+Accessibility	All comparisons	66	0.3650000000000006	3.31	0.0001	2.0	-1
+Accessibility	All comparisons	67	0.3750000000000006	3.31	5e-05	1.0	-1
+Accessibility	All comparisons	68	0.3850000000000006	3.31	5e-05	1.0	-1
+Accessibility	All comparisons	69	0.39500000000000063	3.31	5e-05	1.0	-1
+Accessibility	Best matches	33	0.03500000000000031	3.0	1.0	1.0	100
+Accessibility	Best matches	33	0.03500000000000031	3.03	1.0	1.0	101
+Accessibility	Best matches	33	0.03500000000000031	3.06	1.0	1.0	167
+Accessibility	Best matches	36	0.06500000000000034	3.0	1.0	1.0	22
+Accessibility	Best matches	36	0.06500000000000034	3.03	1.0	1.0	83
+Accessibility	Best matches	39	0.09500000000000036	3.0	1.0	1.0	28
+Accessibility	Best matches	39	0.09500000000000036	3.03	1.0	1.0	34
+Accessibility	Best matches	40	0.10500000000000037	3.0	1.0	1.0	57
+Accessibility	Best matches	41	0.11500000000000038	3.0	1.0	1.0	54
+Accessibility	Best matches	41	0.11500000000000038	3.03	1.0	1.0	56
+Accessibility	Best matches	42	0.1250000000000004	3.0	1.0	1.0	123
+Accessibility	Best matches	43	0.1350000000000004	3.0	1.0	1.0	29
+Accessibility	Best matches	43	0.1350000000000004	3.03	1.0	1.0	135
+Accessibility	Best matches	44	0.1450000000000004	3.0	1.0	1.0	70
+Accessibility	Best matches	44	0.1450000000000004	3.03	1.0	1.0	72
+Accessibility	Best matches	44	0.1450000000000004	3.06	1.0	1.0	74
+Accessibility	Best matches	44	0.1450000000000004	3.09	1.0	1.0	129
+Accessibility	Best matches	45	0.15500000000000042	3.0	1.0	1.0	4
+Accessibility	Best matches	45	0.15500000000000042	3.03	1.0	1.0	40
+Accessibility	Best matches	45	0.15500000000000042	3.06	1.0	1.0	68
+Accessibility	Best matches	45	0.15500000000000042	3.09	1.0	1.0	71
+Accessibility	Best matches	45	0.15500000000000042	3.12	1.0	1.0	73
+Accessibility	Best matches	45	0.15500000000000042	3.15	1.0	1.0	93
+Accessibility	Best matches	45	0.15500000000000042	3.18	1.0	1.0	127
+Accessibility	Best matches	46	0.16500000000000042	3.0	1.0	1.0	41
+Accessibility	Best matches	46	0.16500000000000042	3.03	1.0	1.0	69
+Accessibility	Best matches	46	0.16500000000000042	3.06	1.0	1.0	78
+Accessibility	Best matches	46	0.16500000000000042	3.09	1.0	1.0	96
+Accessibility	Best matches	46	0.16500000000000042	3.12	1.0	1.0	97
+Accessibility	Best matches	46	0.16500000000000042	3.15	1.0	1.0	105
+Accessibility	Best matches	46	0.16500000000000042	3.18	1.0	1.0	109
+Accessibility	Best matches	47	0.17500000000000043	3.0	1.0	1.0	39
+Accessibility	Best matches	47	0.17500000000000043	3.03	1.0	1.0	76
+Accessibility	Best matches	47	0.17500000000000043	3.06	1.0	1.0	77
+Accessibility	Best matches	47	0.17500000000000043	3.09	1.0	1.0	79
+Accessibility	Best matches	47	0.17500000000000043	3.12	1.0	1.0	80
+Accessibility	Best matches	47	0.17500000000000043	3.15	1.0	1.0	173
+Accessibility	Best matches	48	0.18500000000000044	3.0	1.0	1.0	75
+Accessibility	Best matches	48	0.18500000000000044	3.03	1.0	1.0	95
+Accessibility	Best matches	49	0.19500000000000045	3.0	1.0	1.0	21
+Accessibility	Best matches	49	0.19500000000000045	3.03	1.0	1.0	88
+Accessibility	Best matches	49	0.19500000000000045	3.06	1.0	1.0	157
+Accessibility	Best matches	49	0.19500000000000045	3.09	1.0	1.0	175
+Accessibility	Best matches	50	0.20500000000000046	3.0	1.0	1.0	55
+Accessibility	Best matches	50	0.20500000000000046	3.03	1.0	1.0	87
+Accessibility	Best matches	50	0.20500000000000046	3.06	1.0	1.0	90
+Accessibility	Best matches	50	0.20500000000000046	3.09	1.0	1.0	92
+Accessibility	Best matches	50	0.20500000000000046	3.12	1.0	1.0	94
+Accessibility	Best matches	50	0.20500000000000046	3.15	1.0	1.0	159
+Accessibility	Best matches	50	0.20500000000000046	3.18	1.0	1.0	162
+Accessibility	Best matches	51	0.21500000000000047	3.0	1.0	1.0	85
+Accessibility	Best matches	51	0.21500000000000047	3.03	1.0	1.0	86
+Accessibility	Best matches	51	0.21500000000000047	3.06	1.0	1.0	91
+Accessibility	Best matches	51	0.21500000000000047	3.09	1.0	1.0	161
+Accessibility	Best matches	52	0.22500000000000048	3.0	1.0	1.0	89
+Accessibility	Best matches	52	0.22500000000000048	3.03	1.0	1.0	113
+Accessibility	Best matches	52	0.22500000000000048	3.06	1.0	1.0	150
+Accessibility	Best matches	53	0.2350000000000005	3.0	1.0	1.0	130
+Accessibility	Best matches	54	0.2450000000000005	3.0	1.0	1.0	136
+Accessibility	Best matches	55	0.2550000000000005	3.0	1.0	1.0	160
+Accessibility	Best matches	58	0.28500000000000053	3.0	1.0	1.0	131
+Accessibility	Best matches	64	0.3450000000000006	3.0	1.0	1.0	128
+Accessibility	Best matches	65	0.3550000000000006	3.0	1.0	1.0	98
+Accessibility	Best matches	69	0.39500000000000063	3.0	1.0	1.0	126
+H3K27me3	Shuffled	24	-0.05499999999999977	2.62	0.00025	5.0	-1
+H3K27me3	Shuffled	25	-0.04499999999999976	2.62	0.00715	143.0	-1
+H3K27me3	Shuffled	26	-0.034999999999999754	2.62	0.04925	985.0	-1
+H3K27me3	Shuffled	27	-0.024999999999999745	2.62	0.30255	6051.0	-1
+H3K27me3	Shuffled	28	-0.014999999999999736	2.62	1.0	20000.0	-1
+H3K27me3	Shuffled	28	-0.014999999999999736	2.65	0.34145	6829.0	-1
+H3K27me3	Shuffled	29	-0.004999999999999727	2.62	1.0	20000.0	-1
+H3K27me3	Shuffled	29	-0.004999999999999727	2.65	1.0	20000.0	-1
+H3K27me3	Shuffled	29	-0.004999999999999727	2.68	1.0	20000.0	-1
+H3K27me3	Shuffled	29	-0.004999999999999727	2.71	0.8432	16864.0	-1
+H3K27me3	Shuffled	30	0.005000000000000282	2.62	1.0	20000.0	-1
+H3K27me3	Shuffled	30	0.005000000000000282	2.65	1.0	20000.0	-1
+H3K27me3	Shuffled	30	0.005000000000000282	2.68	1.0	20000.0	-1
+H3K27me3	Shuffled	30	0.005000000000000282	2.71	0.04265	853.0	-1
+H3K27me3	Shuffled	31	0.015000000000000291	2.62	1.0	20000.0	-1
+H3K27me3	Shuffled	31	0.015000000000000291	2.65	0.6592	13184.0	-1
+H3K27me3	Shuffled	32	0.0250000000000003	2.62	0.5273	10546.0	-1
+H3K27me3	Shuffled	33	0.03500000000000031	2.62	0.094	1880.0	-1
+H3K27me3	Shuffled	34	0.04500000000000032	2.62	0.0203	406.0	-1
+H3K27me3	Shuffled	35	0.055000000000000326	2.62	0.0035	70.0	-1
+H3K27me3	Shuffled	36	0.06500000000000034	2.62	0.00055	11.0	-1
+H3K27me3	Shuffled	37	0.07500000000000034	2.62	0.0001	2.0	-1
+H3K27me3	Shuffled	38	0.08500000000000035	2.62	0.00015	3.0	-1
+H3K27me3	Shuffled	42	0.1250000000000004	2.62	5e-05	1.0	-1
+H3K27me3	All comparisons	12	-0.17499999999999988	2.31	0.00015	3.0	-1
+H3K27me3	All comparisons	13	-0.16499999999999987	2.31	0.0006	12.0	-1
+H3K27me3	All comparisons	14	-0.15499999999999986	2.31	0.00305	61.0	-1
+H3K27me3	All comparisons	15	-0.14499999999999985	2.31	0.0121	242.0	-1
+H3K27me3	All comparisons	16	-0.13499999999999984	2.31	0.0296	592.0	-1
+H3K27me3	All comparisons	17	-0.12499999999999983	2.31	0.04105	821.0	-1
+H3K27me3	All comparisons	18	-0.11499999999999982	2.31	0.0464	928.0	-1
+H3K27me3	All comparisons	19	-0.10499999999999982	2.31	0.0516	1032.0	-1
+H3K27me3	All comparisons	20	-0.0949999999999998	2.31	0.06675	1335.0	-1
+H3K27me3	All comparisons	21	-0.0849999999999998	2.31	0.08975	1795.0	-1
+H3K27me3	All comparisons	22	-0.07499999999999979	2.31	0.12745	2549.0	-1
+H3K27me3	All comparisons	23	-0.06499999999999978	2.31	0.172	3440.0	-1
+H3K27me3	All comparisons	24	-0.05499999999999977	2.31	0.2273	4546.0	-1
+H3K27me3	All comparisons	25	-0.04499999999999976	2.31	0.2862	5724.0	-1
+H3K27me3	All comparisons	26	-0.034999999999999754	2.31	0.35615	7123.0	-1
+H3K27me3	All comparisons	27	-0.024999999999999745	2.31	0.45495	9099.0	-1
+H3K27me3	All comparisons	28	-0.014999999999999736	2.31	0.5955	11910.0	-1
+H3K27me3	All comparisons	29	-0.004999999999999727	2.31	1.0	20000.0	-1
+H3K27me3	All comparisons	29	-0.004999999999999727	2.34	0.05225	1045.0	-1
+H3K27me3	All comparisons	30	0.005000000000000282	2.31	1.0	20000.0	-1
+H3K27me3	All comparisons	30	0.005000000000000282	2.34	0.3413	6826.0	-1
+H3K27me3	All comparisons	31	0.015000000000000291	2.31	0.79375	15875.0	-1
+H3K27me3	All comparisons	32	0.0250000000000003	2.31	0.82965	16593.0	-1
+H3K27me3	All comparisons	33	0.03500000000000031	2.31	0.83165	16633.0	-1
+H3K27me3	All comparisons	34	0.04500000000000032	2.31	0.7773	15546.0	-1
+H3K27me3	All comparisons	35	0.055000000000000326	2.31	0.6593	13186.0	-1
+H3K27me3	All comparisons	36	0.06500000000000034	2.31	0.55915	11183.0	-1
+H3K27me3	All comparisons	37	0.07500000000000034	2.31	0.432	8640.0	-1
+H3K27me3	All comparisons	38	0.08500000000000035	2.31	0.3275	6550.0	-1
+H3K27me3	All comparisons	39	0.09500000000000036	2.31	0.2422	4844.0	-1
+H3K27me3	All comparisons	40	0.10500000000000037	2.31	0.1734	3468.0	-1
+H3K27me3	All comparisons	41	0.11500000000000038	2.31	0.1138	2276.0	-1
+H3K27me3	All comparisons	42	0.1250000000000004	2.31	0.0773	1546.0	-1
+H3K27me3	All comparisons	43	0.1350000000000004	2.31	0.0492	984.0	-1
+H3K27me3	All comparisons	44	0.1450000000000004	2.31	0.0272	544.0	-1
+H3K27me3	All comparisons	45	0.15500000000000042	2.31	0.01985	397.0	-1
+H3K27me3	All comparisons	46	0.16500000000000042	2.31	0.0116	232.0	-1
+H3K27me3	All comparisons	47	0.17500000000000043	2.31	0.0048	96.0	-1
+H3K27me3	All comparisons	48	0.18500000000000044	2.31	0.0037	74.0	-1
+H3K27me3	All comparisons	49	0.19500000000000045	2.31	0.00205	41.0	-1
+H3K27me3	All comparisons	50	0.20500000000000046	2.31	0.001	20.0	-1
+H3K27me3	All comparisons	51	0.21500000000000047	2.31	0.00075	15.0	-1
+H3K27me3	All comparisons	52	0.22500000000000048	2.31	0.00015	3.0	-1
+H3K27me3	All comparisons	53	0.2350000000000005	2.31	5e-05	1.0	-1
+H3K27me3	All comparisons	54	0.2450000000000005	2.31	0.00015	3.0	-1
+H3K27me3	Best matches	32	0.0250000000000003	2.0	1.0	1.0	153
+H3K27me3	Best matches	34	0.04500000000000032	2.0	1.0	1.0	132
+H3K27me3	Best matches	36	0.06500000000000034	2.0	1.0	1.0	17
+H3K27me3	Best matches	36	0.06500000000000034	2.03	1.0	1.0	36
+H3K27me3	Best matches	36	0.06500000000000034	2.06	1.0	1.0	114
+H3K27me3	Best matches	38	0.08500000000000035	2.0	1.0	1.0	124
+H3K27me3	Best matches	38	0.08500000000000035	2.03	1.0	1.0	133
+H3K27me3	Best matches	39	0.09500000000000036	2.0	1.0	1.0	35
+H3K27me3	Best matches	40	0.10500000000000037	2.0	1.0	1.0	43
+H3K27me3	Best matches	40	0.10500000000000037	2.03	1.0	1.0	158
+H3K27me3	Best matches	42	0.1250000000000004	2.0	1.0	1.0	143
+H3K27me3	Best matches	42	0.1250000000000004	2.03	1.0	1.0	148
+H3K27me3	Best matches	44	0.1450000000000004	2.0	1.0	1.0	82
+H3K27me3	Best matches	44	0.1450000000000004	2.03	1.0	1.0	156
+H3K27me3	Best matches	44	0.1450000000000004	2.06	1.0	1.0	166
+H3K27me3	Best matches	44	0.1450000000000004	2.09	1.0	1.0	169
+H3K27me3	Best matches	45	0.15500000000000042	2.0	1.0	1.0	110
+H3K27me3	Best matches	45	0.15500000000000042	2.03	1.0	1.0	125
+H3K27me3	Best matches	45	0.15500000000000042	2.06	1.0	1.0	147
+H3K27me3	Best matches	45	0.15500000000000042	2.09	1.0	1.0	149
+H3K27me3	Best matches	46	0.16500000000000042	2.0	1.0	1.0	46
+H3K27me3	Best matches	47	0.17500000000000043	2.0	1.0	1.0	18
+H3K27me3	Best matches	48	0.18500000000000044	2.0	1.0	1.0	14
+H3K27me3	Best matches	48	0.18500000000000044	2.03	1.0	1.0	84
+H3K27me3	Best matches	49	0.19500000000000045	2.0	1.0	1.0	16
+H3K27me3	Best matches	49	0.19500000000000045	2.03	1.0	1.0	106
+H3K27me3	Best matches	50	0.20500000000000046	2.0	1.0	1.0	5
+H3K27me3	Best matches	50	0.20500000000000046	2.03	1.0	1.0	15
+H3K27me3	Best matches	50	0.20500000000000046	2.06	1.0	1.0	23
+H3K27me3	Best matches	50	0.20500000000000046	2.09	1.0	1.0	59
+H3K27me3	Best matches	50	0.20500000000000046	2.12	1.0	1.0	163
+H3K27me3	Best matches	51	0.21500000000000047	2.0	1.0	1.0	26
+H3K27me3	Best matches	51	0.21500000000000047	2.03	1.0	1.0	32
+H3K27me3	Best matches	51	0.21500000000000047	2.06	1.0	1.0	49
+H3K27me3	Best matches	51	0.21500000000000047	2.09	1.0	1.0	51
+H3K27me3	Best matches	51	0.21500000000000047	2.12	1.0	1.0	58
+H3K27me3	Best matches	52	0.22500000000000048	2.0	1.0	1.0	53
+H3K27me3	Best matches	53	0.2350000000000005	2.0	1.0	1.0	81
+H3K27me3	Best matches	54	0.2450000000000005	2.0	1.0	1.0	25
+H3K27me3	Best matches	54	0.2450000000000005	2.03	1.0	1.0	31
+H3K27me3	Best matches	54	0.2450000000000005	2.06	1.0	1.0	33
+Transcription	Shuffled	27	-0.024999999999999745	1.62	0.0057	114.0	-1
+Transcription	Shuffled	28	-0.014999999999999736	1.62	0.3058	6116.0	-1
+Transcription	Shuffled	29	-0.004999999999999727	1.62	0.4589	9178.0	-1
+Transcription	Shuffled	30	0.005000000000000282	1.62	0.0264	528.0	-1
+Transcription	Shuffled	31	0.015000000000000291	1.62	0.00015	3.0	-1
+Transcription	All comparisons	21	-0.0849999999999998	1.31	0.00015	3.0	-1
+Transcription	All comparisons	22	-0.07499999999999979	1.31	0.00055	11.0	-1
+Transcription	All comparisons	23	-0.06499999999999978	1.31	0.0031	62.0	-1
+Transcription	All comparisons	24	-0.05499999999999977	1.31	0.00515	103.0	-1
+Transcription	All comparisons	25	-0.04499999999999976	1.31	0.0087	174.0	-1
+Transcription	All comparisons	26	-0.034999999999999754	1.31	0.02065	413.0	-1
+Transcription	All comparisons	27	-0.024999999999999745	1.31	0.02895	579.0	-1
+Transcription	All comparisons	28	-0.014999999999999736	1.31	0.04515	903.0	-1
+Transcription	All comparisons	29	-0.004999999999999727	1.31	0.07085	1417.0	-1
+Transcription	All comparisons	30	0.005000000000000282	1.31	0.1644	3288.0	-1
+Transcription	All comparisons	31	0.015000000000000291	1.31	0.1256	2512.0	-1
+Transcription	All comparisons	32	0.0250000000000003	1.31	0.1011	2022.0	-1
+Transcription	All comparisons	33	0.03500000000000031	1.31	0.08025	1605.0	-1
+Transcription	All comparisons	34	0.04500000000000032	1.31	0.0611	1222.0	-1
+Transcription	All comparisons	35	0.055000000000000326	1.31	0.0447	894.0	-1
+Transcription	All comparisons	36	0.06500000000000034	1.31	0.02215	443.0	-1
+Transcription	All comparisons	37	0.07500000000000034	1.31	0.0099	198.0	-1
+Transcription	All comparisons	38	0.08500000000000035	1.31	0.00305	61.0	-1
+Transcription	All comparisons	39	0.09500000000000036	1.31	0.0013	26.0	-1
+Transcription	All comparisons	40	0.10500000000000037	1.31	0.00015	3.0	-1
+Transcription	Best matches	40	0.1058455733811804	1.0	1.0	1.0	141
+Transcription	Best matches	40	0.1023498562184637	1.03	1.0	1.0	142
+Transcription	Best matches	40	0.10053795773172321	1.06	1.0	1.0	146

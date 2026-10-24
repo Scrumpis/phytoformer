@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source_statistics_previous_candidates_preserved": true,
+  "all_15_summaries_independently_checked": true,
+  "sd_ddof": 0,
+  "common_bin_width": 0.01,
+  "bin_count_conservation": true,
+  "panels_a_b_d_svg_byte_identical": true,
+  "shared_x_limits": [
+    -0.31132372061993535,
+    0.4464371406719249
+  ],
+  "summary_fallback": true,
+  "intervals": "median; IQR; 5th\u201395th percentiles",
+  "smoothing": false,
+  "full_figure_changes_confined_to_c": true,
+  "embedded_Arial_vector_pdf": true
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "path": "triage/unknown/finetune/dev/finetune_enformer_pytorch.py",
+    "before_sha256": "85e25c0585c58e2dde0f598c8be61b0540864d55cacf7359d8a18d2209630ad0",
+    "after_sha256": "5a30d1d70bfc932b02427b96d919a523e08f604a439dfab49986b04a476caac5",
+    "original_preserved": "docs/integration_audit/originals/triage/unknown/finetune/dev/finetune_enformer_pytorch.py",
+    "reason": "Join accidentally line-broken literal HPC path; no computational statements changed; file remains noncanonical"
+  },
+  {
+    "path": "preprocess/scripts/optional/tfr_peek.py",
+    "before_sha256": "a7aba35ff13cb89d26befe1de4cb45b88ca799f053cd5864eed4396cd354b262",
+    "after_sha256": "320b74ba8a65a449fbc270f962fc89144c62cec7753c1555894dde1b9bc4e261",
+    "original_preserved": "docs/integration_audit/originals/preprocess/scripts/optional/tfr_peek.py",
+    "reason": "Join accidentally line-broken literal HPC path; no computational statements changed; file remains noncanonical"
+  },
+  {
+    "path": "tools/validate_repository_structure.py",
+    "before_sha256": "cb09f0ef4c410e0514d2b93d14a64f657cdbd64039e1bbe7f20db8fe66e5f389",
+    "after_sha256": "2684b409e3b22fea4668065f1995b7734096068ae1c9470c2b8c554af12ba5e4",
+    "original_preserved": "docs/integration_audit/originals/tools/validate_repository_structure.py",
+    "reason": "Default verifies declared repository contents; optional local-artifact mode retains full preservation checks; repair chains validated"
+  },
+  {
+    "path": "tests/reorganization/test_relocation.py",
+    "before_sha256": "edd0397626c7c71d592a856b84c8516fc06dfcb53d7748990bb3990bf606bc12",
+    "after_sha256": "5de94b28309b13a3c4e58be16064dd695306792df0afe6d0ca974f746e844b8e",
+    "original_preserved": "docs/integration_audit/originals/tests/reorganization/test_relocation.py",
+    "reason": "Test clone-portable relocation contract; full local artifact hash audit is a separate explicit check"
+  },
+  {
+    "path": "tests/publication_readiness/test_fig3_local_window_correlations.py",
+    "before_sha256": "3b9f9d51ccfffae4e829c4bc03d119568d698555af35eddd7396d7cce783bb97",
+    "after_sha256": "e0c89aab634878b82ceec8e493152979b8f79601dbbdb6ca1eb055ca4ac8f093",
+    "original_preserved": "docs/integration_audit/originals/tests/publication_readiness/test_fig3_local_window_correlations.py",
+    "reason": "Mark existing external BigWig-dependent test explicitly so source-only clone checks can exclude HPC data"
+  },
+  {
+    "path": "docs/PUBLICATION_READINESS.md",
+    "before_sha256": "2f05564e73a6553573f905781c3934a70a6aca21d76d7c363221b531d6b1535e",
+    "after_sha256": "d205dd7603b3b177322fea12cbf3b7a1db0c7be59aa3d2a902509e101c422af6",
+    "original_preserved": "docs/integration_audit/originals/docs/PUBLICATION_READINESS.md",
+    "reason": "Supersede initial findings with independently verified clone fixes, historical fingerprint, retrieval discrepancy and syntax repairs"
+  },
+  {
+    "path": "docs/REORGANIZATION_REPORT.md",
+    "before_sha256": "4acbe2ca2332ec8e3b9551b8b0ba788c33eddab7aa246e63a8b6829b8e47281f",
+    "after_sha256": "cee7d25e7f8ff912d00d17dd16ebc8c1fe30ece8161fe6a093ff5a9a8f8cc476",
+    "original_preserved": "docs/integration_audit/originals/docs/REORGANIZATION_REPORT.md",
+    "reason": "Append independent assessment without concealing original reorganization record"
+  }
+]

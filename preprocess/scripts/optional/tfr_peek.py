@@ -2,8 +2,7 @@
 import tensorflow as tf
 import numpy as np
 
-tfr_path = "/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/arabidopsis_enformer/finetune_At_enformer_pytorch/fastqs/SRR32962270/tair10_atac/tfrecords
-/train-0.tfr"
+tfr_path = "/mnt/ufs18/rs-028/Weed_lab/projects/dl_cre/enformer/pytorch/arabidopsis_enformer/finetune_At_enformer_pytorch/fastqs/SRR32962270/tair10_atac/tfrecords/train-0.tfr"
 
 # Correct compression
 raw_dataset = tf.data.TFRecordDataset(tfr_path, compression_type="GZIP")

@@ -1,0 +1,182 @@
+{
+  "training_utils": [
+    "finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/finetune/training_utils.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/finetune/training_utils.py",
+    "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/training_utils.py",
+    "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/code/training_utils.py"
+  ],
+  "eval_enformer": [
+    "finetune/eval_enformer.py",
+    "triage/unknown/finetune/dev/eval_enformer_v5.py",
+    "triage/unknown/finetune/dev/eval_enformer_v3.py"
+  ],
+  "finetune_enformer": [
+    "finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/finetune/finetune_enformer.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/finetune/finetune_enformer.py",
+    "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/finetune_enformer.py",
+    "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/code/finetune_enformer.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v24.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v15.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v25.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v21.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v23.py",
+    "triage/unknown/finetune/dev/finetune_enformer_v28.py"
+  ],
+  "run_zero_shot": [
+    "zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/zero_shot/run_zero_shot.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/zero_shot/run_zero_shot.py"
+  ],
+  "basenji_data_read": [
+    "preprocess/docker/basenji_minimal/basenji_data_read.py",
+    "preprocess/scripts/basenji_data_read.py"
+  ],
+  "evaluate_publication_checkpoint": [
+    "revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/revalidation/evaluate_publication_checkpoint.py",
+    "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/evaluate_publication_checkpoint.py",
+    "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/code/evaluate_publication_checkpoint.py"
+  ],
+  "prepare_fig1_canonical_panels": [
+    "revalidation/prepare_fig1_canonical_panels.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/prepare_fig1_canonical_panels.py"
+  ],
+  "test_analysis": [
+    "revalidation/fig1_donor_structure_20261022/test_analysis.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/test_analysis.py"
+  ],
+  "report": [
+    "revalidation/fig1_donor_structure_20261022/report.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/report.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260914_fig1_collaborator_v1/code/report.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_comparison_v1/best_match_points/code/report.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_comparison_v1/nested_violins/code/report.py"
+  ],
+  "test_robustness": [
+    "revalidation/fig1_donor_structure_20261022/test_robustness.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/test_robustness.py"
+  ],
+  "analysis": [
+    "revalidation/fig1_donor_structure_20261022/analysis.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/analysis.py",
+    "research/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/analysis.py"
+  ],
+  "seal": [
+    "revalidation/fig1_donor_structure_20261022/seal.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/seal.py"
+  ],
+  "robustness": [
+    "revalidation/fig1_donor_structure_20261022/robustness.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/robustness.py"
+  ],
+  "figures": [
+    "revalidation/fig1_donor_structure_20261022/figures.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/figures.py"
+  ],
+  "validate": [
+    "revalidation/fig1_donor_structure_20261022/validate.py",
+    "revalidation/fig1_donor_structure_20261022/code_snapshot/validate.py",
+    "revalidation/figure2_scratch_comparison/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_horizontal_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_comparison_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_stacked_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_quantile_dots_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_fixed_strips_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_matrix_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_summary_v1/validate.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/code/validate.py"
+  ],
+  "prepare": [
+    "revalidation/figure2_scratch_comparison/prepare.py",
+    "research/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v1/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/prepare.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260914_fig1_collaborator_v1/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_v1/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_comparison_v1/best_match_points/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_comparison_v1/nested_violins/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_quantile_dots_v1/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_fixed_strips_v1/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_summary_v1/code/prepare.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/code/prepare.py"
+  ],
+  "prepare_manifest": [
+    "revalidation/preprocessing_ab_20260828/prepare_manifest.py",
+    "triage/unknown/publication_controls_20260727/scripts/prepare_manifest.py"
+  ],
+  "workflow": [
+    "revalidation/linear_probe_converged_final/workflow.py",
+    "revalidation/subset_finetune_frozen_preprocessing/workflow.py",
+    "research/experiments/full176_seed_repeats/workflow.py",
+    "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/workflow.py",
+    "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/code/workflow.py"
+  ],
+  "figure": [
+    "research/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/figure.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/figure.py"
+  ],
+  "run": [
+    "research/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/run.py",
+    "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/run.py"
+  ],
+  "make_dots": [
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_v1/code/make_dots.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_quantile_dots_v1/code/make_dots.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_fixed_strips_v1/code/make_dots.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_summary_v1/code/make_dots.py"
+  ],
+  "prepare_quantiles": [
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_quantile_dots_v1/code/prepare_quantiles.py",
+    "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_fixed_strips_v1/code/prepare_quantiles.py"
+  ],
+  "eval_zero_shot_tfr": [
+    "triage/unknown/zero_shot/dev/eval_zero_shot_tfr_v2.py",
+    "triage/unknown/zero_shot/dev/eval_zero_shot_tfr.py"
+  ]
+}

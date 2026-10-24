@@ -1,0 +1,18 @@
+{
+  "set": "best_per_target_dtype_prioritized",
+  "n_targets": 2,
+  "mean_pearson": 0.5481054219233276,
+  "median_pearson": 0.5481054219233276,
+  "pearson_p10": 0.48276157212364723,
+  "pearson_p90": 0.6134492717230079,
+  "pearson_mean_ci95": [
+    0.46642560967372715,
+    0.629785234172928
+  ],
+  "mean_mse": 117581032.50430983,
+  "mean_mae": 4121.286201844114,
+  "mean_explained_variance": -563669.5333927262,
+  "mean_r2": -666966.348078176,
+  "bin": 128,
+  "used_eval_bed": false
+}

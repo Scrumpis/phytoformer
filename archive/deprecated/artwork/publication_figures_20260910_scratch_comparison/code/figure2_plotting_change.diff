@@ -1,0 +1,72 @@
+diff --git a/plots/assemble_fig2_vector.R b/plots/assemble_fig2_vector.R
+index 30ec2b8..9e68952 100644
+--- a/plots/assemble_fig2_vector.R
++++ b/plots/assemble_fig2_vector.R
+@@ -40,7 +40,7 @@ make_fig2a <- function(path) {
+     filter(is.finite(pearson_r))
+   if (nrow(x) != 176) stop("Figure 2a requires 176 finite tracks")
+   med <- median(x$pearson_r)
+-  ggplot(x, aes(pearson_r)) +
++  original <- ggplot(x, aes(pearson_r)) +
+     geom_histogram(
+       bins = 32, fill = pink, colour = "white",
+       linewidth = line_pt(STROKE_HAIRLINE_PT)
+@@ -60,6 +60,49 @@ make_fig2a <- function(path) {
+     labs(x = expression(Pearson~italic(r)), y = "Tracks") +
+     theme_fig1() +
+     theme(plot.margin = margin(5, 6, 4, 5, unit = "pt"))
++  paired_path <- get_arg("--scratch-paired")
++  if (is.null(paired_path)) return(original)
++  paired <- read_tsv(paired_path, show_col_types = FALSE)
++  stopifnot(nrow(paired) == 176, identical(paired$index, x$index),
++            identical(paired$identifier, x$identifier),
++            identical(paired$description, x$description),
++            identical(paired$finetuned_pearson, x$pearson_r),
++            all(is.finite(paired$scratch_pearson)))
++  # Recover the frozen histogram's actual edges, then extend its lattice.
++  frozen <- ggplot_build(original)$data[[1]]
++  width <- frozen$xmax[1] - frozen$xmin[1]
++  edges <- c(frozen$xmin[1], frozen$xmax)
++  while (min(edges) > min(paired$scratch_pearson)) edges <- c(edges[1]-width, edges)
++  fine <- ggplot_build(ggplot(x, aes(pearson_r)) +
++    geom_histogram(breaks = edges))$data[[1]]
++  scratch <- ggplot_build(ggplot(paired, aes(scratch_pearson)) +
++    geom_histogram(breaks = edges))$data[[1]]
++  stopifnot(identical(fine$xmin, scratch$xmin), identical(fine$xmax, scratch$xmax),
++            sum(fine$count) == 176, sum(scratch$count) == 176,
++            identical(tail(fine$count, nrow(frozen)), frozen$count))
++  write_tsv(data.frame(xmin=fine$xmin,xmax=fine$xmax,
++                      fine_tuning=fine$count,scratch_training=scratch$count),
++            file.path(outdir,"histogram_bins.tsv"))
++  outline <- data.frame(x=c(scratch$xmin[1],as.vector(rbind(scratch$xmin,scratch$xmax)),tail(scratch$xmax,1)),
++                        y=c(0,rep(scratch$count,each=2),0))
++  charcoal <- "#4D4D4D"
++  top <- max(c(fine$count,scratch$count))*1.27
++  smed <- median(paired$scratch_pearson)
++  ggplot() +
++    geom_rect(data=fine,aes(xmin=xmin,xmax=xmax,ymin=0,ymax=count),
++              fill=pink,colour="white",linewidth=line_pt(STROKE_HAIRLINE_PT)) +
++    geom_path(data=outline,aes(x,y),colour=charcoal,linewidth=line_pt(STROKE_STANDARD_PT)) +
++    geom_vline(xintercept=med,colour=pink,linetype="42",linewidth=line_pt(STROKE_STANDARD_PT)) +
++    geom_vline(xintercept=smed,colour=charcoal,linetype="22",linewidth=line_pt(STROKE_STANDARD_PT)) +
++    annotate("rect",xmin=.272,xmax=.292,ymin=top*.925,ymax=top*.96,fill=pink,colour=NA) +
++    annotate("segment",x=.272,xend=.292,y=top*.875,yend=top*.875,colour=charcoal,linewidth=line_pt(STROKE_STANDARD_PT)) +
++    annotate("text",x=.30,y=c(top*.943,top*.875),label=c("Fine-tuning","Scratch training"),hjust=0,family=FONT_FAMILY,size=text_pt(LEGEND_TEXT_SIZE)) +
++    annotate("text",x=med+.009,y=top*.99,label=sprintf("median = %.3f",med),hjust=0,vjust=1,colour=pink,family=FONT_FAMILY,size=text_pt(ANNOTATION_SIZE)) +
++    annotate("text",x=smed-.009,y=top*.99,label=sprintf("median = %.3f",smed),hjust=1,vjust=1,colour=charcoal,family=FONT_FAMILY,size=text_pt(ANNOTATION_SIZE)) +
++    scale_x_continuous(breaks=seq(.3,.9,.1),expand=expansion(mult=c(.01,.02))) +
++    coord_cartesian(xlim=c(.25,.9),ylim=c(0,top)) +
++    labs(x=expression("Pearson's "*italic(r)),y="Tracks") + theme_fig1() +
++    theme(plot.margin=margin(5,6,4,5,unit="pt"))
+ }
+ 
+ make_fig2b <- function(path) {
+@@ -111,7 +154,7 @@ make_fig2b <- function(path) {
+                        expand = expansion(mult = c(0.02, 0.03))) +
+     guides(colour = "none") +
+     labs(x = "Number of tracks",
+-         y = expression("Median Pearson "*italic(r)*" (mean ± SE)")) +
++         y = expression("Median Pearson's "*italic(r)*" (mean ± SE)")) +
+     theme_fig1() +
+     theme(
+       plot.margin = margin(5, 5, 4, 6, unit = "pt")

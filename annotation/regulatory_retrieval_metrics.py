@@ -101,6 +101,27 @@ def make_genome_intervals(chrom_sizes):
     return [(chrom, 0, size) for chrom, size in chrom_sizes.items()]
 
 
+def read_bed_intervals(path, chrom_sizes):
+    """Read, clip, and merge 0-based half-open BED intervals."""
+    intervals = []
+    with open_text(str(path)) as handle:
+        for line_number, line in enumerate(handle, 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            fields = line.rstrip("\n").split("\t")
+            if len(fields) < 3:
+                raise ValueError(f"BED line {line_number} has fewer than 3 columns")
+            chrom = fields[0]
+            if chrom not in chrom_sizes:
+                continue
+            start, end = int(fields[1]), int(fields[2])
+            start = max(0, start)
+            end = min(chrom_sizes[chrom], end)
+            if end > start:
+                intervals.append((chrom, start, end))
+    return merge_intervals(intervals)
+
+
 def iter_bins(intervals, bin_size):
     for chrom, start, end in intervals:
         pos = start

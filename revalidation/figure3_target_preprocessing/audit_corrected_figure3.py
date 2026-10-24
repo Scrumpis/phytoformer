@@ -90,7 +90,9 @@ def main():
     pd.DataFrame(group_rows).sort_values(["target", "plot_group"]).to_csv(
         args.outdir / "fig3a_group_summaries.tsv", sep="\t", index=False)
 
-    pattern = re.compile(r"^(H3K4me3|H3K27me3)_genome_top(.+?)_retrieval\.summary\.tsv$")
+    pattern = re.compile(
+        r"^(H3K4me3|H3K27me3)_(genome|test)_top(.+?)_retrieval\.summary\.tsv$"
+    )
     retrieval_rows = []
     for version, directory in (("previous", args.old_retrieval), ("new", args.retrieval)):
         for path in sorted(directory.glob("*.summary.tsv")):
@@ -99,7 +101,8 @@ def main():
                 continue
             row = pd.read_csv(path, sep="\t").iloc[0].to_dict()
             row.update({"version": version, "mark": match.group(1),
-                        "peak_percent": float(match.group(2)), "source_file": path.name})
+                        "region_label": match.group(2),
+                        "peak_percent": float(match.group(3)), "source_file": path.name})
             retrieval_rows.append(row)
     retrieval = pd.DataFrame(retrieval_rows).sort_values(["mark", "peak_percent"])
     if len(retrieval) != 48:

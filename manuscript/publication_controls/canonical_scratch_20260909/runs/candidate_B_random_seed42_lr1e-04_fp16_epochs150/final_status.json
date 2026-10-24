@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "reason": "early_stopping",
+  "stopping_epoch": 80,
+  "best_epoch": 72,
+  "best_validation_nll": 9.996748074241307,
+  "absolute_minimum_observed_validation_nll": 9.996748074241307,
+  "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/best_model.pth",
+  "checkpoint_sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+  "attempted": 2400,
+  "successful": 2396,
+  "suppressed": 4,
+  "consecutive": 0,
+  "nonfinite_training_batches": 0,
+  "nonfinite_validation_batches": 0,
+  "oom_batches": 0,
+  "wall_clock_seconds": 5634.269579586107,
+  "selection_rule": "canonical saved checkpoint: improvement > 0.001; no test access",
+  "launcher_wall_clock_seconds": 5654.810742139816
+}

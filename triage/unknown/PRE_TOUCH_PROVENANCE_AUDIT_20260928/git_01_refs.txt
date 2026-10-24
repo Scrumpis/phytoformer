@@ -1,0 +1,6 @@
+3a5fad55ecbf64f46ab550e6c4ee4c8b31133030 HEAD
+3a5fad55ecbf64f46ab550e6c4ee4c8b31133030 refs/heads/main
+3a5fad55ecbf64f46ab550e6c4ee4c8b31133030 refs/remotes/origin/HEAD
+3a5fad55ecbf64f46ab550e6c4ee4c8b31133030 refs/remotes/origin/main
+
+STDERR

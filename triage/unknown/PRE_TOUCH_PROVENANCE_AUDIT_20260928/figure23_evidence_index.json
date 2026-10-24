@@ -1,0 +1,57 @@
+[
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_validation/summary.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_validation/summary.json",
+    "sha256": "996a91b93039443538ad4b655b2f64392d1e7f7c2eff0d90dd84093a1488e458"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/EVALUATION_SUMMARY.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/EVALUATION_SUMMARY.json",
+    "sha256": "0f04d9832429a9d804dd98e30ac68bbf2d54d036eb7c94d19dc2293b0c8316b5"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/VALIDATION_REPORT.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/VALIDATION_REPORT.json",
+    "sha256": "f076d985a40a7b2e2a1a2e7118681cab3c27c865a9d61e55c2c9af0c902d4b7a"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/SHA256SUMS",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/SHA256SUMS",
+    "sha256": "9f3975e9d4148fb9912441d01f618204a80e4517199569d5f3c1da0d50b981bb"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/comparison/best_per_target_previous_vs_new.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/comparison/best_per_target_previous_vs_new.json",
+    "sha256": "cac6e4b614d95716a008e3142069b54edc51c2b4955ba6f78858432ce75121d9"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_whole_genome/summary.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_whole_genome/summary.json",
+    "sha256": "0f04d9832429a9d804dd98e30ac68bbf2d54d036eb7c94d19dc2293b0c8316b5"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/artwork_validation.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/artwork_validation.json",
+    "sha256": "38763a849a943aba6eb8b4a2bd57438ae56223569b0aad263d75caf5fb6ad30c"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/CANONICAL_NATURE_PLANTS_FIG2.md",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/CANONICAL_NATURE_PLANTS_FIG2.md",
+    "sha256": "6431f9dd5b64416607e15a29f2edeaf9e2ce61ca639705048240b207c2932983"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.md",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/FIG2_RESULTS_DATA_SUMMARY.md",
+    "sha256": "5fc1037da3694ca40379689095b00a6cc96f547024b0cd428f10d43402c3861f"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/figure2_source_manifest.json",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/figure2_source_manifest.json",
+    "sha256": "4a4f2bb7af929b1480d1d528fd5b1b701e1f08343647922be0c9526e00011460"
+  },
+  {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/SHA256SUMS",
+    "snapshot": "evidence/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3/SHA256SUMS",
+    "sha256": "b61301a31b1b330b781efd08c8dd6c53aaee56d79b3aacbc73ae314a19c9cd30"
+  }
+]

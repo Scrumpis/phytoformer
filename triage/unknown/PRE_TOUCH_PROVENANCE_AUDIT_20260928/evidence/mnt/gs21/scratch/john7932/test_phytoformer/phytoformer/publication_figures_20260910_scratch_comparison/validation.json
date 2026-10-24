@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "paired_tracks": 176,
+  "source_hashes_unchanged": 19,
+  "panel_c_svg_byte_identical": true,
+  "panel_b_label_updated_only": true,
+  "panel_c_correlations_byte_identical": true,
+  "identical_shared_bins_independent_counts": true,
+  "all_176_in_each_histogram": true,
+  "embedded_arial_no_raster_panels": true,
+  "visual_review": "Both PNGs inspected; no clipped labels or overlap observed."
+}

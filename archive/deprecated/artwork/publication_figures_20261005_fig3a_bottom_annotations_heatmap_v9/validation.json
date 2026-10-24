@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "tracks": 176,
+  "H3_n": 1,
+  "exact_correlations_and_order": true,
+  "all_heatmap_colors_unchanged": true,
+  "tissue_categories": {
+    "seedling": 91,
+    "leaf": 37,
+    "unknown": 1,
+    "pollen": 7,
+    "shoot": 9,
+    "seed": 6,
+    "rosette": 1,
+    "root": 10,
+    "guard cell": 5,
+    "mesophyll": 2,
+    "flower": 7
+  },
+  "heatmap_width_pt": 454.0768,
+  "column_width_pt": 2.4368,
+  "row_height_pt": 23,
+  "lower_svg_intact_unscaled": true,
+  "lower_raster_differences": 79
+}

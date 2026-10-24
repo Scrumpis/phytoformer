@@ -1,0 +1,15 @@
+claim	reported	recomputed	N	unit	status	explanation
+pairwise correlations	935088.0	935088.0	935088	count	PASS	Exact count
+overall observed median	0.025	0.02485463731785468	935088	r	PASS	Agrees at 3 decimal places
+observed comparisons > 0.1	9.37	9.373663227418168	935088	percent	PASS	Agrees at 2 decimal places
+shuffled comparisons > 0.1	0.009	0.009410878976096368	935088	percent	PASS	Agrees at 3 decimal places
+observed best-match median	0.196	0.19615490429706514	176	r	PASS	Agrees at 3 decimal places
+shuffled best-match median	0.053	0.05306457051619304	176	r	PASS	Agrees at 3 decimal places
+targets observed best > 0.1	89.2	89.20454545454545	176	percent	PASS	157/176; one maximum per target
+observed maxima > matched shuffled maxima	93.2	93.18181818181817	176	percent	PASS	164/176; paired by plant target index
+Active histone best-match median	0.226	0.22619288020246633	56	r	PASS	Agrees at 3 decimal places
+H2A.Z best-match median	0.21	0.2098931438843431	11	r	PASS	Agrees at 3 decimal places
+Accessibility best-match median	0.172	0.17172020191033666	64	r	PASS	Agrees at 3 decimal places
+Repressive histone best-match median	0.164	0.1635276003611871	41	r	PASS	Agrees at 3 decimal places
+Transcription best-match median	0.102	0.1023498562184637	3	r	PASS	Agrees at 3 decimal places
+category median omnibus permutation P	5e-05	4.999950000499995e-05	175	P	PASS	100000 target-label permutations, seed 20260904; 4 exceedances, plus-one correction; rounds to 5.0e-5. Preserved historical bootstrap RNG consumption.

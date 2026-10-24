@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "sources_and_parent_unchanged": true,
+  "b_d_svg_byte_identical": true,
+  "c_data_polygons_points_lines_and_labels_exact_positions_unchanged": true,
+  "added_schematic_key_polygons": 2,
+  "a_legend_label_gap_pt_before": 4.630000000000003,
+  "a_legend_label_gap_pt_after": 8.620000000000005
+}

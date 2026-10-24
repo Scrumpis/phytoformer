@@ -1,0 +1,367 @@
+{
+  "date": "2026-10-24",
+  "starting_branch": "publication-audit-hpc",
+  "starting_commit": "f678cc4c16814d051f9d3cfc4839ee97f09236c1",
+  "integration_branch": "main",
+  "main_fast_forward_from": "b415e11",
+  "no_push": true,
+  "runtime": {
+    "scientific_python": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+    "python_version": "3.10.8",
+    "pytest": "7.4.0 (inherited HPC path)",
+    "PyYAML": "6.0.2",
+    "R": "4.3.2 host plus existing user library and libraries extracted from retained SIF",
+    "clean_environment_build": false
+  },
+  "preservation": {
+    "identical": 4618,
+    "changed_with_original_backup": 7,
+    "documented_repair_with_preserved_original": 10,
+    "regenerated_cache": 58
+  },
+  "index_review": {
+    "index_paths": 3405,
+    "large_files": [
+      [
+        "manuscript/figure1_canonical_20261004/source_data/fig1_pairwise_metrics.tsv",
+        27941047
+      ],
+      [
+        "manuscript/figure1_canonical_20261004/source_data/fig1_shuffled_pairwise_metrics.tsv",
+        28744822
+      ]
+    ],
+    "binary_files": 456,
+    "unexpected_local_artifacts": [],
+    "non_inventory_outside_integration": [],
+    "frozen_uuid_files_in_index": 13
+  },
+  "source_tests": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/phytoformer-final-20261024/mpl XDG_CACHE_HOME=/tmp/phytoformer-final-20261024/cache /mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -m 'not hpc' /tmp/phytoformer-final-20261024/staged/tests/publication_readiness /tmp/phytoformer-final-20261024/staged/tests/h2az_only /tmp/phytoformer-final-20261024/staged/tests/reorganization /tmp/phytoformer-final-20261024/staged/tests/integration -q",
+    "result": "206 passed, 1 deselected, 10 warnings in 40.07s",
+    "cwd": "original worktree; tests selected from staged snapshot; postcommit clone check recorded separately"
+  },
+  "focused_after_static_alias_fix": {
+    "command": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest tests/integration -q",
+    "result": "5 passed in 0.30s"
+  },
+  "staged_checks": [
+    {
+      "command": [
+        "python",
+        "tools/validate_repository_structure.py"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 0,
+      "output": "PASS: 2083 relocated files hashed; 958 declared local artifacts not requested; 33 regenerable caches excluded\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "manuscript/figure1_canonical_20261004/verify_freeze.py"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 0,
+      "output": "PASS: frozen artwork and package hashes; exact observed/shuffled maxima; 176 assay records and audited counts.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "manuscript/figure2_canonical_20261012/verify_freeze.py"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 0,
+      "output": "PASS: frozen hashes, mandatory panels/series/medians, user approval\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "manuscript/extended_data_figure2_canonical_20261004/code/verify_freeze.py"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 0,
+      "output": "PASS: package hashes, canonical authority, approved artwork equality when available, 176 paired rows, unchanged mean and requested axes/labels\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "analysis_records/20261022/verify_record.py"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 0,
+      "output": "PASS: 72 reviewed result/provenance files (HPC files not required)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "tools/audit_repository_static.py",
+        "--output-dir",
+        "/tmp/phytoformer-final-20261024/staged_static"
+      ],
+      "cwd": "/tmp/phytoformer-final-20261024/staged",
+      "returncode": 1,
+      "output": "{\n  \"python_checked\": 378,\n  \"shell_checked\": 133,\n  \"python_errors\": [],\n  \"shell_errors\": [],\n  \"broken_symlinks\": [\n    \"subset-grid-13644551.err\",\n    \"subset-grid-13659740.out\",\n    \"subset-grid-13650463.err\",\n    \"subset-grid-13644551.out\",\n    \".basenji_data.16486735.err\",\n    \"Rplots.pdf\",\n    \".basenji_data.16486735.out\",\n    \"subset-grid-13656367.err\",\n    \"subset-grid-13621379.out\",\n    \"subset-grid-13541300.err\",\n    \"subset-grid-13650463.out\",\n    \"subset-grid-13656367.out\",\n    \"subset-grid-13541300.out\",\n    \"subset-grid-13621379.err\",\n    \"subset-grid-13659740.err\"\n  ]\n}\nDuplicate source hash groups: 100 ; manifest paths: 631\n",
+      "stderr": ""
+    }
+  ],
+  "figures": {
+    "figure1": {
+      "result": "PASS source rendering and inspected preview; not byte-identical artwork",
+      "copied_package": "/tmp/phytoformer-final-20261024/fig1_package",
+      "exact_tables": [
+        "best_match_summary.tsv",
+        "plotted_best_match_values.tsv"
+      ],
+      "same_labels_dimensions": true
+    },
+    "figure2": {
+      "result": "PASS source rendering and inspected preview; not byte-identical artwork",
+      "output": "/tmp/phytoformer-final-20261024/fig2_render",
+      "exact_tables": [
+        "histogram_bins.tsv"
+      ],
+      "same_dimensions": true,
+      "label_difference": "Observed twice in source render; Measured twice in approved SVG"
+    },
+    "figure3": {
+      "checks": [
+        {
+          "command": [
+            "python",
+            "/tmp/phytoformer-final-20261024/proposal/manuscript/figure3_render_configured/code/build.py"
+          ],
+          "returncode": 0
+        },
+        {
+          "command": [
+            "python",
+            "/tmp/phytoformer-final-20261024/proposal/manuscript/figure3_render_configured/code/validate.py"
+          ],
+          "returncode": 1
+        }
+      ],
+      "byte_identical": {
+        "rows.tsv": true,
+        "Fig3a_heatmap.svg": true,
+        "Fig3a_heatmap.png": true,
+        "Fig3_heatmap_candidate.svg": true,
+        "Fig3_heatmap_candidate.png": true,
+        "Fig3a_heatmap.pdf": false,
+        "Fig3_heatmap_candidate.pdf": false
+      },
+      "final_validator": {
+        "command": "FONTCONFIG_FILE=plots/fontconfig-phytoformer.conf /mnt/home/john7932/anaconda3/envs/enformer/bin/python /tmp/phytoformer-final-20261024/proposal/manuscript/figure3_render_configured/code/validate.py",
+        "note": "FONTCONFIG_FILE was passed as the absolute repository path",
+        "returncode": 0,
+        "result": "PASS 176 tracks/352 cells; unchanged lower SVG/pixels"
+      }
+    }
+  },
+  "skills": {
+    "copy_installation": [
+      {
+        "skill": "phytoformer-audit",
+        "sha256": "2d722046fd55cb0b8660ab8a601a4a7cc554820540103ac8bd0ca70e32b74ac3"
+      },
+      {
+        "skill": "phytoformer-challenge",
+        "sha256": "04ddafadbf66523c6c8203fa88469e936f44d56c3753a221a15b967569bdead0"
+      },
+      {
+        "skill": "phytoformer-development",
+        "sha256": "af3378ab8a8d2754ee9f9821a784f1b590fcf0ee871e66a1013ff38e1ce096a3"
+      },
+      {
+        "skill": "phytoformer-reproduction",
+        "sha256": "d7f07d0911380f910a1fd66cdfc906754d70f8efa9feacf8c53cebf3b93e3a55"
+      },
+      {
+        "skill": "phytoformer-usage",
+        "sha256": "3d79e73b4ff941ddb55264666f7e435e2cc5e0cc69d2b412557a282d57e8eda0"
+      }
+    ],
+    "client_discovery": "not verified; .agents read-only"
+  },
+  "scientific_commands": [
+    {
+      "command": "python tools/audit_figure3_sources.py --output /tmp/phytoformer-final-20261024/figure3_recomputed.json",
+      "result": "PASS 33 input identities, 352 artwork cells, 24 current count formulas"
+    },
+    {
+      "command": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python tools/audit_figure3_lineages.py --output docs/integration_audit/figure3_lineage_comparison.json",
+      "result": "PASS 48 lineage count formulas, 24 held-out BED intersections, 24 actual SVG curve points, 7 local correlations"
+    }
+  ],
+  "raw_logs": "/tmp/phytoformer-final-20261024",
+  "not_run": [
+    "new inference/training/GPU/Slurm",
+    "global BigWig reranking",
+    "raw-read provenance reproduction",
+    "hermetic dependency installation",
+    "automatic skill discovery"
+  ],
+  "known_failed_attempts": [
+    "SIF execution: FUSE/setuid unavailable",
+    "R library first ordering: missing codetools / systemfonts version conflict",
+    "Figure3 unconfigured fonts: PNG mismatch; system Python validator missing Pillow",
+    "staged static checker initially required omitted local aliases; regression-tested correction"
+  ],
+  "whitespace_review": {
+    "affected_paths": 290,
+    "unverified": [
+      "docs/reorganization/preexisting_user_changes.diff"
+    ],
+    "resolution": "290 paths are unchanged inventoried content or exact original backups; remaining saved preexisting_user_changes.diff matches starting snapshot. No whitespace cleanup of preserved evidence."
+  },
+  "static_final": {
+    "command": "python tools/audit_repository_static.py --output-dir /tmp/phytoformer-final-20261024/staged_static_final",
+    "cwd": "/tmp/phytoformer-final-20261024/staged",
+    "returncode": 0,
+    "result": {
+      "python_checked": 378,
+      "shell_checked": 133,
+      "python_errors": [],
+      "shell_errors": [],
+      "broken_symlinks": [],
+      "secret_pattern_paths": []
+    }
+  },
+  "r_syntax": {
+    "command": [
+      "Rscript",
+      "-e",
+      "for (f in commandArgs(TRUE)) parse(file=f); cat(length(commandArgs(TRUE)), \"R sources parse\\n\")",
+      "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "manuscript/figure1_canonical_20261004/code/fig1_theme.R",
+      "manuscript/figure1_canonical_20261004/code/fig1a_overall_distribution_histogram.R",
+      "manuscript/figure1_canonical_20261004/code/fig1b_best_match_histogram.R",
+      "manuscript/figure1_canonical_20261004/code/fig1c_best_match_categories.R",
+      "manuscript/figure1_canonical_20261004/code/fig1d_genomic_tracks.R",
+      "manuscript/figure1_canonical_20261004/code/layout_reference_fig1c.R",
+      "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "manuscript/figure2_canonical_20261012/code/fig1_theme.R",
+      "plots/assemble_fig1.R",
+      "plots/assemble_fig1_vector.R",
+      "plots/assemble_fig2.R",
+      "plots/assemble_fig2_vector.R",
+      "plots/assemble_fig3.R",
+      "plots/assemble_fig3_vector.R",
+      "plots/extended_data_scratch_comparison.R",
+      "plots/fig1_theme.R",
+      "plots/fig1a_overall_distribution_histogram.R",
+      "plots/fig1b_best_match_histogram.R",
+      "plots/fig1b_biological_category_heatmap.R",
+      "plots/fig1c_best_match_categories.R",
+      "plots/fig1c_best_match_histogram.R",
+      "plots/fig1d_genomic_tracks.R",
+      "plots/fig2a_track_correlation_histogram.R",
+      "plots/fig2b_subset_track_count_performance.R",
+      "plots/fig2c_genomic_tracks.R",
+      "plots/fig3a_alyrata_transfer_violin.R",
+      "plots/fig3b_genomic_tracks.R",
+      "plots/fig3c_threshold_recovery.R"
+    ],
+    "returncode": 0,
+    "output": "29 R sources parse\n"
+  },
+  "cli_smoke": [
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "finetune/finetune_enformer.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": "2026-10-24 13:00:53.591636: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA\nTo enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.\n2026-10-24 13:00:53.690325: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.\n"
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "finetune/eval_enformer.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": "ig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\nFontconfig error: No writable cache directories\n"
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "zero_shot/run_zero_shot.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": "2026-10-24 13:01:18.397095: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA\nTo enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.\n2026-10-24 13:01:18.512638: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.\n"
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "zero_shot/eval_zero_shot.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "revalidation/evaluate_publication_checkpoint.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": "2026-10-24 13:01:29.756901: I tensorflow/core/platform/cpu_feature_guard.cc:193] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  SSE4.1 SSE4.2 AVX AVX2 AVX512F AVX512_VNNI AVX512_BF16 FMA\nTo enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.\n2026-10-24 13:01:29.866097: I tensorflow/core/util/port.cc:104] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.\n"
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "revalidation/figure2_publication/prepare_figure2.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "revalidation/select_fig3c_channels.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+        "research/experiments/h2az_only/prepare.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "help_emitted": true,
+      "stderr": ""
+    }
+  ],
+  "complete_staged_review": {
+    "all_files_accounted": true,
+    "method": "Full staged diff saved locally; each file mapped to original inventory/repair chains or reviewed integration tools/docs/tests. All preserved source/artifact bytes checked independently. Six dirty source/test edits reviewed against baseline and canonical script identities. No new scientific output substituted.",
+    "expected_binaries": {
+      "pdf": 282,
+      "png": 172,
+      "ttf": 2
+    },
+    "new_large_artifacts": 0,
+    "whole_diff_whitespace": "nonzero, confined to unchanged historical content/backups and exact saved preexisting diff (290 paths); newly edited tools/tests/docs whitespace check passes",
+    "maintained_links_checked": 18,
+    "missing_links": 0
+  }
+}

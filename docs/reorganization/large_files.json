@@ -1,0 +1,1082 @@
+[
+  {
+    "old_path": "subset-grid-13644551.out",
+    "new_path": "archive/generated/root/subset-grid-13644551.out",
+    "bytes": 81438778,
+    "sha256": "24a78b7ea422b73dd670cae615708e088a074aee14c87ad3d2f04470ea821186",
+    "classification": "generated provenance",
+    "evidence": "Execution log or incidental plot; preserve without treating as source",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "subset-grid-13621379.out",
+    "new_path": "archive/generated/root/subset-grid-13621379.out",
+    "bytes": 80606650,
+    "sha256": "54d27db98f18762a1c4d44f0ae6ca71b700d23755cfc6ee4fd9ee82e6c6de751",
+    "classification": "generated provenance",
+    "evidence": "Execution log or incidental plot; preserve without treating as source",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "subset-grid-13650463.out",
+    "new_path": "archive/generated/root/subset-grid-13650463.out",
+    "bytes": 33100929,
+    "sha256": "bf4748037eeb6eb1140dd7db624b62d5791f7bace9767d6ee878ea39dc746fb8",
+    "classification": "generated provenance",
+    "evidence": "Execution log or incidental plot; preserve without treating as source",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "subset-grid-13541300.out",
+    "new_path": "archive/generated/root/subset-grid-13541300.out",
+    "bytes": 35407950,
+    "sha256": "cf22b07ec792562d7b0195325d5b7bacd321115625206663c330cea80bbb878e",
+    "classification": "generated provenance",
+    "evidence": "Execution log or incidental plot; preserve without treating as source",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_dots_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "manuscript/figure1_canonical_20261004/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "manuscript/figure1_canonical_20261004/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "manuscript provenance",
+    "evidence": "Selected or generation-time package retained; exact current selection determined by panel registry",
+    "tracked": true,
+    "kind": "file"
+  },
+  {
+    "old_path": "manuscript/figure1_canonical_20261004/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "manuscript/figure1_canonical_20261004/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "manuscript provenance",
+    "evidence": "Selected or generation-time package retained; exact current selection determined by panel registry",
+    "tracked": true,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/logs/manual_random_all_176_seed42_attempt2_launcher.log",
+    "new_path": "triage/unknown/publication_controls_20260727/logs/manual_random_all_176_seed42_attempt2_launcher.log",
+    "bytes": 35546923,
+    "sha256": "3a2a7005ffebb5f6e314793b3fc1c198d0ee22ece62099cc771d5a9c3a47f3c4",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/logs/manual_random_rep1_restart_launcher.log",
+    "new_path": "triage/unknown/publication_controls_20260727/logs/manual_random_rep1_restart_launcher.log",
+    "bytes": 25582254,
+    "sha256": "c2e9481d9692b7025098d4748650e71cdfd196b7bc6106eab345e9e7b19b73a4",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/stdout_stderr.log",
+    "bytes": 25582254,
+    "sha256": "c2e9481d9692b7025098d4748650e71cdfd196b7bc6106eab345e9e7b19b73a4",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/random_rep1.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/random_rep1.pth",
+    "bytes": 1005223505,
+    "sha256": "aab83e53a0b952cc2e61f9e592fd33ed45a551530500b815c125b0403cd82de3",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/diagnostics.jsonl",
+    "bytes": 25445286,
+    "sha256": "8c98b8627d28a9017ed002bda52cddaf673772e8389ee74a6c24ce66740d4baf",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1/train/stdout_stderr.log",
+    "bytes": 23984738,
+    "sha256": "9d004d2807a6144f9a9f408a990c2c4990dc4bc488ea18f303e23c9a990454d6",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1/train/random_rep1.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1/train/random_rep1.pth",
+    "bytes": 1005223505,
+    "sha256": "74fb05dc66921050f5fe51e3d0b89d90495feb3fb819cf3cb0177b42b5122a37",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_rep1/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_rep1/train/diagnostics.jsonl",
+    "bytes": 23854834,
+    "sha256": "820c0067d46b0b5b26d0562be827cace54d1d7a0b4c824644d7a65bae3f5b02d",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42/train/random_all_176_seed42.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42/train/random_all_176_seed42.pth",
+    "bytes": 1007340823,
+    "sha256": "003b06a2bf7b2efe813334f3d26c6498b5c1daa660768ef7e7f2b8678078a081",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42/train/stdout_stderr.log",
+    "bytes": 35382435,
+    "sha256": "c7a7af8be66625355c465a1391fb5c462c8c0d7ae03fb54272f3df294827eb7a",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42/train/diagnostics.jsonl",
+    "bytes": 35232406,
+    "sha256": "e84d24928eac0edd60319c8b29656000ebe427616afebe3427a521e26cbb1fa7",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed43/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/stdout_stderr.log",
+    "bytes": 43058812,
+    "sha256": "4d9f93a74ff82af53a4ee342dd0b48671d2031d9ee9c968b3ca5abd8315ca511",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed43/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/diagnostics.jsonl",
+    "bytes": 42876632,
+    "sha256": "17905928da5d5ede916fc2bad552d55c779be067a7cc2c3f421b290ee7ae3ea6",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed43/train/random_all_176_seed43.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/random_all_176_seed43.pth",
+    "bytes": 1007340823,
+    "sha256": "8c10009db795e76d9244ce1bad72612bffd76127ca188d950e37df4afa644059",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "bytes": 40340550,
+    "sha256": "cf989e3d8a79b75ae3714c21fe17de854f9e2e0ad639c0b2e876cb6f7427037d",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/random_all_176_seed42.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/random_all_176_seed42.pth",
+    "bytes": 1007340823,
+    "sha256": "003b06a2bf7b2efe813334f3d26c6498b5c1daa660768ef7e7f2b8678078a081",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/stdout_stderr.log",
+    "bytes": 35546923,
+    "sha256": "3a2a7005ffebb5f6e314793b3fc1c198d0ee22ece62099cc771d5a9c3a47f3c4",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/diagnostics.jsonl",
+    "bytes": 35395812,
+    "sha256": "6792915d0ede2127e331ed0b6659ab4d176d4859c860ba80f8b9af28e13badc5",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/evaluation/predictions_and_targets.npz",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/evaluation/predictions_and_targets.npz",
+    "bytes": 40134254,
+    "sha256": "dc37d3a2c830ea85afc6f6f2e19f48a2ce30cd4c98084635c70282944c4e57c1",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/stdout_stderr.log",
+    "bytes": 20543188,
+    "sha256": "3cd5c9d8cf93593fb63d9156f67563fcb0aa62641b8fbf799d581c74652743cc",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth",
+    "bytes": 1007342003,
+    "sha256": "3e4429c89108a0687eb921455c80586476505716eb26555cd02e5f44ae20e1c0",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/diagnostics.jsonl",
+    "bytes": 20452989,
+    "sha256": "6cb2ee5a7de77634a7698dd70177c6eabbc0b20102090c308683909c1d1a8c71",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "bytes": 39403652,
+    "sha256": "841256ba80b0abfb79aef52fcac5474fb0cbaae01937f2039a75271a38930124",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed44/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/stdout_stderr.log",
+    "bytes": 35046117,
+    "sha256": "951b52c82775c281241595403acae078b43d0cd62d8ae4999d9a886ab0038573",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed44/train/random_all_176_seed44.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/random_all_176_seed44.pth",
+    "bytes": 1007340823,
+    "sha256": "dab4453fdc31e779649fd2bcd774f3962a5da58f8ece3edfa37e0caceff44554",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed44/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/diagnostics.jsonl",
+    "bytes": 34896324,
+    "sha256": "d26ee8a2bc710861cf078692f38623333bd23b821ca4685e24b27b196cc6fa1d",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/random_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/random_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "bytes": 40154760,
+    "sha256": "2fc84cea218ed308f3f242a49a4ccfd337af6303fa3a8a4e37deb4f3508b789d",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/stdout_stderr.log",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/stdout_stderr.log",
+    "bytes": 17535665,
+    "sha256": "5871266369e5a3832e4e91d36e53144cfd185f943b729bae5ca4cd2f8fbd398d",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/diagnostics.jsonl",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/diagnostics.jsonl",
+    "bytes": 17457886,
+    "sha256": "2de7553a1bb631cdbbb457da243b7be971bd77a4a476aca06c5d24ba92a74cdc",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/pretrained_all_176_seed44.pth",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/pretrained_all_176_seed44.pth",
+    "bytes": 1007342003,
+    "sha256": "ab7f046b499315e72925b8b781a3a4f236bc2fab18fc6a4ffe9e8b047751f924",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "new_path": "triage/unknown/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "bytes": 39273985,
+    "sha256": "72ea38756836ccd57b976281e5aef7781caa6d8a7f9d691ded063b7f8c1fc3b8",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "PRE_TOUCH_PROVENANCE_AUDIT_20260928/all_files_pre_touch_20260928.tsv",
+    "new_path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/all_files_pre_touch_20260928.tsv",
+    "bytes": 31210861,
+    "sha256": "0a21df51d4eb2c52443f3b2200b70d93937ae6d3d6061ec9068412fb82e12048",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928_FINAL.tar.gz",
+    "new_path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928_FINAL.tar.gz",
+    "bytes": 17098015,
+    "sha256": "ec525207b4ba3afc930c0d2fea35317217c9f57db5c30105753a8bf53660d1c5",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928.tar.gz",
+    "new_path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928.tar.gz",
+    "bytes": 17057362,
+    "sha256": "1091e9587e0668f400d4f82e616c2a30de5e9a4def488cec56189ceb4264a631",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "PRE_TOUCH_PROVENANCE_AUDIT_20260928/snapshot.sqlite",
+    "new_path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/snapshot.sqlite",
+    "bytes": 44826624,
+    "sha256": "1f3f0664e1e219e40ef27c471f7040d98ffca08cdbe7e80286e6bb97f50328c8",
+    "classification": "unknown",
+    "evidence": "Historical material retained; complete claim-level current inclusion not established",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/model.pth",
+    "new_path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/model.pth",
+    "bytes": 1005184871,
+    "sha256": "9ced2e1600b42a932c777c63e1ff3630f9de0cd8065a759f82bd8899c8852ed2",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/training.log",
+    "new_path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/training.log",
+    "bytes": 13602549,
+    "sha256": "8ef86ce5d60fb10835b6791f060c902cba76e44b00e65958c4bf982a2b40d3f7",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/numerical_diagnostics.jsonl",
+    "new_path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/numerical_diagnostics.jsonl",
+    "bytes": 13534099,
+    "sha256": "8dfc670068382909c95ca7c4cd3e69ebf5284b10b27c6f63b2d8425ff8383eb1",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/primary_seed42_v2/model.pth",
+    "new_path": "research/experiments/h2az_only/runs/primary_seed42_v2/model.pth",
+    "bytes": 1005184871,
+    "sha256": "92561b80bc1524096ed3cf5749550ab7dea15e0e51af23fed0909e393cdafb6d",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/model.pth",
+    "new_path": "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/model.pth",
+    "bytes": 1005184871,
+    "sha256": "f34f0e6e3885e49a688944f67b64c29bb9cc31da55a0cc336409e455734add0a",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/primary_seed42_bf16_v3/model.pth",
+    "new_path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/model.pth",
+    "bytes": 1005184871,
+    "sha256": "0339a25e1752d107eddfd1da84988df7f33ceada88b940719363fe46a045b511",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/primary_seed42_bf16_v3/training.log",
+    "new_path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/training.log",
+    "bytes": 14479588,
+    "sha256": "ad03131f8cc4c32edd746a2d62ddaf959cd45e27be0e77d0995ab1bd89d011e8",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/h2az_only/runs/primary_seed42_bf16_v3/numerical_diagnostics.jsonl",
+    "new_path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/numerical_diagnostics.jsonl",
+    "bytes": 14406662,
+    "sha256": "826a1b5d00bcaadc616508da47cea2f32ab0b22abf110f052defd70585464f80",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/model.pth",
+    "new_path": "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/model.pth",
+    "bytes": 1007316143,
+    "sha256": "09cd77537e8288290bf653fccfca11421c662a78e551c04b25f7f10b8ff0bd9e",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/predictions_and_targets.npz",
+    "new_path": "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/evaluation/predictions_and_targets.npz",
+    "bytes": 34508313,
+    "sha256": "ff889db88a29357467d248ea4d9295f83cb734320a1b0e0b8b43f1d037fb0a42",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/model.pth",
+    "new_path": "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/model.pth",
+    "bytes": 1007316143,
+    "sha256": "590f448c052ca6001f7e5448c8cc03b325843b1e9ab7ae614bbababa75c1a63b",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/predictions_and_targets.npz",
+    "new_path": "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/evaluation/predictions_and_targets.npz",
+    "bytes": 34612071,
+    "sha256": "4220062fd63aa8e8b8afefe5b57f5738aeb3c5adf135667b1dee9ea6bd10b24d",
+    "classification": "current research",
+    "evidence": "CURRENT_ANALYSIS_RESULTS explicitly identifies supplementary candidates without manuscript approval",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls/canonical_scratch_20260909/runs/candidate_A_random_seed42_lr2e-04_fp16_epochs150/last_resume_state.pt",
+    "new_path": "manuscript/publication_controls/canonical_scratch_20260909/runs/candidate_A_random_seed42_lr2e-04_fp16_epochs150/last_resume_state.pt",
+    "bytes": 2850409093,
+    "sha256": "14f1615f7710c3f213c9d2695907ea234f4db2b7a65a4b9ecb05d9f65157620c",
+    "classification": "manuscript support",
+    "evidence": "Current manifest supplementary tables / canonical scratch comparison",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls/canonical_scratch_20260909/runs/candidate_A_random_seed42_lr2e-04_fp16_epochs150/best_model.pth",
+    "new_path": "manuscript/publication_controls/canonical_scratch_20260909/runs/candidate_A_random_seed42_lr2e-04_fp16_epochs150/best_model.pth",
+    "bytes": 1007336270,
+    "sha256": "f1905a0e49627d540dc96ed7f18469e9d5f31f6675d6d2f7318c7a03a6219ab6",
+    "classification": "manuscript support",
+    "evidence": "Current manifest supplementary tables / canonical scratch comparison",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/last_resume_state.pt",
+    "new_path": "manuscript/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/last_resume_state.pt",
+    "bytes": 2850412997,
+    "sha256": "858c9339f7587cf5645b27554a5bc702982b3b71c9dcb68ceb835da4f7d4c821",
+    "classification": "manuscript support",
+    "evidence": "Current manifest supplementary tables / canonical scratch comparison",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/best_model.pth",
+    "new_path": "manuscript/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/best_model.pth",
+    "bytes": 1007336270,
+    "sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+    "classification": "manuscript support",
+    "evidence": "Current manifest supplementary tables / canonical scratch comparison",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_controls/canonical_scratch_20260909/evaluation_selected/predictions_and_targets.npz",
+    "new_path": "manuscript/publication_controls/canonical_scratch_20260909/evaluation_selected/predictions_and_targets.npz",
+    "bytes": 34904123,
+    "sha256": "fc9e90d15d2844cd4ba0b0e519daddaa89d764b8ae1637743adfb43e4732b95f",
+    "classification": "manuscript support",
+    "evidence": "Current manifest supplementary tables / canonical scratch comparison",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+    "new_path": "revalidation/softclip_threshold_selection_20260827/training_preclip_signal.float32.npy",
+    "bytes": 298360960,
+    "sha256": "c545a3171296ec6e6164f722d2dc0b077bfe69c9ca1bfbd004b1d64098e1ad07",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/fig1_donor_structure_20261022/results_v2/balanced_K16_draws.npz",
+    "new_path": "revalidation/fig1_donor_structure_20261022/results_v2/balanced_K16_draws.npz",
+    "bytes": 29010569,
+    "sha256": "3f334e6ae5c81f14fd2270808436d9dd3428e9ee5c3a3c342ce758eb544448ab",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/softclip_threshold_selection_sum_scale1_20260827/training_preclip_signal.float32.npy",
+    "new_path": "revalidation/softclip_threshold_selection_sum_scale1_20260827/training_preclip_signal.float32.npy",
+    "bytes": 298360960,
+    "sha256": "5fdf50149f18aea0e7c9afad10bb2c622e3c6c3a2457f9bd72c578a6064ce54c",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/figure2_publication/shared_locus_audit_20260831/shared_locus_candidates.tsv",
+    "new_path": "revalidation/figure2_publication/shared_locus_audit_20260831/shared_locus_candidates.tsv",
+    "bytes": 30351240,
+    "sha256": "3a6de2adf64967c784c2aff371441bc6145c90364369e3e5f95f32fc57d7d049",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/figure2_publication/shared_locus_audit_20260831_final_v2/shared_locus_candidates.tsv",
+    "new_path": "revalidation/figure2_publication/shared_locus_audit_20260831_final_v2/shared_locus_candidates.tsv",
+    "bytes": 30351240,
+    "sha256": "3a6de2adf64967c784c2aff371441bc6145c90364369e3e5f95f32fc57d7d049",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/figure2_publication/shared_locus_audit_20260831_final/shared_locus_candidates.tsv",
+    "new_path": "revalidation/figure2_publication/shared_locus_audit_20260831_final/shared_locus_candidates.tsv",
+    "bytes": 30351240,
+    "sha256": "3a6de2adf64967c784c2aff371441bc6145c90364369e3e5f95f32fc57d7d049",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/subset_finetune_frozen_preprocessing/tair10_targets_1_rep1_seed42.log",
+    "new_path": "revalidation/subset_finetune_frozen_preprocessing/tair10_targets_1_rep1_seed42.log",
+    "bytes": 21906763,
+    "sha256": "9e0ae2c57fd61277703b2dc18157c3c76fe1cd9e633ec832c16c2c69c837af27",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/clipping_audit_20260827/INCOMPLETE_DO_NOT_USE_preclip_targets_all.float32.npy",
+    "new_path": "revalidation/clipping_audit_20260827/INCOMPLETE_DO_NOT_USE_preclip_targets_all.float32.npy",
+    "bytes": 356393088,
+    "sha256": "e1ba46d02d1ed392e5a716eff3b76b0abb0998d708b5817fa7b844d966ea567a",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/clipping_audit_20260827/preclip_targets_test.float32.npy",
+    "new_path": "revalidation/clipping_audit_20260827/preclip_targets_test.float32.npy",
+    "bytes": 29016192,
+    "sha256": "0790baed81b73c57af6e3410cdea0e44628d1f0a1c7028345d39c8dcab214171",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation/predictions_and_targets.npz",
+    "new_path": "revalidation/fig2c_revalidation_20260828/historical_fp16_matched_evaluation/predictions_and_targets.npz",
+    "bytes": 39488841,
+    "sha256": "5ee7ada280adec5c6dc164ac36ec3579fd74e81f41c8f157483600653883d970",
+    "classification": "mixed-age validation evidence",
+    "evidence": "Use named panel registry/recorded command; not every investigation or wrapper is current",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_polish_v2/source_data/fig1_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_polish_v2/source_data/fig1_pairwise_metrics.tsv",
+    "bytes": 27941047,
+    "sha256": "01e86976b6c9396312eeefb20d0de911b6bf618a01260ab0f035d3b8ec1c7e0c",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  },
+  {
+    "old_path": "publication_figures_20261004_fig1_polish_v2/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "new_path": "archive/deprecated/artwork/publication_figures_20261004_fig1_polish_v2/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "bytes": 28744822,
+    "sha256": "f3e38519deccca07dbbb8723e2be9a0d1b7adf2e78fb1125ac4f7001212e2f10",
+    "classification": "deprecated presentation",
+    "evidence": "Current manifest selects frozen packages and v16; retained earlier artwork is historical, not discarded science",
+    "tracked": false,
+    "kind": "file"
+  }
+]

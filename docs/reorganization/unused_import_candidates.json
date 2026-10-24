@@ -1,0 +1,596 @@
+[
+  {
+    "path": "preprocess/docker/basenji_minimal/bam_cov.py",
+    "line": 24,
+    "binding": "pdb",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/bam_cov.py",
+    "line": 25,
+    "binding": "random",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji_data.py",
+    "line": 25,
+    "binding": "pdb",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji_data.py",
+    "line": 32,
+    "binding": "time",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji_data.py",
+    "line": 34,
+    "binding": "h5py",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji_data_write.py",
+    "line": 23,
+    "binding": "pdb",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji_data_write.py",
+    "line": 27,
+    "binding": "dna_1hot",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji/util.py",
+    "line": 3,
+    "binding": "operator",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji/__init__.py",
+    "line": 1,
+    "binding": "genome",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/docker/basenji_minimal/basenji/__init__.py",
+    "line": 2,
+    "binding": "util",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/scripts/avg_bw_groups.py",
+    "line": 4,
+    "binding": "sys",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/scripts/avg_bw_groups.py",
+    "line": 7,
+    "binding": "defaultdict",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "preprocess/scripts/group_by_geotitle.py",
+    "line": 7,
+    "binding": "defaultdict",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/audit_sumstat_scale.py",
+    "line": 4,
+    "binding": "subprocess",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/preflight_publication_checkpoint.py",
+    "line": 14,
+    "binding": "EXPECTED_TEST_EXAMPLES",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/validate_sparse_peak_thresholds.py",
+    "line": 15,
+    "binding": "subprocess",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/determine_softclip_thresholds.py",
+    "line": 10,
+    "binding": "re",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/run_clipping_equivalence_audit.py",
+    "line": 8,
+    "binding": "os",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/run_clipping_equivalence_audit.py",
+    "line": 8,
+    "binding": "re",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/audit_normalization_followup.py",
+    "line": 4,
+    "binding": "itertools",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/audit_normalization_followup.py",
+    "line": 4,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/report.py",
+    "line": 5,
+    "binding": "np",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/analysis.py",
+    "line": 8,
+    "binding": "importlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/seal.py",
+    "line": 3,
+    "binding": "Path",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/code_snapshot/report.py",
+    "line": 5,
+    "binding": "np",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/code_snapshot/analysis.py",
+    "line": 8,
+    "binding": "importlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/fig1_donor_structure_20261022/code_snapshot/seal.py",
+    "line": 3,
+    "binding": "Path",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/figure2_scratch_comparison/validate.py",
+    "line": 2,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/subset_finetune_frozen_preprocessing/workflow.py",
+    "line": 4,
+    "binding": "glob",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/clipping_audit_20260827/run_clipping_audit.py",
+    "line": 9,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/clipping_audit_20260827/run_clipping_audit.py",
+    "line": 9,
+    "binding": "platform",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/clipping_audit_20260827/validate_clipping_audit.py",
+    "line": 3,
+    "binding": "json",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/clipping_audit_20260827/fig1_softclip_followup/run_fig1_softclip_followup.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/clipping_audit_20260827/fig1_softclip_followup/run_fig1_softclip_followup.py",
+    "line": 4,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/linear_probe_optimization_study/study.py",
+    "line": 14,
+    "binding": "sys",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "revalidation/linear_probe_optimization_study/continuation_120k.py",
+    "line": 16,
+    "binding": "random",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/summarize_replicates.py",
+    "line": 10,
+    "binding": "np",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v2/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v2/code/experiments/h2az_only/prepare.py",
+    "line": 4,
+    "binding": "ast",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v2/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v1/code/experiments/h2az_only/prepare.py",
+    "line": 4,
+    "binding": "ast",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/smoke_seed42_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v1/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/three_single_track_summary_v1/summarize_replicates.source.py",
+    "line": 10,
+    "binding": "np",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/analysis.py",
+    "line": 4,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/experiments/h2az_only/analysis.py",
+    "line": 5,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/h2az_only/runs/primary_seed42_bf16_v3/code/revalidation/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/code/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/code/evaluate_publication_checkpoint.py",
+    "line": 13,
+    "binding": "Counter",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/FIG1_OBSERVED_VS_NULL_STATS_20261001/validate_independently.py",
+    "line": 2,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/FIG1_OBSERVED_VS_NULL_STATS_20261001/validate_independently.py",
+    "line": 3,
+    "binding": "np",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 3,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 3,
+    "binding": "os",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 3,
+    "binding": "platform",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 3,
+    "binding": "subprocess",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 3,
+    "binding": "time",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/publication_controls_20260727/scripts/run_controls.py",
+    "line": 9,
+    "binding": "spearmanr",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/collect_evidence.py",
+    "line": 1,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/collect_evidence.py",
+    "line": 1,
+    "binding": "datetime",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/fig1_evidence.py",
+    "line": 1,
+    "binding": "csv",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/fig1_evidence.py",
+    "line": 1,
+    "binding": "subprocess",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/inventory.py",
+    "line": 1,
+    "binding": "sys",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/inventory.py",
+    "line": 1,
+    "binding": "time",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/inventory.py",
+    "line": 1,
+    "binding": "collections",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/build_reports.py",
+    "line": 1,
+    "binding": "collections",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/build_reports.py",
+    "line": 1,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/verify_snapshot.py",
+    "line": 1,
+    "binding": "hashlib",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/finalize_inventory.py",
+    "line": 1,
+    "binding": "collections",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_v1/code/prepare.py",
+    "line": 2,
+    "binding": "json",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_tables_20260910/generate_tables.py",
+    "line": 3,
+    "binding": "html",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_quantile_dots_v1/code/prepare.py",
+    "line": 2,
+    "binding": "json",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_fixed_strips_v1/code/prepare.py",
+    "line": 2,
+    "binding": "json",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260923_fig1c_dots_summary_v1/code/prepare.py",
+    "line": 2,
+    "binding": "json",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/evidence/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_figures_20260910_scratch_comparison/code/validate.py",
+    "line": 2,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/zero_shot/dev/eval_zero_shot_tfr.py",
+    "line": 29,
+    "binding": "Tuple",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_enformer_v15.py",
+    "line": 6,
+    "binding": "Dataset",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_enformer_v15.py",
+    "line": 8,
+    "binding": "GradScaler",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_enformer_v15.py",
+    "line": 10,
+    "binding": "SequentialSampler",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_new_species_head.py",
+    "line": 5,
+    "binding": "copy",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_small.py",
+    "line": 5,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/finetune_small.py",
+    "line": 9,
+    "binding": "Path",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  },
+  {
+    "path": "triage/unknown/finetune/dev/untested_finetune_enformer_v29.py",
+    "line": 2,
+    "binding": "math",
+    "status": "heuristic unused-import candidate; not proof of dead code; no removal"
+  }
+]

@@ -10,6 +10,8 @@ import pandas as pd
 import pytest
 
 from revalidation import run_retrieval_threshold_grid as grid
+from annotation import regulatory_retrieval_metrics as retrieval
+from revalidation.select_fig3c_channels import select
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,3 +66,34 @@ def test_retrieval_grid_launches_by_absolute_path_without_pythonpath(tmp_path):
         cwd=tmp_path, env=env, text=True, capture_output=True,
     )
     assert result.returncode == 0, result.stderr
+
+
+def test_bed_intervals_are_clipped_filtered_and_merged(tmp_path):
+    """Held-out retrieval must use exactly valid BED geometry without duplicate bins."""
+    bed = tmp_path / "test.bed"
+    bed.write_text("chr1\t-5\t128\nchr1\t100\t256\nmissing\t0\t100\nchr2\t0\t999\n")
+    assert retrieval.read_bed_intervals(bed, {"chr1": 512, "chr2": 128}) == [
+        ("chr1", 0, 256), ("chr2", 0, 128)
+    ]
+
+
+def test_output_prefix_records_held_out_region(tmp_path):
+    assert grid.output_prefix(tmp_path, "H3K4me3", "1", "test").name == \
+        "H3K4me3_test_top1_retrieval"
+
+
+def test_channel_selection_is_same_mark_and_deterministic():
+    rows = []
+    for target in ("H3K4me3", "H3K27me3"):
+        for idx, desc, score in (
+            (1, f"CHIP:{target.upper()}:a", .4),
+            (2, f"CHIP:{target.upper()}:b", .5),
+            (3, "CHIP:H2AZ:x", .9),
+        ):
+            rows.append({"targ_description": target, "pred_description": desc,
+                         "pearson": score, "pred_index": idx,
+                         "pred_identifier": str(idx), "pred_file": str(idx),
+                         "targ_identifier": target, "targ_file": target})
+    result = select(pd.DataFrame(rows))
+    assert result.prediction_index.tolist() == [2, 2]
+    assert result.n_candidates.tolist() == [2, 2]

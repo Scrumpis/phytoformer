@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "device": "cpu",
+      "partial": false,
+      "exact_parameters_adam_scaler_lr_resume": true,
+      "counts": {
+        "attempted": 627,
+        "successful": 623,
+        "suppressed": 4,
+        "consecutive": 1
+      },
+      "bf16_forward_float32_storage": false
+    },
+    {
+      "device": "cpu",
+      "partial": true,
+      "exact_parameters_adam_scaler_lr_resume": true,
+      "counts": {
+        "attempted": 627,
+        "successful": 623,
+        "suppressed": 4,
+        "consecutive": 1
+      },
+      "bf16_forward_float32_storage": false
+    }
+  ],
+  "gpu": [
+    {
+      "device": "cuda",
+      "partial": false,
+      "exact_parameters_adam_scaler_lr_resume": true,
+      "counts": {
+        "attempted": 6,
+        "successful": 5,
+        "suppressed": 1,
+        "consecutive": 0
+      },
+      "bf16_forward_float32_storage": true
+    }
+  ],
+  "gpu_name": "NVIDIA H200"
+}

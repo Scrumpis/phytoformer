@@ -1,0 +1,64 @@
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:34:**Figure 3:** current regenerated canonical *A. lyrata* TFRs **PASS**; sum **PASS**; scale 1 **PASS**; programmatic soft clipping **PASS**; *A. lyrata*-specific ChIP threshold 192 **PASS**.
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:44:* no stale legacy intermediates influencing publication results: **PASS for observed targets and audited correlations**; Figure 3 intentionally reuses previously generated prediction BigWigs, whose checkpoint and hashes are recorded below
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:74:| 3a | `revalidation/figure3_publication/run_figure3.sh` / `plots/assemble_fig3_vector.R` | `figure3_canonical_targets_20260831/evaluation/pairwise_metrics.csv` | exact-extremeclip A. lyrata BigWigs | 2026-08-26 prediction BigWigs | A. lyrata `587e7f…`; sum/scale1/procedural softclip192 |
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:96:For A. lyrata, `derive_alyrata_softclip.py` computes training-only per-track positive-log1p Q3+3IQR thresholds, takes the assay median, and rounds to the nearest multiple of 32. A fresh reread of the two upstream ChIP BigWigs over all 761 training windows reproduced per-track candidates 312.67705572743 and 81.35966853960616, their median 197.01836213351808, and rounded threshold 192. The regenerated per-track, summary, and final-manifest TSVs were byte-identical to the preserved threshold-selection outputs. Validation/test windows, model predictions, metrics, and previous thresholds are not inputs. `build_canonical_observed_bigwigs.py` then reconstructs exact values with the same operation order and precision semantics; two 896-bin upstream reconstructions were bit-identical to the regenerated HDF5. The Figure 3 package's copied provenance, canonical TFR manifest hash, exact observed-BigWig hashes, and runtime manifest form an unbroken chain to those arrays.
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:98:Figure 3 is therefore scientifically consistent with the canonical preprocessing framework. Its ChIP soft-clipping threshold is 192 rather than the *A. thaliana* value 608 because thresholds were derived from each dataset's empirical signal structure rather than imposed universally. Both datasets have scale 1: this is a difference in soft-clipping threshold and dynamic-range compression, not scaling.
+PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md:145:PYTHONPATH=. /mnt/home/john7932/anaconda3/envs/enformer/bin/python revalidation/figure3_target_preprocessing/derive_alyrata_softclip.py --metadata revalidation/figure3_target_preprocessing/alyrata_targets_sum1_preclip.tsv --sequences /mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_dataset/sequences.bed --output-dir /tmp/phytoformer_alyrata_threshold_reaudit_20260903
+PUBLICATION_AUDIT.md:105:| A. thaliana-to-A. lyrata zero-shot | 176-track A. thaliana checkpoint → A. lyrata sequence → two observed A. lyrata ChIP tracks → Figure 3 | No checkpoint/predictions/rankings/retrieval tables/panels; evaluator has a syntax error; checkpoint lineage ambiguous | **Blocked.** Pure zero-shot status and all displayed values are unresolved. |
+PUBLICATION_AUDIT.md:459:**U:** Without publication prediction manifests, checkpoint manifests, and hashes, Figure 3 cannot be proven to use the A. thaliana-only checkpoint.
+PUBLICATION_AUDIT.md:495:| S3 | Figure 3 | **U/high risk:** pure A. thaliana checkpoint versus A. lyrata-target-informed checkpoint cannot be distinguished from outputs | Use of either target-informed checkpoint would invalidate a strict A. thaliana-to-A. lyrata zero-shot claim. |
+PUBLICATION_AUDIT.md:646:13. Was Figure 3 generated with an A. thaliana-only checkpoint or either A. lyrata-target-informed checkpoint?
+revalidation/figure3_target_preprocessing/README.md:1:# Canonical A. lyrata target correction for Figure 3
+revalidation/figure3_target_preprocessing/README.md:30:`/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831`;
+revalidation/figure3_target_preprocessing/README.md:32:`revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+PUBLICATION_STATUS.md:284:  `figure3_final_canonical_ath_checkpoint_20260904_v2` to validated canonical
+PUBLICATION_STATUS.md:669:  the previous canonical Figure 3.
+PUBLICATION_STATUS.md:678:  workflows; both canonical validators; Figure 3 layout-only identity audit;
+PUBLICATION_STATUS.md:777:- Prepared the submission-canonical Figure 2 and Figure 3 code, contracts,
+PUBLICATION_STATUS.md:785:  package; canonical Figure 3 is included directly with its complete
+PUBLICATION_STATUS.md:791:  revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831`
+PUBLICATION_STATUS.md:805:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_expanded_panel_c_20260902/`.
+PUBLICATION_STATUS.md:832:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_horizontal_violin_labels_20260902/`.
+PUBLICATION_STATUS.md:851:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_final_microadjust_20260902/`.
+PUBLICATION_STATUS.md:880:  refinement of canonical Figure 3. The preceding canonical output is
+PUBLICATION_STATUS.md:882:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_continuous_tracks_20260902/`.
+PUBLICATION_STATUS.md:913:  geometry-only refinement of canonical Figure 3. The preceding canonical
+PUBLICATION_STATUS.md:915:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831.pre_violin_spacing_refinement_20260902/`.
+PUBLICATION_STATUS.md:937:  `python3 revalidation/figure3_publication/validate_layout_only.py --before <preceding-canonical> --after /tmp/fig3_violin_gap_v6`;
+PUBLICATION_STATUS.md:955:  refinement of canonical Figure 3. The displayed locus, track geometry,
+PUBLICATION_STATUS.md:987:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`;
+PUBLICATION_STATUS.md:999:  refinement of canonical Figure 3. The displayed locus, 2,001 bins, track
+PUBLICATION_STATUS.md:1026:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+PUBLICATION_STATUS.md:1065:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+PUBLICATION_STATUS.md:1086:- Refined the existing canonical Figure 3 without changing data, target or
+PUBLICATION_STATUS.md:1116:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+PUBLICATION_STATUS.md:1153:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`;
+PUBLICATION_STATUS.md:1156:  `Fig3b_window_correlations.tsv`, is included in the canonical checksum set.
+PUBLICATION_STATUS.md:1171:## Figure 3 A. lyrata targets corrected to canonical sum/scale-1 procedure, 2026-08-31
+PUBLICATION_STATUS.md:1203:  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/numerical_audit_final`.
+PUBLICATION_STATUS.md:1210:  `revalidation/figure3_publication/canonical_figure3_sum1_softclip192_20260831/`.
+PUBLICATION_STATUS.md:1228:  replaces `canonical_figure3_20260831` as canonical. The earlier scaffold 1--8
+PUBLICATION_STATUS.md:1269:  not selected correlation improvement. The canonical Figure 3 remains the
+PUBLICATION_STATUS.md:1272:## Submission-canonical Nature Plants Figure 3 completed, 2026-08-31
+PUBLICATION_STATUS.md:1278:  `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826`:
+PUBLICATION_STATUS.md:1285:  `bash revalidation/figure3_publication/run_figure3.sh`, binds the canonical
+PUBLICATION_STATUS.md:1290:  `revalidation/figure3_publication/canonical_figure3_20260831/`, at exactly
+PUBLICATION_STATUS.md:1300:  rule, retrieval thresholds, and canonical colors were preserved. Figure 3b
+PUBLICATION_STATUS.md:1321:- Smallest next action: use the canonical `Fig3.svg`/`Fig3.pdf` masters and
+PUBLICATION_STATUS.md:2780:summaries remain essentially stable. Canonical Figure 3 A. lyrata evaluation
+PUBLICATION_STATUS.md:3046:- **Figure 3** is sourced from the isolated canonical regeneration using the
+PUBLICATION_STATUS.md:3052:  series are recorded under `figure3_canonical_20260826`; at 0.1%, H3K4me3
+PUBLICATION_STATUS.md:3068:## Figure 3 A. lyrata canonical regeneration completed, 2026-08-26
+PUBLICATION_STATUS.md:3072:`/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826`
+PUBLICATION_STATUS.md:3160:- `bash revalidation/run_fig3_canonical_regeneration.sh prepare`, then
+PUBLICATION_STATUS.md:3162:  `FIG3_REGEN_ROOT` set to the canonical regeneration root;
+PUBLICATION_STATUS.md:3177:review: decide whether Figure 3 should be regenerated from these canonical
+PUBLICATION_STATUS.md:3219:Figure 3 is nevertheless not yet provenance-complete. The canonical
+PUBLICATION_STATUS.md:4694:# 2026-09-04 — Figure 3 regenerated with final canonical A. thaliana checkpoint
+PUBLICATION_STATUS.md:4697:- New immutable result root: `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2`.
+PUBLICATION_STATUS.md:4701:- Regenerated and validated `Fig3.svg`, `Fig3.pdf`, and source/provenance tables. Final chain audit excludes historical checkpoint/prediction paths.
+PUBLICATION_STATUS.md:4702:- Commands executed successfully: `bash revalidation/run_fig3_final_canonical_checkpoint.sh prepare|predict|evaluate|retrieve|figure|audit|seal`; focused test command `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q tests/publication_readiness/test_fig3_regeneration_contract.py` (`7 passed`); `bash -n ...`; `git diff --check`.
+PUBLICATION_STATUS.md:4703:- Preserved failed preflight only (no predictions): `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904`; it mislabeled the observed-manifest expected hash and is not part of the final chain.
+PUBLICATION_STATUS.md:4858:Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. Created `publication_figures_20261005_fig3a_single_top_legend_v10/` without overwriting canonical or prior figures. All 11 tissue keys now occupy one compact top row beside the compact Pearson bar. Expanded-left matrix, below-matrix tissue strip, diagonal centered assay/count labels, and italic bottom species title are preserved; body moved down 18 pt with unchanged panel dimensions.
+PUBLICATION_STATUS.md:4864:Branch `publication-audit-hpc`, commit `a69088b7f81d1bbd3f5e78b30092ac2d95b20f46`. Created `publication_figures_20261005_fig3a_centered_top_legend_v11/`, preserving canonical/prior outputs. Added italic-species tissue heading, sorted legend keys by descending frequency (stable ties), doubled legend/bar separation to32pt and centered combined composition across510.24pt width. Canonical shared-theme legend title6pt/entry5pt; panel key7pt explicitly preserved per user. All body geometry,176tracks/H3n1,352correlations, colors/assignments/order unchanged.
+PUBLICATION_STATUS.md:4890:- User-specified violin fingerprints identify August31 `figure3_canonical_targets_20260831` results and `canonical_figure3_sum1_softclip192_20260831` artwork. Heatmap v1–v15 explicitly inherited September4 `figure3_final_canonical_ath_checkpoint_20260904_v2`, previously designated canonical by repository status. This is an unresolved scientific authority conflict, not permission to silently revert/promote either result set.

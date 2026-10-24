@@ -1,0 +1,7 @@
+"t"	"l"	"b"	"r"	"z"	"clip"	"name"
+11	9	11	9	1	"on"	"panel-nested-patchwork-1"
+2	2	19	16	2	"off"	"patchwork-table-1"
+29	9	29	9	3	"on"	"panel-nested-patchwork-2"
+20	2	37	16	4	"off"	"patchwork-table-2"
+11	9	29	9	-1	"on"	"panel-area"
+1	1	38	17	-2	"on"	"background"

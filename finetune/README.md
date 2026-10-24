@@ -1,3 +1,5 @@
+> Current manuscript routing: [reproduction guide](../docs/MANUSCRIPT_REPRODUCTION.md) and [scientific status](../docs/SCIENTIFIC_STATUS.md). Examples below include historical protocols; the hash-bound panel registry and executed provenance take priority over these defaults.
+
 # Finetune Enformer
 
 ## Canonical publication entry points

@@ -37,7 +37,7 @@ parse_summary <- function(path) {
 
   peak_percent_from_name <- str_match(
     fname,
-    "genome_top(.+?)_retrieval\\.summary\\.tsv$"
+    "(?:genome|test)_top(.+?)_retrieval\\.summary\\.tsv$"
   )[, 2] %>%
     as.numeric()
 
@@ -61,7 +61,7 @@ parse_summary <- function(path) {
 read_fold_enrichment_summaries <- function(input_dir = ".") {
   summary_files <- list.files(
     input_dir,
-    pattern = "H3K(4|27)me3_genome_top.*_retrieval\\.summary\\.tsv$",
+    pattern = "H3K(4|27)me3_(genome|test)_top.*_retrieval\\.summary\\.tsv$",
     full.names = TRUE
   )
 

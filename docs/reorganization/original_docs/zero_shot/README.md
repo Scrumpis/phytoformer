@@ -1,0 +1,109 @@
+# Zero-shot
+Use to predict track values in an input genomic sequence using either base Enformer or a fine-tuned checkpoint, such as with Athaliana
+
+
+Took a little over 1.5hrs to zeroshot all human tracks on half of chr4 with batchwindows 8 on h200 with bg16
+
+See if we have flag for users to be able to select a single track or list of tracks to predict so they don't have to have all of it.
+
+Add option for bedgraph output instead of bw for annotation
+
+## split_genome_regions.sh (optional)
+Used to split chrs or extract regions of interest to reduce prediction or evalutation compute resources and time
+```
+singularity exec ../singularity/basenji-preprocess.sif ./split_genome_region.sh \
+-F GCF_000001735.4_TAIR10.1_genomic_clean.fa -G GCF_000001735.4_TAIR10.1_genomic_clean.gff \
+-c Chr4 --split-half -O athaliana
+```
+
+## run_zero_shot.py
+Would be nice to have run_zero_shot.py option to only predict regions based on input bed, like eval, so that you don't have to split a bunch of fastas up for separate runs.  
+Give option for bedgraph output in addtion or in substitution of the bws   
+  
+To use run_zero_shot.py using base (human/mouse) Enformer, only the human targets file is required. For use with a fine-tuned checkpoint, only the checkpoint file (.pth) and its associated targets.txt file are required.
+  
+Tips:  
+Batch windows speeds up run time. Try as high of a value as you can get without OOM from the GPU. 2,4,8,16,32,etc.
+```
+srun --gres=gpu:h200:1 --mem=300G --cpus-per-task=80 --time=1:59:00 --pty bash -l
+```
+
+Singularity pull from Dockerhub
+```
+singularity pull enformer-pytorch.sif docker://scrumpis/enformer-pytorch:0.1
+```
+Athaliana (base enformer)
+```
+singularity exec --nv enformer-pytorch.sif python run_zero_shot.py \
+--targets targets_human.txt \
+--use-base-enformer \
+--fasta GCF_000001735.4_TAIR10.1_genomic_clean_chr4.fa \
+--outdir .
+```
+Alyrata (Athaliana fine-tuned enformer)
+```
+singularity exec --nv enformer-pytorch.sif python run_zero_shot.py \
+--targets tair10_targets.txt \
+--checkpoint fine_tuned_enformer.pth \
+--fasta Alyrata_384_v1_scaffolds1_15.fa \
+--outdir . \
+--batch-windows 8
+```
+Alyrata track 0 (Athaliana and Alyrata track 1 fine-tuned enformer)
+```
+python ../run_zero_shot.py --targets ../../../athaliana/data/tair10_targets.txt \
+--checkpoint ../../finetune/track_1/alyrata_targets/alyrata_track1.pth \
+--fasta ../../preprocess/Alyrata_384_v1_scaffs1-8.fa \
+--finetuned-head base --batch-windows 8 --outdir .
+```
+Alyrata track 1 (Athaliana and Alyrata track 0 fine-tuned enformer)
+```
+python ../run_zero_shot.py --targets ../../../athaliana/data/tair10_targets.txt \
+--checkpoint ../../finetune/track_0/alyrata_targets/alyrata_track0.pth \
+--fasta ../../preprocess/Alyrata_384_v1_scaffs1-8.fa \
+--finetuned-head base --batch-windows 16 --outdir .
+```
+
+
+## make_windows.sh (optional)
+Alyrata
+```
+singularity exec ../../athaliana/singularity/basenji-preprocess.sif ./make_windows.sh \
+-G Alyrata_384_v2.1.gene.gff3 \
+-F Alyrata_384_v1_scaffolds1_15.fa \
+-R '^scaffold_([1-8])$' -D greedy -O alyrata
+```
+Athaliana
+```
+singularity exec ../singularity/basenji-preprocess.sif ./make_windows_v2.sh \
+-G athaliana.Chr4:9292529-18585056.gff3 -F athaliana.Chr4_9292529-18585056.fa \
+-T gene -D greedy -O athaliana.Chr4_9292529-18585056
+```
+
+
+## eval_zero_shot.py
+Use to compare predicted bws to actual bws preprocessed with the pipeline or other bws, if you have them for species. Gives idea of zero-shot accuracy. Scales with track count in model you are using. Base (5k+ tracks) is much slower to evaluate than Athaliana (176 tracks). We recommend using specific regions and using TSS centered windows for base evaluation.
+```
+srun --mem=300G --cpus-per-task=80 --time=8:00:00 --pty bash -l
+module purge
+module load Conda/3
+conda activate enformer
+```
+  
+Alyrata  
+```
+python eval_zero_shot.py   --pred-list preds_list.tsv --targ-list ../preprocess/alyrata_targets.txt   --whole-genome --bin 128   --jobs 2 --intra-threads 40 --cache-dir /mnt/gs21/scratch/john7932   --progress --flush-every 8 --skip-per-target-plots --use-target-sumstat-from-list   --outdir eval_zero_shot
+```
+
+
+```
+python ../../phytoformer/zero_shot/eval_zero_shot_tfr.py \
+--base_ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth \
+--num_tracks 176 --ath_track_idx 128 --test_glob "ptrichocarpa_targets/tfrecords/test-*.tfr" \
+--targ_num_tracks 4 --targ_track_idx 1 --outdir zero_shot_ath128_ptrichocarpa1
+```
+
+### Print top 5 best and worst track matches for tracks with the same datatype (both ChIP or both ATAC)
+```
+python filter_rankings.py --in pairwise_metrics.csv --out alyrata_zeroshot_pairwise_metrics_subset.tsv --mode chipmatch -k 5 --per-target
+```

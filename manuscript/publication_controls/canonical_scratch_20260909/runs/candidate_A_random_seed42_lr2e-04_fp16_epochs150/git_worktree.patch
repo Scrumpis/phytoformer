@@ -1,0 +1,461 @@
+diff --git a/PUBLICATION_STATUS.md b/PUBLICATION_STATUS.md
+index 79c2945..ca1cafa 100644
+--- a/PUBLICATION_STATUS.md
++++ b/PUBLICATION_STATUS.md
+@@ -1,5 +1,259 @@
+ # Phytoformer publication-readiness status
+ 
++## Standalone native SIF scratch control verified, 2026-09-09
++
++- Branch `publication-audit-hpc`, commit
++  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Supersedes the prior host-only
++  launch recommendation. The user explicitly required native container Python,
++  with no host Conda binding/invocation. All new runtime checks complied.
++- Existing SIF `/mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif`,
++  SHA-256 `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c`,
++  passed native equivalence. No rebuild, replacement, registry pull/push,
++  Candidate A/B launch, SLURM job or held-out evaluation was performed.
++- Native Python is 3.10.12 versus canonical 3.10.8; core numerical/model/TFR
++  versions and every originally locked Enformer/Adam/scheduler/GradScaler
++  source byte match. Three full native CPU constructions reproduce prior host
++  state hashes exactly (42,42,43), with 572 keys and the correct 176-track head.
++- Modified isolated control.py to use sys.executable and installed package
++  resources; retained learned-weight guards. Converted source-lock package
++  paths to location-independent entries with unchanged expected hashes.
++  Added a strict evidence-bound native-SIF environment profile (exact image,
++  Python, package/CUDA versions and proof hashes). launch.py records native
++  launcher command and actual image SHA. Numerical trainer, diagnostics,
++  configs, evaluator, baseline, canonical data/checkpoints remain unchanged.
++- Added standalone_equivalence.py, tests/test_standalone_runtime.py,
++  run_native_sif.sh, STANDALONE_SIF.md; updated README and supersession note
++  in EXECUTION_ENVIRONMENT.md. Full commands and environment differences are
++  in STANDALONE_SIF.md; old locks/evidence preserved under standalone_sif_evidence.
++- Executed native SIF construction/semantic phases. CPU full/partial groups
++  match canonical across 627 attempted boundaries with four injected skips.
++  GPU H200 synthetic FP16 tests match for six attempted boundaries, five
++  successful updates and one injected overflow per implementation. Tiny
++  checkpoint round-trip and BF16 linear/FP32 stored-rate checks pass. Initial
++  GPU assertion incorrectly expected Softplus output to remain BF16; fixed
++  test expectation only, with no production numerical change.
++- Final --containall --cleanenv native runtime confirmed host Conda absent.
++  Six stdlib runtime tests PASS, including real canonical train/valid TFR
++  decoding/RC/jitter parity and negative environment gates. Unmodified CPU
++  preflight.py --output preflight_native_sif_release PASS for architecture,
++  guards, fresh BN, hashes, counts and stage isolation. Its source-lock digest
++  matches current source_lock.json. Final verify_sources/verify_environment
++  and launch.py --help passed. Existing pytest suite was not run natively:
++  pytest is absent, and no packages were installed to obtain it.
++- Evidence under publication_controls/canonical_scratch_20260909/:
++  standalone_sif_evidence/{construction,semantics,package_comparison,final_runtime_gate}.json,
++  runtime_tests_final.log, release_preflight.log, and preflight_native_sif_release/.
++  Container commands used native python and only explicit repo, data, cache,
++  and image binds; final wrapper preserves allocated CUDA_VISIBLE_DEVICES.
++- SIF labels identify docker://scrumpis/enformer-pytorch:0.2. Registry digest
++  not recovered; mutable tag is not an immutable publication pin. Maintained
++  Dockerfile differs from this older image (e.g. pytest addition). Approval
++  applies to the verified SIF bytes, not an untested future Docker rebuild.
++- STANDALONE SIF READY TO LAUNCH. Next action is user manual A/B execution
++  using the standalone commands in a suitable GPU allocation. Full 150-epoch
++  numerical trajectory was not tested or claimed deterministic. No candidate
++  outputs, selection or held-out evaluation directories exist.
++
++## Current frozen Figure 2 provenance re-audit, 2026-09-09
++
++- Branch `publication-audit-hpc`, commit
++  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. User requested an urgent
++  read-only audit of the current Chr4-restored v3 figure; no figure, source
++  data, model, prediction, production code or canonical contract was changed.
++- Current root remains
++  `/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure2_publication_20260831_chr4_restored_final_v3`.
++  Frozen verifier passed all 11 artifacts, generation-code and audit hashes.
++  Panel-a TSV is byte-identical to the canonical evaluator TSV: all 176
++  ordered Pearson values identical, zero differing tracks, maximum delta 0.
++  Mean 0.7372829224914312, median 0.748722106218338; median=0.749 is correct.
++  Independent SciPy Pearson calculations from retained FP32 arrays also match
++  all 176 entries exactly. Little-endian float64 vector SHA-256:
++  `5e0c34e3403029bbcdbd935754ca44a27b81ca9c5bc800a9b255bf274f764896`.
++- Independently verified every panel-c source score against source arrays,
++  decoded canonical TFRecord record 5, proved target equality and historical
++  zero-shot encoded-sequence equality, and reproduced all six displayed r
++  values. Rehashed canonical data, checkpoint, prediction archive and human
++  zero-shot tensor. Panel-b 42 cell metrics, selected target ordering and
++  preprocessing, and 14 mean/SE aggregates passed; probe test-target cache
++  equals canonical full-model targets. Train/valid feature-cache provenance
++  is hash-linked to canonical data. Fine-tuned subset checkpoint binaries
++  were not all rehashed; recorded evaluator identities were checked.
++- 0.731261134147644 is the 16-track fine-tuned mean of three subset medians;
++  it rounds to 0.7313 and is distinct from the full-176 mean 0.7372829225.
++  Panel c intentionally uses preserved illustrative human channels, not
++  current rank-1 channels. Panel b uses three subset draws, all seed42,
++  balanced ATAC/ChIP only; it is not three independent training seeds.
++- Commands executed: `python3 revalidation/figure2_publication/verify_canonical_nature_plants_fig2.py`;
++  `/mnt/home/john7932/anaconda3/envs/enformer/bin/python audit/figure2_current_20260909/check_values.py`;
++  same Python on `audit/figure2_current_20260909/check_provenance.py`; read-only
++  rg searches and cache/SVG checks. All substantive checks PASS. No model
++  inference, training, figure generation or SLURM submission occurred.
++- New evidence and exact paths: `audit/figure2_current_20260909/AUDIT.md`,
++  `panel_a_176_row_comparison.tsv`, `panel_b_42_cell_trace.tsv`,
++  `panel_c_recomputed.tsv`, hashes, historical summaries and numeric-search
++  inventories. Verdict: FIGURE 2 FULLY CANONICAL against frozen contract.
++  No correction required; next action is manuscript wording review to keep
++  mean/median, subset-draw SE and illustrative zero-shot channels distinct.
++
++## Canonical scratch execution environment verified, 2026-09-09
++
++- Branch `publication-audit-hpc`, commit
++  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Recovered canonical training
++  and evaluation wrappers activate host `Conda/3` / `enformer`; evaluation
++  provenance explicitly records the absolute Conda Python. No canonical SIF
++  launch command was recovered. Scratch `launch.py` never enters a container.
++- Current image `/mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif`
++  SHA-256 `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c`
++  was built August 28 at 13:45 EDT, after canonical training/evaluation.
++  Its native Python 3.10.12 differs from canonical 3.10.8.
++- Executed image `sha256sum`, `singularity inspect`, native clean-container
++  version/import probes and CPU preflight. Native preflight failed closed on
++  the pinned Python version, before model construction. Full CPU preflight
++  inside the SIF with canonical Conda bound read-only PASSED: random-load
++  guards, seeds, all 572 keys/shapes and canonical data contracts. No forward,
++  optimizer step, checkpoint, GPU job or held-out evaluation occurred.
++- Evidence: `publication_controls/canonical_scratch_20260909/EXECUTION_ENVIRONMENT.md`
++  contains the exact successful container command and provenance paths;
++  `preflight_sif_bound_canonical_conda/results.json` in that package preserves
++  the new PASS evidence. Clean-container pytest was unavailable (no pytest);
++  earlier host tests used module-provided pytest. No packages were installed.
++  Clean host Conda `verify_sources()` and core imports passed using
++  `env -u PYTHONPATH -u PYTHONHOME` with the pinned Python executable.
++- README manual commands now clean inherited Python paths and retain canonical
++  host Conda. No trainer, source lock, image or canonical artifact changed.
++  READY TO LAUNCH on the documented host environment; native SIF is not a
++  drop-in match. GPU execution remains untested in this pass. Smallest next
++  action is user manual Candidate A/B execution in a suitable GPU allocation.
++
++## Canonical attempted-boundary warmup restored, 2026-09-09
++
++- At the user's final pre-launch instruction, restored the isolated scratch
++  trainer's exact preserved warmup callsites: increment global_step after each
++  attempted full or partial optimizer boundary, including GradScaler-suppressed
++  updates; advance LambdaLR through boundary 625. This supersedes the earlier
++  successful-update clock documented below. Plateau gating uses the same
++  canonical attempted counter. No other optimizer, scheduler, accumulation,
++  checkpoint-save or early-stopping behavior was changed in this revision.
++- Separate attempted/successful/suppressed, overflow and nonfinite diagnostics
++  remain active. Resume global_step now preserves the attempted counter;
++  successful updates remain a separate diagnostic field. Both candidate
++  configs, README, source hashes and the canonical trainer diff were updated.
++- Branch `publication-audit-hpc`, commit
++  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`. Canonical data, checkpoint,
++  preserved code and historical outputs remain unchanged.
++- New regression tests first failed for the intended old warmup mismatch.
++  After the fix, the CPU suite passed 14 tests. Full and partial accumulation
++  fixtures compare extracted scratch and preserved canonical code over 627
++  attempted boundaries, injecting four GradScaler suppressions including near
++  boundary 625. LR trajectories, model tensors, Adam moments and scaler state
++  match exactly; counters independently report 627 attempted, 623 successful,
++  four suppressed. Two expected scheduler warnings arise from deliberately
++  suppressing the first optimizer call while preserving canonical warmup.
++- Executed:
++  `CUDA_VISIBLE_DEVICES='' /mnt/home/john7932/anaconda3/envs/enformer/bin/python
++  -m pytest -q publication_controls/canonical_scratch_20260909/tests/test_control.py`;
++  and the same environment's Python on
++  `publication_controls/canonical_scratch_20260909/preflight.py --output
++  publication_controls/canonical_scratch_20260909/preflight_attempted_boundary`.
++  CPU full-size construction, learned-load guards, same-seed hash equality,
++  changed-seed inequality, all 572 keys/shapes and canonical data checks passed.
++  New evidence preserves prior preflight directories. Source-lock and whitespace
++  checks passed; run, selection and test-evaluation output directories remain
++  absent. No Enformer training, forward pass, GPU job or test evaluation ran.
++- READY TO LAUNCH. Manual Candidate A/B commands in the package README are
++  unchanged. Next action remains user execution in a suitable GPU allocation;
++  no outstanding implementation blocker or new permission request.
++
++## Canonical scratch-control implementation and CPU preflight, 2026-09-09
++
++- Implemented the user-approved isolated package at
++  `publication_controls/canonical_scratch_20260909/` on branch
++  `publication-audit-hpc`, HEAD `72bbb14680dc55e894288e7f0fbb80a5e5765f98`.
++  Preserved pre-existing worktree changes, canonical experiments/TFRs,
++  historical scratch outputs and preserved historical code.
++- Copied the exact comparator trainer/utilities from `d79f9033...`, with a
++  reviewable `CANONICAL_TRAINER_DIFF.patch`; copied the canonical evaluator
++  from evaluation commit `14fda541...`. Added guarded config-only random
++  initialization, frozen data/source/environment checks, seed42 FP16 LR
++  candidates A=2e-4 and B=1e-4 (150 maximum epochs), observational diagnostics,
++  complete epoch-boundary resume state, validation-only selection and separate
++  selected-checkpoint evaluation/comparison. Canonical min_delta saving remains.
++- Explicit requested behavior correction: warmup advances on successful
++  optimizer calls, whereas the preserved comparator counted attempted
++  boundaries. Severe repeated FP16 failures stop without BF16 fallback;
++  incomplete/nonfinite validation cannot select a checkpoint.
++- CPU preflight constructed full-size models only in memory: both seed42
++  states hashed to `f748f69972ecbf61bad92324847d74c5f18908a1bff36b34253a8e4ffb182d83`;
++  seed43 differed. All 572 keys/shapes matched the canonical checkpoint,
++  176-by-3072 adapter and fresh BatchNorm buffers passed, and learned-model
++  loader/state-dict/file-access guards rejected all deliberate attempts.
++  All seven canonical dataset hashes, manifest, 473/46/46 counts and zero
++  input overlaps passed. Initial and subsequent source-bound results are
++  preserved under the package's `preflight_results/`, `preflight_final/`,
++  and final `preflight_release/` evidence directories.
++- Executed the Enformer environment's Python on `preflight.py` and repeated
++  it after final source changes with new output directories. Ran
++  `CUDA_VISIBLE_DEVICES='' /mnt/home/john7932/anaconda3/envs/enformer/bin/python
++  -m pytest -q publication_controls/canonical_scratch_20260909/tests/test_control.py`:
++  13 passed. Tests cover selection/ties, partial groups, baseline AST parity,
++  analytical NLL, corrupted data refusal, actual CPU GradScaler suppression,
++  successful-update warmup, and tiny-fixture resume serialization. Earlier
++  collection intentionally failed before the helper existed; an intermediate
++  11-test run reported an NVML warning, removed by explicitly disabling CUDA
++  for the final CPU tests. No Enformer forward/backward or training occurred.
++- Exact manual A/B, selection and evaluation commands and output locations
++  are in the package README. Runs, selection and evaluation output directories
++  remain absent. GPU memory/FP16 dynamics and GPU evaluation remain unexecuted;
++  no Slurm/GPU allocation was requested. Next action: user manually runs A and
++  B in an H200 allocation, selects by saved-checkpoint validation NLL only
++  (exact tie A), then separately evaluates the selected model. No test-based LR
++  selection or across-seed statistical test is introduced.
++
++## Scratch versus canonical full-176 audit completed, 2026-09-09
++
++- Audited on branch `publication-audit-hpc`, commit
++  `72bbb14680dc55e894288e7f0fbb80a5e5765f98`; preserved the pre-existing dirty
++  worktree. Report and new audit-only evidence are in
++  `audit/scratch_control_20260909/AUDIT.md`, with expanded artifact inventory,
++  original resolved commands, hashes, trajectories, metric checks and checkpoint
++  structure checks in that directory.
++- Recovered three completed genuine random-initialization full-176 controls
++  (seeds 42/43/44), plus the interrupted first seed-42 attempt and distinct
++  four-track pilots. Completed scratch runs early-stopped at 71/86/70 epochs,
++  with 2130/2580/2100 successful optimizer updates. Their old-data metrics must
++  not be contrasted directly with the final canonical-data checkpoint.
++- Verified all seven files in frozen `dataset_403c3e65774b1253` by SHA-256;
++  independently checked 473/46/46 windows and zero expanded input overlaps;
++  verified unchanged 176 identifiers/order/source paths. Old targets differ
++  materially: hard clipping for all assays, and ChIP mean-times-two rather than
++  canonical sum-times-one with soft clipping.
++- Verified canonical checkpoint `52a66b1b...`, its log and prediction archive,
++  all six old full-width control checkpoint hashes, and independent Pearson
++  recomputation from all seven retained prediction archives (maximum discrepancy
++  below 2.4e-7). CPU-loaded scratch states all have the same 572 keys/shapes as
++  canonical, 176-by-3072 adapter weights, and finite state tensors.
++- Confirmed final comparator is FP16/Adam-2e-4, maximum 100 epochs, best 66,
++  stop 74, BF16 held-out evaluation. Its historical log contains two skipped
++  nonfinite training batches. Approximately 2220 optimizer boundaries are
++  reconstructable; actual successful GradScaler parameter updates are not.
++  The old scratch recipe was BF16/Adam-1e-4 with maximum 150 epochs. A clean
++  first-class random-initialization option and numerical/selection protocol
++  alignment are proposed, not implemented.
++- Commands actually run: existing Enformer-environment Python on
++  `audit/scratch_control_20260909/collect_evidence.py` (all assertions passed);
++  inline CPU-only checkpoint key/shape/finiteness inspection and independent
++  historical pretrained seed-42 hash/Pearson check (passed); explicit
++  `sha256sum` of the named target manifest and pinned trainer (matched);
++  Git status/revision/diff, filesystem/content searches, source/log reads,
++  and audit whitespace checks. No training, fresh model construction, inference,
++  cluster job, package installation, canonical-file edit or historical-output
++  overwrite occurred. Spearman/NLL were read from reports, not recomputed.
++- Verdict: READY AFTER MINOR UPDATES, meaning a small implementation/configuration
++  update followed by a full new experiment, not readiness to execute an existing
++  launcher. Smallest next action: user review of the report and precision/save-rule
++  recommendation, then implement and validate a new isolated launcher. Training
++  and any GPU validation remain explicitly unlaunched and require authorization.
++
+ Last updated: 2026-09-04
+ 
+ ## Canonical publication checkpoint prepared, 2026-09-04
+@@ -4134,3 +4388,15 @@ recording a target-scale-aware LR comparison).
+ - Exact outputs: SVG SHA-256 `d65aabd5c90d3ac6e564f423a40957766fa7dc06a6f53afc2ba8dbc84f00168c`; PDF `6ec59b1e006eedfa48dc600c05d3e516ba6cccc52f12457bba5fa591bb943b99`; PNG `dae296bc5f3e54d6196a112228472137b4f434446341bcbdd08fd7a9c48c4b2f`.
+ - Commands executed: publication wrapper to fresh `/tmp` candidates and final v3; independent validator (PASS); `pytest -q tests/publication_readiness/test_fig1_human_zero_shot.py tests/publication_readiness/test_zero_shot_evaluator.py` (17 passed); `pdfinfo`, `pdffonts`, `pdfimages`, and `git diff --check` (PASS). PDF is one 518 × 447 pt page, embeds subsetted Arial/Arial Bold, and contains no raster images.
+ - Remaining issue: none identified. Smallest next action is manuscript placement review of v3.
++# 2026-09-04 — Figure 3 regenerated with final canonical A. thaliana checkpoint
++
++- Branch/commit at launch: `publication-audit-hpc` / `72bbb14680dc55e894288e7f0fbb80a5e5765f98` (working tree changes captured in run provenance).
++- New immutable result root: `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2`.
++- Regenerated 176 genome-wide A. lyrata prediction BigWigs in BF16 using only checkpoint SHA-256 `52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`; strict load reported zero missing/unexpected keys.
++- Recomputed the whole-genome 176 x 2 metric grid against canonical sum/scale1/clip192 observations.
++- Figure 3c methodology changed to validation-only same-mark channel selection (92 windows) followed by independent test-window retrieval (95 windows; 85,120 bins). No A. lyrata optimizer/training step was run.
++- Regenerated and validated `Fig3.svg`, `Fig3.pdf`, and source/provenance tables. Final chain audit excludes historical checkpoint/prediction paths.
++- Commands executed successfully: `bash revalidation/run_fig3_final_canonical_checkpoint.sh prepare|predict|evaluate|retrieve|figure|audit|seal`; focused test command `/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -q tests/publication_readiness/test_fig3_regeneration_contract.py` (`7 passed`); `bash -n ...`; `git diff --check`.
++- Preserved failed preflight only (no predictions): `/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904`; it mislabeled the observed-manifest expected hash and is not part of the final chain.
++- Remaining manuscript action: update Figure 3c Methods/caption to state validation-window channel selection and held-out test-window retrieval; old and new retrieval numbers are not like-for-like because their evaluated regions and selection rules differ.
++- Smallest next action: use only the `_v2` root for manuscript/source-data review and Zenodo manifest preparation; exclude checkpoint SHA `243084606d092a8b53426bc5a8a9457f85b420392f2f2dc33f7509a3e4468c1a` and all A. lyrata-fine-tuned checkpoints.
+diff --git a/annotation/regulatory_retrieval_metrics.py b/annotation/regulatory_retrieval_metrics.py
+index 0ad5588..eddbc52 100755
+--- a/annotation/regulatory_retrieval_metrics.py
++++ b/annotation/regulatory_retrieval_metrics.py
+@@ -101,6 +101,27 @@ def make_genome_intervals(chrom_sizes):
+     return [(chrom, 0, size) for chrom, size in chrom_sizes.items()]
+ 
+ 
++def read_bed_intervals(path, chrom_sizes):
++    """Read, clip, and merge 0-based half-open BED intervals."""
++    intervals = []
++    with open_text(str(path)) as handle:
++        for line_number, line in enumerate(handle, 1):
++            if not line.strip() or line.startswith("#"):
++                continue
++            fields = line.rstrip("\n").split("\t")
++            if len(fields) < 3:
++                raise ValueError(f"BED line {line_number} has fewer than 3 columns")
++            chrom = fields[0]
++            if chrom not in chrom_sizes:
++                continue
++            start, end = int(fields[1]), int(fields[2])
++            start = max(0, start)
++            end = min(chrom_sizes[chrom], end)
++            if end > start:
++                intervals.append((chrom, start, end))
++    return merge_intervals(intervals)
++
++
+ def iter_bins(intervals, bin_size):
+     for chrom, start, end in intervals:
+         pos = start
+diff --git a/plots/fig3c_threshold_recovery.R b/plots/fig3c_threshold_recovery.R
+index 0453b9e..b38ae7e 100755
+--- a/plots/fig3c_threshold_recovery.R
++++ b/plots/fig3c_threshold_recovery.R
+@@ -37,7 +37,7 @@ parse_summary <- function(path) {
+ 
+   peak_percent_from_name <- str_match(
+     fname,
+-    "genome_top(.+?)_retrieval\\.summary\\.tsv$"
++    "(?:genome|test)_top(.+?)_retrieval\\.summary\\.tsv$"
+   )[, 2] %>%
+     as.numeric()
+ 
+@@ -61,7 +61,7 @@ parse_summary <- function(path) {
+ read_fold_enrichment_summaries <- function(input_dir = ".") {
+   summary_files <- list.files(
+     input_dir,
+-    pattern = "H3K(4|27)me3_genome_top.*_retrieval\\.summary\\.tsv$",
++    pattern = "H3K(4|27)me3_(genome|test)_top.*_retrieval\\.summary\\.tsv$",
+     full.names = TRUE
+   )
+ 
+diff --git a/revalidation/figure3_target_preprocessing/audit_corrected_figure3.py b/revalidation/figure3_target_preprocessing/audit_corrected_figure3.py
+index 6cb8ef8..8abbac1 100644
+--- a/revalidation/figure3_target_preprocessing/audit_corrected_figure3.py
++++ b/revalidation/figure3_target_preprocessing/audit_corrected_figure3.py
+@@ -90,7 +90,9 @@ def main():
+     pd.DataFrame(group_rows).sort_values(["target", "plot_group"]).to_csv(
+         args.outdir / "fig3a_group_summaries.tsv", sep="\t", index=False)
+ 
+-    pattern = re.compile(r"^(H3K4me3|H3K27me3)_genome_top(.+?)_retrieval\.summary\.tsv$")
++    pattern = re.compile(
++        r"^(H3K4me3|H3K27me3)_(genome|test)_top(.+?)_retrieval\.summary\.tsv$"
++    )
+     retrieval_rows = []
+     for version, directory in (("previous", args.old_retrieval), ("new", args.retrieval)):
+         for path in sorted(directory.glob("*.summary.tsv")):
+@@ -99,7 +101,8 @@ def main():
+                 continue
+             row = pd.read_csv(path, sep="\t").iloc[0].to_dict()
+             row.update({"version": version, "mark": match.group(1),
+-                        "peak_percent": float(match.group(2)), "source_file": path.name})
++                        "region_label": match.group(2),
++                        "peak_percent": float(match.group(3)), "source_file": path.name})
+             retrieval_rows.append(row)
+     retrieval = pd.DataFrame(retrieval_rows).sort_values(["mark", "peak_percent"])
+     if len(retrieval) != 48:
+diff --git a/revalidation/run_retrieval_threshold_grid.py b/revalidation/run_retrieval_threshold_grid.py
+index eb86c3f..683b2cd 100644
+--- a/revalidation/run_retrieval_threshold_grid.py
++++ b/revalidation/run_retrieval_threshold_grid.py
+@@ -27,8 +27,8 @@ SUFFIXES = (
+ )
+ 
+ 
+-def output_prefix(outdir, mark, percent):
+-    return Path(outdir) / f"{mark}_genome_top{percent}_retrieval"
++def output_prefix(outdir, mark, percent, region="genome"):
++    return Path(outdir) / f"{mark}_{region}_top{percent}_retrieval"
+ 
+ 
+ def complete_threshold(prefix, quantile, write_bed):
+@@ -65,6 +65,8 @@ def main():
+     parser.add_argument("--bin-size", type=int, default=128)
+     parser.add_argument("--scale", choices=["none", "minmax", "zscore", "rank"], default="rank")
+     parser.add_argument("--write-bed", action="store_true")
++    parser.add_argument("--bed", help="Restrict calculation to BED intervals")
++    parser.add_argument("--region-label", default="genome")
+     args = parser.parse_args()
+ 
+     percents = args.percents
+@@ -76,7 +78,7 @@ def main():
+ 
+     missing = []
+     for percent, quantile in zip(percents, quantiles):
+-        prefix = output_prefix(outdir, args.mark, percent)
++        prefix = output_prefix(outdir, args.mark, percent, args.region_label)
+         if not complete_threshold(prefix, quantile, args.write_bed):
+             missing.append((prefix, quantile))
+     if not missing:
+@@ -94,13 +96,18 @@ def main():
+     }
+     if not chrom_sizes:
+         raise SystemExit("no shared chromosomes between prediction and target")
+-    intervals = retrieval.make_genome_intervals(chrom_sizes)
++    intervals = (retrieval.read_bed_intervals(args.bed, chrom_sizes)
++                 if args.bed else retrieval.make_genome_intervals(chrom_sizes))
++    if not intervals:
++        raise SystemExit("no usable intervals")
+     df = retrieval.load_bins(args.pred_bw, args.true_bw, intervals, args.bin_size)
+     if df.empty:
+         raise SystemExit("no valid bins extracted")
+     df = retrieval.add_scaled_columns(df, args.scale)
+     metadata = {
+-        "region_mode": "genome_wide", "bin_size": args.bin_size, "scale": args.scale,
++        "region_mode": "bed" if args.bed else "genome_wide",
++        "region_bed": args.bed or "", "region_label": args.region_label,
++        "bin_size": args.bin_size, "scale": args.scale,
+         "pred_bw": args.pred_bw, "true_bw": args.true_bw,
+     }
+     for prefix, quantile in missing:
+diff --git a/tests/publication_readiness/test_fig3_regeneration_contract.py b/tests/publication_readiness/test_fig3_regeneration_contract.py
+index aaca910..383c37b 100644
+--- a/tests/publication_readiness/test_fig3_regeneration_contract.py
++++ b/tests/publication_readiness/test_fig3_regeneration_contract.py
+@@ -10,6 +10,8 @@ import pandas as pd
+ import pytest
+ 
+ from revalidation import run_retrieval_threshold_grid as grid
++from annotation import regulatory_retrieval_metrics as retrieval
++from revalidation.select_fig3c_channels import select
+ 
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -64,3 +66,34 @@ def test_retrieval_grid_launches_by_absolute_path_without_pythonpath(tmp_path):
+         cwd=tmp_path, env=env, text=True, capture_output=True,
+     )
+     assert result.returncode == 0, result.stderr
++
++
++def test_bed_intervals_are_clipped_filtered_and_merged(tmp_path):
++    """Held-out retrieval must use exactly valid BED geometry without duplicate bins."""
++    bed = tmp_path / "test.bed"
++    bed.write_text("chr1\t-5\t128\nchr1\t100\t256\nmissing\t0\t100\nchr2\t0\t999\n")
++    assert retrieval.read_bed_intervals(bed, {"chr1": 512, "chr2": 128}) == [
++        ("chr1", 0, 256), ("chr2", 0, 128)
++    ]
++
++
++def test_output_prefix_records_held_out_region(tmp_path):
++    assert grid.output_prefix(tmp_path, "H3K4me3", "1", "test").name == \
++        "H3K4me3_test_top1_retrieval"
++
++
++def test_channel_selection_is_same_mark_and_deterministic():
++    rows = []
++    for target in ("H3K4me3", "H3K27me3"):
++        for idx, desc, score in (
++            (1, f"CHIP:{target.upper()}:a", .4),
++            (2, f"CHIP:{target.upper()}:b", .5),
++            (3, "CHIP:H2AZ:x", .9),
++        ):
++            rows.append({"targ_description": target, "pred_description": desc,
++                         "pearson": score, "pred_index": idx,
++                         "pred_identifier": str(idx), "pred_file": str(idx),
++                         "targ_identifier": target, "targ_file": target})
++    result = select(pd.DataFrame(rows))
++    assert result.prediction_index.tolist() == [2, 2]
++    assert result.n_candidates.tolist() == [2, 2]

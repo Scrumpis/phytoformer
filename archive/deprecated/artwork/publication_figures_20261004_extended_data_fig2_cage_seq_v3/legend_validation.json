@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "only_change": "CAGE to CAGE-seq and its textLength; original position/font and all other SVG bytes preserved",
+  "parent_svg_sha256": "dc4375aed59f3086180e01db5a43d7c7a44de795b24b459dbf74912283413a3b"
+}

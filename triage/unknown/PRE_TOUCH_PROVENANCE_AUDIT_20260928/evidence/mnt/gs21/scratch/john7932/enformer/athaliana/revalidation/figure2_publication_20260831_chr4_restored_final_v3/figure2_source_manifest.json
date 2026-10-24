@@ -1,0 +1,146 @@
+{
+  "record_type": "publication_ready_figure2_source_contract",
+  "dataset_id": "dataset_403c3e65774b1253",
+  "dataset": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap",
+  "geometry": {
+    "train": 473,
+    "valid": 46,
+    "test": 46,
+    "target_bins": 896,
+    "tracks": 176
+  },
+  "preprocessing": {
+    "sum_stat": "sum",
+    "scale": 1,
+    "soft_clip": {
+      "ATAC": 256,
+      "CAGE": 64,
+      "ChIP": 608
+    }
+  },
+  "canonical_full_model_reason": "preserved publication model selected by lower validation Poisson NLL; matched-subset full-176 run was a noncanonical sanity control",
+  "panel_c_data_contract": {
+    "record_type": "canonical_figure2c_data_contract",
+    "created_at_utc": "2026-08-31T14:33:34.492430+00:00",
+    "dataset_id": "dataset_403c3e65774b1253",
+    "canonical_preprocessing_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap",
+    "canonical_dataset_manifest": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json",
+      "sha256": "ce0fb8e47bd241486359c656959e894024db954085ad5a256bdfe0c3deb69c97"
+    },
+    "canonical_files": {
+      "sequences.bed": {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+        "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+      },
+      "statistics.json": {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/statistics.json",
+        "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+      },
+      "targets.txt": {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+        "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d"
+      },
+      "tfrecords/test-0.tfr": {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-0.tfr",
+        "sha256": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0"
+      }
+    },
+    "test_example": {
+      "split": "test",
+      "shard": "test-0.tfr",
+      "record_index_zero_based": 5,
+      "sequences_bed_test_index_zero_based": 5,
+      "sequences_bed_source_line": 525,
+      "chromosome": "Chr4",
+      "target_start": 14210432,
+      "target_end": 14325120,
+      "input_start": 14169472,
+      "input_end": 14366080,
+      "display_start": 14310000,
+      "display_end": 14325000,
+      "sequence_sha256": "b68ce8bae7722315bb8a773ec6e7ce82838c0afcab3358b8723d40edbaf8bc7e",
+      "sequence_bytes": 196608,
+      "target_record_sha256": "ee7d1fad544dee84784896b6e886b843843b79c8e827fe7590efe7121eeb635b"
+    },
+    "sequence_equivalence": {
+      "legacy_tfrecord_path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-0.tfr",
+      "legacy_tfrecord_sha256": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a",
+      "legacy_record_sequence_sha256": "b68ce8bae7722315bb8a773ec6e7ce82838c0afcab3358b8723d40edbaf8bc7e",
+      "exact_byte_equality": true,
+      "reuse_justification": "The canonical zero-shot tensor was inferred from this byte-identical encoded sequence; target-byte differences cannot affect sequence-only Enformer inference."
+    },
+    "observed": {
+      "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-0.tfr",
+      "evaluation_archive": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz",
+      "evaluation_archive_sha256": "780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50",
+      "canonical_record_equals_evaluation_target_exactly": true
+    },
+    "fine_tuned": {
+      "evaluation_provenance": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/provenance.json",
+      "evaluation_provenance_sha256": "7c6067c0a748fd4ebb4c838159b6e7a47cefcb9801e89b9c851b0612947dbd0e",
+      "prediction_archive": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz"
+    },
+    "zero_shot": {
+      "model_identifier": "EleutherAI/enformer-official-rough",
+      "revision": "affe5713ae9017460706a44108289b13c5fee16c",
+      "weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+      "head": "human",
+      "autocast_dtype": "bfloat16",
+      "prediction_tensor": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/human_test_predictions.float32.npy",
+      "prediction_tensor_sha256": "7d7c35cfb8e8e11aee84d407e1520514057e83b2835f9cfa1af4ffc1426a45ee",
+      "prediction_provenance": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/provenance.json",
+      "prediction_provenance_sha256": "03fc62e8ab591f63c03278ee4f93bde48bb36c6ca3de5afdb7e423a48cf38774",
+      "generated_track_table": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/canonical_fig2c_20260831/fig2c_zero_shot_tracks.tsv"
+    },
+    "selected_tracks": {
+      "ATAC": {
+        "plant_index": 21,
+        "plant_identifier": "SRR12362023_avg4",
+        "human_index": 917,
+        "human_identifier": "ENCFF133IZI",
+        "zero_shot_selected_array_sha256": "5e6e1025ce5e55914e6e782c98d44c17c65610a0f2cdff64cc277bafc25af037",
+        "canonical_target_selected_array_sha256": "70b03f17921c3fe4075214a1bb1db8678b309bf65178bf61cd68dbdea5895274",
+        "fine_tuned_selected_array_sha256": "82ac3b48eac4db31ea593c54cf738be32470b65181c1b2cfc5c9ca457fb5d006"
+      },
+      "CAGE": {
+        "plant_index": 142,
+        "plant_identifier": "SRR10881981_avg3",
+        "human_index": 1076,
+        "human_identifier": "ENCFF006FZE",
+        "zero_shot_selected_array_sha256": "b67c71af80b9c0fa15ed3f6eb4fa04aeeb247bacf6c25faa59804e690bb530dd",
+        "canonical_target_selected_array_sha256": "c412ef3620bcb668b3b0f87ab110ccb373daba371099493d0ff341447d5b3f2a",
+        "fine_tuned_selected_array_sha256": "c523ea80e2c90c7c1762df46944a2413862a3a04d511f68790d7bb44079bf932"
+      },
+      "ChIP": {
+        "plant_index": 2,
+        "plant_identifier": "SRR31357470_avg2",
+        "human_index": 829,
+        "human_identifier": "ENCFF967TSR",
+        "zero_shot_selected_array_sha256": "aa3fcaf30246e08fa6c12df47e674772546fde80abad7432e3e5bfbcfa95cc45",
+        "canonical_target_selected_array_sha256": "e3d9bc95c377579ebf6f5ed71520fe96e0f5c2d837fc34332102fd056682b577",
+        "fine_tuned_selected_array_sha256": "e3e1c1260c1203d8255fef21f44e32afa84497107e7b05d44d31da891388b46b"
+      }
+    }
+  },
+  "inputs": {
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/summary.json": "4bfa7c1917099af1c7a1aba01b270470b25ff1d0cd8b8aff2b2172fc61ea80f0",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/provenance.json": "7c6067c0a748fd4ebb4c838159b6e7a47cefcb9801e89b9c851b0612947dbd0e",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json": "ce0fb8e47bd241486359c656959e894024db954085ad5a256bdfe0c3deb69c97",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_converged_probes_20260830/subset_aggregate_metrics.tsv": "03861a43c41249f7f7186952f4174b7519cc9266e4c2b8a1efe21a6a97e4d34a",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_converged_probes_20260830/subset_cell_metrics.tsv": "40d324344a6d10451b4a69b4395e26721dc4e3b6c3d6df354ef3e221dc026148",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_frozen_preprocessing/figure2b_converged_probes_20260830/completion_manifest.json": "b86ecb32c33fabc2fab3e50307c759b7bc50acedd090966ff396905f72b0a14a",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig2c_revalidation_20260828/fig2c_track_values.tsv": "05376a3db50f44e9e6c8e60030e011d27f8f8e2689bc83708974bbe22919729b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/canonical_fig2c_20260831/fig2c_data_contract.json": "da2f2cf7e7a42f4d1b7f935fcf73349ef664023ae04f15ebb0bcb9243f90db7e",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/canonical_fig2c_20260831/fig2c_zero_shot_tracks.tsv": "93ec7c824eabe18be00bc0897e75edba97105020784acd72f6717e291a1fa6b1",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/figure2_publication/canonical_fig2c_20260831/SHA256SUMS": "f35f0cac72ea4209532ef0a152289050bf4db3fb2029f1f489c916b13d050985"
+  },
+  "prepared_outputs": {
+    "source_data/fig2c_track_values.tsv": "a275595b73ce4548ff95759435b97cf7c957b25cdc57bbc43631d6f574bd9c97",
+    "source_data/fig2b_subset_cell_metrics.tsv": "40d324344a6d10451b4a69b4395e26721dc4e3b6c3d6df354ef3e221dc026148",
+    "source_data/fig2b_subset_aggregate_metrics.tsv": "03861a43c41249f7f7186952f4174b7519cc9266e4c2b8a1efe21a6a97e4d34a",
+    "source_data/fig2a_per_track_metrics.tsv": "d47975ebc7cfb50c7a4d1197296f24339467dae570f7a5b755130f073e8e23ea"
+  }
+}

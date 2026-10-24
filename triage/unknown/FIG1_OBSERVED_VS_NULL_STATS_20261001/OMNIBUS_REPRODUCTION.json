@@ -1,0 +1,11 @@
+{
+  "statistic": "sum n_g*(median_g-global_median)^2",
+  "T": 0.16306288322852433,
+  "permutations": 100000,
+  "exceedances": 4,
+  "p": 4.999950000499995e-05,
+  "seed": 20260904,
+  "N": 175,
+  "historical_code": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig1c_stats/run_statistics.py",
+  "historical_result": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig1c_stats/recipient_median_omnibus.tsv"
+}

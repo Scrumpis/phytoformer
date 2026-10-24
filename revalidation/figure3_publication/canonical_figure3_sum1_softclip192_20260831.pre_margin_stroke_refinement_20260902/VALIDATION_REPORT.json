@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "width_mm": 182.99994444444442,
+  "height_mm": 165.00122222222222,
+  "canvas_aspect_ratio": 1.1090823569657058,
+  "canvas_square": false,
+  "project_standard_note": "183-mm double-column width; height <=170 mm",
+  "viewBox": [
+    0.0,
+    0.0,
+    518.74,
+    467.72
+  ],
+  "svg_raster_images": 0,
+  "pdf_raster_images": 0,
+  "panel_allocation_bounds_mm": {
+    "a": {
+      "x_mm": 0.0,
+      "y_mm": 0.0,
+      "width_mm": 183.0,
+      "height_mm": 41.25
+    },
+    "b": {
+      "x_mm": 0.0,
+      "y_mm": 41.25,
+      "width_mm": 129.93,
+      "height_mm": 123.75
+    },
+    "c": {
+      "x_mm": 133.59,
+      "y_mm": 41.25,
+      "width_mm": 49.41,
+      "height_mm": 123.75
+    }
+  },
+  "panel_b_to_c_width_ratio": 2.6296296296296298,
+  "panel_a_height_fraction": 0.24999814816186547,
+  "lower_row_height_fraction": 0.7499944444855964,
+  "panel_b_c_equal_allocated_height": true,
+  "panel_b_group_labels": [
+    "Active",
+    "Context-dependent",
+    "Repressive"
+  ],
+  "font_size_range_pt": [
+    5.0,
+    8.0
+  ],
+  "track_geometry": {
+    "chromosome": "scaffold_4",
+    "start": "21900000",
+    "end": "21950000",
+    "display_bin_bp": "25",
+    "n_display_bins": "2001",
+    "track_rows": "8",
+    "aligned_x_geometry": "TRUE",
+    "group_bracket_width_fraction": "0.065",
+    "minimum_font_pt": "5",
+    "maximum_font_pt": "8"
+  },
+  "svg_clip_path_count": 41,
+  "svg_clip_paths_within_canvas": true,
+  "panel_keys": [
+    "a",
+    "b",
+    "c"
+  ],
+  "panel_keys_bold": true,
+  "observed_present": true,
+  "uppercase_pearson_r": false,
+  "italic_r_glyph_count": 8,
+  "font": "Arial/Arial Bold",
+  "pdf_fonts": [
+    "name                                 type              encoding         emb sub uni object ID",
+    "------------------------------------ ----------------- ---------------- --- --- --- ---------",
+    "WEMTCJ+ArialMT                       TrueType          WinAnsi          yes yes yes      6  0",
+    "XWXNQY+Arial-BoldMT                  TrueType          WinAnsi          yes yes yes      7  0"
+  ],
+  "png_pixels": [
+    3242,
+    2923
+  ],
+  "png_dpi": 450
+}

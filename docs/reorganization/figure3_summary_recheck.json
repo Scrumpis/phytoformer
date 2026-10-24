@@ -1,0 +1,91 @@
+{
+  "source": "manuscript/figure3_candidate_v16/rows.tsv",
+  "rows_sha256": "9ed0335ae754828499a550ccd0b033f5eb18743f3b9a68560d98a9c99dcd2440",
+  "method": "Python statistics.median over assay-class rows; independently compared to registry; original three global input tables rehashed",
+  "results": [
+    {
+      "prediction_assay": "H3K4me3",
+      "observed_target": "H3K4me3",
+      "n": 27,
+      "median_from_artwork_rows": 0.5387196864352652,
+      "maximum_from_artwork_rows": 0.629785234172928
+    },
+    {
+      "prediction_assay": "H3K4me3",
+      "observed_target": "H3K27me3",
+      "n": 27,
+      "median_from_artwork_rows": -0.05280790596388675,
+      "maximum_from_artwork_rows": 0.09251650533383164
+    },
+    {
+      "prediction_assay": "H3K27me3",
+      "observed_target": "H3K4me3",
+      "n": 41,
+      "median_from_artwork_rows": -0.011224867928734067,
+      "maximum_from_artwork_rows": 0.06204603252092292
+    },
+    {
+      "prediction_assay": "H3K27me3",
+      "observed_target": "H3K27me3",
+      "n": 41,
+      "median_from_artwork_rows": 0.39596747874036753,
+      "maximum_from_artwork_rows": 0.46642560967372715
+    },
+    {
+      "prediction_assay": "H2AZ",
+      "observed_target": "H3K4me3",
+      "n": 11,
+      "median_from_artwork_rows": 0.28122071984386066,
+      "maximum_from_artwork_rows": 0.4259524630150711
+    },
+    {
+      "prediction_assay": "H2AZ",
+      "observed_target": "H3K27me3",
+      "n": 11,
+      "median_from_artwork_rows": 0.2455030016170968,
+      "maximum_from_artwork_rows": 0.31535393899368575
+    },
+    {
+      "prediction_assay": "H3K27ac",
+      "observed_target": "H3K4me3",
+      "n": 5,
+      "median_from_artwork_rows": 0.6124872991968398,
+      "maximum_from_artwork_rows": 0.6226215959610959
+    },
+    {
+      "prediction_assay": "H3K27ac",
+      "observed_target": "H3K27me3",
+      "n": 5,
+      "median_from_artwork_rows": -0.04962429655233592,
+      "maximum_from_artwork_rows": 0.13048905325804244
+    },
+    {
+      "prediction_assay": "H3K9ac",
+      "observed_target": "H3K4me3",
+      "n": 5,
+      "median_from_artwork_rows": 0.4894557484096914,
+      "maximum_from_artwork_rows": 0.5911700958128147
+    },
+    {
+      "prediction_assay": "H3K9ac",
+      "observed_target": "H3K27me3",
+      "n": 5,
+      "median_from_artwork_rows": -0.014131221467850022,
+      "maximum_from_artwork_rows": 0.0363843528442391
+    },
+    {
+      "prediction_assay": "H3K36me3",
+      "observed_target": "H3K4me3",
+      "n": 11,
+      "median_from_artwork_rows": 0.4135495901160022,
+      "maximum_from_artwork_rows": 0.5009202383209284
+    },
+    {
+      "prediction_assay": "H3K36me3",
+      "observed_target": "H3K27me3",
+      "n": 11,
+      "median_from_artwork_rows": -0.044121186043841805,
+      "maximum_from_artwork_rows": 0.053322475258506266
+    }
+  ]
+}

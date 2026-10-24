@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "exact_matrix_tsv_equality": true,
+  "exact_best_hits": true,
+  "complete_unique_pairs": true,
+  "category_counts": [
+    56,
+    11,
+    64,
+    41,
+    3
+  ],
+  "excluded_total_H3": [
+    "SRR9119433_avg2"
+  ],
+  "bootstrap_direct_checks": 6,
+  "source_hashes_unchanged": true,
+  "python": "3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "unchanged_panel_svg": [
+    "a",
+    "b",
+    "d"
+  ],
+  "final_all_source_hashes_unchanged": true,
+  "pdf_embedded_arial": true,
+  "pdf_raster_images": 0,
+  "visual_review": "PASS"
+}

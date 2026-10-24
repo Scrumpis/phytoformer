@@ -1,0 +1,13 @@
+#!/bin/bash --login
+#SBATCH --job-name=subset-grid
+#SBATCH --gres=gpu:h200:1
+#SBATCH --cpus-per-task=80 
+#SBATCH --mem=300G
+#SBATCH --time=01:59:00
+#SBATCH --output=subset-grid-%j.out
+#SBATCH --error=subset-grid-%j.err
+
+set -euo pipefail
+
+cd /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer
+singularity exec --nv ../enformer-pytorch.sif   ./run_subset_grid_lr1e-4_final.sh --amp-mode bf16

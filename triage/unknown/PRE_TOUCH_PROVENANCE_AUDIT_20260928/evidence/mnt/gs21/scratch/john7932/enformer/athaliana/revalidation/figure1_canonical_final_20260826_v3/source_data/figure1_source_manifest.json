@@ -1,0 +1,117 @@
+{
+  "canonical_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826",
+  "canonical_final_exit_status": 0,
+  "source_identity": {
+    "provenance.json": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/provenance.json",
+      "sha256": "03fc62e8ab591f63c03278ee4f93bde48bb36c6ca3de5afdb7e423a48cf38774"
+    },
+    "summary.json": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/summary.json",
+      "sha256": "3a56c29222ebcd0e9b321f0be4f8650816fa1fd27ec1b5f57935a369ebd47827"
+    },
+    "pearson_matrix.npy": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/pearson_matrix.npy",
+      "sha256": "fe0c78ec67399fe20305cbaf2ba76051bdd0a59ab6009520b0a2b41eadc4b00f"
+    },
+    "pairwise_metrics.tsv": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/pairwise_metrics.tsv",
+      "sha256": "aaccbb545d9b363f7cb370108e929c89ae838cc5b7413e7c3475bda9ccf909de"
+    },
+    "human_test_predictions.float32.npy": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/human_test_predictions.float32.npy",
+      "sha256": "7d7c35cfb8e8e11aee84d407e1520514057e83b2835f9cfa1af4ffc1426a45ee"
+    },
+    "plant_test_targets.float32.npy": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/plant_test_targets.float32.npy",
+      "sha256": "e54b6d5f6bc16a68da2eb438dbdfeb2cd64cc0ce7b6fde8d59654b11cf195895"
+    }
+  },
+  "panel_a": {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/pairwise_metrics.tsv",
+    "pairs": 935088,
+    "median_pearson": 0.020845751149308006
+  },
+  "panel_b": {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_canonical_final_20260826_v3/source_data/fig1_best_matches_by_plant_category.tsv",
+    "plant_tracks": 176,
+    "median_best_pearson": 0.17909488838736262
+  },
+  "panel_c": {
+    "category_order": [
+      "Accessibility",
+      "Active histone",
+      "Repressive histone",
+      "Transcription",
+      "Other ChIP"
+    ],
+    "category_counts": {
+      "Accessibility": 64,
+      "Active histone": 67,
+      "Repressive histone": 42,
+      "Transcription": 3,
+      "Other ChIP": 0
+    }
+  },
+  "panel_d": {
+    "selection_rule": "global-max human channel; high=its maximum plant correlation; intermediate=closest to half its maximum; near_zero=closest absolute zero; 10.24-kb held-out segment minimizes the declared interpretability score",
+    "selection": [
+      {
+        "track_order": 0,
+        "role": "prediction",
+        "identifier": "ENCFF614KES",
+        "description": "CHIP:EP300:subcutaneous adipose tissue female adult (53 years)",
+        "human_pred_index": 1914,
+        "plant_target_index": "",
+        "full_test_pearson": "",
+        "display_pearson": "",
+        "chromosome": "Chr3",
+        "region_start": 21196544,
+        "region_end": 21206784
+      },
+      {
+        "track_order": 1,
+        "role": "high",
+        "identifier": "SRR13866939_avg3",
+        "description": "ATAC:Uncut_ATACseq_rep1 7 DAS root Col-0 uncut 50,000 1uM DAPI stained | 0.5% sucrose 0.8% agar | agar 7 das | plates 1xms 0.5% sucrose 0.8%",
+        "human_pred_index": 1914,
+        "plant_target_index": 126,
+        "full_test_pearson": 0.6189219717747,
+        "display_pearson": 0.6415647200155554,
+        "chromosome": "Chr3",
+        "region_start": 21196544,
+        "region_end": 21206784
+      },
+      {
+        "track_order": 2,
+        "role": "intermediate",
+        "identifier": "SRR23719427_avg2",
+        "description": "ATAC:DC3000, 6h, Leaf Col-0 DC3000 6h | NA",
+        "human_pred_index": 1914,
+        "plant_target_index": 90,
+        "full_test_pearson": 0.31185994069404605,
+        "display_pearson": 0.29852008381213,
+        "chromosome": "Chr3",
+        "region_start": 21196544,
+        "region_end": 21206784
+      },
+      {
+        "track_order": 3,
+        "role": "near_zero",
+        "identifier": "SRR8367101_avg2",
+        "description": "CHIP:WT_Rep1_IP wild-type H3K4me3 | grown 6 days | ms medium 0.9% agar without",
+        "human_pred_index": 1914,
+        "plant_target_index": 151,
+        "full_test_pearson": 0.0008080259930571725,
+        "display_pearson": 0.002760334645999096,
+        "chromosome": "Chr3",
+        "region_start": 21196544,
+        "region_end": 21206784
+      }
+    ],
+    "selection_score": 0.00010382188977070309,
+    "test_region_index": 10,
+    "bin_start": 384,
+    "bin_end": 464
+  }
+}

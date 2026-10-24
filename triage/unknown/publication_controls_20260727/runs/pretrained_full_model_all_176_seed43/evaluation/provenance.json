@@ -1,0 +1,162 @@
+{
+  "record_type": "publication_held_out_test_evaluation",
+  "start_time_utc": "2026-07-28T13:53:57.879514+00:00",
+  "completion_time_utc": "2026-07-28T13:54:13.283226+00:00",
+  "final_exit_status": 0,
+  "command": [
+    "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/evaluate_publication_checkpoint.py",
+    "--checkpoint",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth",
+    "--checkpoint-sha256",
+    "3e4429c89108a0687eb921455c80586476505716eb26555cd02e5f44ae20e1c0",
+    "--base-model-dir",
+    "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+    "--base-model-sha256",
+    "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+    "--test-glob",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr",
+    "--statistics",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+    "--sequences-bed",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+    "--targets",
+    "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "--model-type",
+    "finetuned",
+    "--outdir",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/evaluation",
+    "--repo-root",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+    "--batch-size",
+    "2",
+    "--seed",
+    "43",
+    "--rc-tta",
+    "--training-amp-mode",
+    "bf16",
+    "--model-selection-statement",
+    "Mammalian-pretrained initialization; all 176 Arabidopsis tracks; seed 43; validation-selected checkpoint; early stopping triggered; held-out test excluded from training and model selection."
+  ],
+  "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth",
+  "checkpoint_sha256": "3e4429c89108a0687eb921455c80586476505716eb26555cd02e5f44ae20e1c0",
+  "checkpoint_strict_load": {
+    "succeeded": true,
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "base_model_identifier": "EleutherAI/enformer-official-rough",
+  "base_model_revision": "affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_directory": "/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c",
+  "base_model_weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+  "repository": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer",
+  "git_branch": "publication-audit-hpc",
+  "git_commit": "14fda5419a33b608ee5b47c35f8cd53e0be32700",
+  "git_status_short": "?? publication_controls_20260727/README.md\n?? publication_controls_20260727/STATUS.json\n?? publication_controls_20260727/figures/\n?? publication_controls_20260727/report/\n?? publication_controls_20260727/results/\n?? publication_controls_20260727/run_manifest.json\n?? publication_controls_20260727/runs/\n?? publication_controls_20260727/scripts/evaluate_full176_seed_pair.sh\n?? publication_controls_20260727/scripts/run_full176_seed_pair.sh\n?? publication_controls_20260727/tables/",
+  "dataset": {
+    "test_glob": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr",
+    "test_files": [
+      {
+        "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-0.tfr",
+        "sha256": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a"
+      }
+    ],
+    "statistics": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+    },
+    "sequences_bed": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    "targets": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    "selected_targets": null
+  },
+  "software": {
+    "python": "3.10.8",
+    "torch": "2.7.0+cu126",
+    "torch_cuda": "12.6",
+    "cudnn": 90501,
+    "numpy": "1.26.4",
+    "scipy": "1.15.2"
+  },
+  "gpu": {
+    "name": "NVIDIA H200",
+    "count": 1,
+    "cuda_visible_devices": "0"
+  },
+  "architecture": {
+    "num_tracks": 176,
+    "post_transformer_embed": false,
+    "output_activation": "Softplus",
+    "sequence_length": 196608,
+    "target_length": 896
+  },
+  "evaluation": {
+    "test_examples": 46,
+    "target_bins": 896,
+    "tracks": 176,
+    "model_type": "finetuned",
+    "mean_pearson": 0.7058954052627087,
+    "median_pearson": 0.7282316386699677,
+    "finite_pearson_tracks": 176,
+    "mean_spearman": 0.6895623412749307,
+    "median_spearman": 0.7059049101894334,
+    "finite_spearman_tracks": 176,
+    "mean_poisson_nll_full": 1.9563308549509273,
+    "undefined_pearson_tracks": 0,
+    "undefined_spearman_tracks": 0,
+    "per_track_metrics_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/evaluation/per_track_metrics.tsv",
+    "minimum_pearson": 0.4102061986923218,
+    "maximum_pearson": 0.8423478007316589,
+    "minimum_spearman": 0.16490647723200422,
+    "maximum_spearman": 0.8319599780632555,
+    "assay_groups": {
+      "ATAC": {
+        "track_count": 64,
+        "mean_pearson": 0.722106714732945,
+        "median_pearson": 0.7370578944683075,
+        "mean_spearman": 0.7030129945410424,
+        "median_spearman": 0.7222873930405311
+      },
+      "CAGE": {
+        "track_count": 3,
+        "mean_pearson": 0.5821311871210734,
+        "median_pearson": 0.5807406902313232,
+        "mean_spearman": 0.42987443383549273,
+        "median_spearman": 0.42828032112834014
+      },
+      "CHIP": {
+        "track_count": 109,
+        "mean_pearson": 0.6997831928620645,
+        "median_pearson": 0.7129049301147461,
+        "mean_spearman": 0.6888120835986661,
+        "median_spearman": 0.7028880940269675
+      }
+    },
+    "rc_tta": true,
+    "model_selection_statement": "Mammalian-pretrained initialization; all 176 Arabidopsis tracks; seed 43; validation-selected checkpoint; early stopping triggered; held-out test excluded from training and model selection."
+  },
+  "numerical_precision": {
+    "training_amp_mode": "bf16",
+    "evaluation_autocast_enabled": true,
+    "evaluation_autocast_device_type": "cuda",
+    "evaluation_autocast_dtype": "bfloat16",
+    "prediction_tensor_dtype_after_autocast": "float32",
+    "poisson_nll_accumulation_input_dtype": "float32",
+    "numpy_storage_dtype": "float32",
+    "correlation_input_dtype": "float32",
+    "training_and_evaluation_precision_are_distinct": true
+  },
+  "activation_contract": {
+    "model_type": "finetuned",
+    "wrapper": "HeadAdapterWrapper",
+    "model_output": "nonnegative_poisson_rate",
+    "internal_activation": "Softplus",
+    "evaluator_side_activation": null,
+    "activation_count": 1
+  }
+}

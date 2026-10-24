@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "canonical_only": true,
+  "dataset_id": "dataset_403c3e65774b1253",
+  "panel_a_median": 0.02485463731785468,
+  "panel_b_median": 0.19615490429706514,
+  "panel_d_display_pearson": {
+    "high": 0.8400915508468643,
+    "intermediate": 0.5333841960483521,
+    "near_zero": 0.035487215121204084
+  },
+  "outputs": {
+    "Fig1.pdf": {
+      "size": 67372,
+      "sha256": "6ec59b1e006eedfa48dc600c05d3e516ba6cccc52f12457bba5fa591bb943b99"
+    },
+    "Fig1.svg": {
+      "size": 160235,
+      "sha256": "d65aabd5c90d3ac6e564f423a40957766fa7dc06a6f53afc2ba8dbc84f00168c"
+    },
+    "Fig1.png": {
+      "size": 314680,
+      "sha256": "dae296bc5f3e54d6196a112228472137b4f434446341bcbdd08fd7a9c48c4b2f"
+    }
+  }
+}

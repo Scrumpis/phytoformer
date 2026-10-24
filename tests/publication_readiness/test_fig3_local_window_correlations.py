@@ -26,6 +26,7 @@ def _display_bins(path):
     ])
 
 
+@pytest.mark.hpc
 @pytest.mark.skipif(not AUDIT.exists(), reason="canonical Figure 3 artifacts unavailable")
 def test_fig3b_window_correlations_match_independent_bigwig_calculation():
     """Detect broader-region reuse, geometry shifts, or pair-order changes."""

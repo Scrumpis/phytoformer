@@ -1,0 +1,114 @@
+{
+  "created_utc": "2026-07-27T21:24:49.744566+00:00",
+  "root": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727",
+  "git": {
+    "commit": "526b4efc30d4a30346d9a705ee78d3e488bf871f",
+    "branch": "publication-audit-hpc",
+    "status_short": "M PUBLICATION_STATUS.md\n M plots/fig2a_track_correlation_histogram.R\n M plots/fig2c_genomic_tracks.R\n?? publication_controls_20260727/\n?? revalidation/extract_fig2c_heldout_tracks.py"
+  },
+  "hardware": {
+    "nvidia_smi": "NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver. Make sure that the latest NVIDIA driver is installed and running.",
+    "cuda_visible_devices": "0",
+    "cpu_count": 192
+  },
+  "environment": {
+    "python": "3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]",
+    "platform": "Linux-5.15.0-173-generic-x86_64-with-glibc2.35",
+    "executable": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python"
+  },
+  "inputs": [
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/eval_zero_shot/pairwise_metrics_updated_targets.tsv",
+      "exists": true,
+      "size": 605332272,
+      "sha256": "44ee6010fcd3fe329109617f1e987a3a16bd5e47f883c329c76fe04ea4dc74d1"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/zeroshot/preds_list.tsv",
+      "exists": true,
+      "size": 576088,
+      "sha256": "a1ed66e32ef2f628bc1b2da3d551fcff2297a775450d4580e8d57f2f97894506"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/athaliana.Chr4_9292529-18585056.win4096.nonoverlap.bed",
+      "exists": true,
+      "size": 59272,
+      "sha256": "3b2b71dfae46bbad1851c37a4ec307212fc0d585c9ffc825b91fcb197cbb199d"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.fa",
+      "exists": true,
+      "size": 120635709,
+      "sha256": "6d1af248f5361fadac8d177fc33bb907314596defccad4e317b75704f312ea60"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/data/GCF_000001735.4_TAIR10.1_genomic_clean.gff",
+      "exists": true,
+      "size": 450705659,
+      "sha256": "3243386483ba94caed8189682e18b512d2b1a4b937fc2b2b923d619750005eaf"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+      "exists": true,
+      "size": 211,
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+      "exists": true,
+      "size": 15792,
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+      "exists": true,
+      "size": 44346,
+      "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets/tair10_targets_2_rep1.txt",
+      "exists": true,
+      "size": 1216,
+      "sha256": "3559ef5d85ece72718b782f6117e1301ef78386ad57e13ee43e03b7d5261915d"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/tair10_targets_2_rep1/finetuned/attempts/attempt_1_seed42/tair10_targets_2_rep1_finetuned.pth",
+      "exists": true,
+      "size": 1005229533,
+      "sha256": "7c30f0a70c6d5bc6fd8ba8b97ca66bc61a1917d6afe5e07bcaaeb2d3d4ff69fa"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets/tair10_targets_2_rep2.txt",
+      "exists": true,
+      "size": 870,
+      "sha256": "de3f168b6ceb6cc186f2e5821f42fd75f1578a82b1eace7a583a67d22bb2110d"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/tair10_targets_2_rep2/finetuned/attempts/attempt_1_seed42/tair10_targets_2_rep2_finetuned.pth",
+      "exists": true,
+      "size": 1005229533,
+      "sha256": "25b08f84cadeb7da3dfba827e9ee6b91b90966ad4b58d2a3e554031014500e06"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets/tair10_targets_2_rep3.txt",
+      "exists": true,
+      "size": 1115,
+      "sha256": "e21482175d8590c0e8ea351a82e46af74b7a88cb3c00381039a1899eed881253"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/subset_grid_lr1e-4_final_20260724/tair10_targets_2_rep3/finetuned/attempts/attempt_1_seed42/tair10_targets_2_rep3_finetuned.pth",
+      "exists": true,
+      "size": 1005229533,
+      "sha256": "dcdffe692da128fbb5aac56ce5ff1665bf24f67854289bbee5ff210ef9e742f8"
+    }
+  ],
+  "canonical_model": {
+    "constructor": "enformer_pytorch.from_pretrained + HeadAdapterWrapper(post_transformer_embed=False, output_activation=Softplus)",
+    "checkpoint_revision": "affe5713ae9017460706a44108289b13c5fee16c",
+    "checkpoint_weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c"
+  },
+  "seeds": {
+    "controls": 20260727,
+    "canonical_training": 42
+  }
+}

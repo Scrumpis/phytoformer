@@ -1,70 +1,54 @@
-> Publication artifacts and scientific lineage: see [CANONICAL_SCIENTIFIC_MANIFEST.md](CANONICAL_SCIENTIFIC_MANIFEST.md) and its JSON authority. Use those exact files for the Nature Genetics submission.
+# Phytoformer
 
-> Current reviewed additional analyses (H2A.Z, full-model seed repeats, Fig1 donor structure, runtimes): [CURRENT_ANALYSIS_RESULTS.md](CURRENT_ANALYSIS_RESULTS.md). Includes Git-tracked numerical records, provenance, final HPC output paths, and explicit manuscript-selection status.
+Phytoformer adapts mammalian Enformer representations to plant regulatory signal prediction.
+This research checkout contains manuscript workflows, reusable software, and preserved experimental history.
 
-> Figure 2: frozen approved scratch-overlay artwork in `manuscript/figure2_canonical_20261012/`. Figure 3: active v15 heatmap candidate, **unfrozen**. Follow the manifest; preserve historical packages.
+Start with [repository map](docs/REPOSITORY_MAP.md), [manuscript reproduction](docs/MANUSCRIPT_REPRODUCTION.md),
+and [scientific status](docs/SCIENTIFIC_STATUS.md). Agents should read [AGENTS.md](AGENTS.md)
+and [agent guide](docs/AGENT_GUIDE.md).
 
-# Containerized Enformer Workflow
-An end-to-end Enformer workflow for predicting and analyzing cis-regulatory patterns in any eukaryotic data.
-<p align="center">
-    <img width="365" height="512" alt="image" src="https://github.com/user-attachments/assets/2bf850ed-e70e-46f5-a45b-892b345d4bd3" />
-</p>
-  
-## Repo Structure
+The [scientific manifest](CANONICAL_SCIENTIFIC_MANIFEST.json) binds approved panel data,
+models, checkpoints and artwork. Figures 1 and 2 are frozen; Figure 3 is an **unfrozen v16 candidate**.
+Historical manifest statements that the current manuscript is unavailable are superseded by the
+[2026-10-23 draft reconciliation](docs/PUBLICATION_READINESS.md).
+
+| Task | Implementation / instructions |
+|---|---|
+| Prepare signal tracks and leakage-safe TFRecords | [preprocess](preprocess/README.md) |
+| Fine-tune plant heads | `finetune/finetune_enformer.py` |
+| Strict held-out checkpoint evaluation | `revalidation/evaluate_publication_checkpoint.py` |
+| Predict another genome | `zero_shot/run_zero_shot.py` |
+| Compare predicted and observed tracks | `zero_shot/eval_zero_shot.py` |
+| Reproduce manuscript panels | [reproduction guide](docs/MANUSCRIPT_REPRODUCTION.md) |
+| H2A.Z / seed-repeat research | `research/experiments/` and [reviewed results](CURRENT_ANALYSIS_RESULTS.md) |
+
+Use the recorded containers, not a newly resolved environment. Build recipes remain at
+`zero_shot/docker/Dockerfile`, `preprocess/docker/basenji-preprocess/Dockerfile`, and `plots/Dockerfile`;
+recorded hardware/packages are in `reproducibility/`. These recipes are not substitutes for
+historical image hashes. Local HPC paths are in ignored `PUBLICATION_PATHS.local.yaml`.
+See the [command ledger](revalidation/PUBLICATION_COMMAND_LEDGER.md) for recorded Singularity usage.
+No checkpoint or raw-data download is needed for structural checks:
+
+```bash
+python tools/validate_repository_structure.py
+python analysis_records/20261022/verify_record.py
+# In the existing scientific environment:
+python -m pytest -m "not hpc" tests/publication_readiness tests/h2az_only tests/reorganization tests/integration
 ```
-├── annotation/ - experimental analysis for paper
-    ├── README.md
-    ├── scripts
-├── evaluation/ (move within finetuning)
-   ├── README.md
-   ├── scripts
-├── finetune/
-    ├── README.md
-    ├── scripts
-├── preprocess/
-    ├── README.md
-    ├── scripts
-├── reproducibility/
-    ├── GPU and container info
-├── README.md
-├── zeroshot/
-    ├── README.md
-    ├── scripts
-```
 
-## Setup
-Clone repo
-```
-git clone https://github.com/Scrumpis/phytoformer
-```
-Update scripts to current repo version (if needed). From within phytoformer directory...
-```
-git pull
-```
-- Follow README instructions within each task's subdirectory to set them up.
-- If using _A. thaliana_ fine-tuned model or wanting access to any other data used with this publication, download from Zenodo DOI:[10.5281/zenodo.20388787](https://zenodo.org/uploads/20388787).
+Tests establish bounded contracts, not biological validity. Full reproduction needs the original
+references, target tracks, TFRecords, model weights and containers; their availability is recorded in
+the reproduction guide. Do not rerun writing workflows into frozen output directories.
 
-## Zero-Shot Usage
-- run_zero_shot.py: Predict tracks from either base (human & mouse) or fine-tuned enformer (input checkpoint) on input genome
-- eval_zero_shot.py: Compare predicted and true BigWigs for a new species, genotype, etc.
+Earlier paths are relative compatibility symlinks; physical ownership is described in the map.
+No source or scientific artifact was intentionally deleted. See [reorganization report](docs/REORGANIZATION_REPORT.md)
+for byte-level accounting and [release blockers](docs/PUBLICATION_READINESS.md).
 
-## Fine-Tuning Usage
-### 1. Preprocessing
-- entrez: Get NCBI species of interest ChIP and ATAC metadata
-- geo_metadata.R: Append GEO growth protocol, genotype, and other biological metadata
-- filter_metadata: Filter for features of interest (genotype, tissue, etc.)
-- sra_download: Download SRRs of interest
-- trim/qc: Fastp trim and QC (optional FastQC)
-- align_dedup.sh: Regulomic data bwa-mem2 alignment to genome with loose multimapping
-- bam_cov.py: Normalization and conversion of bams into BigWigs
-- average_bws: Collapses replicates into a single BigWig for increased coverage and more generalizable values
-- create_targets: Create targets.txt file containing data for each track to be used for fine-tuning
-- basenji_data.py: Generate TensorFlowRecord files from BigWigs
+Post-reorganization review: [final integration audit](docs/FINAL_INTEGRATION_AUDIT.md).
+Portable structural checks exclude explicitly inventoried local artifacts; use
+`python tools/validate_repository_structure.py --include-local-artifacts` to verify them in this full worktree.
 
-### 2. Fine-tuning
-- enformer_finetune: Takes input TFRs
-
-### Annotation
-
-### Run notes
-- Must have scaffolds >198kbp to use this tool.
+Integration does not confer publication or redistribution approval. Figure3 draft statistics still
+require reconciliation; licensing, bundled Arial font rights and external artifact deposition remain
+release blockers. A Git archive currently includes those fonts. Do not use a repository archive as a
+public release package before resolving the [release limitations](docs/FINAL_INTEGRATION_AUDIT.md).

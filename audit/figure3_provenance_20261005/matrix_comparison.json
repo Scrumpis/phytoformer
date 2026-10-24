@@ -1,0 +1,44 @@
+{
+  "H3K4me3": {
+    "dimensions": [
+      176
+    ],
+    "max_abs_difference": 0.25488123354365677,
+    "unequal": 176,
+    "bitwise_identical": false,
+    "heatmap_vs_new_max_abs_difference": 0.0,
+    "heatmap_vs_new_bitwise_identical": true,
+    "reference_above_0_5": 21,
+    "current_above_0_5": 23,
+    "reference_scaffolds": [
+      "14"
+    ],
+    "reference_bins": [
+      "1546078"
+    ],
+    "current_bins": [
+      "1546078"
+    ]
+  },
+  "H3K27me3": {
+    "dimensions": [
+      176
+    ],
+    "max_abs_difference": 0.3088363466976425,
+    "unequal": 176,
+    "bitwise_identical": false,
+    "heatmap_vs_new_max_abs_difference": 0.0,
+    "heatmap_vs_new_bitwise_identical": true,
+    "reference_above_0_5": 0,
+    "current_above_0_5": 0,
+    "reference_scaffolds": [
+      "14"
+    ],
+    "reference_bins": [
+      "1546078"
+    ],
+    "current_bins": [
+      "1546078"
+    ]
+  }
+}

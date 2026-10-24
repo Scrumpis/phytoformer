@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "parent_and_sources_unchanged": true,
+  "statistics_unchanged": true,
+  "panels_a_d_byte_identical": true,
+  "b_exactly_restored_to_no_legend_version": true,
+  "c_main_data_geometry_unchanged": true,
+  "icon_separation_before": 0.48,
+  "icon_separation_after": 0.22,
+  "label_separation": 0.48
+}

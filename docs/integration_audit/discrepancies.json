@@ -1,0 +1,258 @@
+[
+  {
+    "manuscript_statement": "L220: best output reached median r=0.572 /0.432",
+    "source_evidence": "Current global pairwise matrix maxima0.629785/0.466426; historical August31 maxima0.571851/0.432322",
+    "verification": "Verified",
+    "likely_cause": "August31 numerical fingerprint plus maximum/median wording error",
+    "recommended_correction": "Report maximum across176 outputs0.630/0.466; if medians are intended, define assay populations separately",
+    "scientific_consequence": "Quantitative correction; stronger maxima; does not establish a different biological mechanism"
+  },
+  {
+    "manuscript_statement": "L242\u2013244: H3K27ac\u2192H3K4me3 median 0.537",
+    "source_evidence": "352-row current matrix; exact artwork-ID/cell agreement; median=0.612487299197",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "Replace with 0.612 for current lineage",
+    "scientific_consequence": "Changes quantitative assay comparison; broad active-mark transfer remains descriptive"
+  },
+  {
+    "manuscript_statement": "L242\u2013244: H3K9ac\u2192H3K4me3 median 0.460",
+    "source_evidence": "352-row current matrix; exact artwork-ID/cell agreement; median=0.489455748410",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "Replace with 0.489 for current lineage",
+    "scientific_consequence": "Changes quantitative assay comparison; broad active-mark transfer remains descriptive"
+  },
+  {
+    "manuscript_statement": "L242\u2013244: H3K36me3\u2192H3K4me3 median 0.352",
+    "source_evidence": "352-row current matrix; exact artwork-ID/cell agreement; median=0.413549590116",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "Replace with 0.414 for current lineage",
+    "scientific_consequence": "Changes quantitative assay comparison; broad active-mark transfer remains descriptive"
+  },
+  {
+    "manuscript_statement": "L242\u2013244: H3K4me3\u2192H3K4me3 median 0.519",
+    "source_evidence": "352-row current matrix; exact artwork-ID/cell agreement; median=0.538719686435",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "Replace with 0.539 for current lineage",
+    "scientific_consequence": "Changes quantitative assay comparison; broad active-mark transfer remains descriptive"
+  },
+  {
+    "manuscript_statement": "L244:21/176 outputs exceed0.5",
+    "source_evidence": "Current matrix23/176; historical matrix21/176",
+    "verification": "Verified",
+    "likely_cause": "August31 numerical fingerprint",
+    "recommended_correction": "23/176",
+    "scientific_consequence": "Numerical correction"
+  },
+  {
+    "manuscript_statement": "L246/250: H3K27me3\u2192H3K27me3 median0.345",
+    "source_evidence": "Current matrix/artwork median0.395967478740",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "0.396",
+    "scientific_consequence": "Quantitative correction; H2A.Z association remains positive, not causal"
+  },
+  {
+    "manuscript_statement": "L246/250: H2AZ\u2192H3K4me3 median0.285",
+    "source_evidence": "Current matrix/artwork median0.281220719844",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "0.281",
+    "scientific_consequence": "Quantitative correction; H2A.Z association remains positive, not causal"
+  },
+  {
+    "manuscript_statement": "L246/250: H2AZ\u2192H3K27me3 median0.134",
+    "source_evidence": "Current matrix/artwork median0.245503001617",
+    "verification": "Verified",
+    "likely_cause": "Exact historical August31 rounding fingerprint",
+    "recommended_correction": "0.246",
+    "scientific_consequence": "Quantitative correction; H2A.Z association remains positive, not causal"
+  },
+  {
+    "manuscript_statement": "L253\u2013255: active local r0.70\u20130.82; repressive0.81; H2A.Z0.41/0.60",
+    "source_evidence": "Current seven local correlations independently re-extracted from exact-coordinate BigWigs on25bp display bins; active0.750739\u20130.877881; repressive0.777115; H2A.Z0.380491/0.637553",
+    "verification": "Verified",
+    "likely_cause": "Older browser-source lineage",
+    "recommended_correction": "Active0.75\u20130.88; repressive0.78; H2A.Z0.38/0.64; disclose25bp display aggregation and illustrative selection",
+    "scientific_consequence": "Changes local labels; does not establish representative performance"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K4me3 top0.1% enrichment84\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=0.000000000000; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 0.000\u00d7 at top0.1%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K4me3 top0.5% enrichment30\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=6.097555599639; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 6.098\u00d7 at top0.5%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K4me3 top1% enrichment22.4\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=12.868467636420; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 12.868\u00d7 at top1%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K4me3 top2% enrichment16.3\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=13.463564711818; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 13.464\u00d7 at top2%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K27me3 top0.5% enrichment8.2\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=6.970193252538; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 6.970\u00d7 at top0.5%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L260\u2013263: H3K27me3 top1% enrichment11.8\u00d7",
+    "source_evidence": "Current95-window test table; K*N/(n_true*n_pred)=13.359537067365; saved BED intersections independently checked",
+    "verification": "Verified",
+    "likely_cause": "Historical whole-genome84\u00d7 fingerprint; checkpoint/channel/population differ from current held-out test design",
+    "recommended_correction": "Report 13.360\u00d7 at top1%; preserve count-based denominator/ties",
+    "scientific_consequence": "The84\u00d7 at0.1% claim and strongest-at-most-stringent active-peak explanation are unsupported by current lineage; revise interpretation"
+  },
+  {
+    "manuscript_statement": "L263: H3K27me3 peaks at1%",
+    "source_evidence": "Current full12-threshold grid must be described from current counts;1%=13.359537\u00d7",
+    "verification": "Verified numeric point; peak location checked in supplied JSON",
+    "likely_cause": "Historical curve interpretation",
+    "recommended_correction": "Review current full curve; do not reuse old maximum/biological architecture explanation",
+    "scientific_consequence": "Mechanistic attribution remains untested"
+  },
+  {
+    "manuscript_statement": "L363\u2013364/410:196608-bp signal windows,80/10/10 splits",
+    "source_evidence": "Current BEDs/statistics: input196608; target114688=896\u00d7128,crop40960/flank;473/46/46,761/92/95; zero full-context cross-split overlaps previously checked",
+    "verification": "Verified geometry/counts from manifests/BED; serialized padding/homology not certified",
+    "likely_cause": "Conflating input with target and nominal pre-filter split ratios",
+    "recommended_correction": "Specify input/target widths, resulting counts, full-context filtering and retained split-priority procedure",
+    "scientific_consequence": "Reproducibility and evaluation population; no new leakage detected"
+  },
+  {
+    "manuscript_statement": "L389\u2013406: technical replicates averaged; singleton experiments excluded",
+    "source_evidence": "Targets/group identifiers document averaged contributors; technical versus biological independence is not established for every group",
+    "verification": "Unverified as universal statement",
+    "likely_cause": "Overgeneralizing curated grouping",
+    "recommended_correction": "Use replicate-group averaging; state supported replicate type per source; audit singleton exclusions from original grouping logs",
+    "scientific_consequence": "Affects unit of replication and uncertainty interpretation"
+  },
+  {
+    "manuscript_statement": "L399: fastp1.0.1",
+    "source_evidence": "Repository build recipe FROM staphb/fastp:0.24.1; executed raw-read binary not revalidated",
+    "verification": "Conflict in documentation/build recipe; actual version unverified",
+    "likely_cause": "Unsealed raw-read software version",
+    "recommended_correction": "Recover original processing logs/image digest before specifying binary version",
+    "scientific_consequence": "Provenance, potentially preprocessing reproducibility"
+  },
+  {
+    "manuscript_statement": "L400:TAIR10 accessionGCF_020379485.1",
+    "source_evidence": "Local reference identity uses filenameGCF_000001735.4_TAIR10.1_genomic_clean.fa; no assembly-equivalence claim inferred from names",
+    "verification": "Verified filename discrepancy; accession equivalence unresolved",
+    "likely_cause": "Reference identifier transcription or different raw source",
+    "recommended_correction": "Reconcile accession/assembly using original FASTA headers/source archive and digest",
+    "scientific_consequence": "Potential coordinate-reference interpretation; no assembly swap performed"
+  },
+  {
+    "manuscript_statement": "L427: ambiguous bases excluded",
+    "source_evidence": "Executed trainer one-hot encodes5 codes then slices4 channels, leaving code4 all-zero; not evidence ambiguous windows/bases removed",
+    "verification": "Verified code",
+    "likely_cause": "Loose wording",
+    "recommended_correction": "Ambiguous base code represented as all-zero four-channel vector; distinguish window filtering",
+    "scientific_consequence": "Sequence semantics; no computational correction"
+  },
+  {
+    "manuscript_statement": "L429\u2013430:5131 human outputs; genome-wide correlation",
+    "source_evidence": "Frozen Figure1 has5313\u00d7176=935088 pairs from46 held-out windows; frozen maxima independently verified",
+    "verification": "Verified",
+    "likely_cause": "Typo and evaluation-scope generalization",
+    "recommended_correction": "5313 human outputs; pooled bins from46 held-out windows",
+    "scientific_consequence": "Changes evaluation scope and generalization wording"
+  },
+  {
+    "manuscript_statement": "L436:120000-step warmup",
+    "source_evidence": "Hash-checked canonical protocol specifies625 optimizer updates; launch wrapper at recorded Git commit passes625; executed historical trainer default5000 would require override",
+    "verification": "Verified recorded protocol/wrapper; exact original full argv not independently recovered here",
+    "likely_cause": "Conflating probe optimization budget with full-model warmup",
+    "recommended_correction": "625 accumulation-adjusted optimizer updates for full176 protocol; document probe schedules separately",
+    "scientific_consequence": "Training reproducibility; avoid overstating runtime-level evidence"
+  },
+  {
+    "manuscript_statement": "L437:maximum60epochs",
+    "source_evidence": "Executed provenance max_epochs100; log reaches74; selected66; trainer/log hashes reverified",
+    "verification": "Verified",
+    "likely_cause": "Historical trainer default versus actual override",
+    "recommended_correction": "Maximum100; validation-selected66, stopped74",
+    "scientific_consequence": "Checkpoint/training identity"
+  },
+  {
+    "manuscript_statement": "L432\u2013440:Adam2e-4,batch2\u00d78,clip0.2,RC,jitter\u00b13",
+    "source_evidence": "Recorded config and executed trainer support these; log confirms shape2\u00d7196608\u00d74 and2\u00d7896\u00d7176 plus effective batch16",
+    "verification": "Supported; not re-trained",
+    "likely_cause": "No discrepancy in listed values",
+    "recommended_correction": "Retain; distinguish final FP16 model from BF16 subset protocol",
+    "scientific_consequence": "Protocol clarity"
+  },
+  {
+    "manuscript_statement": "L446\u2013449: nested subset prefixes across sizes",
+    "source_evidence": "Frozen subset_tracks.tsv independently checked:18/18 adjacent-size comparisons nested across3 replicates",
+    "verification": "Verified; no discrepancy",
+    "likely_cause": "N/A",
+    "recommended_correction": "Retain nesting statement; clarify dependence across subset sizes",
+    "scientific_consequence": "Do not treat sizes as independent selections"
+  },
+  {
+    "manuscript_statement": "L465/468:identical hyperparameters/optimization;LR=X",
+    "source_evidence": "Frozen subset workflowBF16/Adam1e-4 versus full176FP16/Adam2e-4; converged cached-head probes have separate optimization schedules",
+    "verification": "Verified distinct recorded workflows",
+    "likely_cause": "Methods placeholders and conflating full/head-only protocols",
+    "recommended_correction": "Fill separate protocols, checkpoints, budgets and selection rules from panel2b records",
+    "scientific_consequence": "Comparative interpretation and reproducibility"
+  },
+  {
+    "manuscript_statement": "L458\u2013479:same evaluation procedure across experiments",
+    "source_evidence": "Figure1 held-out46-window pairwise; Figure2 RC-TTA TFRecord evaluation; Figure3a global BigWig;3b25bp display bins;3c95 test windows after92-window validation channel selection",
+    "verification": "Verified code/table design",
+    "likely_cause": "Overgeneralized shared pipeline description",
+    "recommended_correction": "Describe each population, aggregation, activation and RC/TTA setting separately",
+    "scientific_consequence": "Evaluation semantics and target-label use"
+  },
+  {
+    "manuscript_statement": "L474\u2013485:no further training; best matching outputs",
+    "source_evidence": "Weights unchanged but same-mark channels42/81 selected using A.lyrata validation labels; target-derived softclip192 used",
+    "verification": "Verified selector/provenance; model inference not rerun",
+    "likely_cause": "Omitted distinction between weight transfer and output selection",
+    "recommended_correction": "Zero-shot weights with validation-guided same-mark channel selection; held-out retrieval only",
+    "scientific_consequence": "Weakens any label-free selection claim; held-out test design remains"
+  },
+  {
+    "manuscript_statement": "L487:Tidyverseversion4.3.3",
+    "source_evidence": "4.3.3 is plotting image R tag; hostR4.3.2; exact executed package versions not newly inspected because container cannot start",
+    "verification": "Partly verified; package/version statement unsupported",
+    "likely_cause": "R/image version confused with tidyverse package version",
+    "recommended_correction": "Report actual R and package lock versions from publication runtime",
+    "scientific_consequence": "Provenance"
+  },
+  {
+    "manuscript_statement": "L503\u2013504:all data/checkpoints on Zenodo",
+    "source_evidence": "No remote deposit audit performed; current model is trained on A.thaliana and applied to A.lyrata, not an A.lyrata-trained model",
+    "verification": "Unverified deposition completeness; lineage wording misleading",
+    "likely_cause": "Availability section not reconciled",
+    "recommended_correction": "Inventory deposited artifacts/digests and distinguish target-species predictions from trained checkpoints",
+    "scientific_consequence": "Public reproducibility and model identity"
+  }
+]

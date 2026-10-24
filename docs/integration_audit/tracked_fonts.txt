@@ -1,0 +1,2 @@
+plots/ArialBold.ttf
+plots/arial.ttf

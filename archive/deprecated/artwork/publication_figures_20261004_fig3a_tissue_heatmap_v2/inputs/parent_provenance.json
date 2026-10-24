@@ -1,0 +1,45 @@
+{
+  "sources_sha256": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/preprocess/athaliana_tair10_targets.txt": "2a8bc902ee3468e041a28229839da1778ce1d8a989251a6233b058fab4254566",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_whole_genome/per_target/idx1__SRR1162929_avg2/rankings.tsv": "b2a27f754179d204a753c0cf4ecadb1ce9133f00c9413b7606aef43577397831",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_whole_genome/per_target/idx0__SRR1162931_avg2/rankings.tsv": "8f42c96d2503e447951513d53563ae85d3e3fcf35d2038493bb74d8ed309b7d5",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.svg": "fefde3dd53b0428ee7b0a9816a789cbfbcdbec5e9f6e2bb876bd702889fc1495",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.pdf": "0dbf5c5206c49a1b1b5b28ccc8c287589949c565ced89fdef71484d04ca305ab",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/Fig3.png": "ba74839e891afb9861530b85437267f46b02dffb77fd3682f0f4d6569f733785",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/figure/EVALUATION_SUMMARY.json": "0f04d9832429a9d804dd98e30ac68bbf2d54d036eb7c94d19dc2293b0c8316b5"
+  },
+  "sorting": "assay order fixed; H3K4me3 by column 1 descending; H3K27me3 by column 2 descending; all others by maximum descending; ties by channel index",
+  "limits": [
+    -1,
+    1
+  ],
+  "canonical_lower_crop_pt": 140.0,
+  "panel_height_pt": 320,
+  "row_counts": {
+    "H3K36me3": 11,
+    "H3K9ac": 5,
+    "H3K27ac": 5,
+    "H3K4me3": 27,
+    "H2A.Z": 11,
+    "H3K27me3": 41,
+    "H3K4me1": 8,
+    "CAGE": 3,
+    "ATAC": 64,
+    "Other ChIP: H3": 1
+  },
+  "tissue_counts": {
+    "seedling": 91,
+    "leaf / rosette leaf": 37,
+    "unknown": 1,
+    "reproductive / seed": 20,
+    "shoot": 9,
+    "other": 8,
+    "root": 10
+  },
+  "experimental_counts": {
+    "standard / no explicit perturbation": 129,
+    "environmental or biological treatment": 32,
+    "mutant / transgenic / genetic perturbation": 6,
+    "unclear": 9
+  }
+}

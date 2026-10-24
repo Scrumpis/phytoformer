@@ -1,0 +1,133 @@
+{
+  "proposed_paths_count": 3412,
+  "proposed_regular_bytes": 307449632,
+  "original_tracked_destinations_missing": [],
+  "canonical_source_records": [
+    {
+      "panel": "1a",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/fig1a_overall_distribution_histogram.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/fig1a_overall_distribution_histogram.R",
+      "included": true
+    },
+    {
+      "panel": "1a",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "included": true
+    },
+    {
+      "panel": "1b",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/fig1b_best_match_histogram.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/fig1b_best_match_histogram.R",
+      "included": true
+    },
+    {
+      "panel": "1b",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "included": true
+    },
+    {
+      "panel": "1c",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/fig1c_best_match_categories.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/fig1c_best_match_categories.R",
+      "included": true
+    },
+    {
+      "panel": "1c",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "included": true
+    },
+    {
+      "panel": "1d",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/fig1d_genomic_tracks.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/fig1d_genomic_tracks.R",
+      "included": true
+    },
+    {
+      "panel": "1d",
+      "recorded_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "physical_path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+      "included": true
+    },
+    {
+      "panel": "2a",
+      "recorded_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "physical_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "included": true
+    },
+    {
+      "panel": "2a",
+      "recorded_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "physical_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "included": true
+    },
+    {
+      "panel": "2b",
+      "recorded_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "physical_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "included": true
+    },
+    {
+      "panel": "2b",
+      "recorded_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "physical_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "included": true
+    },
+    {
+      "panel": "2c",
+      "recorded_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "physical_path": "revalidation/figure2_publication/prepare_figure2.py",
+      "included": true
+    },
+    {
+      "panel": "2c",
+      "recorded_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "physical_path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+      "included": true
+    },
+    {
+      "panel": "3a",
+      "recorded_path": "plots/fig3a_alyrata_transfer_violin.R",
+      "physical_path": "plots/fig3a_alyrata_transfer_violin.R",
+      "included": true
+    },
+    {
+      "panel": "3b",
+      "recorded_path": "plots/fig3b_genomic_tracks.R",
+      "physical_path": "plots/fig3b_genomic_tracks.R",
+      "included": true
+    },
+    {
+      "panel": "3c",
+      "recorded_path": "annotation/regulatory_retrieval_metrics.py",
+      "physical_path": "annotation/regulatory_retrieval_metrics.py",
+      "included": true
+    },
+    {
+      "panel": "3c",
+      "recorded_path": "revalidation/run_retrieval_threshold_grid.py",
+      "physical_path": "revalidation/run_retrieval_threshold_grid.py",
+      "included": true
+    },
+    {
+      "panel": "3c",
+      "recorded_path": "revalidation/select_fig3c_channels.py",
+      "physical_path": "revalidation/select_fig3c_channels.py",
+      "included": true
+    },
+    {
+      "panel": "3c",
+      "recorded_path": "plots/fig3c_threshold_recovery.R",
+      "physical_path": "plots/fig3c_threshold_recovery.R",
+      "included": true
+    }
+  ],
+  "python_sources_parsed_excluding_explicit_original_backups": 377,
+  "python_errors": [],
+  "shell_sources_checked": 133,
+  "shell_errors": [],
+  "bounded_secret_signature_paths": [],
+  "limitations": "Content scan only; no comprehensive Git-history credential clearance. Snapshots use shared environment and external data must be tested separately."
+}

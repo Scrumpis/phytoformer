@@ -1,0 +1,2704 @@
+{
+  "matrix_statistics": {
+    "August31": [
+      {
+        "target": "H3K27me3",
+        "assay": "H2AZ",
+        "n": 11,
+        "median": 0.13394600554179834,
+        "maximum": 0.25595462303633076
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3",
+        "n": 1,
+        "median": 0.07093575843980787,
+        "maximum": 0.07093575843980787
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K27ac",
+        "n": 5,
+        "median": -0.10493769590350432,
+        "maximum": -0.060895453850286885
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K27me3",
+        "n": 41,
+        "median": 0.3450090861759748,
+        "maximum": 0.43232194264021107
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K36me3",
+        "n": 11,
+        "median": -0.1217100407253869,
+        "maximum": 0.018890575491220963
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K4me1",
+        "n": 8,
+        "median": -0.0019525255159460043,
+        "maximum": 0.048590486047785306
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K4me3",
+        "n": 27,
+        "median": -0.11372122611028303,
+        "maximum": 0.08225631910529362
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K9ac",
+        "n": 5,
+        "median": -0.10057011471899964,
+        "maximum": 0.13480939332637956
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28-35d) 16_8h 23C 2d_strat_4C",
+        "n": 2,
+        "median": 0.004274818103001151,
+        "maximum": 0.005609753968786801
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 16_8h 22C",
+        "n": 1,
+        "median": 0.04627795211472223,
+        "maximum": 0.04627795211472223
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 16_8h unopened_buds",
+        "n": 1,
+        "median": 0.19028448544245744,
+        "maximum": 0.19028448544245744
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 2d_strat_4C 16_8h 23C",
+        "n": 1,
+        "median": -0.013175880869309216,
+        "maximum": -0.013175880869309216
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (35-42d) 16_8h 22C",
+        "n": 1,
+        "median": 0.07733370605447,
+        "maximum": 0.07733370605447
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (35d-42d) 16_8h 22C",
+        "n": 1,
+        "median": 0.04730898996933546,
+        "maximum": 0.04730898996933546
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "germinating_seed 26h_light",
+        "n": 1,
+        "median": 0.12637382760979532,
+        "maximum": 0.12637382760979532
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "germinating_seed 6h_light",
+        "n": 1,
+        "median": 0.07097730665311189,
+        "maximum": 0.07097730665311189
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.05764820153698963,
+        "maximum": -0.05764820153698963
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.09235396021251321,
+        "maximum": -0.09235396021251321
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.07236643182494139,
+        "maximum": -0.07236643182494139
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light",
+        "n": 1,
+        "median": -0.02916241496963728,
+        "maximum": -0.02916241496963728
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.043192515783664884,
+        "maximum": -0.043192515783664884
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (28d) 12_12h 21C 0.45_humidity",
+        "n": 1,
+        "median": -0.06758692095649263,
+        "maximum": -0.06758692095649263
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C",
+        "n": 1,
+        "median": 0.078230256386568,
+        "maximum": 0.078230256386568
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_24h",
+        "n": 1,
+        "median": -0.017360647072868263,
+        "maximum": -0.017360647072868263
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_4h",
+        "n": 1,
+        "median": 0.0033740084152548526,
+        "maximum": 0.0033740084152548526
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_6h",
+        "n": 1,
+        "median": 0.02338922950870516,
+        "maximum": 0.02338922950870516
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_9h",
+        "n": 1,
+        "median": -0.030021617925297752,
+        "maximum": -0.030021617925297752
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_24h",
+        "n": 1,
+        "median": 0.057668025595384094,
+        "maximum": 0.057668025595384094
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_4h",
+        "n": 1,
+        "median": 0.09834817163611145,
+        "maximum": 0.09834817163611145
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_6h",
+        "n": 1,
+        "median": 0.1134451313209509,
+        "maximum": 0.1134451313209509
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_9h",
+        "n": 1,
+        "median": 0.07003268381469083,
+        "maximum": 0.07003268381469083
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_24h",
+        "n": 1,
+        "median": 0.11540272256020295,
+        "maximum": 0.11540272256020295
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_4h",
+        "n": 1,
+        "median": 0.04042670141717852,
+        "maximum": 0.04042670141717852
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_6h",
+        "n": 1,
+        "median": 0.08361996021706815,
+        "maximum": 0.08361996021706815
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_9h",
+        "n": 1,
+        "median": 0.08760793082022257,
+        "maximum": 0.08760793082022257
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (7d) 24_0h 25C",
+        "n": 1,
+        "median": 0.031339316731405574,
+        "maximum": 0.031339316731405574
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf 22C",
+        "n": 2,
+        "median": 0.14981321975462694,
+        "maximum": 0.34563180323716514
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.05366587464249126,
+        "maximum": 0.05366587464249126
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.028135171662919713,
+        "maximum": 0.028135171662919713
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "microspore",
+        "n": 1,
+        "median": 0.07646505187757613,
+        "maximum": 0.07646505187757613
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "pollen vegetative cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.1580338816616096,
+        "maximum": 0.1580338816616096
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "pollen_sperm_cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.1422433483765635,
+        "maximum": 0.1422433483765635
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) 130um_root_tip",
+        "n": 1,
+        "median": 0.259294929696673,
+        "maximum": 0.259294929696673
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) 16_8h 25C",
+        "n": 1,
+        "median": 0.04088959338005579,
+        "maximum": 0.04088959338005579
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) non_hair",
+        "n": 1,
+        "median": 0.07671389673383301,
+        "maximum": 0.07671389673383301
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.13123202086853616,
+        "maximum": 0.13123202086853616
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light",
+        "n": 1,
+        "median": 0.14766648534157278,
+        "maximum": 0.14766648534157278
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light",
+        "n": 1,
+        "median": 0.06793868767461722,
+        "maximum": 0.06793868767461722
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.0883361207367207,
+        "maximum": 0.0883361207367207
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_hair (7d)",
+        "n": 1,
+        "median": 0.13113817321206142,
+        "maximum": 0.13113817321206142
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_tip (7d) 16_8h 20C",
+        "n": 1,
+        "median": 0.25715915629082053,
+        "maximum": 0.25715915629082053
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_tip (7d) 16_8h 20C crude",
+        "n": 1,
+        "median": 0.19213021197803612,
+        "maximum": 0.19213021197803612
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seed dry",
+        "n": 1,
+        "median": 0.15763498116141098,
+        "maximum": 0.15763498116141098
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling",
+        "n": 1,
+        "median": 0.10992842561593556,
+        "maximum": 0.10992842561593556
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (10d)",
+        "n": 1,
+        "median": 0.189988262938779,
+        "maximum": 0.189988262938779
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (10d) 16_8h 23C 0.5_humidity",
+        "n": 1,
+        "median": -0.004591727435793196,
+        "maximum": -0.004591727435793196
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (11d) 16_8h 22C",
+        "n": 1,
+        "median": -0.0725765573456573,
+        "maximum": -0.0725765573456573
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12-14d) constant_light",
+        "n": 1,
+        "median": 0.21288301290163616,
+        "maximum": 0.21288301290163616
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C",
+        "n": 2,
+        "median": 0.020782376610580706,
+        "maximum": 0.09469799282835505
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C 3d_strat_4C",
+        "n": 1,
+        "median": -0.025332531976561812,
+        "maximum": -0.025332531976561812
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C ddm1",
+        "n": 1,
+        "median": 0.04333891015155606,
+        "maximum": 0.04333891015155606
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 23C 2d_strat_4C",
+        "n": 1,
+        "median": -0.023219737984556312,
+        "maximum": -0.023219737984556312
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1",
+        "n": 1,
+        "median": 0.03781476390876807,
+        "maximum": 0.03781476390876807
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 12_12h 22C",
+        "n": 1,
+        "median": 0.03130350338571914,
+        "maximum": 0.03130350338571914
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 21C 3d_strat_4C",
+        "n": 1,
+        "median": -0.08459163812153246,
+        "maximum": -0.08459163812153246
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_10min",
+        "n": 1,
+        "median": -0.08135984124877634,
+        "maximum": -0.08135984124877634
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_30min",
+        "n": 1,
+        "median": -0.08269535199635131,
+        "maximum": -0.08269535199635131
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 22C",
+        "n": 1,
+        "median": 0.0399372196857537,
+        "maximum": 0.0399372196857537
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.04063582284922223,
+        "maximum": 0.04063582284922223
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.019625469138956145,
+        "maximum": 0.019625469138956145
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 57h_light",
+        "n": 1,
+        "median": 0.15759334293259503,
+        "maximum": 0.15759334293259503
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "shoots (14d) 16_8h 22C",
+        "n": 1,
+        "median": -0.07495747862662937,
+        "maximum": -0.07495747862662937
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H2AZ",
+        "n": 11,
+        "median": 0.28523485150277533,
+        "maximum": 0.42540808023034604
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3",
+        "n": 1,
+        "median": -0.01292651416379239,
+        "maximum": -0.01292651416379239
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K27ac",
+        "n": 5,
+        "median": 0.5373165222359939,
+        "maximum": 0.5469913612763949
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K27me3",
+        "n": 41,
+        "median": -0.03155313158805853,
+        "maximum": 0.046033330206180785
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K36me3",
+        "n": 11,
+        "median": 0.3518095323447102,
+        "maximum": 0.4288926405507503
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K4me1",
+        "n": 8,
+        "median": 0.02325522635878015,
+        "maximum": 0.08439135088508529
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K4me3",
+        "n": 27,
+        "median": 0.5185897464280143,
+        "maximum": 0.5718508047858286
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K9ac",
+        "n": 5,
+        "median": 0.4597887160075426,
+        "maximum": 0.5384126837761073
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28-35d) 16_8h 23C 2d_strat_4C",
+        "n": 2,
+        "median": 0.09038212469379864,
+        "maximum": 0.09759050443882564
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 16_8h 22C",
+        "n": 1,
+        "median": 0.12012275422754029,
+        "maximum": 0.12012275422754029
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 16_8h unopened_buds",
+        "n": 1,
+        "median": 0.1309641863341197,
+        "maximum": 0.1309641863341197
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 2d_strat_4C 16_8h 23C",
+        "n": 1,
+        "median": 0.0891944594371422,
+        "maximum": 0.0891944594371422
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (35-42d) 16_8h 22C",
+        "n": 1,
+        "median": 0.10839725126402087,
+        "maximum": 0.10839725126402087
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (35d-42d) 16_8h 22C",
+        "n": 1,
+        "median": 0.07957426354821705,
+        "maximum": 0.07957426354821705
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "germinating_seed 26h_light",
+        "n": 1,
+        "median": 0.09102963146775457,
+        "maximum": 0.09102963146775457
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "germinating_seed 6h_light",
+        "n": 1,
+        "median": 0.08326307514846683,
+        "maximum": 0.08326307514846683
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.16562464982382438,
+        "maximum": 0.16562464982382438
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.17499803288792348,
+        "maximum": 0.17499803288792348
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.16285866196904972,
+        "maximum": 0.16285866196904972
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light",
+        "n": 1,
+        "median": 0.1370150855459812,
+        "maximum": 0.1370150855459812
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.12434162450653952,
+        "maximum": 0.12434162450653952
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (28d) 12_12h 21C 0.45_humidity",
+        "n": 1,
+        "median": 0.024859525488136667,
+        "maximum": 0.024859525488136667
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C",
+        "n": 1,
+        "median": 0.2345291357464486,
+        "maximum": 0.2345291357464486
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_24h",
+        "n": 1,
+        "median": 0.1125988299544221,
+        "maximum": 0.1125988299544221
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_4h",
+        "n": 1,
+        "median": 0.16930127042643922,
+        "maximum": 0.16930127042643922
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_6h",
+        "n": 1,
+        "median": 0.22659767578836057,
+        "maximum": 0.22659767578836057
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_9h",
+        "n": 1,
+        "median": 0.10957701164350099,
+        "maximum": 0.10957701164350099
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_24h",
+        "n": 1,
+        "median": 0.21575838633535174,
+        "maximum": 0.21575838633535174
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_4h",
+        "n": 1,
+        "median": 0.24427748303568342,
+        "maximum": 0.24427748303568342
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_6h",
+        "n": 1,
+        "median": 0.25878867380187903,
+        "maximum": 0.25878867380187903
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_9h",
+        "n": 1,
+        "median": 0.243348093997682,
+        "maximum": 0.243348093997682
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_24h",
+        "n": 1,
+        "median": 0.24368647304341112,
+        "maximum": 0.24368647304341112
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_4h",
+        "n": 1,
+        "median": 0.21804548971255025,
+        "maximum": 0.21804548971255025
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_6h",
+        "n": 1,
+        "median": 0.2519234392742704,
+        "maximum": 0.2519234392742704
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_9h",
+        "n": 1,
+        "median": 0.24137974382374697,
+        "maximum": 0.24137974382374697
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (7d) 24_0h 25C",
+        "n": 1,
+        "median": 0.1836957663221466,
+        "maximum": 0.1836957663221466
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf 22C",
+        "n": 2,
+        "median": 0.10990006743046693,
+        "maximum": 0.12335077698888029
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.15078731239625862,
+        "maximum": 0.15078731239625862
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.13174134235670196,
+        "maximum": 0.13174134235670196
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "microspore",
+        "n": 1,
+        "median": 0.17033434999321045,
+        "maximum": 0.17033434999321045
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "pollen vegetative cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.19432380711359104,
+        "maximum": 0.19432380711359104
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "pollen_sperm_cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.19874001928226862,
+        "maximum": 0.19874001928226862
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) 130um_root_tip",
+        "n": 1,
+        "median": 0.19699884873862963,
+        "maximum": 0.19699884873862963
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) 16_8h 25C",
+        "n": 1,
+        "median": 0.15748731282523076,
+        "maximum": 0.15748731282523076
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) non_hair",
+        "n": 1,
+        "median": 0.14452079557794026,
+        "maximum": 0.14452079557794026
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.16450498552330953,
+        "maximum": 0.16450498552330953
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light",
+        "n": 1,
+        "median": 0.17560560464805866,
+        "maximum": 0.17560560464805866
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light",
+        "n": 1,
+        "median": 0.12452719613561669,
+        "maximum": 0.12452719613561669
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.13692308736472728,
+        "maximum": 0.13692308736472728
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_hair (7d)",
+        "n": 1,
+        "median": 0.16472502481392992,
+        "maximum": 0.16472502481392992
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_tip (7d) 16_8h 20C",
+        "n": 1,
+        "median": 0.18703135114930902,
+        "maximum": 0.18703135114930902
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_tip (7d) 16_8h 20C crude",
+        "n": 1,
+        "median": 0.14089170494124695,
+        "maximum": 0.14089170494124695
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seed dry",
+        "n": 1,
+        "median": 0.1326516144512789,
+        "maximum": 0.1326516144512789
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling",
+        "n": 1,
+        "median": 0.10422645496476755,
+        "maximum": 0.10422645496476755
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (10d)",
+        "n": 1,
+        "median": 0.15782646286787894,
+        "maximum": 0.15782646286787894
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (10d) 16_8h 23C 0.5_humidity",
+        "n": 1,
+        "median": 0.12401484601089317,
+        "maximum": 0.12401484601089317
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (11d) 16_8h 22C",
+        "n": 1,
+        "median": 0.06249535953707508,
+        "maximum": 0.06249535953707508
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12-14d) constant_light",
+        "n": 1,
+        "median": 0.1511407332767502,
+        "maximum": 0.1511407332767502
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C",
+        "n": 2,
+        "median": 0.08911397259553416,
+        "maximum": 0.09812808036195518
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C 3d_strat_4C",
+        "n": 1,
+        "median": 0.09803057692932954,
+        "maximum": 0.09803057692932954
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C ddm1",
+        "n": 1,
+        "median": 0.02338398529191624,
+        "maximum": 0.02338398529191624
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 23C 2d_strat_4C",
+        "n": 1,
+        "median": 0.08160164478499878,
+        "maximum": 0.08160164478499878
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1",
+        "n": 1,
+        "median": 0.13067324803419436,
+        "maximum": 0.13067324803419436
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 12_12h 22C",
+        "n": 1,
+        "median": 0.17327901031408344,
+        "maximum": 0.17327901031408344
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 21C 3d_strat_4C",
+        "n": 1,
+        "median": 0.1965425787436569,
+        "maximum": 0.1965425787436569
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_10min",
+        "n": 1,
+        "median": 0.2035953868895177,
+        "maximum": 0.2035953868895177
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_30min",
+        "n": 1,
+        "median": 0.20801683378199562,
+        "maximum": 0.20801683378199562
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 22C",
+        "n": 1,
+        "median": 0.09074425109072204,
+        "maximum": 0.09074425109072204
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.1290544797182761,
+        "maximum": 0.1290544797182761
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.10632437780314728,
+        "maximum": 0.10632437780314728
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 57h_light",
+        "n": 1,
+        "median": 0.14949373810512487,
+        "maximum": 0.14949373810512487
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "shoots (14d) 16_8h 22C",
+        "n": 1,
+        "median": 0.020659141583690217,
+        "maximum": 0.020659141583690217
+      }
+    ],
+    "September4": [
+      {
+        "target": "H3K27me3",
+        "assay": "H2AZ",
+        "n": 11,
+        "median": 0.2455030016170968,
+        "maximum": 0.31535393899368575
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3",
+        "n": 1,
+        "median": 0.11687532302684796,
+        "maximum": 0.11687532302684796
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K27ac",
+        "n": 5,
+        "median": -0.04962429655233592,
+        "maximum": 0.13048905325804244
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K27me3",
+        "n": 41,
+        "median": 0.39596747874036753,
+        "maximum": 0.46642560967372715
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K36me3",
+        "n": 11,
+        "median": -0.044121186043841805,
+        "maximum": 0.053322475258506266
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K4me1",
+        "n": 8,
+        "median": 0.0030203447842721072,
+        "maximum": 0.07960355735135902
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K4me3",
+        "n": 27,
+        "median": -0.05280790596388675,
+        "maximum": 0.09251650533383164
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "H3K9ac",
+        "n": 5,
+        "median": -0.014131221467850022,
+        "maximum": 0.0363843528442391
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28-35d) 16_8h 23C 2d_strat_4C",
+        "n": 2,
+        "median": -0.07381469066382089,
+        "maximum": -0.07089361352569497
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 16_8h 22C",
+        "n": 1,
+        "median": -0.0634727386851118,
+        "maximum": -0.0634727386851118
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 16_8h unopened_buds",
+        "n": 1,
+        "median": -0.020131963174616442,
+        "maximum": -0.020131963174616442
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (28d) 2d_strat_4C 16_8h 23C",
+        "n": 1,
+        "median": -0.08779362035362645,
+        "maximum": -0.08779362035362645
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (35-42d) 16_8h 22C",
+        "n": 1,
+        "median": -0.008154998918901092,
+        "maximum": -0.008154998918901092
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "flower (35d-42d) 16_8h 22C",
+        "n": 1,
+        "median": -0.02697764057382253,
+        "maximum": -0.02697764057382253
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "germinating_seed 26h_light",
+        "n": 1,
+        "median": 0.0034214371653532153,
+        "maximum": 0.0034214371653532153
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "germinating_seed 6h_light",
+        "n": 1,
+        "median": -0.007506739844215836,
+        "maximum": -0.007506739844215836
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.08994438407069648,
+        "maximum": -0.08994438407069648
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.10799556233634518,
+        "maximum": -0.10799556233634518
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.10046615164380472,
+        "maximum": -0.10046615164380472
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light",
+        "n": 1,
+        "median": -0.08251437488582908,
+        "maximum": -0.08251437488582908
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.07621143217989641,
+        "maximum": -0.07621143217989641
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (28d) 12_12h 21C 0.45_humidity",
+        "n": 1,
+        "median": -0.06045045953806599,
+        "maximum": -0.06045045953806599
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C",
+        "n": 1,
+        "median": -0.10951117023953326,
+        "maximum": -0.10951117023953326
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_24h",
+        "n": 1,
+        "median": -0.056697618276604654,
+        "maximum": -0.056697618276604654
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_4h",
+        "n": 1,
+        "median": -0.08680494304309147,
+        "maximum": -0.08680494304309147
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_6h",
+        "n": 1,
+        "median": -0.08794389678332852,
+        "maximum": -0.08794389678332852
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_9h",
+        "n": 1,
+        "median": -0.07570783297155034,
+        "maximum": -0.07570783297155034
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_24h",
+        "n": 1,
+        "median": -0.09302028160681618,
+        "maximum": -0.09302028160681618
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_4h",
+        "n": 1,
+        "median": -0.11056540889029845,
+        "maximum": -0.11056540889029845
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_6h",
+        "n": 1,
+        "median": -0.12029871926759503,
+        "maximum": -0.12029871926759503
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_9h",
+        "n": 1,
+        "median": -0.1075699464152641,
+        "maximum": -0.1075699464152641
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_24h",
+        "n": 1,
+        "median": -0.10107827465816248,
+        "maximum": -0.10107827465816248
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_4h",
+        "n": 1,
+        "median": -0.10807357473229769,
+        "maximum": -0.10807357473229769
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_6h",
+        "n": 1,
+        "median": -0.11267603375618622,
+        "maximum": -0.11267603375618622
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_9h",
+        "n": 1,
+        "median": -0.1079393940260141,
+        "maximum": -0.1079393940260141
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf (7d) 24_0h 25C",
+        "n": 1,
+        "median": -0.08594949031485519,
+        "maximum": -0.08594949031485519
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "leaf 22C",
+        "n": 2,
+        "median": 0.006666944932397424,
+        "maximum": 0.0713932314308083
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.05876301477908016,
+        "maximum": -0.05876301477908016
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.061959564770888396,
+        "maximum": -0.061959564770888396
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "microspore",
+        "n": 1,
+        "median": -0.022009314119623657,
+        "maximum": -0.022009314119623657
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "pollen vegetative cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.03768030914826255,
+        "maximum": 0.03768030914826255
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "pollen_sperm_cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.04068594835931385,
+        "maximum": 0.04068594835931385
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) 130um_root_tip",
+        "n": 1,
+        "median": 0.060494514667811236,
+        "maximum": 0.060494514667811236
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) 16_8h 25C",
+        "n": 1,
+        "median": -0.05792828660781354,
+        "maximum": -0.05792828660781354
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (7d) non_hair",
+        "n": 1,
+        "median": -0.06401906918475932,
+        "maximum": -0.06401906918475932
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.050785461665242844,
+        "maximum": -0.050785461665242844
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light",
+        "n": 1,
+        "median": -0.04339834026431482,
+        "maximum": -0.04339834026431482
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light",
+        "n": 1,
+        "median": -0.05339330808462682,
+        "maximum": -0.05339330808462682
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.061285449701339895,
+        "maximum": -0.061285449701339895
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_hair (7d)",
+        "n": 1,
+        "median": -0.04767613264711731,
+        "maximum": -0.04767613264711731
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_tip (7d) 16_8h 20C",
+        "n": 1,
+        "median": 0.04054991786310599,
+        "maximum": 0.04054991786310599
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "root_tip (7d) 16_8h 20C crude",
+        "n": 1,
+        "median": 0.019368242904929202,
+        "maximum": 0.019368242904929202
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seed dry",
+        "n": 1,
+        "median": 0.013971919025158435,
+        "maximum": 0.013971919025158435
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling",
+        "n": 1,
+        "median": -0.012428011200957052,
+        "maximum": -0.012428011200957052
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (10d)",
+        "n": 1,
+        "median": 0.00438875666228427,
+        "maximum": 0.00438875666228427
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (10d) 16_8h 23C 0.5_humidity",
+        "n": 1,
+        "median": -0.06127648739184765,
+        "maximum": -0.06127648739184765
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (11d) 16_8h 22C",
+        "n": 1,
+        "median": -0.06932766890240455,
+        "maximum": -0.06932766890240455
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12-14d) constant_light",
+        "n": 1,
+        "median": 0.0088508212108022,
+        "maximum": 0.0088508212108022
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C",
+        "n": 2,
+        "median": -0.044459096018990445,
+        "maximum": -0.01096373626359368
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C 3d_strat_4C",
+        "n": 1,
+        "median": -0.09574794648548635,
+        "maximum": -0.09574794648548635
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 22C ddm1",
+        "n": 1,
+        "median": -0.018272002999271345,
+        "maximum": -0.018272002999271345
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (12d) 16_8h 23C 2d_strat_4C",
+        "n": 1,
+        "median": -0.09047736197715661,
+        "maximum": -0.09047736197715661
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1",
+        "n": 1,
+        "median": -0.07156823976996252,
+        "maximum": -0.07156823976996252
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 12_12h 22C",
+        "n": 1,
+        "median": -0.09638818933014855,
+        "maximum": -0.09638818933014855
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 21C 3d_strat_4C",
+        "n": 1,
+        "median": -0.04653029680664688,
+        "maximum": -0.04653029680664688
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_10min",
+        "n": 1,
+        "median": -0.05052674929646431,
+        "maximum": -0.05052674929646431
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_30min",
+        "n": 1,
+        "median": -0.048236537981722366,
+        "maximum": -0.048236537981722366
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling (14d) 22C",
+        "n": 1,
+        "median": -0.028062301502960737,
+        "maximum": -0.028062301502960737
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.07963649009314268,
+        "maximum": -0.07963649009314268
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.0767276668828918,
+        "maximum": -0.0767276668828918
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "seedling 57h_light",
+        "n": 1,
+        "median": 0.00681792339370075,
+        "maximum": 0.00681792339370075
+      },
+      {
+        "target": "H3K27me3",
+        "assay": "shoots (14d) 16_8h 22C",
+        "n": 1,
+        "median": -0.06707474724218057,
+        "maximum": -0.06707474724218057
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H2AZ",
+        "n": 11,
+        "median": 0.28122071984386066,
+        "maximum": 0.4259524630150711
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3",
+        "n": 1,
+        "median": 0.024659386267126486,
+        "maximum": 0.024659386267126486
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K27ac",
+        "n": 5,
+        "median": 0.6124872991968398,
+        "maximum": 0.6226215959610959
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K27me3",
+        "n": 41,
+        "median": -0.011224867928734067,
+        "maximum": 0.06204603252092292
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K36me3",
+        "n": 11,
+        "median": 0.4135495901160022,
+        "maximum": 0.5009202383209284
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K4me1",
+        "n": 8,
+        "median": 0.02644958530334686,
+        "maximum": 0.040681116984178776
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K4me3",
+        "n": 27,
+        "median": 0.5387196864352652,
+        "maximum": 0.629785234172928
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "H3K9ac",
+        "n": 5,
+        "median": 0.4894557484096914,
+        "maximum": 0.5911700958128147
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28-35d) 16_8h 23C 2d_strat_4C",
+        "n": 2,
+        "median": -0.009506656091783052,
+        "maximum": -0.006646956911674421
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 16_8h 22C",
+        "n": 1,
+        "median": 0.00337785158703616,
+        "maximum": 0.00337785158703616
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 16_8h unopened_buds",
+        "n": 1,
+        "median": -0.01395939482898215,
+        "maximum": -0.01395939482898215
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (28d) 2d_strat_4C 16_8h 23C",
+        "n": 1,
+        "median": -0.009681881647972727,
+        "maximum": -0.009681881647972727
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (35-42d) 16_8h 22C",
+        "n": 1,
+        "median": 0.012642621446275334,
+        "maximum": 0.012642621446275334
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "flower (35d-42d) 16_8h 22C",
+        "n": 1,
+        "median": -0.011169942393566086,
+        "maximum": -0.011169942393566086
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "germinating_seed 26h_light",
+        "n": 1,
+        "median": -0.009147862846135512,
+        "maximum": -0.009147862846135512
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "germinating_seed 6h_light",
+        "n": 1,
+        "median": -0.006646770091828636,
+        "maximum": -0.006646770091828636
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 1000ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.0433721860283166,
+        "maximum": 0.0433721860283166
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100ppm_CO2_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.048943082034544026,
+        "maximum": 0.048943082034544026
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.03891672630055972,
+        "maximum": 0.03891672630055972
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_24h 100umol_m2_light",
+        "n": 1,
+        "median": 0.01653485445428014,
+        "maximum": 0.01653485445428014
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "guard_cell (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.0205283400851365,
+        "maximum": 0.0205283400851365
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (28d) 12_12h 21C 0.45_humidity",
+        "n": 1,
+        "median": -0.02150563770490894,
+        "maximum": -0.02150563770490894
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C",
+        "n": 1,
+        "median": 0.05528498459566848,
+        "maximum": 0.05528498459566848
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_24h",
+        "n": 1,
+        "median": 0.013018026539758056,
+        "maximum": 0.013018026539758056
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_4h",
+        "n": 1,
+        "median": 0.030974616213035894,
+        "maximum": 0.030974616213035894
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_6h",
+        "n": 1,
+        "median": 0.06242951205421822,
+        "maximum": 0.06242951205421822
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C AvrRpt2_infected_9h",
+        "n": 1,
+        "median": 0.00817602081493988,
+        "maximum": 0.00817602081493988
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_24h",
+        "n": 1,
+        "median": 0.0393918306373633,
+        "maximum": 0.0393918306373633
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_4h",
+        "n": 1,
+        "median": 0.06402789299052145,
+        "maximum": 0.06402789299052145
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_6h",
+        "n": 1,
+        "median": 0.09326231632627476,
+        "maximum": 0.09326231632627476
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C DC3000_infected_9h",
+        "n": 1,
+        "median": 0.06658188971980514,
+        "maximum": 0.06658188971980514
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_24h",
+        "n": 1,
+        "median": 0.06951230032419241,
+        "maximum": 0.06951230032419241
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_4h",
+        "n": 1,
+        "median": 0.04759874113896658,
+        "maximum": 0.04759874113896658
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_6h",
+        "n": 1,
+        "median": 0.085675432126943,
+        "maximum": 0.085675432126943
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (30d) 12_12h 22C avrRpm1_infected_9h",
+        "n": 1,
+        "median": 0.07300702986321946,
+        "maximum": 0.07300702986321946
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf (7d) 24_0h 25C",
+        "n": 1,
+        "median": 0.05448917986169965,
+        "maximum": 0.05448917986169965
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "leaf 22C",
+        "n": 2,
+        "median": 0.010061856607659217,
+        "maximum": 0.013716049527813738
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": 0.013139837078642509,
+        "maximum": 0.013139837078642509
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "mesophyll (adult) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": 0.005907807328539439,
+        "maximum": 0.005907807328539439
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "microspore",
+        "n": 1,
+        "median": 0.018695523754230205,
+        "maximum": 0.018695523754230205
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "pollen vegetative cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.052495618857721395,
+        "maximum": 0.052495618857721395
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "pollen_sperm_cell (mature) pollinated_styles_PGM_6h",
+        "n": 1,
+        "median": 0.09088922365282526,
+        "maximum": 0.09088922365282526
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) 130um_root_tip",
+        "n": 1,
+        "median": 0.04196226592364744,
+        "maximum": 0.04196226592364744
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) 16_8h 25C",
+        "n": 1,
+        "median": 0.05847873805322003,
+        "maximum": 0.05847873805322003
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (7d) non_hair",
+        "n": 1,
+        "median": 0.008779439110526744,
+        "maximum": 0.008779439110526744
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.005916411711176335,
+        "maximum": -0.005916411711176335
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_2h 100umol_m2_light",
+        "n": 1,
+        "median": -0.006260827207080895,
+        "maximum": -0.006260827207080895
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_45min 100umol_m2_light",
+        "n": 1,
+        "median": -0.0065969901624457926,
+        "maximum": -0.0065969901624457926
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root (seedling) 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.013124500577404259,
+        "maximum": -0.013124500577404259
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_hair (7d)",
+        "n": 1,
+        "median": 0.01479430754359417,
+        "maximum": 0.01479430754359417
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_tip (7d) 16_8h 20C",
+        "n": 1,
+        "median": 0.012785998054159803,
+        "maximum": 0.012785998054159803
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "root_tip (7d) 16_8h 20C crude",
+        "n": 1,
+        "median": 0.0038229710226218754,
+        "maximum": 0.0038229710226218754
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seed dry",
+        "n": 1,
+        "median": 0.006537186207362665,
+        "maximum": 0.006537186207362665
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling",
+        "n": 1,
+        "median": -0.01724324888746274,
+        "maximum": -0.01724324888746274
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (10d)",
+        "n": 1,
+        "median": -0.0032696714211081614,
+        "maximum": -0.0032696714211081614
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (10d) 16_8h 23C 0.5_humidity",
+        "n": 1,
+        "median": 0.024226723089251553,
+        "maximum": 0.024226723089251553
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (11d) 16_8h 22C",
+        "n": 1,
+        "median": -0.01436321186054999,
+        "maximum": -0.01436321186054999
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12-14d) constant_light",
+        "n": 1,
+        "median": -0.004117411300569193,
+        "maximum": -0.004117411300569193
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C",
+        "n": 2,
+        "median": -0.0037054502723301297,
+        "maximum": 0.00899914792277887
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C 3d_strat_4C",
+        "n": 1,
+        "median": -0.002495576904902588,
+        "maximum": -0.002495576904902588
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 22C ddm1",
+        "n": 1,
+        "median": -0.024863088949139783,
+        "maximum": -0.024863088949139783
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (12d) 16_8h 23C 2d_strat_4C",
+        "n": 1,
+        "median": -0.008959729533595815,
+        "maximum": -0.008959729533595815
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 10_14h 22C 3d_strat_4C cold_white_light_120umolm_2s_1",
+        "n": 1,
+        "median": -0.006923266239796198,
+        "maximum": -0.006923266239796198
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 12_12h 22C",
+        "n": 1,
+        "median": 0.02312208923203176,
+        "maximum": 0.02312208923203176
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 21C 3d_strat_4C",
+        "n": 1,
+        "median": 0.17036722835954593,
+        "maximum": 0.17036722835954593
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_10min",
+        "n": 1,
+        "median": 0.17679800876763316,
+        "maximum": 0.17679800876763316
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 16_8h 3d_strat_4C flg22_30min",
+        "n": 1,
+        "median": 0.1835375092562317,
+        "maximum": 0.1835375092562317
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling (14d) 22C",
+        "n": 1,
+        "median": -0.009656299866609111,
+        "maximum": -0.009656299866609111
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "n": 1,
+        "median": -0.002509213505233036,
+        "maximum": -0.002509213505233036
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 12_12h 22C 0.65_humidity ABA_4h 100umol_m2_light",
+        "n": 1,
+        "median": -0.0075407447735998424,
+        "maximum": -0.0075407447735998424
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "seedling 57h_light",
+        "n": 1,
+        "median": 0.0028117475639556915,
+        "maximum": 0.0028117475639556915
+      },
+      {
+        "target": "H3K4me3",
+        "assay": "shoots (14d) 16_8h 22C",
+        "n": 1,
+        "median": -0.037776628407803534,
+        "maximum": -0.037776628407803534
+      }
+    ]
+  },
+  "retrieval": [
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.1_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.1_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 1547,
+        "n_predicted": 1586,
+        "overlap": 0,
+        "fold": 0.0,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.1,
+      "September4": {
+        "N": 85120,
+        "n_true": 87,
+        "n_predicted": 87,
+        "overlap": 0,
+        "fold": 0.0,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.25_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.25_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 3866,
+        "n_predicted": 3899,
+        "overlap": 7,
+        "fold": 0.7179768195036412,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.25,
+      "September4": {
+        "N": 85120,
+        "n_true": 213,
+        "n_predicted": 214,
+        "overlap": 0,
+        "fold": 0.0,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 7731,
+        "n_predicted": 7804,
+        "overlap": 321,
+        "fold": 8.22582689951145,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 426,
+        "n_predicted": 430,
+        "overlap": 15,
+        "fold": 6.970193252538487,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top1_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top1_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 15461,
+        "n_predicted": 15503,
+        "overlap": 1830,
+        "fold": 11.803892082570021,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 1.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 852,
+        "n_predicted": 860,
+        "overlap": 115,
+        "fold": 13.359537067365434,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top2_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top2_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 30923,
+        "n_predicted": 31019,
+        "overlap": 6239,
+        "fold": 10.056180041525561,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 2.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 1703,
+        "n_predicted": 1728,
+        "overlap": 377,
+        "fold": 10.904721515408538,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top2.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top2.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 38653,
+        "n_predicted": 38711,
+        "overlap": 8811,
+        "fold": 9.104059175157358,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 2.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 2128,
+        "n_predicted": 2136,
+        "overlap": 519,
+        "fold": 9.719101123595506,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 77304,
+        "n_predicted": 77356,
+        "overlap": 23727,
+        "fold": 6.134431577418211,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 5.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 4256,
+        "n_predicted": 4292,
+        "overlap": 1377,
+        "fold": 6.4165890027959,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top7.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top7.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 115955,
+        "n_predicted": 115969,
+        "overlap": 40622,
+        "fold": 4.670435482458075,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 7.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 6384,
+        "n_predicted": 6421,
+        "overlap": 2369,
+        "fold": 4.91927529460624,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top10_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top10_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 154607,
+        "n_predicted": 154677,
+        "overlap": 59448,
+        "fold": 3.843348997831463,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 10.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 8512,
+        "n_predicted": 8533,
+        "overlap": 3530,
+        "fold": 4.13688034688855,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top15_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top15_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 231910,
+        "n_predicted": 232069,
+        "overlap": 98911,
+        "fold": 2.8414201350348716,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 15.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 12768,
+        "n_predicted": 12786,
+        "overlap": 5947,
+        "fold": 3.100787319463997,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top20_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top20_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 309213,
+        "n_predicted": 309351,
+        "overlap": 140057,
+        "fold": 2.263721620597075,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 20.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 17024,
+        "n_predicted": 17047,
+        "overlap": 8655,
+        "fold": 2.538569836334839,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K27me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top30_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top30_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 463819,
+        "n_predicted": 464134,
+        "overlap": 229217,
+        "fold": 1.6461991496635797,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR18908798_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 30.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 25536,
+        "n_predicted": 25556,
+        "overlap": 15236,
+        "fold": 1.9872697866124067,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.1_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.1_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 1547,
+        "n_predicted": 1557,
+        "overlap": 131,
+        "fold": 84.0852533691704,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.1,
+      "September4": {
+        "N": 85120,
+        "n_true": 86,
+        "n_predicted": 87,
+        "overlap": 0,
+        "fold": 0.0,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.25_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.25_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 3866,
+        "n_predicted": 3894,
+        "overlap": 414,
+        "fold": 42.5177243512842,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.25,
+      "September4": {
+        "N": 85120,
+        "n_true": 213,
+        "n_predicted": 216,
+        "overlap": 3,
+        "fold": 5.550339071465832,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 7731,
+        "n_predicted": 8007,
+        "overlap": 1201,
+        "fold": 29.99611247544248,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 0.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 426,
+        "n_predicted": 426,
+        "overlap": 13,
+        "fold": 6.09755559963852,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top1_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top1_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 15461,
+        "n_predicted": 15714,
+        "overlap": 3522,
+        "fold": 22.412612908030376,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 1.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 852,
+        "n_predicted": 854,
+        "overlap": 110,
+        "fold": 12.868467636419611,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top2_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top2_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 30922,
+        "n_predicted": 31283,
+        "overlap": 10195,
+        "fold": 16.29441328455308,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 2.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 1703,
+        "n_predicted": 1704,
+        "overlap": 459,
+        "fold": 13.463564711817588,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top2.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top2.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 38652,
+        "n_predicted": 38999,
+        "overlap": 14052,
+        "fold": 14.412528094898015,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 2.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 2128,
+        "n_predicted": 2148,
+        "overlap": 680,
+        "fold": 12.66294227188082,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 77304,
+        "n_predicted": 77386,
+        "overlap": 37977,
+        "fold": 9.81485203664959,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 5.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 4256,
+        "n_predicted": 4275,
+        "overlap": 1979,
+        "fold": 9.258479532163742,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top7.5_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top7.5_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 115955,
+        "n_predicted": 115981,
+        "overlap": 63545,
+        "fold": 7.305206932990383,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 7.5,
+      "September4": {
+        "N": 85120,
+        "n_true": 6384,
+        "n_predicted": 6404,
+        "overlap": 3511,
+        "fold": 7.310014574224443,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top10_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top10_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 154607,
+        "n_predicted": 154623,
+        "overlap": 84901,
+        "fold": 5.490817699537926,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 10.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 8512,
+        "n_predicted": 8530,
+        "overlap": 4947,
+        "fold": 5.799531066822977,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top15_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top15_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 231913,
+        "n_predicted": 248197,
+        "overlap": 114622,
+        "fold": 3.0787457695476936,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 15.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 12768,
+        "n_predicted": 12785,
+        "overlap": 7167,
+        "fold": 3.7371920219006647,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top20_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top20_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 309213,
+        "n_predicted": 338368,
+        "overlap": 124874,
+        "fold": 1.8452383090463667,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 20.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 17024,
+        "n_predicted": 17026,
+        "overlap": 8907,
+        "fold": 2.6157053917537882,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    },
+    {
+      "mark": "H3K4me3",
+      "source_current": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top30_retrieval.summary.tsv",
+      "source_old": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top30_retrieval.summary.tsv",
+      "August31": {
+        "N": 1546064,
+        "n_true": 463819,
+        "n_predicted": 463874,
+        "overlap": 180283,
+        "fold": 1.2954888449486597,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826/prediction_stage/predictions/SRR29564189_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      },
+      "top_percent": 30.0,
+      "September4": {
+        "N": 85120,
+        "n_true": 25536,
+        "n_predicted": 25613,
+        "overlap": 12746,
+        "fold": 1.6587930608154713,
+        "prediction": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR31283454_avg2.pred.bin128.bw",
+        "observed": "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw"
+      }
+    }
+  ],
+  "local_correlations": [
+    {
+      "assay": "H3K36me3",
+      "target_index": 1,
+      "r": 0.7507392164697192
+    },
+    {
+      "assay": "H3K9ac",
+      "target_index": 1,
+      "r": 0.8270669967740631
+    },
+    {
+      "assay": "H3K27ac",
+      "target_index": 1,
+      "r": 0.8760448084911606
+    },
+    {
+      "assay": "H3K4me3",
+      "target_index": 1,
+      "r": 0.8778806851628133
+    },
+    {
+      "assay": "H2A.Z -> H3K4me3",
+      "target_index": 1,
+      "r": 0.38049064626697354
+    },
+    {
+      "assay": "H2A.Z -> H3K27me3",
+      "target_index": 0,
+      "r": 0.6375528491477553
+    },
+    {
+      "assay": "H3K27me3",
+      "target_index": 0,
+      "r": 0.7771146704602104
+    }
+  ],
+  "input_hashes": {
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/evaluation/pairwise_metrics.csv": "3237d73dc22002794abac2c5f125d7265c17bcb0d6e5546b81fe413316d807a4",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/evaluation_whole_genome/pairwise_metrics.csv": "793597a2496be3e1594524af952455e85719e7f939d2806dbe52fda6d15dd878",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.1_retrieval.summary.tsv": "a31dc2e703546a6dc4f2fb4bd8cf60592ecf455107e4a18381c1ce6d6fec4bf3",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.1_retrieval.summary.tsv": "6b66fb6eb88f8072103b3dba1c81c5684b5f0917bbb01ccd1f5777241eb9f1e2",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.25_retrieval.summary.tsv": "b801839735aa7a6be55ccd5b6f9d0506f394e607fdbe0fb89c059903bfbfe11e",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.25_retrieval.summary.tsv": "a99e11730b6aaa405a30d75b7e01c8b86f5c88c8496201ecb43c6ad52c19a01e",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top0.5_retrieval.summary.tsv": "b39810007b8ffcca20e9db726025ae846989839d91b16af0360c1dcbb74ed79b",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top0.5_retrieval.summary.tsv": "0f8e098c2773ddc3c201a9e8709893f8c61502ab7497547026a69d11ab88d452",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top10_retrieval.summary.tsv": "d9647761e6f915d054666f4235e7fb93dd2df1c83fcd395a45c098f6f2aeec74",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top10_retrieval.summary.tsv": "df3c0a960d22ec530b8605b622b6472c81260d28c0c7f36d8b5c45c5b80b2215",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top15_retrieval.summary.tsv": "62b6d13a80331ab567ec1519ea06e411cb9dc34c345e02f7c9467efe3e3cb99c",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top15_retrieval.summary.tsv": "ec512cc9f19a7be91819d782c6f47c89f1515063d17fa0dba847594736f3469c",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top1_retrieval.summary.tsv": "59c8ef8b70d6f0ef18cfcf94adcd5f9544511ebc4a0649533e09e7806cb8e81c",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top1_retrieval.summary.tsv": "6312b2f2bd2a675a09a911a251d3794825e458494531c97b6f1b44d7911aabf2",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top2.5_retrieval.summary.tsv": "1c1dfa8342dc3490c7bb3d1b9629cb2f16d3cee3976e3b2f09f78bc3cd24b926",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top2.5_retrieval.summary.tsv": "8415007abf05e5af0bf01870af46c2fea59de79f56dcba9573026fb1ebeb9ac9",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top20_retrieval.summary.tsv": "00bf6d7a370f2e0a6f25e1ebea1ba5eb62cf1e1c883da24f76c0ceb87e7d243f",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top20_retrieval.summary.tsv": "2733ec2ba108d9b32925ed6510f05383befefc3de8c2afe24f76092a6bb16896",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top2_retrieval.summary.tsv": "f9fcdb629615b8b9d961b8fa424a41e5f07bee3b78dc0fa3b3d3e254d9060a44",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top2_retrieval.summary.tsv": "552b063c8649b789bbcf81a3aede3de4617940201ee6adbcc98a17d051f43ac0",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top30_retrieval.summary.tsv": "70d3860978d50c0987ad3bba073d9769ea4a0ca450d35583490efe3e2ce55cc7",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top30_retrieval.summary.tsv": "c39ad79972e5df5a079fbacfd5bdf94fde0453672277142610542af49c726e6a",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top5_retrieval.summary.tsv": "dee0ce60133420070bc24c9a3f91bdb240af9b3cae478f0967e1093edf267cd3",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top5_retrieval.summary.tsv": "dc48bc65afe2e5666414b010b2c75ce6adb0b9046649767950a6eac6a22a1f80",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K27me3_genome_top7.5_retrieval.summary.tsv": "d4c6b7cb5aab42f04242be5f35c567da328c7047e4ca5ff76af3c8b05279fb39",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K27me3_test_top7.5_retrieval.summary.tsv": "0b03ffa443bed5d45e09d0c7826dd63e0234c94a7ccc59269246e5fe939fea42",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.1_retrieval.summary.tsv": "33273366df2871ce7726b97bd49499ba90bbb2150de3bc55ea5f3ac8c7bee937",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.1_retrieval.summary.tsv": "d0f3b0adb65f8433953e01683fbd07e075020f7e4398bc6dbc303d23ede9b8b4",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.25_retrieval.summary.tsv": "e632928fe809c6d0c725f0f126fa8faa4784cece56301e5437ce42dc2c3211a4",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.25_retrieval.summary.tsv": "0c5798dc5e0e6fc8b53260ba199775ab892c74da149a3189299cae7e3d59c73b",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top0.5_retrieval.summary.tsv": "ab6751d5da64babf36903d075bf33baaa7875812a497b692d8343c361249134f",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top0.5_retrieval.summary.tsv": "6fe19f4aa00206304a7f9181ee47904e97d54d870c6215d18f8a2be442971f14",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top10_retrieval.summary.tsv": "5f9a208e1336da1aab2118f80dd21352ac264f67767e52adf949e58b1dd185a6",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top10_retrieval.summary.tsv": "82177a7541392753ca91d43864edf04a59a1f7d6dc595b59f00c30de3b6475b0",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top15_retrieval.summary.tsv": "94c6bfa0e5ff06605b9061acab6a40d679704f3eb77886d0803e40a22bd2d99c",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top15_retrieval.summary.tsv": "c764b79e84a97630a41294342581d0d5082985773db642fa7a6aa3c5b3a66e4d",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top1_retrieval.summary.tsv": "ed7fe0f7937f0f22e3226ad95692635c9faef043d97c3333ff6311a9d2084f5a",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top1_retrieval.summary.tsv": "fd82f71c897b91a2510fdb125293dc2eb9cdbf08db6c8e8fe48dc8dc4c54fd44",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top2.5_retrieval.summary.tsv": "efff284ebeba943b0f0b81e02b02137745e000e0086a1e927221ab4fb0d53eff",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top2.5_retrieval.summary.tsv": "426d71f1127308bbccf717b01216889a8fbede6cc343cda02adad847d2e2699f",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top20_retrieval.summary.tsv": "9bad944e5a80983ffb258a980853bc79fb41a0a7684501fed561639198597843",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top20_retrieval.summary.tsv": "f98c407bce4bd4d8b5a9dcbe440834f7708957d19385cf38af8def0cf2f0e90d",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top2_retrieval.summary.tsv": "7f651fd4215b166d23c177ae90092967939c319560e2dd07d374ae1780847adc",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top2_retrieval.summary.tsv": "fbf2e1ac874f8a86738f1a10d94364223f49642ae66b0fc5ea8cb4b219e230eb",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top30_retrieval.summary.tsv": "d3ce209b7bd824d3cee25e1adbe5b949eda2e614a4c0086a60fe816ea9fbafaa",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top30_retrieval.summary.tsv": "93f8fb65da72c735ccc1feb1f826a3693efb5022d895154444cbdebfe648bf89",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top5_retrieval.summary.tsv": "6f7209945c0affc9c7f1aba0a5e350f9b6b95856a0a4fb9ac68d22bb769d575b",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top5_retrieval.summary.tsv": "4d65946af7cc79450eb75faebaf0fe440efb802c662ec58177c26f461319f1fa",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_targets_20260831/retrieval/H3K4me3_genome_top7.5_retrieval.summary.tsv": "ee052c71baaa9b941bc543083e2bfd1e3d91c7d8712ca000a2e60d4885f85ebf",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/retrieval_test/H3K4me3_test_top7.5_retrieval.summary.tsv": "e41c8bfb9edcf8018380d7959e5ef3f976cc9a6836975da8f1501ea3c877cdee",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR17488650_avg2.pred.bin128.bw": "88fbe72dc7146a5debbc608b84be24ab372c731e62ec24e3a0be75a5ddf3c226",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162929_avg2.sum1.softclip192.bin128.bw": "d274648c339e8d7a80582e4571f98eef2652994fd809a6a2ab1a255c6c4f4bce",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR15853578_avg2.pred.bin128.bw": "8a3cd91b300410acbf476025d5cad95b5a288ad2a062fe87011c9199b4391f3c",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR15853579_avg2.pred.bin128.bw": "ef51bf1fa4d050e709b7228ae35fefabdb05c3be2a21372a0a3af3e0e1af30e7",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR27927418_avg2.pred.bin128.bw": "6d4b008753c17ed03752b0ed2c0c1cd757b1b2c2c7b5a6a331fa31b9af443d30",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR11680167_avg2.pred.bin128.bw": "766ae7db10253e4d0c22aa6b7c53009effe5084058e6c2e139c0f6781d5975ac",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_target_preprocessing_20260831/canonical_observed_bigwigs_exact_extremeclip/SRR1162931_avg2.sum1.softclip192.bin128.bw": "9657246aeb1211162f8208b23f85376d694e4eed48abf3476501af160243c4f6",
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_final_canonical_ath_checkpoint_20260904_v2/prediction_stage/predictions/SRR25249657_avg2.pred.bin128.bw": "5ea5bc61d4fb608d4f0e20fdcc753e009bde180bc6f63af94c37184ce77d1fff"
+  },
+  "svg_curve_max_residual_pt": {
+    "H3K4me3": 0.004869016063764775,
+    "H3K27me3": 0.0045719405689510495
+  },
+  "limits": "Saved counts/BED sets, actual SVG coordinates and local BigWig extraction; no inference or full global bin reranking. Differences confound checkpoint, selection and population."
+}

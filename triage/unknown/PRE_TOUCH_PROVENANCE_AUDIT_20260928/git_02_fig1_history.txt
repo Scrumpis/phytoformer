@@ -1,0 +1,180 @@
+11bb642ebe9b1d897c22149f474cad4e9004e0fc	2026-09-10T03:16:27-04:00	2026-09-10T03:16:27-04:00	Add canonical manuscript tables with explicit paired-delta summaries
+
+M	PUBLICATION_STATUS.md
+72bbb14680dc55e894288e7f0fbb80a5e5765f98	2026-09-04T17:04:26-04:00	2026-09-04T17:04:42-04:00	Freeze canonical Figure 1 and cross-figure audits
+
+M	PUBLICATION_STATUS.md
+A	audit/fig1c/AUDIT_FIG1C.md
+A	audit/fig1c/audit_manifest.json
+A	audit/fig1c/best_match_donor_recipient_crosstab.tsv
+A	audit/fig1c/best_match_winners.tsv
+A	audit/fig1c/best_match_winners_all_176.tsv
+A	audit/fig1c/exact_mark_best_match_summary.tsv
+A	audit/fig1c/human_category_winner_enrichment.tsv
+A	audit/fig1c/human_other_unclassified.tsv
+A	audit/fig1c/human_track_category_audit.tsv
+A	audit/fig1c/max_selected_empirical_null_per_target.tsv
+A	audit/fig1c/max_selected_empirical_null_summary.tsv
+A	audit/fig1c/plant_mark_frequency.tsv
+A	audit/fig1c/plant_track_category_audit.tsv
+A	audit/fig1c/run_audit.py
+A	audit/fig1c/same_class_vs_best_overall.tsv
+A	audit/fig1c/same_class_vs_best_overall_summary.tsv
+A	audit/fig1c/topk_donor_category_composition.tsv
+A	audit/fig1c_stats/FIG1C_TRANSFERABILITY_STATISTICS.md
+A	audit/fig1c_stats/MANUSCRIPT_FIG1C_AMENDMENTS.md
+A	audit/fig1c_stats/exact_mark_transfer_summary.tsv
+A	audit/fig1c_stats/finetuned_predictability_control.tsv
+A	audit/fig1c_stats/finetuned_predictability_model.txt
+A	audit/fig1c_stats/recipient_category_summary.tsv
+A	audit/fig1c_stats/recipient_median_omnibus.tsv
+A	audit/fig1c_stats/recipient_pairwise_median_tests.tsv
+A	audit/fig1c_stats/recipient_pairwise_sensitivity_tests.tsv
+A	audit/fig1c_stats/recipient_vs_matched_null.tsv
+A	audit/fig1c_stats/run_statistics.py
+A	audit/fig1c_stats/statistics_provenance.json
+A	audit/fig1c_stats/target_level_transfer.tsv
+M	plots/assemble_fig1_vector.R
+M	plots/fig1a_overall_distribution_histogram.R
+M	plots/fig1b_best_match_histogram.R
+M	plots/fig1c_best_match_categories.R
+M	plots/fig1d_genomic_tracks.R
+M	revalidation/prepare_fig1_canonical_panels.py
+M	revalidation/run_fig1_canonical_figure.sh
+M	revalidation/validate_fig1_canonical_figure.py
+00ea925273ae1e73b6330e69519c705425fc5248	2026-09-02T23:48:19-04:00	2026-09-02T23:48:19-04:00	Freeze canonical Nature Plants figure workflows
+
+M	PUBLICATION_STATUS.md
+a314a046237d4cf322d58ae98cc9b628ef39fd89	2026-08-31T01:13:39-04:00	2026-08-31T01:13:39-04:00	Update publication revalidation workflows and Figure 2
+
+M	PUBLICATION_STATUS.md
+M	plots/fig1_theme.R
+668dd8ab58a08bdd6418ef7dc752f435510c3e73	2026-08-28T10:28:28-04:00	2026-08-28T10:28:28-04:00	Freeze corrected preprocessing and audited revalidation tools
+
+M	plots/assemble_fig1.R
+A	plots/assemble_fig1_vector.R
+M	plots/fig1_theme.R
+M	plots/fig1a_overall_distribution_histogram.R
+A	plots/fig1b_best_match_histogram.R
+M	plots/fig1b_biological_category_heatmap.R
+A	plots/fig1c_best_match_categories.R
+M	plots/fig1c_best_match_histogram.R
+M	plots/fig1d_genomic_tracks.R
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/OUTPUT_SHA256SUMS.txt
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_associations.json
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_category_stability.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_conditions.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_identity_stability.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_per_track.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_representative_examples.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/fig1_softclip_summary.md
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/input_provenance.tsv
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/run_fig1_softclip_followup.py
+A	revalidation/clipping_audit_20260827/fig1_softclip_followup/validate_fig1_softclip_followup.py
+A	revalidation/fig1_runtime_requirements.txt
+A	revalidation/prepare_fig1_canonical_panels.py
+A	revalidation/regenerate_fig1_human_zero_shot.py
+A	revalidation/run_fig1_canonical_figure.sh
+A	revalidation/run_fig1_human_zero_shot.sh
+A	revalidation/validate_fig1_canonical_figure.py
+0d18e49632b3572c94d81f2c114efc83cb7e4791	2026-08-28T10:27:49-04:00	2026-08-28T10:27:49-04:00	Add provenance-safe frozen subset workflow
+
+M	PUBLICATION_STATUS.md
+14fda5419a33b608ee5b47c35f8cd53e0be32700	2026-07-28T00:23:12-04:00	2026-07-28T00:23:12-04:00	fine-tuning and training tests
+
+M	PUBLICATION_STATUS.md
+526b4efc30d4a30346d9a705ee78d3e488bf871f	2026-07-26T17:40:57-04:00	2026-07-26T17:40:57-04:00	update subset evaluation and fig2c plotting
+
+M	PUBLICATION_STATUS.md
+M	plots/fig1_theme.R
+631a3f52878c3088de73e990218480cffa2edf3e	2026-07-26T09:14:40-04:00	2026-07-26T09:14:40-04:00	Harden validation-selected linear probe workflow
+
+M	PUBLICATION_STATUS.md
+49b10bdeba19ee096a47b8a2afb8ff3f67769b60	2026-07-26T08:51:31-04:00	2026-07-26T08:51:31-04:00	Add validation-selected linear probe workflow
+
+M	PUBLICATION_STATUS.md
+ef42e75cadcfb24439454c76f36b26161a742019	2026-07-25T20:45:45-04:00	2026-07-25T20:45:45-04:00	Updated subset finetuning
+
+M	PUBLICATION_STATUS.md
+8cf4e01d1d01b22d02d05e1a54641085d541a2ab	2026-07-25T08:03:01-04:00	2026-07-25T08:03:01-04:00	Add selectable AMP mode to subset workflow
+
+M	PUBLICATION_STATUS.md
+4bd6b2e6749395be60036597db3220e7bf422cbb	2026-07-24T13:14:05-04:00	2026-07-24T13:14:05-04:00	Finalize fixed-LR publication subset workflow
+
+A	PUBLICATION_STATUS.md
+ac7757d30ad71639f393d0d10e28c4463f67d537	2026-07-17T20:58:14-04:00	2026-07-17T20:58:14-04:00	reorganize repo
+
+M	plots/assemble_fig1.R
+M	plots/fig1_theme.R
+M	plots/fig1a_overall_distribution_histogram.R
+M	plots/fig1b_biological_category_heatmap.R
+M	plots/fig1c_best_match_histogram.R
+M	plots/fig1d_genomic_tracks.R
+27ce3aa8cf089f3550ac047047e18556cf861d00	2026-07-09T13:19:46+02:00	2026-07-09T13:19:46+02:00	Update fig1_theme.R
+
+M	plots/fig1_theme.R
+fa3d90725d69a9b360f49c862af427dac8987993	2026-07-09T13:17:31+02:00	2026-07-09T13:17:31+02:00	Add PANEL_LABEL_SIZE constant for figure theme
+
+M	plots/fig1_theme.R
+6f689bf4bc5680ca6e8d9476c492f07a444c22f9	2026-07-09T13:10:57+02:00	2026-07-09T13:10:57+02:00	Add bold font option to fig1_theme
+
+M	plots/fig1_theme.R
+e058b3540e198412d5f7ec211c28b3a63ec7d4c2	2026-07-09T11:43:51+02:00	2026-07-09T11:43:51+02:00	Add header comment and fix brace formatting
+
+M	plots/fig1_theme.R
+53995e6cb9ab489ec173058c72d824e08b997eb1	2026-07-09T11:43:22+02:00	2026-07-09T11:43:22+02:00	Update axis line and tick settings in fig1_theme
+
+M	plots/fig1_theme.R
+db3887e19b74bc18d918f2b876bb0b766ec9e62a	2026-07-09T02:40:47+02:00	2026-07-09T02:40:47+02:00	Increase AXIS_TEXT_SIZE from 9 to 20
+
+M	plots/fig1_theme.R
+3ae1d57d9c672be3fdea62a108b1f7510daccb96	2026-07-08T22:50:50+02:00	2026-07-08T22:50:50+02:00	Increase axis title size to 26
+
+M	plots/fig1_theme.R
+f0086a237e933f3fb42960df572a10dd47260843	2026-07-08T22:13:01+02:00	2026-07-08T22:13:01+02:00	Modify fig1_theme.R for enhanced styling options
+
+M	plots/fig1_theme.R
+ab882f9956e5cd7d657ae637c73fcca3cec345d7	2026-06-11T09:44:23-06:00	2026-06-11T09:44:23-06:00	Add script to assemble figure 1 from image panels
+
+A	plots/assemble_fig1.R
+e30054f2e2a3ba071e45670d8e6a8a39b634bc62	2026-06-11T09:43:53-06:00	2026-06-11T09:43:53-06:00	Add fig1_theme.R for custom ggplot2 theme and save function
+
+A	plots/fig1_theme.R
+321f7bfad323b3fd183b20158b5f5371c501a527	2026-06-11T09:42:17-06:00	2026-06-11T09:42:17-06:00	Update genomic tracks plotting script
+
+M	plots/fig1d_genomic_tracks.R
+e8c5711392ed7c999207b5618dfc001e7a9d2cd2	2026-06-11T09:40:51-06:00	2026-06-11T09:40:51-06:00	Refactor heatmap script and update theme settings
+
+M	plots/fig1b_biological_category_heatmap.R
+52ad008f13822dff1176bfc4d7fd29089e13b3f9	2026-06-11T09:39:36-06:00	2026-06-11T09:39:36-06:00	Rename script and update function calls in R file
+
+M	plots/fig1a_overall_distribution_histogram.R
+cd1926b42bc3b08214dfd62feb7b3a6fda8c772e	2026-06-11T09:38:59-06:00	2026-06-11T09:38:59-06:00	Enhance file handling and update plot theme
+
+M	plots/fig1c_best_match_histogram.R
+bb0672c0c990f38da1fcd85bc6ab75136f32e5b6	2026-06-10T19:31:57-06:00	2026-06-10T19:31:57-06:00	Refactor text styles in heatmap plotting function
+
+M	plots/fig1b_biological_category_heatmap.R
+e372f4e8cdada34532d525b08acca83e748ec146	2026-06-10T18:46:56-06:00	2026-06-10T18:46:56-06:00	Add script to generate genomic track plots
+
+A	plots/fig1d_genomic_tracks.R
+81d4690502c076548cecc2edeb94dcb7b0bbcc37	2026-05-26T02:45:35-04:00	2026-05-26T02:45:35-04:00	Update and rename fig1b_plot_biological_category_heatmap.R to fig1b_biological_category_heatmap.R
+
+R098	plots/fig1b_plot_biological_category_heatmap.R	plots/fig1b_biological_category_heatmap.R
+418e3786f92ee1da57c1fb3060280f2a3cf5b9ca	2026-05-25T15:12:19-04:00	2026-05-25T15:12:19-04:00	Rename output files for biological category heatmap
+
+M	plots/fig1b_plot_biological_category_heatmap.R
+ad7ee54f2d4bbdf425a83bde1c87f3de01044264	2026-05-25T15:06:24-04:00	2026-05-25T15:06:24-04:00	Add script for overall distribution histogram
+
+A	plots/fig1a_overall_distribution_histogram.R
+611269864e4dd35f4a62d0942ec6fff307610799	2026-05-25T14:55:16-04:00	2026-05-25T14:55:16-04:00	Refactor fig1c_best_match_histogram.R for clarity
+
+A	plots/fig1c_best_match_histogram.R
+32b493bd2e4cd7c7a852ea3a98cf0877241e8e6b	2026-05-23T16:01:11-04:00	2026-05-23T16:01:11-04:00	Refactor detection and classification functions
+
+M	plots/fig1b_plot_biological_category_heatmap.R
+889ba13761518e39ab67aae970852857e897c63a	2026-05-23T14:22:44-04:00	2026-05-23T14:22:44-04:00	Add heatmap generation for biological categories
+
+A	plots/fig1b_plot_biological_category_heatmap.R
+
+STDERR

@@ -1,0 +1,18 @@
+{
+  "reason": "Keep complete frozen hash contract without modifying canonical package code or seals",
+  "paths": [
+    "manuscript/figure2_canonical_20261012/.uuid",
+    "manuscript/figure2_canonical_20261012/code/.uuid",
+    "manuscript/figure2_canonical_20261012/panels/.uuid",
+    "manuscript/figure2_canonical_20261012/source_data/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/code/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/code/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/code/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/source_data/.uuid",
+    "manuscript/extended_data_figure2_canonical_20261004/source_data/.uuid"
+  ]
+}

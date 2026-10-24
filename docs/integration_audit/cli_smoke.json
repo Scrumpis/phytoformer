@@ -1,0 +1,50 @@
+[
+  {
+    "entrypoint": "finetune/finetune_enformer.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "finetune/eval_enformer.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "zero_shot/run_zero_shot.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "zero_shot/eval_zero_shot.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "revalidation/evaluate_publication_checkpoint.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "revalidation/figure2_publication/prepare_figure2.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "revalidation/select_fig3c_channels.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  },
+  {
+    "entrypoint": "research/experiments/h2az_only/prepare.py",
+    "returncode": 0,
+    "help_emitted": true,
+    "stderr": ""
+  }
+]

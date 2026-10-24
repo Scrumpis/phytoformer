@@ -1,0 +1,3 @@
+mark	index	identifier	validation_pearson	n_candidates
+H3K4me3	42	SRR31283454_avg2	0.658945845361061	27
+H3K27me3	81	SRR25249657_avg2	0.4682550651623101	41

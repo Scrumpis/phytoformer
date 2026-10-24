@@ -1,0 +1,38 @@
+{
+  "rule": "lowest finite canonical-best-checkpoint validation full Poisson NLL; exact tie chooses A (2e-4)",
+  "candidates": [
+    {
+      "candidate": "A",
+      "best_validation_nll": 10.110771117003068,
+      "best_epoch": 48,
+      "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_A_random_seed42_lr2e-04_fp16_epochs150/best_model.pth",
+      "checkpoint_sha256": "f1905a0e49627d540dc96ed7f18469e9d5f31f6675d6d2f7318c7a03a6219ab6",
+      "status_sha256": "64a385c85c9f5e11cc2a90f72baab253b745cba2d6a9a3b354092104d246a9a8",
+      "stopping_reason": "early_stopping",
+      "budget_ceiling_reached": false
+    },
+    {
+      "candidate": "B",
+      "best_validation_nll": 9.996748074241307,
+      "best_epoch": 72,
+      "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/best_model.pth",
+      "checkpoint_sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+      "status_sha256": "a64e8a4dfd9498abb17adc0411309a1db152dff28f73e09911f7399c1c7517cf",
+      "stopping_reason": "early_stopping",
+      "budget_ceiling_reached": false
+    }
+  ],
+  "selected": {
+    "candidate": "B",
+    "best_validation_nll": 9.996748074241307,
+    "best_epoch": 72,
+    "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/runs/candidate_B_random_seed42_lr1e-04_fp16_epochs150/best_model.pth",
+    "checkpoint_sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+    "status_sha256": "a64e8a4dfd9498abb17adc0411309a1db152dff28f73e09911f7399c1c7517cf",
+    "stopping_reason": "early_stopping",
+    "budget_ceiling_reached": false
+  },
+  "test_used": false,
+  "dataset_id": "dataset_403c3e65774b1253",
+  "comparison": "pretrained seed42 versus scratch seed42"
+}

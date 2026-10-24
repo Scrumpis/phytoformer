@@ -1,0 +1,15 @@
+{
+  "protected_supplementary_files": {
+    "Supplementary_Table_Alyrata_targets.tsv": "2cb675854cc133f53cbd5daa693f20dc217bad38c29b8e4ce193fad858152d6d",
+    "Supplementary_Table_At_targets_176.csv": "1325bdcf7c44af875e5e80caba8ebe1efadf8fa8e5a8bb08ca53163f3365223b",
+    "Supplementary_Table_At176_scratch_vs_pretrained.md": "070b68e3e032e24ee9d2c0de42ea1aae4d3afefb4a2a8386f678252c652dcfbf",
+    "Supplementary_Table_At_targets_176.md": "cc92a0c89cad995159220f94659fe0b2324787e658f7622055f1b6b46aea39fb",
+    "Supplementary_Table_Alyrata_targets.md": "bdd8555a156b10a02d4da36efb0838339e7eb2cb085c3a829b1998d9d4b7737c",
+    "Supplementary_Table_At176_scratch_vs_pretrained.csv": "d61f5f9574679e538c165df40ea24d0c8698c26c32da79b832e77b1710f9a0a6",
+    "Supplementary_Table_At176_scratch_vs_pretrained.tsv": "f137980ff665961145c6d207b60e9430dc6e52e170f27247f67f29fa915253ef",
+    "Supplementary_Table_At_targets_176.tsv": "ac3f15f0505191a2f657ddd0c143e8d6125581df4159fce8f10b58dcc33f89a5",
+    "Supplementary_Table_Alyrata_targets.csv": "da3531462e3c653ff924c09fb1d56c2b2d1c61a5a14428b33c982e73faa3ff1d"
+  },
+  "summary_source": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls/canonical_scratch_20260909/comparison_selected/summary.json",
+  "summary_sha256": "8cc08139a0a39c66cf6a40833ec422409b95f38c4e41a83b6a003bf6b3d439cb"
+}

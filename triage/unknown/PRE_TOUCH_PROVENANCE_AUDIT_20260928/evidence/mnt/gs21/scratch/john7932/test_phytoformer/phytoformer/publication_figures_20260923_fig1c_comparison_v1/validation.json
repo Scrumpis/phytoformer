@@ -1,0 +1,28 @@
+{
+  "nested_violins": {
+    "status": "PASS",
+    "source_and_statistics_byte_identical": true,
+    "unchanged_panels": [
+      "a",
+      "b",
+      "d"
+    ],
+    "same_y_limits": true,
+    "median_identity": true,
+    "vector_pdf": true,
+    "embedded_Arial": true
+  },
+  "best_match_points": {
+    "status": "PASS",
+    "source_and_statistics_byte_identical": true,
+    "unchanged_panels": [
+      "a",
+      "b",
+      "d"
+    ],
+    "same_y_limits": true,
+    "median_identity": true,
+    "vector_pdf": true,
+    "embedded_Arial": true
+  }
+}

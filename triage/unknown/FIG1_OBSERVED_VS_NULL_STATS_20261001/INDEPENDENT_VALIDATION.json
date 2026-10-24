@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "independent_fsum_mean_and_population_variance": true,
+  "independent_sorted_quantile_interpolation": true,
+  "strict_tail_counts": true,
+  "all_15_summaries_match_preexisting_candidate": true
+}

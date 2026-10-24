@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "source_and_parent_hashes_unchanged": true,
+  "plotted_values_and_statistics_unchanged": true,
+  "panel_a_byte_identical": true,
+  "b_histogram_rectangles_unchanged": true,
+  "legend_styles_and_vertical_positions_match": true,
+  "c_data_geometry_unchanged": true,
+  "d_track_geometry_unchanged": true,
+  "d_three_labels_measured": true
+}

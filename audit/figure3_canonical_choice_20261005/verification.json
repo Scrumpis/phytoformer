@@ -1,0 +1,45 @@
+{
+  "new_training_log_last_saved_epoch": 66,
+  "new_training_log_min_validation_loss_rounded": 8.3791,
+  "new_termination_epoch": 74,
+  "August31": {
+    "checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/full_176_finetuned.pth",
+    "sha256": "243084606d092a8b53426bc5a8a9457f85b420392f2f2dc33f7509a3e4468c1a",
+    "matches_final_fig2": false
+  },
+  "September4": {
+    "checkpoint": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+    "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+    "matches_final_fig2": true
+  },
+  "fig2_table_columns": [
+    [
+      "index",
+      "genome",
+      "identifier",
+      "file",
+      "clip_soft",
+      "scale",
+      "sum_stat",
+      "description",
+      "assay_category",
+      "pearson_r",
+      "spearman_rho",
+      "correlation_status"
+    ],
+    [
+      "index",
+      "genome",
+      "identifier",
+      "file",
+      "clip_soft",
+      "scale",
+      "sum_stat",
+      "description",
+      "assay_category",
+      "pearson_r",
+      "spearman_rho",
+      "correlation_status"
+    ]
+  ]
+}

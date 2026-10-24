@@ -1,0 +1,142 @@
+[
+  {
+    "panel": "1a",
+    "path": "manuscript/figure1_canonical_20261004/code/fig1a_overall_distribution_histogram.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "d73936cb62960282fecaedc36e0ed4e5f86e8a11643f171e142cd18d437f71c6",
+    "current_sha256": "d73936cb62960282fecaedc36e0ed4e5f86e8a11643f171e142cd18d437f71c6"
+  },
+  {
+    "panel": "1a",
+    "path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6",
+    "current_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6"
+  },
+  {
+    "panel": "1b",
+    "path": "manuscript/figure1_canonical_20261004/code/fig1b_best_match_histogram.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "301109cfe30b6ef94dc033081695ed5a99c9d899e03718abf595d66dc81d1a4a",
+    "current_sha256": "301109cfe30b6ef94dc033081695ed5a99c9d899e03718abf595d66dc81d1a4a"
+  },
+  {
+    "panel": "1b",
+    "path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6",
+    "current_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6"
+  },
+  {
+    "panel": "1c",
+    "path": "manuscript/figure1_canonical_20261004/code/fig1c_best_match_categories.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "2983479a767bb774da89f57d6e82efcf9297ed40d3fc972c58d74aa7997f6823",
+    "current_sha256": "2983479a767bb774da89f57d6e82efcf9297ed40d3fc972c58d74aa7997f6823"
+  },
+  {
+    "panel": "1c",
+    "path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6",
+    "current_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6"
+  },
+  {
+    "panel": "1d",
+    "path": "manuscript/figure1_canonical_20261004/code/fig1d_genomic_tracks.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "d606d889d35419d10ca4770ee876e4e2e4d2a8ee413b31c8c8a929c199c0d2ea",
+    "current_sha256": "d606d889d35419d10ca4770ee876e4e2e4d2a8ee413b31c8c8a929c199c0d2ea"
+  },
+  {
+    "panel": "1d",
+    "path": "manuscript/figure1_canonical_20261004/code/assemble_fig1_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6",
+    "current_sha256": "a629956e04cb4eac7dd7a53c2066e4b69926444bad38ce12875081bc52708df6"
+  },
+  {
+    "panel": "2a",
+    "path": "revalidation/figure2_publication/prepare_figure2.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d",
+    "current_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d"
+  },
+  {
+    "panel": "2a",
+    "path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4",
+    "current_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4"
+  },
+  {
+    "panel": "2b",
+    "path": "revalidation/figure2_publication/prepare_figure2.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d",
+    "current_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d"
+  },
+  {
+    "panel": "2b",
+    "path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4",
+    "current_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4"
+  },
+  {
+    "panel": "2c",
+    "path": "revalidation/figure2_publication/prepare_figure2.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d",
+    "current_sha256": "17562d48f6c433079e9980f7d8de8f4fd16beb52e64ac2d727be3cae737cc41d"
+  },
+  {
+    "panel": "2c",
+    "path": "manuscript/figure2_canonical_20261012/code/assemble_fig2_vector.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4",
+    "current_sha256": "4c53bf594a750f39e7f4606edff5a4a04f5895c432384f6c931229ad5b39d2a4"
+  },
+  {
+    "panel": "3a",
+    "path": "plots/fig3a_alyrata_transfer_violin.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "8f2cf9a6759bb48c871397071c95113d1cd577ec2bdd0b93ab35487c30f7b545",
+    "current_sha256": "8f2cf9a6759bb48c871397071c95113d1cd577ec2bdd0b93ab35487c30f7b545"
+  },
+  {
+    "panel": "3b",
+    "path": "plots/fig3b_genomic_tracks.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "d304db97cabb220b3b1e410258dab01a013a93d41bdcb3b560486d68ab59ca41",
+    "current_sha256": "d304db97cabb220b3b1e410258dab01a013a93d41bdcb3b560486d68ab59ca41"
+  },
+  {
+    "panel": "3c",
+    "path": "annotation/regulatory_retrieval_metrics.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "31c8176267cd2f92bb2b4efc75853936c29d86033095024c16f3d2774d075bd2",
+    "current_sha256": "31c8176267cd2f92bb2b4efc75853936c29d86033095024c16f3d2774d075bd2"
+  },
+  {
+    "panel": "3c",
+    "path": "revalidation/run_retrieval_threshold_grid.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "d9cb8bcb762472bf40dda61fa0f24cdac6b4470b7ec1f1d3bd5023f3bdab77aa",
+    "current_sha256": "d9cb8bcb762472bf40dda61fa0f24cdac6b4470b7ec1f1d3bd5023f3bdab77aa"
+  },
+  {
+    "panel": "3c",
+    "path": "revalidation/select_fig3c_channels.py",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "984faa88f16becf3ca800934cf994f97360eb8f2a909dfede18ea65755438175",
+    "current_sha256": "984faa88f16becf3ca800934cf994f97360eb8f2a909dfede18ea65755438175"
+  },
+  {
+    "panel": "3c",
+    "path": "plots/fig3c_threshold_recovery.R",
+    "matches_recorded_hash": true,
+    "recorded_sha256": "04077d1c668d3fd8e671d543c06977d8453779d977a7e9a1615c34a80280c2a8",
+    "current_sha256": "04077d1c668d3fd8e671d543c06977d8453779d977a7e9a1615c34a80280c2a8"
+  }
+]

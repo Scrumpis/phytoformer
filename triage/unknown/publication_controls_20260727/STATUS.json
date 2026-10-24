@@ -1,0 +1,12 @@
+{
+  "overall": "implemented_partial_run",
+  "pretraining_vs_random": "implemented_and_completed_one_of_three_replicates",
+  "frozen_pretrained_vs_frozen_random": "implemented_not_run_due_to_time",
+  "existing_pretrained_results_summary": "implemented_and_completed",
+  "zero_shot_spatial_null": "implemented_and_completed",
+  "zero_shot_assay_label_null": "implemented_and_completed",
+  "genomic_covariate_control": "implemented_and_completed",
+  "tests": "implemented_and_completed",
+  "major_constraint": "One full-model random replicate completed; random replicates 2-3 and the frozen-random control remain outstanding.",
+  "updated_utc": "2026-07-27T23:45:00Z"
+}

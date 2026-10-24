@@ -1,0 +1,52 @@
+{
+  "python_version": [
+    3,
+    10,
+    8
+  ],
+  "packages": {
+    "torch": "2.7.0",
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "enformer-pytorch": "0.8.10",
+    "transformers": "4.51.3",
+    "tfrecord": "1.14.6",
+    "einops": "0.8.1"
+  },
+  "native_sif": {
+    "python_version": [
+      3,
+      10,
+      12
+    ],
+    "image_sha256": "c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c",
+    "torch_runtime": "2.7.0+cu126",
+    "cuda": "12.6",
+    "cudnn": 90501,
+    "packages": {
+      "einx": "0.3.0",
+      "huggingface_hub": "0.36.2",
+      "nvidia-cublas-cu12": "12.6.4.1",
+      "nvidia-cuda-cupti-cu12": "12.6.80",
+      "nvidia-cuda-nvrtc-cu12": "12.6.77",
+      "nvidia-cuda-runtime-cu12": "12.6.77",
+      "nvidia-cudnn-cu12": "9.5.1.17",
+      "nvidia-cufft-cu12": "11.3.0.4",
+      "nvidia-cufile-cu12": "1.11.1.6",
+      "nvidia-curand-cu12": "10.3.7.77",
+      "nvidia-cusolver-cu12": "11.7.1.2",
+      "nvidia-cusparse-cu12": "12.5.4.2",
+      "nvidia-cusparselt-cu12": "0.6.3",
+      "nvidia-nccl-cu12": "2.26.2",
+      "nvidia-nvjitlink-cu12": "12.6.85",
+      "nvidia-nvtx-cu12": "12.6.77",
+      "protobuf": "4.21.12",
+      "safetensors": "0.8.0",
+      "triton": "3.3.0"
+    },
+    "equivalence_evidence": {
+      "standalone_sif_evidence/construction.json": "a2f664e194c13a51f5b97a33234ff9de7a76e096f8afe84c3e89778758770b40",
+      "standalone_sif_evidence/semantics.json": "3edbe2f0aec3fb3d42265a3773e89e176707f59d515a57d92f6af010b9890058"
+    }
+  }
+}

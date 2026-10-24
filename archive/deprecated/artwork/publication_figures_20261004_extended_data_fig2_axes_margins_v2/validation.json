@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "zero_line_removed": true,
+  "x_axis_added": true,
+  "other_svg_content_byte_identical": true,
+  "inputs_byte_identical": true,
+  "side_margin_points": 12.48,
+  "crop_points": {
+    "left": 26.08,
+    "right": 23.84
+  },
+  "canvas_points": [
+    468.82000000000005,
+    235.28
+  ],
+  "parent_svg_sha256": "9d57e9f8e410051b0d0aabb1607d977882d4ecbb8070f3d1908afe84a231dea7"
+}

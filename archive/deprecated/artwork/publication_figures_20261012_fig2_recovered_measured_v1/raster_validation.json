@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "reference": "/tmp/phytoformer_fig2_recovery_reference_20261012",
+  "records": [
+    {
+      "stem": "Fig2",
+      "same_renderer_dimensions": [
+        3242,
+        2644
+      ],
+      "different_pixels": 2840,
+      "difference_bbox_xyxy": [
+        134,
+        2224,
+        167,
+        2413
+      ],
+      "unchanged_outside_bottom_left_label": true
+    },
+    {
+      "stem": "Fig2c",
+      "same_renderer_dimensions": [
+        3171,
+        1528
+      ],
+      "different_pixels": 2336,
+      "difference_bbox_xyxy": [
+        0,
+        1142,
+        24,
+        1331
+      ],
+      "unchanged_outside_bottom_left_label": true
+    }
+  ]
+}

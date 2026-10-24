@@ -1,0 +1,3 @@
+matched	raw_pearson_mean	raw_pearson_median	raw_pearson_count	residualized_pearson_mean	residualized_pearson_median	residualized_pearson_count
+False	0.1555445046111249	0.15844217989286524	67	0.14247829278255825	0.1437511285055338	67
+True	0.25002606186493453	0.2614892786019593	109	0.2220587673924224	0.2133339893748215	109

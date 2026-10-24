@@ -1,0 +1,10 @@
+{
+  "panel_a": "PASS",
+  "panel_b_cells": 42,
+  "panel_b_aggregates": 14,
+  "panel_c": "PASS",
+  "probe_test_targets_exactly_canonical": true,
+  "canonical_record_targets_exact": true,
+  "zero_shot_sequence_exact": true,
+  "no_model_inference": true
+}

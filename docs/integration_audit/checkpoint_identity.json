@@ -1,0 +1,7 @@
+{
+  "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+  "bytes": 1007316143,
+  "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+  "matches_registry": true,
+  "method": "read-only full-file SHA256; no model loading"
+}

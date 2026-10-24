@@ -1,3 +1,94 @@
+> Current integration: see the appended **2026-10-24 conservative final integration** entry.
+> Historical entries below retain their original branch/commit and validation scope.
+
+## Independent integration audit and safe repairs — 2026-10-23 UTC
+
+- Branch/commit unchanged: publication-audit-hpc / f678cc4c16814d051f9d3cfc4839ee97f09236c1.
+  No Git index/branch/commit/push/merge changes, Slurm/GPU submissions, environment installs or deletions.
+- Independent full SHA256 pass: all4693 unique inventoried files and3074 moves accounted. At start4621
+  identical,7 recorded source root repairs,7 backed-up doc/config changes,58 regenerated caches; no
+  missing/unexplained files or blank classifications.894 original tracked blobs compared to HEAD; exactly
+  the6 pre-existing dirty user files differ.821 files remain explicitly unknown, not silently deprecated.
+- Reproduced fresh proposed-source failure in old structural checker. Default now verifies2083 distributed
+  moved files; optional --include-local-artifacts verifies3041 retained files, excluding33 bytecode caches.
+  Missing/corrupt source and missing-local-artifact negative tests pass. Exact13 frozen UUID metadata
+  exceptions fix unchanged Figure2/Extended Data2 seals in proposed clones. No frozen science edited.
+- Fixed2 noncanonical Python syntax errors by joining line-broken literal HPC paths; no legacy training
+  executed. Original bytes and all5 post-audit source/test/checker edits are hash-backed in
+  docs/integration_audit/changes.json. Documentation corrections are appended there separately.
+- Actually ran202 existing worktree tests;206 snapshot tests passed with10 warnings. One historical
+  BigWig-dependent test was then marked hpc so source-only verification can exclude external artifacts.
+ 8 CLI --help operations and8 safe module imports passed; all5 skills validated;12 figure R scripts parse.
+  Full plotting not run: missing host R packages and existing SIF blocked byFUSE/setuid runtime. No bypass.
+  Isolated pip check reports TensorBoard/protobuf and conda-verify issues; no shared dependency changes.
+- Current Figure3 audit rehashed33 source-table identities, matched352 artwork cells and24 enrichment
+  formulas. Independently extracted7 local correlations, rehashed8 used BigWigs, checked24 saved peak-set
+  intersections. All20 canonical script hashes and final plant checkpoint SHA256 match registry. Executed
+  trainer/provenance/log identities also rehashed.18/18 subset nesting comparisons pass.
+- Draft fingerprint independently reproduced from older August31 matrix/retrieval:84× at active top0.1%,
+ 21 outputs>0.5 and all quoted old medians/maxima. Current held-out top0.1% has0 overlap for both marks;
+ 23 active outputs exceed0.5. This materially weakens the most-stringent active-retrieval interpretation;
+  broad descriptive transfer associations remain. No manuscript numbers/results/checkpoints changed.
+- Final report/proposed discrepancy table: docs/FINAL_INTEGRATION_AUDIT.md and
+  docs/integration_audit/discrepancies.json. Source-only snapshot/frozen results are recorded in
+  verified_clone_results.json (205 PASS/1 hpc deselected; all7 final checks PASS); source snapshots preserved under /tmp/phytoformer-integration-*.
+- Skills manually usable via five explicit AGENTS paths. .agents mode0555 and explicit read-only rule
+  preclude installation; no authorized user-level discovery location writable. Automatic discovery not claimed.
+- Additional runtime finding: isolated environment lacks pytest; executed tests used inherited HPC pytest7.4.0.
+  Added reproducibility/requirements-audit.txt with actual pytest/PyYAML versions; no installation, and no
+  clean environment certification.
+- Additional actual Figure3 rendering smoke: separate temporary copy, existing system Python3.11/native
+  Cairo/librsvg build+validator PASS. Rows/SVG/PNG byte-identical; PDFs exported but byte-different.
+  Scientific Python Cairo lookup first failed; inherited absolute historical provenance still required.
+  No original artwork overwritten; R Figure1/2 re-render remains blocked.
+- Figure3 unfrozen generation seal has2 expected code mismatches for first-task root repairs; exact
+  original code and working overlay hashes are verified in figure3_generation_seal_exceptions.json.
+  The3 frozen package seals pass unchanged; no claim that raw Figure3 generation code seal passes.
+- Final independent preservation pass after repairs:4618 identical +10 documented repairs with exact
+  originals +7 backed-up doc/config changes +58 regenerated caches =4693; no missing/unexplained files.
+  Final proposed sources:377 Python/133 shell parse;18 maintained Markdown links checked before final
+  report additions; all generated audit evidence is in docs/integration_audit.
+- Smallest next action: review final content/source differences and integration gates, then integrate the
+  destination/alias/docs/skills/tests/manifests atomically through the chosen Git process. Before submission,
+  reconcile draft/Methods and decide Figure3/supplements. Before public release, resolve license/font
+  redistribution, public artifact availability and historical credential/path review. Full plotting needs the
+  actual runtime; any new expensive model/control work remains separately authorized.
+
+## Repository reorganization and publication reconciliation — 2026-10-23 UTC
+
+- Branch/commit: `publication-audit-hpc` / `f678cc4c16814d051f9d3cfc4839ee97f09236c1`; unchanged.
+  No staging, commit, branch switch, push, merge, package installation, external mutation or job submission.
+- Inventoried4693 tracked/untracked/ignored files with sizes/classifications/SHA256 and captured original
+  Git state before69 physical relocations (3074 files). All moved bytes matched immediately. Seven source
+  root-discovery repairs have before/after hashes and recoverable originals;812 pre-existing sources were
+  rehashed, with no other source changes. All six original dirty source/test edits preserved, with diff saved.
+- Actual ownership: manuscript packages/support, research/experiments, archive/deprecated/artwork,
+  archive/generated/root, triage/unknown. Relative compatibility aliases retain historical absolute HPC paths.
+  Root alias retirement and historical-builder portability remain limitations, not a claim of a perfectly minimal root.
+- Added README, concise AGENTS, seven requested docs, machine-readable inventory/mapping, progress log,
+  static/structural/scientific checks and five skill-creator-validated skills under skills/. Preferred .agents/skills
+  blocked by explicitly read-only session permissions; no bypass. Original guidance retained in docs/reorganization.
+- Actually executed existing scientific environment pytest:196 passed/10 warnings/59.15s across
+  tests/publication_readiness and tests/h2az_only. New tests/reorganization suite:6 passed. Python static
+  scan retains2 pre-existing syntax errors in unknown/optional scripts; all133 shell scripts parse. Portable
+  record checker passed72 files; active Figure3 validator passed176 tracks/352 cells/preserved lower artwork.
+  Skill validator first failed under system Python (no yaml); all5 passed under existing enformer environment.
+- Read ../phytoformer_manuscript.pdf via pdftotext; identity recorded. Earlier unavailable-draft registry
+  statements are superseded. Current draft Figure3 medians and Methods warmup/epoch/output-count/
+  evaluation-scope descriptions disagree with current source records. Independently aggregated176 unique
+  artwork rows and rehashed3 original Figure3 global tables: current medians agree with registry, not draft.
+  No scientific outputs or approved selections were changed to match text.
+- `python tools/check_publication_geometry.py`: TAIR10473/46/46 and A.lyrata761/92/95 target BEDs have
+  zero cross-split full-input-context overlaps; ordered unique channel counts176/2. Negative padded-context
+  starts recorded; serialized padding, homology leakage and fresh inference remain unvalidated.
+- Preservation/commands/results: docs/reorganization/{inventory,moves,content_changes,validation_summary,
+  source_preservation,static_checks,dependency_availability,real_data_geometry_check,figure3_summary_recheck}.json;
+  raw local command logs remain ignored alongside them.631 explicit manifest path records existed;
+  presence does not certify content. Original checkpoints/data/results remain at relocated paths or external originals.
+- Smallest next action: human review docs/REORGANIZATION_REPORT.md and docs/PUBLICATION_READINESS.md,
+  reconcile draft values/protocol, decide supplementary inclusion/Figure3 freeze, resolve licensing and authorized
+  skill discovery, then review integration. Any fresh GPU/Slurm reproduction/control study needs separate authorization.
+
 ## Current analysis registry and requested Git snapshot — 2026-10-23 UTC
 
 - User explicitly requested canonical access, a Git commit and a push command. Starting branch/commit `publication-audit-hpc`/`38a8d56bafe2d44caa7dac1dceecf0bda8d2114b`; current checkout has unrelated dirty work, preserved. Commit remains on this existing branch; no branch switch, merge or push.
@@ -5011,3 +5102,55 @@ Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. N
 - User clarified supplied manuscriptPDF is obsolete. It is retained only as historical evidence of median-channel rationale/H2A.Z wording; no current manuscript inconsistency asserted. Updated manuscript alignment remains unverified. RecommendationB follows model/design evidence independently of thatPDF; actual protocol finalAdam2e-4/FP16/warmup625/max100epochs should be used when reviewing current manuscript.
 - Executed pdftotext extraction, sha256sum of both checkpoints, git/rg/context/source inspection and existing EnformerPython `-B audit/figure3_canonical_choice_20261005/collect.py` and `verify.py`. VerificationPASS: modelhashes, finalFig2table equality, epoch66/74, selector42/81, historicalH2A.Z values and184unchanged source hashes. No pytest/model-execution claim. Preserved earlier numerical audit unchanged.
 - Next smallest action: review recommendationB and updated manuscript's retrieval objective/wording before canonical freeze. No HPCjob needed for review. If median-representative whole-genome retrieval is still required, separately authorize a newfinal-model analysis; do not mix oldmodelc with finalmodela/b. Canonical promotion and cosmetic work remain stopped.
+
+## 2026-10-24 conservative final integration
+
+- Start: `publication-audit-hpc` / `f678cc4c16814d051f9d3cfc4839ee97f09236c1`.
+  Existing `main` at `b415e11` was a direct ancestor; fast-forwarded 29 existing commits and switched
+  to `main` with all dirty files preserved. User explicitly authorized committing this integration.
+  No new branch, history rewrite, push, external publication, job submission or package install.
+- Reviewed the six pre-existing code/test edits against the saved original diff and canonical script
+  identities; all retained unchanged. No new threshold-grid points or scientific values were introduced.
+  Existing reorganization, path/syntax fixes, UUID exceptions, skills, aliases and audit evidence integrated
+  together. Local raw data, weights, containers, path configuration, transient logs and manuscript extraction
+  remain ignored. The two pre-existing large Figure1 frozen source tables remain tracked.
+- Additional safe repair: `tools/audit_repository_static.py --output-dir NEW_DIR` preserves earlier
+  evidence, excludes original broken-source backups, distinguishes omitted local aliases from broken
+  links and returns failure for actual syntax/link errors. Added a detecting regression test.
+  Corrected Figure1 reproduction instructions: its frozen assembler writes beside source inputs,
+  so use a full package copy. No original scientific bytes or frozen checksum records were changed.
+- Executed `python tools/audit_file_preservation.py --output /tmp/phytoformer-final-20261024/preservation_final.json`:
+  4618 identical,10 documented repairs,7 backed-up doc/config changes,58 caches; all4693 accounted.
+  `python tools/validate_repository_structure.py --include-local-artifacts`:3041 retained files PASS;
+  portable staged snapshot:2083 files PASS. `python analysis_records/20261022/verify_record.py`:72 PASS.
+- Existing scientific Python source-only pytest command over tests/publication_readiness, tests/h2az_only,
+  tests/reorganization, tests/integration with `-m 'not hpc' -q`:206 passed,1 deselected,10 warnings.
+  After the final static-alias repair, `python -m pytest tests/integration -q`:5 passed.
+  Exact interpreter, commands, prior failed attempts and outcomes: `docs/integration_audit/final_validation.json`.
+  All3 frozen package validators pass in staged sources; all13 formerly ignored UUIDs are in the index.
+- Figure1/2 frozen R assemblers executed into temporary outputs with hostR4.3.2 plus the existing user
+  library and libraries extracted locally from the retained plottingSIF. No install; SIF execution itself
+  still fails for missingFUSE/setuid. Figure1 labels/dimensions and two summary tables agree; Figure2
+  histogram counts/local annotations agree, but builder emits Observed rather than frozenMeasured labels.
+  No replacement artwork approved. The first Figure1 attempt produced one new diagnostic beside its
+  source inputs; that workflow-created file was retained in /tmp and full-copy rendering was rerun.
+  All pre-existing frozen package bytes still pass their seals.
+- Figure3 build with existing systemPython and explicitFONTCONFIG_FILE: rows,2SVGs,2PNGs byte-identical.
+  ScientificPython validatorPASS176tracks/352cells/lower-artwork preservation; PDFs differ in bytes.
+  Output copies/logs are under `/tmp/phytoformer-final-20261024/`; no canonical artwork overwritten.
+- Figure3 scientific audit: `python tools/audit_figure3_sources.py --output NEW.json` PASS33identities,
+  352cells,24count formulas. ScientificPython `tools/audit_figure3_lineages.py --output
+  docs/integration_audit/figure3_lineage_comparison.json` PASS48old/current count formulas,
+  24held-out BED intersections,24actual SVG points,7local BW correlations. The84.085× result is
+  August31 genome-wide131overlaps/N1546064; current test0overlaps/N85120. Checkpoint/channels/population
+  differ; exact effect attribution is confounded. Current manifest already records acceptedSeptember4v2
+  authority. The40-row provenance table prepares corrections without editing manuscript/results.
+- Five skill frontmatters/references and byte-preserving copy installation from portable sources pass;
+  actual client discovery remains unverified because `.agents/` is explicitly read-only. Procedure documented.
+- Blockers: reconcile current draft Figure3/Methods, review separate missing-threshold work and freeze,
+  decide supplement inclusion/numbering; resolve original-code/Arial/third-party rights and public artifact
+  deposition before release. Existing Arial embedded notices do not establish general redistribution rights.
+  No clean-environment build, new inference, full genomic reranking or raw-read reconstruction claimed.
+- Smallest next action after commit/clone check: edit the current manuscript using section10 of
+  `docs/FINAL_INTEGRATION_AUDIT.md`, preserving September4v2 authority and explicit validation-guided
+  selection. Repository integration does not confer manuscript-submission or public-release approval.

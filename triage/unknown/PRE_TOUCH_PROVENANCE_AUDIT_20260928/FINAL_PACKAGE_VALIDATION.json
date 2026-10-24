@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "payload_files": 436,
+  "archive_members_verified": 437,
+  "archive_path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928_FINAL.tar.gz",
+  "archive_size_bytes": 17098015,
+  "archive_sha256": "ec525207b4ba3afc930c0d2fea35317217c9f57db5c30105753a8bf53660d1c5",
+  "verified_utc": "2026-09-28T13:33:23.655189+00:00",
+  "copied_off_scratch": false,
+  "supersedes": "PRE_TOUCH_PROVENANCE_AUDIT_20260928.tar.gz"
+}

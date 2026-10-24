@@ -1,0 +1,124 @@
+[
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/sequences.bed",
+    "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/statistics.json",
+    "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/targets.txt",
+    "sha256": "c7c8e41c54beb6626272133f44244f0bea21aed0ecebbea2985516d638d82543",
+    "canonical_match": false
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-0.tfr",
+    "sha256": "1a6db237ee589ef6e2e0cd15096de521c728e5027fc0c64b7de81bc23b61be8a",
+    "canonical_match": false
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-0.tfr",
+    "sha256": "a21379438c3d11fc41ca8ece8bfe78ac6efa0092dc1bae2b69acbb264db56c7e",
+    "canonical_match": false
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-1.tfr",
+    "sha256": "396fe8fceef78817526ea7f4ed15baebd8438c73a4f2d1f76d1a3598ebf75276",
+    "canonical_match": false
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/valid-0.tfr",
+    "sha256": "efe5586e78eea51d916b68e66b704fd84a2ea4c08e883519967e86741a053ae8",
+    "canonical_match": false
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+    "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/statistics.json",
+    "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+    "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-0.tfr",
+    "sha256": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/train-0.tfr",
+    "sha256": "71940734112e766331da17cfb9e92b01ee493d4eec81ec8c4bc97c30640509b1",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/train-1.tfr",
+    "sha256": "8c4cab4fbd7551a31cd06a62fa0e6e639e50ccc5a863b469cf03c17eb211977e",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/valid-0.tfr",
+    "sha256": "66eb87b0e11cb93822b2c70931a5af2bd65fa52b3a084cd0b8fdc443363c1600",
+    "canonical_match": true
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42/model.pth",
+    "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/seed42.training.20260828T082502-0400.log",
+    "sha256": "61e72f9fed604224a9f424e8e3cb7871981a778353d6c64a0ee7fa75cba1da0a"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/train/pretrained_all_176_seed43.pth",
+    "sha256": "3e4429c89108a0687eb921455c80586476505716eb26555cd02e5f44ae20e1c0"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/train/pretrained_all_176_seed44.pth",
+    "sha256": "ab7f046b499315e72925b8b781a3a4f236bc2fab18fc6a4ffe9e8b047751f924"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/train/random_all_176_seed42.pth",
+    "sha256": "003b06a2bf7b2efe813334f3d26c6498b5c1daa660768ef7e7f2b8678078a081"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed43/train/random_all_176_seed43.pth",
+    "sha256": "8c10009db795e76d9244ce1bad72612bffd76127ca188d950e37df4afa644059"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed44/train/random_all_176_seed44.pth",
+    "sha256": "dab4453fdc31e779649fd2bcd774f3962a5da58f8ece3edfa37e0caceff44554"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "sha256": "841256ba80b0abfb79aef52fcac5474fb0cbaae01937f2039a75271a38930124"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/pretrained_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "sha256": "72ea38756836ccd57b976281e5aef7781caa6d8a7f9d691ded063b7f8c1fc3b8"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed42_attempt2/evaluation/predictions_and_targets.npz",
+    "sha256": "dc37d3a2c830ea85afc6f6f2e19f48a2ce30cd4c98084635c70282944c4e57c1"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed43/evaluation/predictions_and_targets.npz",
+    "sha256": "cf989e3d8a79b75ae3714c21fe17de854f9e2e0ad639c0b2e876cb6f7427037d"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_all_176_seed44/evaluation/predictions_and_targets.npz",
+    "sha256": "2fc84cea218ed308f3f242a49a4ccfd337af6303fa3a8a4e37deb4f3508b789d"
+  },
+  {
+    "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz",
+    "sha256": "780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50"
+  }
+]

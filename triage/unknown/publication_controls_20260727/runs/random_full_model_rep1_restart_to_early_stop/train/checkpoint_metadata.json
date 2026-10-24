@@ -1,0 +1,17 @@
+{
+  "amp_mode": "bf16",
+  "checkpoint": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_controls_20260727/runs/random_full_model_rep1_restart_to_early_stop/train/random_rep1.pth",
+  "checkpoint_epoch_one_based": 61,
+  "checkpoint_sha256": "aab83e53a0b952cc2e61f9e592fd33ed45a551530500b815c125b0403cd82de3",
+  "created_at_utc": "2026-07-28T01:03:26.629584+00:00",
+  "record_type": "validation_selected_checkpoint",
+  "seed": 42,
+  "selected_target_indices_zero_based": [
+    105,
+    70,
+    32,
+    165
+  ],
+  "selection_rule": "lowest finite validation Poisson loss observed in this run; min_delta applies only to early stopping; test performance is not used",
+  "validation_poisson_nll": 2.59998837761257
+}

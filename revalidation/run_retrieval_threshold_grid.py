@@ -27,8 +27,8 @@ SUFFIXES = (
 )
 
 
-def output_prefix(outdir, mark, percent):
-    return Path(outdir) / f"{mark}_genome_top{percent}_retrieval"
+def output_prefix(outdir, mark, percent, region="genome"):
+    return Path(outdir) / f"{mark}_{region}_top{percent}_retrieval"
 
 
 def complete_threshold(prefix, quantile, write_bed):
@@ -65,6 +65,8 @@ def main():
     parser.add_argument("--bin-size", type=int, default=128)
     parser.add_argument("--scale", choices=["none", "minmax", "zscore", "rank"], default="rank")
     parser.add_argument("--write-bed", action="store_true")
+    parser.add_argument("--bed", help="Restrict calculation to BED intervals")
+    parser.add_argument("--region-label", default="genome")
     args = parser.parse_args()
 
     percents = args.percents
@@ -76,7 +78,7 @@ def main():
 
     missing = []
     for percent, quantile in zip(percents, quantiles):
-        prefix = output_prefix(outdir, args.mark, percent)
+        prefix = output_prefix(outdir, args.mark, percent, args.region_label)
         if not complete_threshold(prefix, quantile, args.write_bed):
             missing.append((prefix, quantile))
     if not missing:
@@ -94,13 +96,18 @@ def main():
     }
     if not chrom_sizes:
         raise SystemExit("no shared chromosomes between prediction and target")
-    intervals = retrieval.make_genome_intervals(chrom_sizes)
+    intervals = (retrieval.read_bed_intervals(args.bed, chrom_sizes)
+                 if args.bed else retrieval.make_genome_intervals(chrom_sizes))
+    if not intervals:
+        raise SystemExit("no usable intervals")
     df = retrieval.load_bins(args.pred_bw, args.true_bw, intervals, args.bin_size)
     if df.empty:
         raise SystemExit("no valid bins extracted")
     df = retrieval.add_scaled_columns(df, args.scale)
     metadata = {
-        "region_mode": "genome_wide", "bin_size": args.bin_size, "scale": args.scale,
+        "region_mode": "bed" if args.bed else "genome_wide",
+        "region_bed": args.bed or "", "region_label": args.region_label,
+        "bin_size": args.bin_size, "scale": args.scale,
         "pred_bw": args.pred_bw, "true_bw": args.true_bw,
     }
     for prefix, quantile in missing:

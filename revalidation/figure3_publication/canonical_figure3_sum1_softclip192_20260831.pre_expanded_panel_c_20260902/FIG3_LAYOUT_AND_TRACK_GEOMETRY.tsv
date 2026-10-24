@@ -1,0 +1,2 @@
+chromosome	start	end	display_bin_bp	n_display_bins	track_rows	aligned_x_geometry	group_bracket_width_fraction	minimum_font_pt	maximum_font_pt
+scaffold_4	21900000	21950000	25	2001	8	TRUE	0.065	5	7

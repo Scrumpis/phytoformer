@@ -1,0 +1,12 @@
+field	value
+created_utc	2026-08-26T14:27:51Z
+root	/mnt/gs21/scratch/john7932/enformer/alyrata/revalidation/figure3_canonical_20260826
+git_branch	publication-audit-hpc
+git_commit	14fda5419a33b608ee5b47c35f8cd53e0be32700
+checkpoint	/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/full_176_subset_protocol_bf16_lr1e-4_20260727/full_176_finetuned.pth
+base_model	/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c
+fasta	/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/Alyrata_384_v1_scaffolds1_15.fa
+targets	/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/preprocess/athaliana_tair10_targets.txt
+alyrata_targets	/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/preprocess/alyrata_targets.txt
+container	/mnt/gs21/scratch/john7932/test_phytoformer/enformer-pytorch.sif
+old_artifact_root	/mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot

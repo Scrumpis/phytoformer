@@ -1,0 +1,9 @@
+# Fig. 3a right-aligned assay labels v14
+
+New-only candidate derived from v13. Two-line assay labels are right-aligned as a whole block at their respective assay midpoint, retaining −58° rotation, Arial5pt and centered n beneath assay. Their anchor baseline moves109→95pt, six pt below the tissue strip. This places each label’s upper end consistently near the heatmap, including short labels. Widths were measured from repository Arial at500pt and divided by100; measurements are preserved in inputs/assay_label_widths.json. Validator measures independently against that font and checks alignment.
+
+All176tracks/H3n1,352source correlations, track/assay order, tissue assignments, exact pastel palette, heatmap colors/scale, matrix geometry/boundaries, legends, axis titles, panel key and canvas dimensions are unchanged. Rows and column geometry are byte-identical to parent. Prior/canonical outputs protected by hashes. Original b/c SVG intact/unscaled;79inherited lower raster differences disclosed, pixel identity not claimed.
+
+Commands executed: Arial-width measurement using existing Enformer Python; FONTCONFIG_FILE="$PWD/plots/fontconfig-phytoformer.conf" python3 publication_figures_20261005_fig3a_right_aligned_labels_v14/code/build.py; /mnt/home/john7932/anaconda3/envs/enformer/bin/python publication_figures_20261005_fig3a_right_aligned_labels_v14/code/validate.py (PASS); panel PNG visual inspection; git diff --check. An initial render attempt using Enformer Python failed in Cairo library discovery; no successful output was claimed from it. Rendering was completed using the existing system Python/librsvg/Cairo path, as for prior candidates. No dependencies changed.
+
+Panel/full SVG/PDF/450dpi PNG and code/input/provenance/validation/checksums retained. No scientific recomputation, metadata changes, jobs or canonical promotion. Next: visual review; no HPC required.

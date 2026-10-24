@@ -1,0 +1,20 @@
+{
+  "delta_mean": 0.028730342517585,
+  "delta_variance": 0.002586033255897093,
+  "variance_ratio": 15.571128709674873,
+  "sd_ratio": 3.946026952476994,
+  "seed": 20260914,
+  "replicates": 10000,
+  "variance_ddof": 0,
+  "ci_method": "paired target-block percentile bootstrap",
+  "delta_mean_ci": [
+    0.02355838133580545,
+    0.033860833470708895
+  ],
+  "variance_ratio_ci": [
+    13.626519264651916,
+    17.80570833627527
+  ],
+  "best_observed_gt_shuffled": 0.9318181818181818,
+  "best_observed_gt_01": 0.8920454545454546
+}

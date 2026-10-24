@@ -1,0 +1,160 @@
+{
+  "canonical_root": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826",
+  "canonical_final_exit_status": 0,
+  "dataset_id": "dataset_403c3e65774b1253",
+  "dataset_manifest": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json",
+  "canonical_dataset_files": {
+    "dataset_manifest": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json",
+      "sha256": "ce0fb8e47bd241486359c656959e894024db954085ad5a256bdfe0c3deb69c97"
+    },
+    "targets.txt": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d"
+    },
+    "sequences.bed": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/sequences.bed",
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    "canonical_target_archive": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/revalidation_sum_scale1_softclip_atac256_cage64_chip608_no_overlap_epochs100/test_evaluation_rc_tta.20260828T093011-0400/predictions_and_targets.npz",
+      "sha256": "780e1fcb721326908a79723fb46a1fcfdc08e87119a13b730f2740f8489bfa50"
+    }
+  },
+  "preprocessing": {
+    "ATAC": {
+      "clip_soft": 256,
+      "scale": 1,
+      "sum_stat": "sum"
+    },
+    "CAGE": {
+      "clip_soft": 64,
+      "scale": 1,
+      "sum_stat": "sum"
+    },
+    "CHIP": {
+      "clip_soft": 608,
+      "scale": 1,
+      "sum_stat": "sum"
+    }
+  },
+  "source_identity": {
+    "provenance.json": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/provenance.json",
+      "sha256": "03fc62e8ab591f63c03278ee4f93bde48bb36c6ca3de5afdb7e423a48cf38774"
+    },
+    "summary.json": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/summary.json",
+      "sha256": "3a56c29222ebcd0e9b321f0be4f8650816fa1fd27ec1b5f57935a369ebd47827"
+    },
+    "human_test_predictions.float32.npy": {
+      "path": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_human_zero_shot_20260826/human_test_predictions.float32.npy",
+      "sha256": "7d7c35cfb8e8e11aee84d407e1520514057e83b2835f9cfa1af4ffc1426a45ee"
+    }
+  },
+  "panel_a": {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v5/source_data/fig1_pairwise_metrics.tsv",
+    "pairs": 935088,
+    "median_pearson": 0.02485463731785468,
+    "shuffled_source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v5/source_data/fig1_shuffled_pairwise_metrics.tsv",
+    "shuffled_matrix": {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/publication_audit/fig1a_zero_spike/empirical_null_pearson_matrix.npy",
+      "sha256": "c32afceee7c0ce1337684c6fb99255c1c2d2bccdbbe4423cb1dc4d65c3752fb7"
+    },
+    "shuffled_median_pearson": -4.1616247800827535e-05
+  },
+  "panel_b": {
+    "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v5/source_data/fig1_best_matches_by_plant_category.tsv",
+    "plant_tracks": 176,
+    "median_best_pearson": 0.19615490429706514,
+    "shuffled_source": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v5/source_data/fig1_shuffled_best_matches.tsv",
+    "shuffled_median_best_pearson": 0.05306457051619304
+  },
+  "panel_c": {
+    "category_order": [
+      "Active-associated histone marks",
+      "H2A.Z",
+      "Accessibility",
+      "H3K27me3",
+      "Transcription",
+      "Total H3"
+    ],
+    "category_counts": {
+      "Active-associated histone marks": 56,
+      "H2A.Z": 11,
+      "Accessibility": 64,
+      "H3K27me3": 41,
+      "Transcription": 3,
+      "Total H3": 1
+    }
+  },
+  "panel_d": {
+    "selection_rule": "hold human channel 550 and Chr1:16803840-16828840 fixed; preserve H2A.Z target 24; select distinct intermediate and near-zero observed targets by distance to r=0.50 and 0.03 after requiring nonconstant signal and maximum single-bin variance leverage <0.20",
+    "selection": [
+      {
+        "example_order": 1,
+        "role": "high",
+        "human_pred_index": 550,
+        "human_identifier": "ENCFF268XHZ",
+        "human_description": "DNASE:right kidney male embryo (91 day)",
+        "plant_target_index": 24,
+        "plant_identifier": "SRR11685306_avg2",
+        "plant_description": "CHIP:H2AZ:seedling (14d) 0.75_alcohol_20min",
+        "full_test_pearson": 0.163049870993166,
+        "display_pearson": 0.8400915508468642,
+        "prediction_sd": 0.01652647557567724,
+        "observed_sd": 10.008411677535097,
+        "maximum_bin_leverage": 0.051969495159839334,
+        "chromosome": "Chr1",
+        "region_start": 16803840,
+        "region_end": 16828840,
+        "test_region_index": 37,
+        "bin_start": 640,
+        "bin_end": 836
+      },
+      {
+        "example_order": 2,
+        "role": "intermediate",
+        "human_pred_index": 550,
+        "human_identifier": "ENCFF268XHZ",
+        "human_description": "DNASE:right kidney male embryo (91 day)",
+        "plant_target_index": 77,
+        "plant_identifier": "SRR26098120_avg3",
+        "plant_description": "ATAC:root (seedling) 12_12h 22C 0.65_humidity 100umol_m2_light",
+        "full_test_pearson": 0.11015861490436807,
+        "display_pearson": 0.5333841960483521,
+        "prediction_sd": 0.01652647557567724,
+        "observed_sd": 23.6154038597079,
+        "maximum_bin_leverage": 0.0765724547565199,
+        "chromosome": "Chr1",
+        "region_start": 16803840,
+        "region_end": 16828840,
+        "test_region_index": 37,
+        "bin_start": 640,
+        "bin_end": 836
+      },
+      {
+        "example_order": 3,
+        "role": "near_zero",
+        "human_pred_index": 550,
+        "human_identifier": "ENCFF268XHZ",
+        "human_description": "DNASE:right kidney male embryo (91 day)",
+        "plant_target_index": 115,
+        "plant_identifier": "SRR15853578_avg2",
+        "plant_description": "CHIP:H3K9ac:leaf (35d) 16_8h 22C",
+        "full_test_pearson": 0.22206446404212973,
+        "display_pearson": 0.03548721512120409,
+        "prediction_sd": 0.01652647557567724,
+        "observed_sd": 2.273674123601291,
+        "maximum_bin_leverage": 0.04798680780123264,
+        "chromosome": "Chr1",
+        "region_start": 16803840,
+        "region_end": 16828840,
+        "test_region_index": 37,
+        "bin_start": 640,
+        "bin_end": 836
+      }
+    ],
+    "ranked_candidates": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/figure1_publication_20260904_v5/source_data/fig1d_ranked_candidates.tsv"
+  }
+}

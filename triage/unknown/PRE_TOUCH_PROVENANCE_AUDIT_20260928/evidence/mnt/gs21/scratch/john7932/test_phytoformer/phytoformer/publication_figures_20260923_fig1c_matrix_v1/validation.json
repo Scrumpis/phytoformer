@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "original_sources_statistics_and_all_previous_candidates_unchanged": true,
+  "category_identity_and_counts": true,
+  "all_15_cell_medians_match": true,
+  "density_peak_heights": 1,
+  "shared_limits_all_15_cells": [
+    -0.31132372061993535,
+    0.4464371406719249
+  ],
+  "transcription_three_exact_values_no_KDE": true,
+  "panels_a_b_d_svg_byte_identical": true,
+  "full_figure_changes_confined_to_c": true,
+  "changed_pixel_bounds": [
+    87,
+    1176,
+    1681,
+    2748
+  ],
+  "embedded_Arial_vector_pdf": true,
+  "visual_review": "PASS"
+}

@@ -1,0 +1,40 @@
+{
+  "tissue_baseline_pt": 17,
+  "key_text_gap_pt": 1.5,
+  "entry_gap_pt": 6,
+  "legend_end_pt": 345.39000000000016,
+  "bar_start_pt": 365.39000000000016,
+  "bar_end_pt": 456.39000000000016,
+  "bar_center_pt": 410.89000000000016,
+  "separation_pt": 20,
+  "legend_start_pt": 65.85000000000014,
+  "legend_order": [
+    "seedling",
+    "leaf",
+    "root",
+    "shoot",
+    "flower",
+    "pollen",
+    "seed",
+    "guard cell",
+    "mesophyll",
+    "rosette",
+    "unknown"
+  ],
+  "legend_counts": {
+    "seedling": 91,
+    "leaf": 37,
+    "unknown": 1,
+    "pollen": 7,
+    "shoot": 9,
+    "seed": 6,
+    "rosette": 1,
+    "root": 10,
+    "guard cell": 5,
+    "mesophyll": 2,
+    "flower": 7
+  },
+  "composition_center_pt": 261.1200000000001,
+  "tissue_heading_center_pt": 205.62000000000012,
+  "body_translation_y_pt": 0
+}

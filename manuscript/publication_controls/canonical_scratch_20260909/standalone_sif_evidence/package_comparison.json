@@ -1,0 +1,60 @@
+{
+  "canonical_record": "/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/conda_vs_singularity_parity/environment/conda.json",
+  "canonical_python": "3.10.8",
+  "native_python": "3.10.12",
+  "packages": {
+    "enformer-pytorch": {
+      "canonical": "0.8.10",
+      "native": "0.8.10"
+    },
+    "numpy": {
+      "canonical": "1.26.4",
+      "native": "1.26.4"
+    },
+    "pandas": {
+      "canonical": "2.2.3",
+      "native": "2.2.3"
+    },
+    "protobuf": {
+      "canonical": "4.21.12",
+      "native": "4.21.12"
+    },
+    "scipy": {
+      "canonical": "1.15.2",
+      "native": "1.15.2"
+    },
+    "tensorflow": {
+      "canonical": "2.11.0",
+      "native": null
+    },
+    "tfrecord": {
+      "canonical": "1.14.6",
+      "native": "1.14.6"
+    },
+    "torch": {
+      "canonical": "2.7.0",
+      "native": "2.7.0"
+    },
+    "transformers": {
+      "canonical": "4.51.3",
+      "native": "4.51.3"
+    },
+    "einops": {
+      "canonical": "0.8.1",
+      "native": "0.8.1"
+    }
+  },
+  "native_only_additional_dependencies": "See construction.json packages; canonical full pip inventory was not recorded in the recovered comparator provenance.",
+  "material_source_files_exact": [
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/__init__.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/config_enformer.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/data.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/finetune.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/metrics.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/modeling_enformer.py",
+    "/usr/local/lib/python3.10/dist-packages/enformer_pytorch/precomputed/tf_gammas.pt",
+    "/usr/local/lib/python3.10/dist-packages/torch/optim/adam.py",
+    "/usr/local/lib/python3.10/dist-packages/torch/optim/lr_scheduler.py",
+    "/usr/local/lib/python3.10/dist-packages/torch/amp/grad_scaler.py"
+  ]
+}
