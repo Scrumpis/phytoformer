@@ -481,3 +481,19 @@ code/docs/tests reviewed separately. There are no new large datasets or runtime 
 Whole-diff whitespace checking reports 290 paths of unchanged historical content/backups/saved diffs;
 newly edited integration files pass. Frozen/archived evidence was not reformatted to suppress those reports.
 The remaining scientific/release decisions above do not prevent committing validated infrastructure.
+
+### Committed outcome and actual clone
+
+**Repository integration complete on `main`**, committed as
+`7f97ed597e823856354d42ce9ea857b7f5a60826` (`Finalize Phytoformer repository integration and validation`).
+An actual fresh local clone of that commit passes **206 source tests** (one HPC test deselected), then
+**one separately executed historical HPC-data test**. All seven clone checks pass: structure, three frozen
+packages, Figure3 artwork, portable records, and syntax. Five skill directories copy/validate from the
+clone; all 13 UUID files also match the Git source archive. Both original worktree and clone were clean.
+The subsequent verification-record commit changes only this audit, status and validation JSON.
+No push or public release was performed.
+
+Ready for continued manuscript preparation; **not manuscript-submission ready and not public-release
+ready**. Highest remaining blockers are (1) Figure3/Methods interpretation and text reconciliation,
+(2) separate threshold completion and Figure3/supplement approval, (3) code/font/third-party rights and
+public artifact deposition. Actual skill discovery and exact-container re-rendering remain runtime limits.

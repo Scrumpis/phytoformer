@@ -5154,3 +5154,27 @@ Branch publication-audit-hpc, commit a69088b7f81d1bbd3f5e78b30092ac2d95b20f46. N
 - Smallest next action after commit/clone check: edit the current manuscript using section10 of
   `docs/FINAL_INTEGRATION_AUDIT.md`, preserving September4v2 authority and explicit validation-guided
   selection. Repository integration does not confer manuscript-submission or public-release approval.
+
+### Final commit and fresh-clone verification — 2026-10-24
+
+- Integration committed on existing `main`: `7f97ed597e823856354d42ce9ea857b7f5a60826`,
+  `Finalize Phytoformer repository integration and validation`. Working tree clean after commit;
+  no push. The following verification-record commit changes documentation/evidence only.
+- Actual fresh local clone: `git clone --no-hardlinks --single-branch --branch main
+  /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer /tmp/phytoformer-final-20261024/clone`.
+  From that clone, existing scientific Python `-m pytest -m 'not hpc' tests/publication_readiness
+  tests/h2az_only tests/reorganization tests/integration -q`:206 passed,1 deselected,10 warnings,40.15s.
+  Separate `-m pytest -m hpc tests/publication_readiness/test_fig3_local_window_correlations.py -q`:
+  1 passed,1.67s (historical data-dependent CPU check, no model/GPU execution).
+- All7 clone checks PASS: portable structure2083files, Figure1/Figure2/ExtendedData2 unchanged seals,
+  Figure3 artwork176tracks/352cells,72portable records,378Python/133shell syntax.29R sources also
+  parse in staged sources. All8 CLI help checks passed.5skills copied/frontmatters validated from clone;
+  actual client discovery remains unverified.13requiredUUIDs verified byte-for-byte in `git archive` output.
+  Archive is internal review evidence, not a licensed release package. Local config/full manuscript
+  extraction excluded; clone stayed clean after validation.
+- Exact commands/results, failed-attempt explanations and limits are in
+  `docs/integration_audit/final_validation.json::postcommit_clone`. Source artifacts and raw logs remain
+  under `/tmp/phytoformer-final-20261024`; portable scientific evidence is in the integration audit JSON.
+- Repository integration complete; ready for continued manuscript work. Manuscript submission and
+  public release are not ready. Next action remains the verified Figure3/Methods manuscript correction
+  and separate threshold/supplement/artwork review, followed by rights/deposition decisions.

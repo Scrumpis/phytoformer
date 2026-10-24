@@ -363,5 +363,118 @@
     "whole_diff_whitespace": "nonzero, confined to unchanged historical content/backups and exact saved preexisting diff (290 paths); newly edited tools/tests/docs whitespace check passes",
     "maintained_links_checked": 18,
     "missing_links": 0
+  },
+  "postcommit_clone": {
+    "tested_commit": "7f97ed597e823856354d42ce9ea857b7f5a60826",
+    "clone_command": "git clone --no-hardlinks --single-branch --branch main /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer /tmp/phytoformer-final-20261024/clone",
+    "cwd": "/tmp/phytoformer-final-20261024/clone",
+    "test_command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/phytoformer-final-20261024/mpl XDG_CACHE_HOME=/tmp/phytoformer-final-20261024/cache /mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -m 'not hpc' tests/publication_readiness tests/h2az_only tests/reorganization tests/integration -q",
+    "test_result": "206 passed, 1 deselected, 10 warnings in 40.15s",
+    "hpc_data_test_command": "/mnt/home/john7932/anaconda3/envs/enformer/bin/python -m pytest -m hpc tests/publication_readiness/test_fig3_local_window_correlations.py -q",
+    "hpc_data_test_result": "1 passed in 1.67s; historical local BigWig data, no GPU/model execution",
+    "checks": [
+      {
+        "command": [
+          "python",
+          "tools/validate_repository_structure.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "PASS: 2083 relocated files hashed; 958 declared local artifacts not requested; 33 regenerable caches excluded\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+          "manuscript/figure1_canonical_20261004/verify_freeze.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "PASS: frozen artwork and package hashes; exact observed/shuffled maxima; 176 assay records and audited counts.\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+          "manuscript/figure2_canonical_20261012/verify_freeze.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "PASS: frozen hashes, mandatory panels/series/medians, user approval\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+          "manuscript/extended_data_figure2_canonical_20261004/code/verify_freeze.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "PASS: package hashes, canonical authority, approved artwork equality when available, 176 paired rows, unchanged mean and requested axes/labels\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/mnt/home/john7932/anaconda3/envs/enformer/bin/python",
+          "manuscript/figure3_candidate_v16/code/validate.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "{\n  \"status\": \"PASS\",\n  \"y_title_and_active_x_pt\": 15.97,\n  \"heatmap_and_panel_c_right_pt\": 504.26,\n  \"tracks\": 176,\n  \"correlation_cells\": 352,\n  \"rows_byte_identical\": true,\n  \"cell_values_colors_order_unchanged\": true,\n  \"text_content_typography_unchanged\": true,\n  \"lower_composite_svg_byte_identical\": true,\n  \"lower_composite_pixels_identical\": true\n}\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "analysis_records/20261022/verify_record.py"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "PASS: 72 reviewed result/provenance files (HPC files not required)\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "python",
+          "tools/audit_repository_static.py",
+          "--output-dir",
+          "/tmp/phytoformer-final-20261024/clone_static"
+        ],
+        "cwd": "/tmp/phytoformer-final-20261024/clone",
+        "returncode": 0,
+        "output": "{\n  \"python_checked\": 378,\n  \"shell_checked\": 133,\n  \"python_errors\": [],\n  \"shell_errors\": [],\n  \"broken_symlinks\": []\n}\nDuplicate source hash groups: 100 ; manifest paths: 631\n",
+        "stderr": ""
+      }
+    ],
+    "skills_and_archive": {
+      "skills": [
+        "phytoformer-audit",
+        "phytoformer-challenge",
+        "phytoformer-development",
+        "phytoformer-reproduction",
+        "phytoformer-usage"
+      ],
+      "required_uuid_files": [
+        "manuscript/figure2_canonical_20261012/.uuid",
+        "manuscript/figure2_canonical_20261012/code/.uuid",
+        "manuscript/figure2_canonical_20261012/panels/.uuid",
+        "manuscript/figure2_canonical_20261012/source_data/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/code/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/code/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/code/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/source_data/.uuid",
+        "manuscript/extended_data_figure2_canonical_20261004/source_data/.uuid"
+      ],
+      "archive": "internal_source_review.tar",
+      "archive_purpose": "internal source validation only; not licensed public release",
+      "client_discovery": "unverified; protected .agents unchanged"
+    },
+    "archive_command": "git archive --format=tar HEAD > /tmp/phytoformer-final-20261024/internal_source_review.tar",
+    "working_tree_clean_after_validation": true,
+    "limits": "Fresh local clone, shared scientific environment and accessible HPC filesystem; not network-isolated/raw-data reproduction. Subsequent commit records verification only."
   }
 }
