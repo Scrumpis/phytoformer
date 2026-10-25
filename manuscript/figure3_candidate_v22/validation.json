@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "parenthesized_counts": 10,
+  "track_names_and_counts_preserved": true,
+  "panel_b_c_byte_identical": true,
+  "source_tables_byte_identical": true,
+  "leaf_color_retained": "#873F50",
+  "parent_files_protected": 19
+}

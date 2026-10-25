@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "changed_tissue_cells": 65,
+  "changed_legend_swatch_fills": 5,
+  "captured_original_seed_color": "#E6D999",
+  "captured_original_pollen_color": "#A9A96F",
+  "final_colors": {
+    "leaf": "#B55F6C",
+    "rosette": "#639087",
+    "shoot": "#799ABE",
+    "seedling": "#A6D98C",
+    "root": "#9B7A56",
+    "flower": "#C49BB8",
+    "seed": "#A9A96F",
+    "pollen": "#E6D999",
+    "guard cell": "#81718F",
+    "mesophyll": "#98C9C5",
+    "unknown": "#C6C6C6"
+  },
+  "correlation_values_unchanged": 352,
+  "source_tables_byte_identical": true,
+  "panel_b_c_files_byte_identical": true,
+  "changed_pixels_confined_to_tissue_annotations": true,
+  "parent_artifacts_unchanged": 34,
+  "changed_pixels": 70615
+}

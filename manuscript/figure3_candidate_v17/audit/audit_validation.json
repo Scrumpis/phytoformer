@@ -1,0 +1,18 @@
+{
+  "branch": "main",
+  "commit": "bbbef0752a7d28114ec752482dff8edab7931ada",
+  "protected_files": 278,
+  "svg_residual_pt": {
+    "H3K4me3": [
+      0.0045719405689510495,
+      0.004869016063935305
+    ],
+    "H3K27me3": [
+      0.0045719405689510495,
+      0.004475356349985304
+    ]
+  },
+  "existing_rows": 24,
+  "missing_rows": 10,
+  "authoritative_lineage": "September4v2, accepted scientific manifest; v16 artwork"
+}

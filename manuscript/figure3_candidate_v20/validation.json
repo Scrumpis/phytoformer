@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "only_two_panel_a_labels_changed": true,
+  "correlation_cells_unchanged": 352,
+  "tissue_palette_unchanged": true,
+  "source_tables_byte_identical": true,
+  "panel_b_c_byte_identical": true,
+  "pixel_changes_confined_to_two_label_regions": true,
+  "changed_pixels": 7575,
+  "pixel_change_bbox": "163x230+174+243",
+  "parent_source_files_unchanged": 31
+}

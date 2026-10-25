@@ -2801,7 +2801,8 @@
           "bytes": 512550
         }
       ],
-      "artwork_status": "UNFROZEN_ACTIVE_MANUSCRIPT_CANDIDATE"
+      "artwork_status": "FROZEN_USER_APPROVED",
+      "active_artwork_candidate": "manuscript/figure3_candidate_v22"
     },
     "3b": {
       "analysis": "Selected browser profiles and local Pearson at scaffold_4:21900000-21950000 (1-based inclusive)",

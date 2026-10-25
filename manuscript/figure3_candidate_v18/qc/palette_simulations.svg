@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510pt" height="165pt" viewBox="0 0 510 165">
+<rect width="510" height="165" fill="white"/>
+<text x="8" y="31" font-family="Arial" font-size="10">Original</text>
+<rect x="135" y="15" width="39" height="24" fill="#D98C86"/>
+<rect x="175" y="15" width="39" height="24" fill="#E0A7A2"/>
+<rect x="215" y="15" width="39" height="24" fill="#E8C2BD"/>
+<rect x="255" y="15" width="39" height="24" fill="#F0DCD8"/>
+<rect x="295" y="15" width="39" height="24" fill="#F7F7F4"/>
+<rect x="335" y="15" width="39" height="24" fill="#D6E7E2"/>
+<rect x="375" y="15" width="39" height="24" fill="#B4D7D0"/>
+<rect x="415" y="15" width="39" height="24" fill="#93C7BF"/>
+<rect x="455" y="15" width="39" height="24" fill="#72B7AD"/>
+<text x="8" y="79" font-family="Arial" font-size="10">Protanopia</text>
+<rect x="135" y="63" width="39" height="24" fill="#9C9785"/>
+<rect x="175" y="63" width="39" height="24" fill="#B2AEA1"/>
+<rect x="215" y="63" width="39" height="24" fill="#C9C6BD"/>
+<rect x="255" y="63" width="39" height="24" fill="#E0DED8"/>
+<rect x="295" y="63" width="39" height="24" fill="#F8F7F4"/>
+<rect x="335" y="63" width="39" height="24" fill="#E6E5E2"/>
+<rect x="375" y="63" width="39" height="24" fill="#D4D3D0"/>
+<rect x="415" y="63" width="39" height="24" fill="#C2C1BF"/>
+<rect x="455" y="63" width="39" height="24" fill="#B1B0AD"/>
+<text x="8" y="127" font-family="Arial" font-size="10">Deuteranopia</text>
+<rect x="135" y="111" width="39" height="24" fill="#AFA685"/>
+<rect x="175" y="111" width="39" height="24" fill="#BFB9A1"/>
+<rect x="215" y="111" width="39" height="24" fill="#D2CDBD"/>
+<rect x="255" y="111" width="39" height="24" fill="#E4E2D8"/>
+<rect x="295" y="111" width="39" height="24" fill="#F8F7F4"/>
+<rect x="335" y="111" width="39" height="24" fill="#E2E2E2"/>
+<rect x="375" y="111" width="39" height="24" fill="#CDCED1"/>
+<rect x="415" y="111" width="39" height="24" fill="#B8BAC0"/>
+<rect x="455" y="111" width="39" height="24" fill="#A5A7AE"/>
+<text x="135" y="157" font-family="Arial" font-size="9">negative</text>
+<text x="315" y="157" text-anchor="middle" font-family="Arial" font-size="9">zero</text>
+<text x="495" y="157" text-anchor="end" font-family="Arial" font-size="9">positive</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "pdf_dimensions_pt": {
+    "Fig3_v20": "510.24 x 470.55 pts",
+    "Fig3a_v20": "510.24 x 140 pts",
+    "Fig3b_v20": "354 x 330.55 pts",
+    "Fig3c_v20": "156.24 x 330.55 pts"
+  },
+  "panel_a_labels": "a\n\nPearson\u2019s r\n\nA. thaliana tissues\nleaf\n\nroot\n\nshoot\n\nflower\n\npollen\n\nseed\n\nguard cell\n\nmesophyll\n\nrosette\n\nunknown\n\n\u22120.630\n\n0\n\n0.630\n\nH3K4me3\n(active)\n\nA. thaliana\n\nH3\nn=\n1\n\nAT\nn= AC\n64\n\nCA\nG\nn= E\n3\n\nK4\nn= me1\n8\n\nH3\n\nK2\nn= 7me\n41 3\n\nH3\n\nH2\nA\nn= .Z\n11\n\nK4\nn= me3\n27\n\nH3\n\nH3\nK\nn= 9ac\n5\nH3\nK2\nn= 7ac\n5\n\nK3\nn= 6me\n11 3\n\nH3K27me3\n(repressive)\n\nH3\n\nA. lyrata (young leaf)\n\nseedling\n\n\f"
+}

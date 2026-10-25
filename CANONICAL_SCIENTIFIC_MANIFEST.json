@@ -39,11 +39,97 @@
     "architecture": "HeadAdapterWrapper176 tracks, post_transformer_embed=False, Softplus; full fine-tuning of mammalian Enformer"
   },
   "figure3_artwork_decision": {
-    "status": "UNFROZEN_ACTIVE_MANUSCRIPT_CANDIDATE",
-    "panel3a": "Use v16 aligned heatmap as active manuscript artwork candidate; v15 preserved",
+    "status": "FROZEN_USER_APPROVED",
+    "panel3a": "User-approved Figure 3 v22 artwork. Pastel correlation colors and heatmap values retained; tissue color updates and parenthesized A. thaliana n labels are presentation changes.",
     "scientific_lineage": "September4v2 remains canonical for all Figure3 science/statistics",
-    "candidate_root": "publication_figures_20261012_fig3a_alignment_v16",
+    "candidate_root": "manuscript/figure3_candidate_v22",
     "artifacts": [
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3_v22.svg",
+        "sha256": "486239d611b91ae7c03a1e89c22063286ed05454ff6b701dfddfdad7647c02e8",
+        "bytes": 1064923
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3_v22.pdf",
+        "sha256": "ce086a6c635fd6f2d16c02361b1b36dac7cb9b0fc054d8838807c6d3b6c632d8",
+        "bytes": 107239
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3_v22.png",
+        "sha256": "e44e6b6c595f28edcaa64e30d6e036908ffc1ce80f43494fc2e4428f45f82fd4",
+        "bytes": 468772
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3a_v22.svg",
+        "sha256": "a614c8e00fd5005499f88fa614b5a398e4f2dd88836f91bb3f243ccd8907c4e8",
+        "bytes": 100193
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3a_v22.pdf",
+        "sha256": "8f67c0f3d727b5be49b463a92b700d4f69c2ef1c4fb1e2cfea3f4c96de16a010",
+        "bytes": 40280
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3a_v22.png",
+        "sha256": "b226a87b4be216985480c8b3ac97b29eb28c157fe06047bcf6cfaf0522f1e3ce",
+        "bytes": 153337
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3b_v22.svg",
+        "sha256": "cd6424b1dc01a538c7f39d84b451949e375de3a48d406e13f642d03a3cf670fa",
+        "bytes": 1064870
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3b_v22.pdf",
+        "sha256": "cb8529f083af9daccaf16e7cf453797b650fdebf9fd57cfa58409acf286431e4",
+        "bytes": 70027
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3b_v22.png",
+        "sha256": "a62210ea7fa73d9b7d8c7f30a40f5f770bd6a0a045e27ff70416ed35a47fe002",
+        "bytes": 192713
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3c_v22.svg",
+        "sha256": "500604c12b8d8f838396cf69d477d42f45127bbba5e49ce2fad0d46abe56826a",
+        "bytes": 1064984
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3c_v22.pdf",
+        "sha256": "b075e5483751c34b6fc633c527c225811ac3bc96f450eb5583344be01c98a530",
+        "bytes": 42691
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/Fig3c_v22.png",
+        "sha256": "6d38783bc962b4517817ad045f35823baf25b0ebcf3797b8cddfdcdd0125ccad",
+        "bytes": 116880
+      }
+    ],
+    "numerical_sources": [
+      {
+        "path": "manuscript/figure3_candidate_v22/source_data/heatmap_rows.tsv",
+        "sha256": "9ed0335ae754828499a550ccd0b033f5eb18743f3b9a68560d98a9c99dcd2440",
+        "bytes": 57386
+      },
+      {
+        "path": "manuscript/figure3_candidate_v22/source_data/enrichment_all_thresholds.tsv",
+        "sha256": "2c12a54e2da24003d6dee161c5ac56bfb29a77c04e3b97fe4612f9c6476cf69f",
+        "bytes": 37449
+      }
+    ],
+    "freeze_record": {
+      "path": "manuscript/figure3_candidate_v22/FREEZE.json",
+      "sha256": "e8838e4709cf089ddd3f76692f22c7c68b45510ddc81940ba83c8a61ebcbfeec",
+      "bytes": 3376
+    },
+    "integrity_inventory": {
+      "path": "manuscript/figure3_candidate_v22/SHA256SUMS",
+      "sha256": "b680d92287c4ee830f7a9798a21adddb9a6918e05ce5a2a2f29d0fa832980e1f",
+      "bytes": 1724
+    },
+    "approval": "User: \u201cPerfect. Freeze that\u201d (2026-10-24).",
+    "previous_candidate_root": "publication_figures_20261012_fig3a_alignment_v16",
+    "previous_candidate_artifacts": [
       {
         "path": "publication_figures_20261012_fig3a_alignment_v16/Fig3a_heatmap.svg",
         "sha256": "49f61dae1ebd259a787d54fa027b4286e04f5227705fe29293b2385b44e368ad",
@@ -105,8 +191,7 @@
         "bytes": 1125
       }
     ],
-    "approval": "User requested alignment edits; Figure3 remains unfrozen",
-    "previous_candidate_root": "publication_figures_20261005_fig3a_finishing_v15"
+    "submission_note": "Artwork freeze does not resolve Results/Methods discrepancies or approve manuscript wording; see docs/PUBLICATION_READINESS.md."
   },
   "current_manuscript": {
     "path": null,
@@ -5575,7 +5660,7 @@
     "snapshot_note": "Supplementary generation-time Figure2 contract hash is preserved exactly here; current authority alias has since been updated without changing scientific tables",
     "remaining": "Other supplementary text/artwork not established as current submission material"
   },
-  "freeze_status": "Figure2 artwork frozen by explicit user approval; Figure3 artwork unfrozen with v16 aligned heatmap active; scientific lineage remains final; editable manuscript reconciliation pending",
+  "freeze_status": "Figure2 artwork frozen; Figure3 artwork v22 frozen by explicit user approval on 2026-10-24; Figure3 science remains bound to September 4 v2; manuscript Results/Methods reconciliation pending",
   "verification": "audit/manuscript_freeze_20261012/verification.json",
   "artifact_inventory": {
     "manuscript/figure1_canonical_20261004/AUDIT.md": {
@@ -7862,13 +7947,74 @@
       "path": "publication_figures_20261012_fig3a_alignment_v16/AUDIT.md",
       "sha256": "8ecf49da14405785f94d859d4501533d9b73966e8ee615faf71003cd2198a1b5",
       "bytes": 1125
+    },
+    "manuscript/figure3_candidate_v22/Fig3_v22.svg": {
+      "path": "manuscript/figure3_candidate_v22/Fig3_v22.svg",
+      "sha256": "486239d611b91ae7c03a1e89c22063286ed05454ff6b701dfddfdad7647c02e8",
+      "bytes": 1064923
+    },
+    "manuscript/figure3_candidate_v22/Fig3_v22.pdf": {
+      "path": "manuscript/figure3_candidate_v22/Fig3_v22.pdf",
+      "sha256": "ce086a6c635fd6f2d16c02361b1b36dac7cb9b0fc054d8838807c6d3b6c632d8",
+      "bytes": 107239
+    },
+    "manuscript/figure3_candidate_v22/Fig3_v22.png": {
+      "path": "manuscript/figure3_candidate_v22/Fig3_v22.png",
+      "sha256": "e44e6b6c595f28edcaa64e30d6e036908ffc1ce80f43494fc2e4428f45f82fd4",
+      "bytes": 468772
+    },
+    "manuscript/figure3_candidate_v22/Fig3a_v22.svg": {
+      "path": "manuscript/figure3_candidate_v22/Fig3a_v22.svg",
+      "sha256": "a614c8e00fd5005499f88fa614b5a398e4f2dd88836f91bb3f243ccd8907c4e8",
+      "bytes": 100193
+    },
+    "manuscript/figure3_candidate_v22/Fig3a_v22.pdf": {
+      "path": "manuscript/figure3_candidate_v22/Fig3a_v22.pdf",
+      "sha256": "8f67c0f3d727b5be49b463a92b700d4f69c2ef1c4fb1e2cfea3f4c96de16a010",
+      "bytes": 40280
+    },
+    "manuscript/figure3_candidate_v22/Fig3a_v22.png": {
+      "path": "manuscript/figure3_candidate_v22/Fig3a_v22.png",
+      "sha256": "b226a87b4be216985480c8b3ac97b29eb28c157fe06047bcf6cfaf0522f1e3ce",
+      "bytes": 153337
+    },
+    "manuscript/figure3_candidate_v22/Fig3b_v22.svg": {
+      "path": "manuscript/figure3_candidate_v22/Fig3b_v22.svg",
+      "sha256": "cd6424b1dc01a538c7f39d84b451949e375de3a48d406e13f642d03a3cf670fa",
+      "bytes": 1064870
+    },
+    "manuscript/figure3_candidate_v22/Fig3b_v22.pdf": {
+      "path": "manuscript/figure3_candidate_v22/Fig3b_v22.pdf",
+      "sha256": "cb8529f083af9daccaf16e7cf453797b650fdebf9fd57cfa58409acf286431e4",
+      "bytes": 70027
+    },
+    "manuscript/figure3_candidate_v22/Fig3b_v22.png": {
+      "path": "manuscript/figure3_candidate_v22/Fig3b_v22.png",
+      "sha256": "a62210ea7fa73d9b7d8c7f30a40f5f770bd6a0a045e27ff70416ed35a47fe002",
+      "bytes": 192713
+    },
+    "manuscript/figure3_candidate_v22/Fig3c_v22.svg": {
+      "path": "manuscript/figure3_candidate_v22/Fig3c_v22.svg",
+      "sha256": "500604c12b8d8f838396cf69d477d42f45127bbba5e49ce2fad0d46abe56826a",
+      "bytes": 1064984
+    },
+    "manuscript/figure3_candidate_v22/Fig3c_v22.pdf": {
+      "path": "manuscript/figure3_candidate_v22/Fig3c_v22.pdf",
+      "sha256": "b075e5483751c34b6fc633c527c225811ac3bc96f450eb5583344be01c98a530",
+      "bytes": 42691
+    },
+    "manuscript/figure3_candidate_v22/Fig3c_v22.png": {
+      "path": "manuscript/figure3_candidate_v22/Fig3c_v22.png",
+      "sha256": "6d38783bc962b4517817ad045f35823baf25b0ebcf3797b8cddfdcdd0125ccad",
+      "bytes": 116880
     }
   },
   "artwork_freeze_holds": {
     "Figure 3": {
-      "status": "UNFROZEN",
-      "active_candidate": "publication_figures_20261012_fig3a_alignment_v16",
-      "reason": "Heatmap closest to manuscript ready; further user review/edits before freeze"
+      "status": "FROZEN_USER_APPROVED",
+      "active_candidate": "manuscript/figure3_candidate_v22",
+      "freeze_record": "manuscript/figure3_candidate_v22/FREEZE.json",
+      "reason": "User explicitly approved v22 artwork; canonical September 4 v2 science/statistics retained. Manuscript reconciliation remains pending."
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "correlation_values_unchanged": 352,
+  "changed_fills": 552,
+  "changed_labels": 2,
+  "all_other_svg_attributes_and_text_identical": true,
+  "data_tables_byte_identical": true,
+  "protected_source_files_unchanged": 147,
+  "integrated_panel_c_pixels_identical": true,
+  "standalone_panel_c_files_byte_identical": true,
+  "pixel_changes_confined_to_heatmap_colorbar_and_two_words": true,
+  "changed_pixels": 844244,
+  "limits": [
+    -0.629785234172928,
+    0.629785234172928
+  ],
+  "palette": {
+    "negative": "#D98C86",
+    "zero": "#F7F7F4",
+    "positive": "#72B7AD"
+  }
+}

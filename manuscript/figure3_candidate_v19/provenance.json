@@ -1,0 +1,500 @@
+{
+  "parent": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18",
+  "protected_sha256": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3c_v18.svg": "500604c12b8d8f838396cf69d477d42f45127bbba5e49ce2fad0d46abe56826a",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3_v18.pdf": "b1fd27837914d08079cc527619d8d1f7f34a5fb58dae164da5bbe87acb5e2672",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3b_v18.png": "a62210ea7fa73d9b7d8c7f30a40f5f770bd6a0a045e27ff70416ed35a47fe002",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3a_v18.pdf": "30b835d89a84456f3a415ded2ee284eb2f67daeb134ec03b94ab788665d5fde0",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3c_v18.png": "6d38783bc962b4517817ad045f35823baf25b0ebcf3797b8cddfdcdd0125ccad",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3_v18.png": "10270dae437871c2a8123b03ab3e3e7a916ca7d94c84ec31864d4b5b5bd570e4",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/validation.json": "6365153985fa703a3daf82db3d914443c21e7fb1eab29c7aeee544be48b8943e",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3b_v18.svg": "cd6424b1dc01a538c7f39d84b451949e375de3a48d406e13f642d03a3cf670fa",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/provenance.json": "9be58856208b697b526169fab5bfb2da339a45f421e52eca453a2ea931042c97",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3_v18.svg": "3d65a49c2fe3c449943c67f689ed21129bf00d1b5a3623bb13f1dbbda3daff17",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3a_v18.svg": "8667e84e2222222ae9862308c0752c8a89c058a171e2e0b6d26190d4d30e0466",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/README.md": "e14e24846da1f264e52678cca47a0d52d1f52a8b68d202ed81aa7ef97835b1da",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3b_v18.pdf": "cb8529f083af9daccaf16e7cf453797b650fdebf9fd57cfa58409acf286431e4",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3a_v18.png": "5bcc9d43df946b03336c8950d2222b48a330878059d962fb9be1353a16c70a24",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/export_validation.json": "7012217cf1bdbe2f1f4728836113465ce73b75a9b83999066f2b88f64a00be71",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/Fig3c_v18.pdf": "b075e5483751c34b6fc633c527c225811ac3bc96f450eb5583344be01c98a530",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/SHA256SUMS": "4a9f68384eaaa387ad855e9bac41c75e92eb7860ef4a98df2ad605ac00fa6789",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/Fig3_v18_pdfinfo.txt": "3f235f9e3eb99cbbcd37c06e27bd329467e3d5affe69f53d554de0dd57a82280",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/Fig3c_v18_pdfinfo.txt": "85766e8c5e8c92778880f43ddde14ab7c6e99bec2aa5fc002063bc6e15fa2c58",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/Fig3b_v18_pdfinfo.txt": "b09c692059781d071f417964ac81428c4d75215a867e0207a921e74ea9cadac2",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/validation.log": "6365153985fa703a3daf82db3d914443c21e7fb1eab29c7aeee544be48b8943e",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/palette_check.log": "659852bbdc3a4de55f7126775f41be0366c779f8ce54b82be87271a9deeb1267",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/Fig3a_v18_pdfinfo.txt": "9f56676fa6ec0c94a7ccd261afef6f567ecebb0ed7093bdfc9c6e1fee50f5acb",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/logs/build.log": "9a58b58590cd6e3bff87ae910540f4b0e7273597bcfb20b12a3dbadab927abfb",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/source_data/heatmap_rows.tsv": "9ed0335ae754828499a550ccd0b033f5eb18743f3b9a68560d98a9c99dcd2440",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/source_data/enrichment_all_thresholds.tsv": "2c12a54e2da24003d6dee161c5ac56bfb29a77c04e3b97fe4612f9c6476cf69f",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/code/build.py": "76e9024b2480429925805090a93d11f163067d52419102588fdd1a665be93e7c",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/code/palette_check.R": "864404dc5d0585437253d7dcfcc93b249a4c2bd7fb3dda15b78240ab0189406a",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/code/validate.py": "d34ffa60927d9c430ad2f92f3ef30e34c6ddb363b31034565477b78e56deef84",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/qc/palette_simulations.svg": "b5e287e0893133d60ec47259855010057b7f8b9a4ddd0a4dbd5e3df91416039c",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/qc/palette_simulations.png": "6deca397fc6dafe74227a1403754dd7cec828c29a8cba55da863429354e29151",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/qc/palette_simulations.tsv": "9dcd5dec91d6677a78428aa028e8ec264417ae4971ad64a6a90ef00a8d77147b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v18/qc/palette_simulations.pdf": "75ef4b7f653daa1beaf05c68be522b4f878c88f18b326b94f42bf8f26a6f8bf1",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v16/provenance.json": "1c7b4d364eb844260454b296ed1d8a5e2584b31c641af7dce7e2ed43f3fe3092"
+  },
+  "original_tissue_colors": {
+    "leaf": "#73BFB2",
+    "rosette": "#639087",
+    "shoot": "#799ABE",
+    "seedling": "#A6D98C",
+    "root": "#D98C99",
+    "flower": "#C49BB8",
+    "seed": "#E6D999",
+    "pollen": "#A9A96F",
+    "guard cell": "#9095A0",
+    "mesophyll": "#98C9C5",
+    "unknown": "#C6C6C6"
+  },
+  "captured_seed_pollen_before_swap": {
+    "seed": "#E6D999",
+    "pollen": "#A9A96F"
+  },
+  "final_tissue_colors": {
+    "leaf": "#B55F6C",
+    "rosette": "#639087",
+    "shoot": "#799ABE",
+    "seedling": "#A6D98C",
+    "root": "#9B7A56",
+    "flower": "#C49BB8",
+    "seed": "#A9A96F",
+    "pollen": "#E6D999",
+    "guard cell": "#81718F",
+    "mesophyll": "#98C9C5",
+    "unknown": "#C6C6C6"
+  },
+  "total_tissue_cells": 176,
+  "changed_tissue_cells": 65,
+  "total_legend_keys": 11,
+  "changed_legend_keys": 5,
+  "changed_fills": 70,
+  "changed_regions_pt": [
+    [
+      63.81875000000001,
+      83.0,
+      66.055625,
+      94.0
+    ],
+    [
+      80.52687500000003,
+      83.0,
+      82.76375000000003,
+      94.0
+    ],
+    [
+      88.10062500000004,
+      83.0,
+      90.33750000000003,
+      94.0
+    ],
+    [
+      97.64812500000005,
+      83.0,
+      99.88500000000005,
+      94.0
+    ],
+    [
+      102.83500000000005,
+      83.0,
+      105.07187500000005,
+      94.0
+    ],
+    [
+      107.60875000000006,
+      83.0,
+      109.84562500000006,
+      94.0
+    ],
+    [
+      112.38250000000006,
+      83.0,
+      114.61937500000006,
+      94.0
+    ],
+    [
+      127.11687500000008,
+      83.0,
+      129.35375000000008,
+      94.0
+    ],
+    [
+      129.50375000000005,
+      83.0,
+      131.74062500000005,
+      94.0
+    ],
+    [
+      139.05125000000007,
+      83.0,
+      141.28812500000006,
+      94.0
+    ],
+    [
+      141.43812500000007,
+      83.0,
+      143.67500000000007,
+      94.0
+    ],
+    [
+      155.7593750000001,
+      83.0,
+      157.9962500000001,
+      94.0
+    ],
+    [
+      158.1462500000001,
+      83.0,
+      160.3831250000001,
+      94.0
+    ],
+    [
+      162.9200000000001,
+      83.0,
+      165.1568750000001,
+      94.0
+    ],
+    [
+      165.3068750000001,
+      83.0,
+      167.5437500000001,
+      94.0
+    ],
+    [
+      172.46750000000011,
+      83.0,
+      174.7043750000001,
+      94.0
+    ],
+    [
+      177.24125000000012,
+      83.0,
+      179.47812500000012,
+      94.0
+    ],
+    [
+      203.91000000000017,
+      83.0,
+      206.14687500000016,
+      94.0
+    ],
+    [
+      218.6443750000002,
+      83.0,
+      220.8812500000002,
+      94.0
+    ],
+    [
+      249.67375000000024,
+      83.0,
+      251.91062500000024,
+      94.0
+    ],
+    [
+      256.83437500000025,
+      83.0,
+      259.07125000000025,
+      94.0
+    ],
+    [
+      287.8637499999999,
+      83.0,
+      290.1006249999999,
+      94.0
+    ],
+    [
+      302.1849999999998,
+      83.0,
+      304.4218749999998,
+      94.0
+    ],
+    [
+      304.57187499999975,
+      83.0,
+      306.80874999999975,
+      94.0
+    ],
+    [
+      309.3456249999997,
+      83.0,
+      311.5824999999997,
+      94.0
+    ],
+    [
+      321.6931249999996,
+      83.0,
+      323.9299999999996,
+      94.0
+    ],
+    [
+      346.38812499999943,
+      83.0,
+      348.62499999999943,
+      94.0
+    ],
+    [
+      348.7749999999994,
+      83.0,
+      351.0118749999994,
+      94.0
+    ],
+    [
+      351.1618749999994,
+      83.0,
+      353.3987499999994,
+      94.0
+    ],
+    [
+      353.54874999999936,
+      83.0,
+      355.78562499999936,
+      94.0
+    ],
+    [
+      355.93562499999933,
+      83.0,
+      358.17249999999933,
+      94.0
+    ],
+    [
+      358.3224999999993,
+      83.0,
+      360.5593749999993,
+      94.0
+    ],
+    [
+      360.7093749999993,
+      83.0,
+      362.9462499999993,
+      94.0
+    ],
+    [
+      363.09624999999926,
+      83.0,
+      365.33312499999926,
+      94.0
+    ],
+    [
+      365.48312499999923,
+      83.0,
+      367.71999999999923,
+      94.0
+    ],
+    [
+      367.8699999999992,
+      83.0,
+      370.1068749999992,
+      94.0
+    ],
+    [
+      370.2568749999992,
+      83.0,
+      372.4937499999992,
+      94.0
+    ],
+    [
+      372.64374999999916,
+      83.0,
+      374.88062499999916,
+      94.0
+    ],
+    [
+      375.03062499999913,
+      83.0,
+      377.26749999999913,
+      94.0
+    ],
+    [
+      377.4174999999991,
+      83.0,
+      379.6543749999991,
+      94.0
+    ],
+    [
+      379.8043749999991,
+      83.0,
+      382.0412499999991,
+      94.0
+    ],
+    [
+      382.19124999999906,
+      83.0,
+      384.42812499999906,
+      94.0
+    ],
+    [
+      384.57812499999903,
+      83.0,
+      386.81499999999903,
+      94.0
+    ],
+    [
+      386.964999999999,
+      83.0,
+      389.201874999999,
+      94.0
+    ],
+    [
+      389.351874999999,
+      83.0,
+      391.588749999999,
+      94.0
+    ],
+    [
+      391.73874999999896,
+      83.0,
+      393.97562499999896,
+      94.0
+    ],
+    [
+      394.12562499999893,
+      83.0,
+      396.36249999999893,
+      94.0
+    ],
+    [
+      401.28624999999886,
+      83.0,
+      403.52312499999886,
+      94.0
+    ],
+    [
+      403.67312499999883,
+      83.0,
+      405.90999999999883,
+      94.0
+    ],
+    [
+      406.0599999999988,
+      83.0,
+      408.2968749999988,
+      94.0
+    ],
+    [
+      408.4468749999988,
+      83.0,
+      410.6837499999988,
+      94.0
+    ],
+    [
+      410.83374999999876,
+      83.0,
+      413.07062499999876,
+      94.0
+    ],
+    [
+      413.22062499999873,
+      83.0,
+      415.45749999999873,
+      94.0
+    ],
+    [
+      415.6074999999987,
+      83.0,
+      417.8443749999987,
+      94.0
+    ],
+    [
+      420.38124999999866,
+      83.0,
+      422.61812499999866,
+      94.0
+    ],
+    [
+      429.92874999999856,
+      83.0,
+      432.16562499999856,
+      94.0
+    ],
+    [
+      432.31562499999853,
+      83.0,
+      434.55249999999853,
+      94.0
+    ],
+    [
+      441.86312499999843,
+      83.0,
+      444.09999999999843,
+      94.0
+    ],
+    [
+      451.41062499999833,
+      83.0,
+      453.64749999999833,
+      94.0
+    ],
+    [
+      453.7974999999983,
+      83.0,
+      456.0343749999983,
+      94.0
+    ],
+    [
+      456.1843749999983,
+      83.0,
+      458.4212499999983,
+      94.0
+    ],
+    [
+      458.57124999999826,
+      83.0,
+      460.80812499999826,
+      94.0
+    ],
+    [
+      484.826874999998,
+      83.0,
+      487.063749999998,
+      94.0
+    ],
+    [
+      494.3743749999979,
+      83.0,
+      496.6112499999979,
+      94.0
+    ],
+    [
+      501.94812499999784,
+      83.0,
+      504.18499999999784,
+      94.0
+    ],
+    [
+      115.96499999999895,
+      13.5,
+      119.46499999999895,
+      17.0
+    ],
+    [
+      135.02499999999895,
+      13.5,
+      138.52499999999895,
+      17.0
+    ],
+    [
+      202.21499999999895,
+      13.5,
+      205.71499999999895,
+      17.0
+    ],
+    [
+      226.55499999999896,
+      13.5,
+      230.05499999999896,
+      17.0
+    ],
+    [
+      248.39499999999896,
+      13.5,
+      251.89499999999896,
+      17.0
+    ]
+  ],
+  "tissue_order_and_assignments_unchanged": true,
+  "pearson_and_correlation_colors_unchanged": true,
+  "panel_b_c_files_byte_identical": true,
+  "export": "existing librsvg/Cairo renderer; repository Arial font; PDF/SVG and450dpi PNG"
+}

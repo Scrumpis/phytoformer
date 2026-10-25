@@ -20,6 +20,10 @@ are recorded in [publication readiness](PUBLICATION_READINESS.md).
 | 3b | Selected browser profiles and local Pearson at scaffold_4:21900000-21950000 (1-based inclusive) | `plots/fig3b_genomic_tracks.R` |
 | 3c | Cumulative top-q predicted/observed128bp-bin overlap enrichment; validation-guided same-mark output selection | `annotation/regulatory_retrieval_metrics.py`; `revalidation/run_retrieval_threshold_grid.py`; `revalidation/select_fig3c_channels.py`; `plots/fig3c_threshold_recovery.R` |
 
+Figure 3 artwork was frozen by explicit user approval as `manuscript/figure3_candidate_v22/`; its freeze
+record and SHA256 verifier are in that package. This freezes artwork only; the September4v2 science lineage
+and manuscript reconciliation notes remain authoritative.
+
 `reorganization/panel_index.json` retains the full current per-panel manifest entries, including
 input results, final outputs, exact checkpoint hashes, geometry, metrics and known limitations.
 It is a navigation snapshot, not a new approval authority. Old paths resolve through compatibility aliases.

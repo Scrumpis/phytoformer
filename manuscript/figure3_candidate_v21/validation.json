@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "leaf_cells_changed": 37,
+  "legend_swatches_changed": 1,
+  "all_other_svg_content_exact": true,
+  "heatmap_values_exact": true,
+  "panels_b_c_byte_identical": true,
+  "source_tables_byte_identical": true,
+  "pixel_change_bbox": "2754x504+398+84",
+  "changed_pixels": 39235,
+  "parent_artifacts_protected": 29
+}

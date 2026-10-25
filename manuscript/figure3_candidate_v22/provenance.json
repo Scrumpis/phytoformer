@@ -1,0 +1,31 @@
+{
+  "parent": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21",
+  "protected_sha256": {
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3b_v21.svg": "cd6424b1dc01a538c7f39d84b451949e375de3a48d406e13f642d03a3cf670fa",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3a_v21.svg": "08ec983eab3c63a725007fb570e14e5947eaf65ed8a2961e63be66d95eadf362",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3c_v21.pdf": "b075e5483751c34b6fc633c527c225811ac3bc96f450eb5583344be01c98a530",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3c_v21.png": "6d38783bc962b4517817ad045f35823baf25b0ebcf3797b8cddfdcdd0125ccad",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3b_v21.pdf": "cb8529f083af9daccaf16e7cf453797b650fdebf9fd57cfa58409acf286431e4",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3b_v21.png": "a62210ea7fa73d9b7d8c7f30a40f5f770bd6a0a045e27ff70416ed35a47fe002",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3_v21.png": "e4848896f03171a524ddd5cf5d575c235c76dd1e68a5e6d99bb80305e9805a88",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/validation.json": "49ceb098a6a9404714da2b99d981e25312815cd209dfdd5d6dae9632f1d8584a",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3a_v21.png": "a834777382f4389f87eb0cada2b4a83599c8b4001960c9defada9ddc6c7636fc",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/provenance.json": "ddafdfb72e443c1e88ba360278e420088a37b3f070b3927ac0da8864ad877998",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3a_v21.pdf": "e77b5a22f61ef30ab4e84b8dc0d5261a0568381b4f4a92ef5bdd118592b5cc4b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3_v21.svg": "a9d9d2c9ca70d3b793e9c4d7ef74c4e505125fc9a63c3cbe2c4cb7a0c6e9fb88",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3_v21.pdf": "d922acf3b44b5f244905194f922dee5c780b1f89ec80c783b3b4046a3111239e",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/README.md": "ad0b41e700351b368189a26e1b14ececc61b042455439192df9c96d7964d8e5b",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/Fig3c_v21.svg": "500604c12b8d8f838396cf69d477d42f45127bbba5e49ce2fad0d46abe56826a",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/source_data/heatmap_rows.tsv": "9ed0335ae754828499a550ccd0b033f5eb18743f3b9a68560d98a9c99dcd2440",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/source_data/enrichment_all_thresholds.tsv": "2c12a54e2da24003d6dee161c5ac56bfb29a77c04e3b97fe4612f9c6476cf69f",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/code/build.py": "85e5d1a318754a2929c395e9b51777fdb70bce0d2a26a545d308b66820cbd826",
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3_candidate_v21/code/validate.py": "148a066183ec5c4a188394ff585df40bdaea34ede6d377ef40d439713c7f0e80"
+  },
+  "changed_count_annotations": 10,
+  "format": "n=x to (n=x)",
+  "track_names_and_counts_unchanged": true,
+  "v21_leaf_color_retained": "#873F50",
+  "all_other_content_unchanged": true,
+  "panel_b_c_byte_identical": true,
+  "export": "existing librsvg/Cairo renderer; repository Arial font; PDF/SVG and 450dpi PNG"
+}

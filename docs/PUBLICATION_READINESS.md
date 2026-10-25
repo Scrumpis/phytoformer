@@ -1,7 +1,8 @@
 > October 24 integration update: see section 10 of [FINAL_INTEGRATION_AUDIT.md](FINAL_INTEGRATION_AUDIT.md).
 > Figure1/2 now render in a documented mixed-runtime smoke; frozen artwork is unchanged.
-> Figure3's current scientific authority is unambiguous in the accepted manifest, but draft statistics
-> and interpretation still require correction. Deterministic SVG/PNG regeneration is not manuscript approval.
+> Figure3 artwork was explicitly frozen as candidate v22 on 2026-10-24; its scientific authority remains
+> the accepted September 4 v2 manifest. Draft statistics and interpretation still require correction;
+> artwork freeze is not manuscript-text approval.
 > Current source-only validation is clone-portable;13 frozen metadata ignore exceptions were repaired.
 > Both historical literal-path syntax errors were repaired without executing those workflows.
 > Critically, the draft84× active enrichment at0.1% belongs to the older whole-genome lineage;
@@ -56,9 +57,9 @@ The draft was read through text extraction; final visual/editorial reconciliatio
 
 ## Reproducibility and release blockers
 
-- Figure3 artwork remains unfrozen. Current PDF includes additional analyses, while their registry
-  retains candidate status. A human must reconcile inclusion and final supplemental panel numbering
-  (including Extended Data1 and S1–S3); no automatic canonical promotion was performed.
+- Figure3 artwork is frozen as `manuscript/figure3_candidate_v22/` by explicit user approval. The seal
+  freezes artwork bytes and does not resolve Results/Methods discrepancies or approve manuscript text.
+  Supplementary additions still require inclusion and final panel numbering review (Extended Data1, S1–S3).
 - All631 explicit manifest `path` records existed in this environment when checked. This is **existence**,
   not revalidation of all external bytes. Three Figure3 source tables were rehashed; no new full checkpoint,
   TFRecord, raw-read, container, or whole-genome BigWig scientific validation is claimed. The local ignored
@@ -89,8 +90,9 @@ The draft was read through text extraction; final visual/editorial reconciliatio
 1. **Submission:** reconcile the draft with the accepted September4v2 lineage, including zero active
    overlap at0.1%, current medians/local labels and target-informed channel selection. The full
    claim/manuscript/figure/analysis/source/status table is in the final audit. No scientific values were replaced.
-2. **Submission:** complete Methods provenance and decide supplementary inclusion/numbering. Finish and
-   review the separate Figure3c threshold effort before freezing Figure3. No cluster work was launched.
+2. **Submission:** complete Methods provenance and decide supplementary inclusion/numbering. Figure3c
+   threshold calculations are complete in the frozen v22 package; reconcile their interpretation and
+   reported values with manuscript text before submission.
 3. **Release:** obtain owner-approved code/font/third-party redistribution rights, citation metadata and
    a public data/weight/container deposition inventory. Both already-tracked Arial binaries remain in Git
    archives; their license notices do not establish general redistribution permission. No release was published.
