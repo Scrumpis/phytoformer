@@ -1,0 +1,15 @@
+test_circular_shift_preserves_bp_and_never_crosses_mask_gaps (test_assessment.AssessmentTests) ... ok
+test_clip_both_sides_and_keep_difficult_crossers (test_assessment.AssessmentTests) ... ok
+test_gff_strand_and_one_based_coordinates (test_assessment.AssessmentTests) ... /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_final_source_only_assessment_20261031/assess.py:157: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpz9r_c4dz/tiny.gff' mode='r' encoding='UTF-8'>
+  for line in path.open():
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_matcher_finds_augmenting_path_and_matches_bruteforce (test_assessment.AssessmentTests) ... ok
+test_matching_denominators_and_halfopen_edges (test_assessment.AssessmentTests) ... ok
+test_promoter_budget_uses_whole_distance_shells (test_assessment.AssessmentTests) ... ok
+test_ties_kept_whole_and_gaps_windows_break_runs (test_assessment.AssessmentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "sklearn_independent_rankings": 6,
+  "exact_fixed_threshold_bp_checks": 3,
+  "original_package_unchanged": true,
+  "policy_hash_valid": true
+}

@@ -1,0 +1,4 @@
+budget	model_recovered	promoter_recovered	shared_recovered	model_only_recovered	promoter_only_recovered	neither	model_only_bp	shared_prediction_bp
+q01	0	419	0	0	419	425	107965	67
+q05	482	689	430	52	259	103	465870	74290
+q10	639	737	596	43	141	64	835212	243956

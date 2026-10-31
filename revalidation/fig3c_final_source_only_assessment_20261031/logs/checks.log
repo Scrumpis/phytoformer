@@ -1,0 +1,55 @@
+test_circular_shift_preserves_bp_and_never_crosses_mask_gaps (<run_path>.AssessmentTests) ... ok
+test_clip_both_sides_and_keep_difficult_crossers (<run_path>.AssessmentTests) ... ok
+test_gff_strand_and_one_based_coordinates (<run_path>.AssessmentTests) ... ok
+test_matcher_finds_augmenting_path_and_matches_bruteforce (<run_path>.AssessmentTests) ... ok
+test_matching_denominators_and_halfopen_edges (<run_path>.AssessmentTests) ... ok
+test_promoter_budget_uses_whole_distance_shells (<run_path>.AssessmentTests) ... ok
+test_ties_kept_whole_and_gaps_windows_break_runs (<run_path>.AssessmentTests) ... ok
+test_boundary_and_summit_rules_are_distinct_from_interval_gap (<run_path>.CallerCoordinateTests) ... ok
+test_boundary_rule_requires_both_endpoints (<run_path>.CallerCoordinateTests) ... ok
+test_half_open_touching_is_not_exact_overlap (<run_path>.CallerCoordinateTests) ... ok
+test_one_prediction_cannot_match_two_observed_intervals (<run_path>.CallerCoordinateTests) ... ok
+test_reciprocal_overlap_requires_half_coverage_of_both_intervals (<run_path>.CallerCoordinateTests) ... ok
+test_two_predictions_cannot_match_one_observed_interval (<run_path>.CallerCoordinateTests) ... ok
+test_window_and_chromosome_boundaries_are_never_matched (<run_path>.CallerCoordinateTests) ... ok
+test_hysteresis_requires_seed_and_extends_only_through_contiguous_low_bins (<run_path>.CallerRunTests) ... ok
+test_overlapping_input_bins_fail_instead_of_double_counting (<run_path>.CallerRunTests) ... ok
+test_percentile_does_not_bridge_missing_bins_scaffolds_or_windows (<run_path>.CallerRunTests) ... ok
+test_rank_bands_are_nonoverlapping_and_score_ordered (<run_path>.CallerRunTests) ... ok
+test_trimmed_core_uses_local_flank_and_is_nested_inside_outer_call (<run_path>.CallerRunTests) ... ok
+test_chromosomes_shorter_than_input_have_no_windows (<run_path>.ZeroShotBoundaryGeometryTest) ... ok
+test_exact_input_length_emits_only_the_central_complete_bins (<run_path>.ZeroShotBoundaryGeometryTest) ... ok
+test_overlapping_internal_windows_drop_only_duplicate_bins (<run_path>.ZeroShotBoundaryGeometryTest) ... [WARN] Dropped 448 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 448 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+ok
+test_stride_larger_than_output_span_documents_exact_gaps (<run_path>.ZeroShotBoundaryGeometryTest) ... ok
+test_terminal_only_plan_matches_full_tiling_new_contribution (<run_path>.ZeroShotBoundaryGeometryTest) ... ok
+test_terminal_remainders_keep_one_contiguous_global_bin_grid (<run_path>.ZeroShotBoundaryGeometryTest) ... [WARN] Dropped 892 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 892 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 891 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 891 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 891 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 891 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 364 overlapping bins for track 0 on ChrSynthetic (synthetic-test)
+[WARN] Dropped 364 overlapping bins for track 1 on ChrSynthetic (synthetic-test)
+ok
+test_overlay_replaces_only_tail_and_preserves_sources (<run_path>.MergeTerminalPredictionsTest) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.207s
+
+OK

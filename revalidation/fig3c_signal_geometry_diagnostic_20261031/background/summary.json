@@ -1,0 +1,11 @@
+{
+  "top1_reference_bp": 0,
+  "top1_original_replicate_peak_overlaps": {
+    "SRR1162929": 0,
+    "SRR1162930": 0
+  },
+  "top1_bp_overlapping_terminal_correction": 14592,
+  "top1_total_bp": 108032,
+  "note": "Indexed overlap counts are descriptive, not MACS statistical enrichment. Read length, aligner history, deduplication and repeat mapping differ; no labels/masks/thresholds changed.",
+  "samtools_version": "samtools 1.13"
+}

@@ -1,0 +1,20 @@
+test_cluster_grouping_preserves_label_mass_and_ties (test_metrics.RankingTests) ... ok
+test_empty_high_score_groups_do_not_make_AP_nan (test_metrics.RankingTests) ... /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_signal_geometry_diagnostic_20261031/metrics.py:11: RuntimeWarning: invalid value encountered in divide
+  ap=float(np.sum((p/P)*tp/(tp+fp))),prevalence=float(P/(P+N)))
+FAIL
+test_fractional_bin_labels_equal_expanded_bases (test_metrics.RankingTests) ... ok
+test_no_positive_clusters_not_false_zero_accuracy (test_metrics.RankingTests) ... ok
+test_perfect_reverse_and_ties (test_metrics.RankingTests) ... ok
+
+======================================================================
+FAIL: test_empty_high_score_groups_do_not_make_AP_nan (test_metrics.RankingTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_signal_geometry_diagnostic_20261031/tests/test_metrics.py", line 35, in test_empty_high_score_groups_do_not_make_AP_nan
+    self.assertEqual(z['ap'],1)
+AssertionError: nan != 1
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.150s
+
+FAILED (failures=1)

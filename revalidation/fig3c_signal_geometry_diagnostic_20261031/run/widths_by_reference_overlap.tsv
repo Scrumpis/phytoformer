@@ -1,0 +1,10 @@
+budget	group	n	selected_bp	width_min	width_q25	width_median	width_q75	width_max
+q01	all	61	108032	128.0	640.0	1408.0	2688.0	6144.0
+q01	overlaps_reference	0	0					
+q01	no_reference_overlap	61	108032	128.0	640.0	1408.0	2688.0	6144.0
+q05	all	1151	540160	128.0	128.0	128.0	384.0	36736.0
+q05	overlaps_reference	606	160000	128.0	128.0	256.0	256.0	1152.0
+q05	no_reference_overlap	545	380160	128.0	128.0	128.0	384.0	36736.0
+q10	all	1854	1079168	128.0	128.0	256.0	512.0	59264.0
+q10	overlaps_reference	877	344704	128.0	128.0	256.0	512.0	2048.0
+q10	no_reference_overlap	977	734464	128.0	128.0	128.0	384.0	59264.0

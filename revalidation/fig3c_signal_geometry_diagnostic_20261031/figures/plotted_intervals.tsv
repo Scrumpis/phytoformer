@@ -1,0 +1,40 @@
+category	track	chrom	original_start	original_end	display_start	display_end
+median_top1_failure	Top 1%	scaffold_13	50304	52736	50528	52736
+median_top1_failure	Top 1%	scaffold_13	54016	55040	54016	55040
+median_top1_failure	Top 1%	scaffold_13	57856	58880	57856	58528
+median_top1_failure	Top 5%	scaffold_13	50176	55296	50528	55296
+median_top1_failure	Top 5%	scaffold_13	57472	70528	57472	58528
+median_top1_failure	Top 10%	scaffold_13	50048	55936	50528	55936
+median_top1_failure	Top 10%	scaffold_13	56576	70912	56576	58528
+different_scaffold_top1_failure	Top 1%	scaffold_14	42624	43520	42624	43520
+different_scaffold_top1_failure	Top 1%	scaffold_14	44416	45184	44416	45184
+different_scaffold_top1_failure	Top 1%	scaffold_14	45312	45696	45312	45696
+different_scaffold_top1_failure	Top 5%	scaffold_14	42496	43776	42496	43776
+different_scaffold_top1_failure	Top 5%	scaffold_14	44032	45952	44032	45952
+different_scaffold_top1_failure	Top 10%	scaffold_14	42368	45952	42368	45952
+median_reciprocal_success	Reference	scaffold_8	20527707	20528218	20527707	20528218
+median_reciprocal_success	Reference	scaffold_8	20529026	20529416	20529026	20529416
+median_reciprocal_success	Top 5%	scaffold_8	20527744	20528000	20527744	20528000
+median_reciprocal_success	Top 5%	scaffold_8	20528768	20529024	20528768	20529024
+median_reciprocal_success	Top 5%	scaffold_8	20532352	20532608	20532352	20532608
+median_reciprocal_success	Top 10%	scaffold_8	20527616	20528384	20527616	20528384
+median_reciprocal_success	Top 10%	scaffold_8	20528768	20529408	20528768	20529408
+median_reciprocal_success	Top 10%	scaffold_8	20529536	20529664	20529536	20529664
+median_reciprocal_success	Top 10%	scaffold_8	20531584	20531712	20531584	20531712
+median_reciprocal_success	Top 10%	scaffold_8	20531968	20532608	20531968	20532608
+reference_fragmented_by_calls	Reference	scaffold_5	14834433	14835365	14834433	14835365
+reference_fragmented_by_calls	Reference	scaffold_5	14837259	14837784	14837259	14837784
+reference_fragmented_by_calls	Top 5%	scaffold_5	14834944	14835200	14834944	14835200
+reference_fragmented_by_calls	Top 5%	scaffold_5	14837376	14837504	14837376	14837504
+reference_fragmented_by_calls	Top 10%	scaffold_5	14834432	14834560	14834432	14834560
+reference_fragmented_by_calls	Top 10%	scaffold_5	14834816	14835456	14834816	14835456
+reference_fragmented_by_calls	Top 10%	scaffold_5	14837376	14837632	14837376	14837632
+reference_fragmented_by_calls	Top 10%	scaffold_5	14837760	14837888	14837760	14837888
+prediction_spanning_multiple_cores	Reference	scaffold_1	16125902	16126664	16125902	16126664
+prediction_spanning_multiple_cores	Reference	scaffold_1	16126864	16127769	16126864	16127769
+prediction_spanning_multiple_cores	Top 5%	scaffold_1	16126464	16126592	16126464	16126592
+prediction_spanning_multiple_cores	Top 5%	scaffold_1	16126720	16127104	16126720	16127104
+prediction_spanning_multiple_cores	Top 10%	scaffold_1	16125824	16126080	16125824	16126080
+prediction_spanning_multiple_cores	Top 10%	scaffold_1	16126336	16127104	16126336	16127104
+median_width_missed_core	Reference	scaffold_1	28961497	28962207	28962084	28962207
+median_width_missed_core	Reference	scaffold_1	28965846	28966322	28965846	28966322

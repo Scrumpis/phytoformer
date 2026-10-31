@@ -1,0 +1,4 @@
+budget	n_pred	n_ref	one_to_one_TP	reciprocal_TP	predictions_hit_any	references_recovered_any	predictions_overlap_multiple_refs	references_overlap_multiple_preds	max_refs_per_prediction	max_predictions_per_ref	pred_bp	ref_bp	intersection_bp	bp_precision	bp_recall	jaccard	width_min	width_q25	width_median	width_q75	width_max
+q01	61	844	0	0	0	0	0	0	0	0	108032	532061	0	0.0	0.0	0.0	128.0	640.0	1408.0	2688.0	6144.0
+q05	1151	844	479	64	606	482	3	119	2	3	540160	532061	110574	0.20470601303317534	0.20782203544330444	0.11498398060826893	128.0	128.0	128.0	384.0	36736.0
+q10	1854	844	631	238	877	639	13	236	2	3	1079168	532061	231733	0.21473301654607993	0.4355384063105546	0.16798381437858464	128.0	128.0	256.0	512.0	59264.0

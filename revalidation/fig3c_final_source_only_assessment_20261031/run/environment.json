@@ -1,0 +1,8 @@
+{
+  "python": "3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]",
+  "numpy": "1.26.4",
+  "pyBigWig": "0.3.22",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "executable": "/usr/bin/python",
+  "container_expected_sha256": "c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c"
+}

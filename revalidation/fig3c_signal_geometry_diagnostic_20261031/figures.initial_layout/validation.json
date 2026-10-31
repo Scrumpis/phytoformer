@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "representatives": 6,
+  "signal_bins": 366,
+  "interval_segments": 39,
+  "unchanged_thresholds": [
+    404,
+    104.5,
+    78.5
+  ],
+  "smoothing": false,
+  "source_signal_exact": true,
+  "fonts": "Repository Arial regular/bold; vector SVG and PDF; independent per-track scales labeled"
+}

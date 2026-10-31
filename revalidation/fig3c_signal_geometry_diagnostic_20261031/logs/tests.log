@@ -1,0 +1,9 @@
+test_cluster_grouping_preserves_label_mass_and_ties (test_metrics.RankingTests) ... ok
+test_fractional_bin_labels_equal_expanded_bases (test_metrics.RankingTests) ... ok
+test_no_positive_clusters_not_false_zero_accuracy (test_metrics.RankingTests) ... ok
+test_perfect_reverse_and_ties (test_metrics.RankingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.414s
+
+OK

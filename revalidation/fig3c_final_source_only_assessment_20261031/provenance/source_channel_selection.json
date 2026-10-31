@@ -1,0 +1,354 @@
+{
+  "policy_sha256": "2bb3b8f7f48f64799a3b7ca23d57736d94362c3f92e569f884ccfe9b52388bd4",
+  "source": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/targets.txt",
+  "source_sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+  "eligible": [
+    {
+      "index": "11",
+      "genome": "2",
+      "identifier": "SRR19784279_avg5",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19784279_avg5.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling 16_8h",
+      "averaged_libraries": 5
+    },
+    {
+      "index": "44",
+      "genome": "2",
+      "identifier": "SRR30678077_avg4",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678077_avg4.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (28-35d) 16_8h 25C H1866K_mutant",
+      "averaged_libraries": 4
+    },
+    {
+      "index": "8",
+      "genome": "2",
+      "identifier": "SRR21449906_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449906_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "9",
+      "genome": "2",
+      "identifier": "SRR21449910_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449910_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (14d) 6h_4C_then_18h_21C_4xeach_then_6h_0C",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "10",
+      "genome": "2",
+      "identifier": "SRR21449916_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR21449916_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (14d) 21C",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "13",
+      "genome": "2",
+      "identifier": "SRR16134571_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16134571_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (5d)",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "20",
+      "genome": "2",
+      "identifier": "SRR13169673_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169673_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (11d) 16_8h",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "152",
+      "genome": "2",
+      "identifier": "SRR7945262_avg3",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR7945262_avg3.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:sperm_cell_nuclei",
+      "averaged_libraries": 3
+    },
+    {
+      "index": "12",
+      "genome": "2",
+      "identifier": "SRR16770536_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR16770536_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (12d) 16_8h 23C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "19",
+      "genome": "2",
+      "identifier": "SRR13169678_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR13169678_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (14d) 8_16h",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "30",
+      "genome": "2",
+      "identifier": "SRR29042753_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29042753_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (14d) 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "42",
+      "genome": "2",
+      "identifier": "SRR31283454_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31283454_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (11d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "45",
+      "genome": "2",
+      "identifier": "SRR30678084_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR30678084_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (28-35d) 16_8h 25C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "47",
+      "genome": "2",
+      "identifier": "SRR28352221_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR28352221_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3: seed aChIP dry_seed_cells",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "48",
+      "genome": "2",
+      "identifier": "SRR27927418_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927418_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:shoot (24d) 8_16h 3d_strat_4C pooled_5to7_plants coldtreatment_21d_20C_then_3d_4C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "50",
+      "genome": "2",
+      "identifier": "SRR27927424_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927424_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "52",
+      "genome": "2",
+      "identifier": "SRR27927421_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR27927421_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (21d) 8_16h 20C 3d_strat_4C coldtreatment_3h_4C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "104",
+      "genome": "2",
+      "identifier": "SRR22123979_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR22123979_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (4-5w) 16_8h EYFP-ZF",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "107",
+      "genome": "2",
+      "identifier": "SRR19375310_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19375310_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3: seedling (14-21d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "112",
+      "genome": "2",
+      "identifier": "SRR17488663_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR17488663_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (10d) 16_8h 23C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "118",
+      "genome": "2",
+      "identifier": "SRR15853571_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853571_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (35d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "122",
+      "genome": "2",
+      "identifier": "SRR15853523_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR15853523_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:shoot (14d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "144",
+      "genome": "2",
+      "identifier": "SRR10423065_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10423065_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (14d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "145",
+      "genome": "2",
+      "identifier": "SRR10376691_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR10376691_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (10d) 16_8h 23C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "151",
+      "genome": "2",
+      "identifier": "SRR8367101_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR8367101_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (6d) 16_8h 23C 8ZT",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "164",
+      "genome": "2",
+      "identifier": "SRR29564189_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29564189_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:seedling (15d) 16_8h 22C",
+      "averaged_libraries": 2
+    },
+    {
+      "index": "174",
+      "genome": "2",
+      "identifier": "SRR26457584_avg2",
+      "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR26457584_avg2.dedup.bw",
+      "clip_soft": "608",
+      "scale": "1",
+      "sum_stat": "sum",
+      "description": "CHIP:H3K4me3:leaf (28-35d) 16_8h 25C",
+      "averaged_libraries": 2
+    }
+  ],
+  "chosen": {
+    "index": "11",
+    "genome": "2",
+    "identifier": "SRR19784279_avg5",
+    "file": "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR19784279_avg5.dedup.bw",
+    "clip_soft": "608",
+    "scale": "1",
+    "sum_stat": "sum",
+    "description": "CHIP:H3K4me3:seedling 16_8h",
+    "averaged_libraries": 5
+  },
+  "source_group_members": [
+    {
+      "Group_ID": "12",
+      "Run": "SRR19784279",
+      "GEO_Title": "Col-0_H3K4me3_repeat3",
+      "Track_Label": "Arabidopsis seedlings long day (16 h light, 8 h dark) wild type Millipore, 07-473 | light/ 22\u2103 8 h darkness. | photoperiod 23\u2103 16 h light/",
+      "Manual": "12"
+    },
+    {
+      "Group_ID": "12",
+      "Run": "SRR19784278",
+      "GEO_Title": "Col-0_H3K4me3_repeat4",
+      "Track_Label": "Arabidopsis seedlings long day (16 h light, 8 h dark) wild type Millipore, 07-473 | light/ 22\u2103 8 h darkness. | photoperiod 23\u2103 16 h light/",
+      "Manual": "12"
+    },
+    {
+      "Group_ID": "12",
+      "Run": "SRR19784277",
+      "GEO_Title": "Col-0_H3K4me3_repeat5",
+      "Track_Label": "Arabidopsis seedlings long day (16 h light, 8 h dark) wild type Millipore, 07-473 | light/ 22\u2103 8 h darkness. | photoperiod 23\u2103 16 h light/",
+      "Manual": "12"
+    },
+    {
+      "Group_ID": "12",
+      "Run": "SRR19784281",
+      "GEO_Title": "Col-0_H3K4me3_repeat1",
+      "Track_Label": "Arabidopsis seedlings long day (16 h light, 8 h dark) wild type Millipore, 07-473 | light/ 22\u2103 8 h darkness. | photoperiod 23\u2103 16 h light/",
+      "Manual": "12"
+    },
+    {
+      "Group_ID": "12",
+      "Run": "SRR19784280",
+      "GEO_Title": "Col-0_H3K4me3_repeat2",
+      "Track_Label": "Arabidopsis seedlings long day (16 h light, 8 h dark) wild type Millipore, 07-473 | light/ 22\u2103 8 h darkness. | photoperiod 23\u2103 16 h light/",
+      "Manual": "12"
+    }
+  ],
+  "source_groups_sha256": "f6ef85dba133c869fe935453245c3b66878dec634d4289cbf2ba3d0c523a753c",
+  "uses_target_chromatin_data": false
+}

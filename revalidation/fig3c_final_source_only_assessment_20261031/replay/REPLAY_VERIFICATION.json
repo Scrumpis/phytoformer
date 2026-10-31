@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "metric_rows": 20,
+  "prediction_bins": 84160,
+  "results_byte_identical": true,
+  "inputs": "Package-local cache, masks, TSSs and reference cores only"
+}
