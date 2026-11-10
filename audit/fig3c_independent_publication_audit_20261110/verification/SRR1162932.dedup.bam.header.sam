@@ -1,0 +1,21 @@
+@HD	VN:1.6	SO:coordinate
+@SQ	SN:scaffold_1	LN:33132539
+@SQ	SN:scaffold_2	LN:19320864
+@SQ	SN:scaffold_3	LN:24464547
+@SQ	SN:scaffold_4	LN:23328337
+@SQ	SN:scaffold_5	LN:21221946
+@SQ	SN:scaffold_6	LN:25113588
+@SQ	SN:scaffold_7	LN:24649197
+@SQ	SN:scaffold_8	LN:22951293
+@SQ	SN:scaffold_9	LN:1906741
+@SQ	SN:scaffold_10	LN:461865
+@SQ	SN:scaffold_11	LN:440609
+@SQ	SN:scaffold_13	LN:274490
+@SQ	SN:scaffold_14	LN:361337
+@SQ	SN:scaffold_15	LN:269926
+@PG	ID:bwa-mem2	PN:bwa-mem2	VN:2.2.1	CL:bwa-mem2 mem -t 60 -h 16 /mnt/gs21/scratch/john7932/enformer/alyrata/Alyrata_384_v1_scaffolds1_15.fa /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932_trimmed_1.fastq.gz
+@PG	ID:samtools	PN:samtools	PP:bwa-mem2	VN:1.13	CL:samtools sort -@ 20 -o /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.sorted.bam -
+@PG	ID:samtools.1	PN:samtools	PP:samtools	VN:1.13	CL:samtools sort -n -@ 20 -o /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.name_sorted.bam /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.sorted.bam
+@PG	ID:samtools.2	PN:samtools	PP:samtools.1	VN:1.13	CL:samtools sort -@ 20 -o /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.coord_sorted.bam /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.fixmate.bam
+@PG	ID:samtools.3	PN:samtools	PP:samtools.2	VN:1.13	CL:samtools markdup -r /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.coord_sorted.bam /mnt/gs21/scratch/john7932/enformer/alyrata/SRR1162932/SRR1162932.dedup.bam
+@PG	ID:samtools.4	PN:samtools	PP:samtools.3	VN:1.13	CL:/usr/bin/samtools view -H /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/SRR1162932/SRR1162932.dedup.bam

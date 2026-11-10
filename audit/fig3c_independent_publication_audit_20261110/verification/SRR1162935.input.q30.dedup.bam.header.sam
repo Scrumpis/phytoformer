@@ -1,0 +1,22 @@
+@HD	VN:1.6	SO:coordinate
+@SQ	SN:scaffold_1	LN:33132539
+@SQ	SN:scaffold_2	LN:19320864
+@SQ	SN:scaffold_3	LN:24464547
+@SQ	SN:scaffold_4	LN:23328337
+@SQ	SN:scaffold_5	LN:21221946
+@SQ	SN:scaffold_6	LN:25113588
+@SQ	SN:scaffold_7	LN:24649197
+@SQ	SN:scaffold_8	LN:22951293
+@SQ	SN:scaffold_9	LN:1906741
+@SQ	SN:scaffold_10	LN:461865
+@SQ	SN:scaffold_11	LN:440609
+@SQ	SN:scaffold_13	LN:274490
+@SQ	SN:scaffold_14	LN:361337
+@SQ	SN:scaffold_15	LN:269926
+@PG	ID:bwa	PN:bwa	VN:0.7.17-r1188	CL:bwa mem -t 8 /tmp/phyto-cre-bwa-20027151/r.fa /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/raw/SRR1162935_fastq_20027151/SRR1162935.fastq
+@PG	ID:samtools	PN:samtools	PP:bwa	VN:1.18	CL:samtools view -u -q 30 -F 4 -
+@PG	ID:samtools.1	PN:samtools	PP:samtools	VN:1.18	CL:samtools sort -n -@ 3 -o /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.name.20027151.bam -
+@PG	ID:samtools.2	PN:samtools	PP:samtools.1	VN:1.18	CL:samtools fixmate -m /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.name.20027151.bam /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.fixmate.20027151.bam
+@PG	ID:samtools.3	PN:samtools	PP:samtools.2	VN:1.18	CL:samtools sort -@ 4 -o /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.coord.20027151.bam /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.fixmate.20027151.bam
+@PG	ID:samtools.4	PN:samtools	PP:samtools.3	VN:1.18	CL:samtools markdup -r -s -@ 4 /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.coord.20027151.bam /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.q30.dedup.bam
+@PG	ID:samtools.5	PN:samtools	PP:samtools.4	VN:1.13	CL:/usr/bin/samtools view -H /mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.q30.dedup.bam

@@ -1,0 +1,61 @@
+c
+    Gene-associated chromatin ranking
+
+    H3K4me3 — active chromatin                                                                                        H3K27me3 — repressive chromatin
+
+    TSS ±2 kb; 29,994 regions; 15 source-study groups                                                                 Gene bodies; 29,987 regions; 28 source-study groups
+
+
+                                                                           Random-ranking AP reference: 0.6163                                  Random-ranking AP reference: 0.2122
+
+
+
+         Phytoformer, region mean                                                                            0.8756        Phytoformer, region mean                                        0.6246
+
+
+
+        Position-only, region mean                                                                  0.6853                Position-only, region mean               0.1781
+
+
+
+    Position-only, region maximum                                                                 0.6382              Position-only, region maximum                  0.2122
+
+
+                                                                     0   0.25           0.50        0.75       1.00                                    0            0.25        0.50          0.75   1.00
+                                                                           Average precision (AP)                                                                      Average precision (AP)
+
+    Position-only scores: nearest-TSS proximity (H3K4me3); gene-body membership (H3K27me3).
+
+
+
+
+    Genome-wide interval localization
+    Fixed global top-5% predictions; any overlap ≥1 bp; 172.36 Mb eligible sequence
+
+                                                               100
+
+                                                                                                                                                                               Precision
+                             Interval precision / recall (%)
+
+
+
+
+                                                                                                  73.0%
+                                                                75                                                                                                             Recall
+                                                                                66.8%
+
+                                                                                                                              51.7%
+                                                                50
+                                                                                                                                                 38.6%
+
+
+                                                                25
+
+
+
+                                                                 0
+                                                                                        H3K4me3                                      H3K27me3
+
+
+    Equal source-study-group means; shared model and one recipient study; no inferential error bars.
+

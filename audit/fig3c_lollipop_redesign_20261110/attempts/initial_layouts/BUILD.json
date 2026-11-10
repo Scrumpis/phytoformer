@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "width_mm": 183,
+  "height_mm": 132,
+  "layouts": [
+    "A",
+    "B"
+  ],
+  "matplotlib": "3.10.0",
+  "theme_sha256": "96a07fb12852b2e12e1d712ffd456813a65b600a03e5ca4c4b62a73b3d02e991",
+  "Arial_sha256": "413c78f91bd39e134f3c0bb204b1d5a90f29df9efddc8fd26950a178058d5d74",
+  "error_bars": false,
+  "significance_tests": false,
+  "source_table_sha256": "524474cb4cc242df0a3b182ffc6ea5990b3fd7d1599f9346db57c75ff4de9a6c"
+}

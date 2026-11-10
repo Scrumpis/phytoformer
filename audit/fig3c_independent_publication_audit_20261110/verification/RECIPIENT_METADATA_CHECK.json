@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "libraries": 5,
+  "unique_BioSamples": 5,
+  "recipient_BioProjects": 1,
+  "study": "SRP036730",
+  "single_end_bp": 40,
+  "independent_biological_replicates_not_established_by_accession_count": true
+}

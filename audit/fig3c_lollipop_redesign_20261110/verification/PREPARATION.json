@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "protected": [
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_annotation_final_scientific_audit_20261109",
+      "entries": 29,
+      "sha256": "f53bc5e573953b0555c97d239a61e06a39e6d8b9ae8838dbfacecf7ad428dd22"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_annotation_aware_evaluation_20261109",
+      "entries": 408,
+      "sha256": "634ea52fc48ca86501864f31da47a655f8e314d38beeb9bedea3a6d5527e8eb0"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_peak_precision_recall_20261108",
+      "entries": 423,
+      "sha256": "f13265d79378356e3bec58f4036c327cbf38c3b25889ffe005633a440ec8826c"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_tss_window_repeat_assessment_20261108",
+      "entries": 195,
+      "sha256": "8544ab2b5939ca07e177a457dd128b2fe98943e10d1a5bb8fac2c221e4fd2b1f"
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/manuscript/figure3c_annotation_AP_final_candidate_20261109",
+      "entries": 31,
+      "sha256": "a873effc506cfd786303d72c9a1f525f6a6df2ef2146374de45ea78c27548b33"
+    }
+  ],
+  "plot_rows": 18,
+  "unchanged_scientific_evaluation": true,
+  "independently_verified_group_means": true,
+  "baseline_feature_audit_only": true
+}

@@ -1,0 +1,10 @@
+{
+  "displayed_verification_rows": 21,
+  "failed": [],
+  "independent_channel_AP_comparisons": 294,
+  "max_channel_AP_difference": 2.220446049250313e-16,
+  "independent_interval_comparisons": 294,
+  "max_interval_precision_difference": 0.0,
+  "max_interval_recall_difference": 0.0,
+  "interval_count_differences": 0
+}

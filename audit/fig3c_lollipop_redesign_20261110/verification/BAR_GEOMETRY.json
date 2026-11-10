@@ -1,0 +1,106 @@
+[
+  {
+    "layout": "A",
+    "gid": "H3K4me3_precision_any_bar",
+    "mark": "H3K4me3",
+    "metric": "precision_any",
+    "value": 66.83274617560679,
+    "svg_bounds": {
+      "left": 144.18382677165354,
+      "right": 178.68004724409445,
+      "bottom": 331.1433070866142,
+      "top": 264.87469243778105
+    }
+  },
+  {
+    "layout": "A",
+    "gid": "H3K4me3_recall_any_bar",
+    "mark": "H3K4me3",
+    "metric": "recall_any",
+    "value": 73.04366053782118,
+    "svg_bounds": {
+      "left": 187.55050393700785,
+      "right": 222.04672440944879,
+      "bottom": 331.1433070866142,
+      "top": 258.71620406136424
+    }
+  },
+  {
+    "layout": "A",
+    "gid": "H3K27me3_precision_any_bar",
+    "mark": "H3K27me3",
+    "metric": "precision_any",
+    "value": 51.70894765415722,
+    "svg_bounds": {
+      "left": 301.88083464566927,
+      "right": 336.3770551181102,
+      "bottom": 331.1433070866142,
+      "top": 279.8708318095062
+    }
+  },
+  {
+    "layout": "A",
+    "gid": "H3K27me3_recall_any_bar",
+    "mark": "H3K27me3",
+    "metric": "recall_any",
+    "value": 38.592363885294176,
+    "svg_bounds": {
+      "left": 345.24751181102357,
+      "right": 379.7437322834645,
+      "bottom": 331.1433070866142,
+      "top": 292.8766992177376
+    }
+  },
+  {
+    "layout": "B",
+    "gid": "H3K4me3_precision_any_bar",
+    "mark": "H3K4me3",
+    "metric": "precision_any",
+    "value": 66.83274617560679,
+    "svg_bounds": {
+      "left": 144.18382677165354,
+      "right": 178.68004724409445,
+      "bottom": 331.1433070866142,
+      "top": 264.87469243778105
+    }
+  },
+  {
+    "layout": "B",
+    "gid": "H3K4me3_recall_any_bar",
+    "mark": "H3K4me3",
+    "metric": "recall_any",
+    "value": 73.04366053782118,
+    "svg_bounds": {
+      "left": 187.55050393700785,
+      "right": 222.04672440944879,
+      "bottom": 331.1433070866142,
+      "top": 258.71620406136424
+    }
+  },
+  {
+    "layout": "B",
+    "gid": "H3K27me3_precision_any_bar",
+    "mark": "H3K27me3",
+    "metric": "precision_any",
+    "value": 51.70894765415722,
+    "svg_bounds": {
+      "left": 301.88083464566927,
+      "right": 336.3770551181102,
+      "bottom": 331.1433070866142,
+      "top": 279.8708318095062
+    }
+  },
+  {
+    "layout": "B",
+    "gid": "H3K27me3_recall_any_bar",
+    "mark": "H3K27me3",
+    "metric": "recall_any",
+    "value": 38.592363885294176,
+    "svg_bounds": {
+      "left": 345.24751181102357,
+      "right": 379.7437322834645,
+      "bottom": 331.1433070866142,
+      "top": 292.8766992177376
+    }
+  }
+]

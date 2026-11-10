@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "records": 565,
+  "full_context_sequence_bytes_equal_TAIR10": true,
+  "all_target_arrays_finite_896_by176_float16": true,
+  "historical_TFRecord_hashes_match": true,
+  "target_signal_values_not_rebuilt_from_donor_reads": true,
+  "TFRecord_CRC_not_recomputed": true
+}

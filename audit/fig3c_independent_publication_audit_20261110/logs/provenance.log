@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/provenance.py", line 106, in <module>
+    if __name__=='__main__':main()
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/provenance.py", line 103, in main
+    samtools=subprocess.check_output([samtools,'--version'],text=True).splitlines()[0] if samtools else None))
+  File "/usr/lib/python3.10/subprocess.py", line 421, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/usr/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/usr/lib/python3.10/subprocess.py", line 1141, in communicate
+    stdout = self.stdout.read()
+  File "/usr/lib/python3.10/codecs.py", line 322, in decode
+    (result, consumed) = self._buffer_decode(data, self.errors, final)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xab in position 286: invalid start byte

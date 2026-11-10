@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "outputs": 176,
+  "component_memberships": 409,
+  "unique_runs": 409,
+  "all_recorded_source_species": "Arabidopsis thaliana",
+  "source_genome_id": 2,
+  "recipient_labels_not_in_recorded_target_manifest": true,
+  "target_signal_provenance_not_rebuilt_from_raw_reads": true
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "source_metadata": {
+    "channels": 49,
+    "components": 111,
+    "unique_BioProjects": 36,
+    "shared_BioProjects_across_marks": 7
+  },
+  "splits": {
+    "source": {
+      "counts": {
+        "train": 473,
+        "valid": 46,
+        "test": 46
+      },
+      "cross_split_full_context_pairs": 0
+    },
+    "recipient_historical": {
+      "counts": {
+        "train": 761,
+        "valid": 92,
+        "test": 95
+      },
+      "cross_split_full_context_pairs": 0
+    }
+  },
+  "headers": {
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/SRR1162929/SRR1162929.dedup.bam": {
+      "status": "PASS_header_reference_lengths",
+      "bytes": 844801142,
+      "header": "SRR1162929.dedup.bam.header.sam",
+      "raw_read_bytes_rehashed": false
+    },
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/SRR1162930/SRR1162930.dedup.bam": {
+      "status": "PASS_header_reference_lengths",
+      "bytes": 896620046,
+      "header": "SRR1162930.dedup.bam.header.sam",
+      "raw_read_bytes_rehashed": false
+    },
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/SRR1162931/SRR1162931.dedup.bam": {
+      "status": "PASS_header_reference_lengths",
+      "bytes": 911312186,
+      "header": "SRR1162931.dedup.bam.header.sam",
+      "raw_read_bytes_rehashed": false
+    },
+    "/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/SRR1162932/SRR1162932.dedup.bam": {
+      "status": "PASS_header_reference_lengths",
+      "bytes": 1177841362,
+      "header": "SRR1162932.dedup.bam.header.sam",
+      "raw_read_bytes_rehashed": false
+    },
+    "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/phytoformer_cre_model_20261027/experimental_reference/alignments/SRR1162935.input.q30.dedup.bam": {
+      "status": "PASS_header_reference_lengths",
+      "bytes": 580765715,
+      "header": "SRR1162935.input.q30.dedup.bam.header.sam",
+      "raw_read_bytes_rehashed": false
+    }
+  },
+  "input_hashes_compared": 62,
+  "merged_tracks_compared": 49,
+  "software": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "pyBigWig": "0.3.22",
+    "torch": "2.7.0",
+    "enformer-pytorch": "0.8.10"
+  },
+  "samtools": "samtools 1.13"
+}

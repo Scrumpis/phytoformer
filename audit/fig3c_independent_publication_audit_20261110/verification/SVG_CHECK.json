@@ -1,0 +1,29 @@
+{
+  "width": "518.740157pt",
+  "height": "374.173228pt",
+  "viewBox": "0 0 518.740157 374.173228",
+  "visible_verified_values": {
+    "H3K4me3_null_label": "Random-ranking AP reference: 0.6163",
+    "H3K4me3_model_mean_value": "0.8756",
+    "H3K4me3_position_mean_value": "0.6853",
+    "H3K4me3_position_max_value": "0.6382",
+    "H3K27me3_null_label": "Random-ranking AP reference: 0.2122",
+    "H3K27me3_model_mean_value": "0.6246",
+    "H3K27me3_position_mean_value": "0.1781",
+    "H3K27me3_position_max_value": "0.2122",
+    "H3K4me3_precision_any_label": "66.8%",
+    "H3K4me3_recall_any_label": "73.0%",
+    "H3K27me3_precision_any_label": "51.7%",
+    "H3K27me3_recall_any_label": "38.6%"
+  },
+  "text_elements": 50,
+  "font_sizes": [
+    5.0,
+    5.5,
+    6.0,
+    7.0,
+    8.0
+  ],
+  "all_Arial": true,
+  "no_raster_images": true
+}

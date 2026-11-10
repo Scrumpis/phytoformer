@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "displayed_checks": 21,
+  "channel_AP": 294,
+  "interval_any": 294,
+  "interval_reciprocal50": 294,
+  "raw_thresholds_and_counts": 294,
+  "combined_group_rows": 516,
+  "protected_packages": 7,
+  "protected_files": 1277,
+  "numerical_tolerance": 1e-12,
+  "integer_counts_exact": true,
+  "source_inference_reads_not_reexecuted": true
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "sealed_packages_checked": [
+    {
+      "package": "audit/fig3c_lollipop_redesign_20261110",
+      "files": 74,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    }
+  ],
+  "commit_paths": 202,
+  "no_commit_file_over100MiB": true,
+  "commit_path_missing": [],
+  "staging_area_empty": true,
+  "no_use_of_filesystem_times": true,
+  "scientific_recalculation": false
+}

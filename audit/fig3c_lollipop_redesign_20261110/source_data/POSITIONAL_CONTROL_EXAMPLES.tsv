@@ -1,0 +1,5 @@
+case	gene_id	chrom	strand	TSS_0based	eligible_bp	other_TSS_within2kb	other_TSS_within4kb	focal_TSS_covered	TSS_bin_phase	position_mean	position_max
+isolated_full	AL1G10260.v2.1	scaffold_1	+	87115	4000	0	0	True	75	-999.72875	-11.5
+isolated_different_bin_phase	AL1G10650.v2.1	scaffold_1	-	212300	4000	0	0	True	76	-999.749	-12.5
+neighbor_TSSs_full	AL1G12040.v2.1	scaffold_1	+	718718	4000	3	3	True	126	-294.5125	-4.5
+partial_focal_TSS_unscored	AL1G10110.v2.1	scaffold_1	-	39640	680	0	1	False	88	-1269.7	-946.5

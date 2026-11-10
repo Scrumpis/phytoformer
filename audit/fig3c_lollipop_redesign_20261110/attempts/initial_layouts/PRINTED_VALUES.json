@@ -1,0 +1,158 @@
+[
+  {
+    "layout": "A",
+    "text": "Random-ranking AP = 0.6163",
+    "kind": "null_annotation",
+    "value": 0.6163232646529304
+  },
+  {
+    "layout": "A",
+    "text": "0.8756",
+    "kind": "AP_value",
+    "value": 0.8755603027409202
+  },
+  {
+    "layout": "A",
+    "text": "0.6853",
+    "kind": "AP_value",
+    "value": 0.6852512900863096
+  },
+  {
+    "layout": "A",
+    "text": "0.6382",
+    "kind": "AP_value",
+    "value": 0.6382024323293348
+  },
+  {
+    "layout": "A",
+    "text": "Random-ranking AP = 0.2122",
+    "kind": "null_annotation",
+    "value": 0.2122252976289725
+  },
+  {
+    "layout": "A",
+    "text": "0.6246",
+    "kind": "AP_value",
+    "value": 0.624554187834082
+  },
+  {
+    "layout": "A",
+    "text": "0.1781",
+    "kind": "AP_value",
+    "value": 0.17812582923494097
+  },
+  {
+    "layout": "A",
+    "text": "0.2122",
+    "kind": "AP_value",
+    "value": 0.21223173274991583
+  },
+  {
+    "layout": "A",
+    "text": "66.8%",
+    "kind": "interval_value",
+    "value": 66.83274617560679
+  },
+  {
+    "layout": "A",
+    "text": "73.0%",
+    "kind": "interval_value",
+    "value": 73.04366053782118
+  },
+  {
+    "layout": "A",
+    "text": "51.7%",
+    "kind": "interval_value",
+    "value": 51.70894765415722
+  },
+  {
+    "layout": "A",
+    "text": "38.6%",
+    "kind": "interval_value",
+    "value": 38.592363885294176
+  },
+  {
+    "layout": "B",
+    "text": "Random-ranking AP = 0.6163",
+    "kind": "null_annotation",
+    "value": 0.6163232646529304
+  },
+  {
+    "layout": "B",
+    "text": "0.8756",
+    "kind": "AP_value",
+    "value": 0.8755603027409202
+  },
+  {
+    "layout": "B",
+    "text": "0.8524",
+    "kind": "AP_value",
+    "value": 0.8524269313640936
+  },
+  {
+    "layout": "B",
+    "text": "0.6853",
+    "kind": "AP_value",
+    "value": 0.6852512900863096
+  },
+  {
+    "layout": "B",
+    "text": "0.6382",
+    "kind": "AP_value",
+    "value": 0.6382024323293348
+  },
+  {
+    "layout": "B",
+    "text": "Random-ranking AP = 0.2122",
+    "kind": "null_annotation",
+    "value": 0.2122252976289725
+  },
+  {
+    "layout": "B",
+    "text": "0.6246",
+    "kind": "AP_value",
+    "value": 0.624554187834082
+  },
+  {
+    "layout": "B",
+    "text": "0.6253",
+    "kind": "AP_value",
+    "value": 0.6253466387463475
+  },
+  {
+    "layout": "B",
+    "text": "0.1781",
+    "kind": "AP_value",
+    "value": 0.17812582923494097
+  },
+  {
+    "layout": "B",
+    "text": "0.2122",
+    "kind": "AP_value",
+    "value": 0.21223173274991583
+  },
+  {
+    "layout": "B",
+    "text": "66.8%",
+    "kind": "interval_value",
+    "value": 66.83274617560679
+  },
+  {
+    "layout": "B",
+    "text": "73.0%",
+    "kind": "interval_value",
+    "value": 73.04366053782118
+  },
+  {
+    "layout": "B",
+    "text": "51.7%",
+    "kind": "interval_value",
+    "value": 51.70894765415722
+  },
+  {
+    "layout": "B",
+    "text": "38.6%",
+    "kind": "interval_value",
+    "value": 38.592363885294176
+  }
+]

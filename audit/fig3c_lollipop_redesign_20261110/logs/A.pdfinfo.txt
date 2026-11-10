@@ -1,0 +1,17 @@
+Creator:         Matplotlib v3.10.0, https://matplotlib.org
+Producer:        Matplotlib pdf backend v3.10.0
+CreationDate:    Mon Nov  9 23:22:55 2026 EST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           1
+Encrypted:       no
+Page size:       518.74 x 374.173 pts
+Page rot:        0
+File size:       39335 bytes
+Optimized:       no
+PDF version:     1.4

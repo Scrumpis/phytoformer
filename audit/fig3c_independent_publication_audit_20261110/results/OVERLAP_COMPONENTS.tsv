@@ -1,0 +1,3 @@
+mark	components	singletons	max_genes	median_genes	interpretation
+H3K4me3	14785	7751	41	1.0	geometric components, not independent biological units or estimated effective sample size
+H3K27me3	29817	29656	3	1.0	geometric components, not independent biological units or estimated effective sample size

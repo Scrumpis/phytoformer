@@ -1,0 +1,32 @@
+{
+  "displayed_verification_rows": 17,
+  "failed": [],
+  "independent_channel_AP_comparisons": 294,
+  "max_channel_AP_difference": 2.220446049250313e-16,
+  "independent_interval_comparisons": 294,
+  "max_interval_precision_difference": 0.03318207600680656,
+  "max_interval_recall_difference": 0.008384739773611982,
+  "interval_count_differences": 20
+}
+    mark           scoring     mean      min      max   median      std  count
+H3K27me3 annotation_length 0.184381 0.184381 0.184381 0.184381 0.000000     28
+H3K27me3         model_max 0.625347 0.452820 0.655677 0.638723 0.047543     28
+H3K27me3        model_mean 0.624554 0.521624 0.643936 0.631437 0.024873     28
+H3K27me3      position_max 0.212232 0.212232 0.212232 0.212232 0.000000     28
+H3K27me3     position_mean 0.178126 0.178126 0.178126 0.178126 0.000000     28
+H3K27me3        prevalence 0.212225 0.212225 0.212225 0.212225 0.000000     28
+ H3K4me3 annotation_length 0.622635 0.622635 0.622635 0.622635 0.000000     15
+ H3K4me3         model_max 0.852427 0.797083 0.871011 0.857139 0.018789     15
+ H3K4me3        model_mean 0.875560 0.848414 0.888961 0.880242 0.011941     15
+ H3K4me3      position_max 0.638202 0.638202 0.638202 0.638202 0.000000     15
+ H3K4me3     position_mean 0.685251 0.685251 0.685251 0.685251 0.000000     15
+ H3K4me3        prevalence 0.616323 0.616323 0.616323 0.616323 0.000000     15
+    mark  model_AP  strongest_position_AP  prevalence  gain_position  gain_prevalence  lift_prevalence   AP_min   AP_max    AP_sd  gain_min  gain_max  groups_positive_gain  strata_gain_min  strata_gain_max  any_stratum_group_nonpositive  any_scaffold_group_nonpositive
+ H3K4me3  0.875560               0.685251    0.616323       0.190309         0.259237         1.420619 0.848414 0.888961 0.011941  0.163162  0.203709                    15         0.145646         0.306645                              0                               0
+H3K27me3  0.624554               0.212232    0.212225       0.412322         0.412329         2.942883 0.521624 0.643936 0.024873  0.309392  0.431704                    28         0.185678         0.569425                              0                               0
+Traceback (most recent call last):
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/summarize.py", line 116, in <module>
+    if __name__=='__main__':main()
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/summarize.py", line 114, in main
+    assert not outcome['failed'] and outcome['max_channel_AP_difference']<1e-12 and outcome['interval_count_differences']==0
+AssertionError
