@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "AP_values_and_guides_verified": 8,
+  "retained_ab_subtrees": 173,
+  "changed_pixels_outside_c": 0,
+  "schematic_annotation_geometry_verified": true,
+  "schematic_and_AP_columns_aligned": true,
+  "schematic_bottom_pt": 94,
+  "workflow_arrows_labels_bars_and_calls_absent": true,
+  "thresholds_enrichment_and_intervals_absent": true,
+  "mark_names_not_repeated": true,
+  "metadata_in_caption": true,
+  "text_characters": 158,
+  "previous_text_characters": 301,
+  "text_objects": 24,
+  "font_sizes": [
+    5.7,
+    5.8,
+    6,
+    6.2,
+    6.7,
+    7
+  ],
+  "text_collisions": [],
+  "no_new_scientific_evaluation": true
+}

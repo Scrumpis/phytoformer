@@ -1,0 +1,94 @@
+[
+  {
+    "mark": "H3K4me3",
+    "illustrative": true,
+    "not_to_scale": true,
+    "signal_role": "predicted signal; no threshold or calls",
+    "signal_span_pt": [
+      43,
+      91
+    ],
+    "highlight_span_pt": [
+      46.36,
+      67.48
+    ],
+    "gene_span_pt": [
+      56.92,
+      88.12
+    ],
+    "TSS_pt": 56.92,
+    "exon_spans_pt": [
+      [
+        56.92,
+        60.28
+      ],
+      [
+        62.68,
+        65.08
+      ],
+      [
+        68.44,
+        71.32
+      ],
+      [
+        75.64,
+        79.48
+      ],
+      [
+        83.32,
+        88.12
+      ]
+    ],
+    "highlight_y_pt": [
+      43,
+      94
+    ],
+    "gene_y_pt": 88.0
+  },
+  {
+    "mark": "H3K27me3",
+    "illustrative": true,
+    "not_to_scale": true,
+    "signal_role": "predicted signal; no threshold or calls",
+    "signal_span_pt": [
+      101,
+      149
+    ],
+    "highlight_span_pt": [
+      110.6,
+      142.76
+    ],
+    "gene_span_pt": [
+      110.6,
+      142.76
+    ],
+    "TSS_pt": 110.6,
+    "exon_spans_pt": [
+      [
+        110.6,
+        114.44
+      ],
+      [
+        117.32,
+        119.72
+      ],
+      [
+        123.56,
+        126.92
+      ],
+      [
+        130.28,
+        134.12
+      ],
+      [
+        137.96,
+        142.76
+      ]
+    ],
+    "highlight_y_pt": [
+      43,
+      94
+    ],
+    "gene_y_pt": 88.0
+  }
+]

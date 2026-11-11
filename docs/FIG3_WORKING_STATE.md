@@ -6,16 +6,19 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
-- **Latest schematic + AP-only candidates:** `audit/fig3c_regional_schematic_AP_20261111/`.
-  Current user direction removes enrichment curves as well as interval P/R. Recommend
-  `figures/Fig3_A.{svg,pdf,png}`: small annotation/region-mean/independent-label/ranking
-  schematic above compact AP comparisons. `Fig3c_A.*` is standalone c. B places schematic
-  left/AP right. No decorative plot title, no new scientific evaluation or manuscript edits.
-  Exact assembled canvas/c slot/c tag preserved; a/b vectors and pixels unchanged.
-  All8AP/reference values match the independent audit; Arial≥5pt, editable SVG/vector PDF,
-  450dpiPNG. Read README, LEGEND, CHANGELOG, COMMANDS and verification/FINAL_CHECK.json.
-  This remains a new candidate, not promotion of a selected/frozen original. New package has
-  timestamp-independent SHA256SUMS, retained source snapshots and final-code rebuild checks.
+- **Latest compact genomic mini-schematic + AP candidate:** `audit/fig3c_genomic_minischematics_AP_20261111/`.
+  This is the current user-requested direction: remove the entire workflow, show only two
+  compact smooth filled signal/gene schematics above their aligned AP columns. Green TSS±2kb
+  and purple entire-gene shading; no arrows, ranking bars, calls, thresholds or repeated mark
+  names. Counts and methodology are in LEGEND.md. `figures/Fig3.{svg,pdf,png}` is assembled;
+  `Fig3c.*` is standalone. Scientific AP values remain frozen and all8values/guides pass.
+  New text158characters versus301previously; minimum5.7pt, schematic ends at94pt. Exact
+  canvas/c slot/tag/a-b vectors/pixels preserved. No manuscript or selected-figure promotion.
+  Read README,LEGEND,COMMANDS,source_data/ and verification/; SHA256SUMS is independent
+  of filesystem timestamps. Final code reproduces both SVGs byte-for-byte.
+- **Previous regional workflow candidates:** `audit/fig3c_regional_schematic_AP_20261111/`.
+  These A/B candidates are preserved but superseded in current presentation direction by
+  the genomic mini-schematic package above. No historical bytes or seals changed.
 - **Previous AP + enrichment candidates:** `audit/fig3c_annotation_enrichment_layout_20261110/`.
   Its recommended B and alternative A are preserved but superseded in current presentation
   direction by the regional schematic package above. No historical bytes or seals changed.
