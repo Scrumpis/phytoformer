@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "canvas_pt": [
+    510.24,
+    470.55
+  ],
+  "c_slot_pt": [
+    354.0,
+    140.0,
+    156.24,
+    330.55
+  ],
+  "c_label_global_pt": [
+    355.97,
+    148.58
+  ],
+  "layouts": [
+    "A: separated columns",
+    "B: two full-width stacked assay sections"
+  ],
+  "new_scientific_evaluation": false,
+  "removed": [
+    "peak-core row",
+    "repeated multi-exon cartoons",
+    "gene/observed/mean-score labels",
+    "region bands and boundary ticks"
+  ],
+  "preserved": "all eight AP/reference values and underlying scientific definitions"
+}

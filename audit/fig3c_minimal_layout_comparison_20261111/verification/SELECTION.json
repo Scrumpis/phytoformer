@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "selected": "B",
+  "basis": "Actual print-size A/B comparison: wider coherent tracks and AP axes, direct numeric labels, less fragmented reading order",
+  "alternative_retained": true,
+  "manuscript_promotion": false,
+  "files": [
+    {
+      "file": "Fig3.svg",
+      "source": "Fig3_B.svg",
+      "sha256": "1ac57e29d61a1093d71c31f6a166fa237686bdd6d7b7b886735b74c15ae7c97f"
+    },
+    {
+      "file": "Fig3.pdf",
+      "source": "Fig3_B.pdf",
+      "sha256": "250b72ec4cace947566a65ff541e6f6bb8ccd6e86fa2c3a12d557e81c4581114"
+    },
+    {
+      "file": "Fig3.png",
+      "source": "Fig3_B.png",
+      "sha256": "6daa8a50172bcdfec9dea6fd28a0a1d931e0d8ab751b419418623143e502839e"
+    },
+    {
+      "file": "Fig3c.svg",
+      "source": "Fig3c_B.svg",
+      "sha256": "b2c30d01429b6b1c4092a1a27dfb73a07139e7cd7374cc8b23ce1aea8918493b"
+    },
+    {
+      "file": "Fig3c.pdf",
+      "source": "Fig3c_B.pdf",
+      "sha256": "b03bf074a8d71fd30ecbb0bdae2a337166faed477a4297b952d2e17b93b115f7"
+    },
+    {
+      "file": "Fig3c.png",
+      "source": "Fig3c_B.png",
+      "sha256": "f8f6c5371a848157b22bd92b19685804d0f648b89d4679d5c1d2c49f896baf71"
+    }
+  ]
+}

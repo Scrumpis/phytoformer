@@ -6,17 +6,19 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
-- **Latest paired conceptual tracks + AP candidate:** `audit/fig3c_paired_tracks_AP_20261111/`.
-  Current direction: larger/wider two-column schematics with green/purple prediction, orange
-  measured signal/independent peak cores, two coordinate-aligned gene regions and observed
-  marked/unmarked labels per mark. Shared left labels explain prediction region means and
-  experimental label source, without workflow arrows or added metrics. Upper section155pt;
-  AP rows209/249/289pt, axis309pt/title326.16pt fill the previous whitespace. All8AP/ref
-  values unchanged; no scientific evaluation rerun. Exact latest full canvas/c slot/tag and
-  a/b pixels/vectors preserved. `figures/Fig3.*` assembled; `Fig3c.*` isolated enlarged preview.
-  Read README,LEGEND,COMMANDS and verification/. Raw metadata decoding repair is documented;
-  actual embedded Arial glyphs pass. Timestamp-independent SHA256SUMS. Candidate unpromoted;
-  no manuscript change or push.
+- **Latest minimal comparison; selected design B:** `audit/fig3c_minimal_layout_comparison_20261111/`.
+  Current user direction: simplify, remove peak-core row/repeated exon cartoons/extra labels,
+  compare separated columns(A) with coherent stacked assay sections(B) at print size. B was
+  selected for wider tracks/AP axes and direct value labels; A remains preserved. Only sparse
+  gray gene spans remain, with non-evaluated portions gray on both tracks and one conceptual
+  negative ranked above a marked region per assay. No predicted-positive/false-positive call.
+  Exact audited scoring/label rules,8AP/reference values and a/b pixels/vectors unchanged.
+  `figures/Fig3.*` selected full; `Fig3c.*` selected isolated; `Fig3c_A.*`/`Fig3c_B.*` previews.
+  Read LAYOUT_COMPARISON,README,LEGEND,COMMANDS and verification/. Same canvas/c tag and
+  slot; no manuscript promotion/edit or push. Content hashes/SHA256SUMS avoid timestamp use.
+- **Previous paired tracks candidate:** `audit/fig3c_paired_tracks_AP_20261111/`.
+  Preserved unchanged; it supplied the latest assembled figure and source values for the
+  simplification comparison above. It is a preceding presentation, not new scientific evidence.
 - **Previous track-style refinement:** `audit/fig3c_track_style_refinement_20261111/`.
   Preserved unchanged; this was the producing code/full assembly used by the paired-track
   candidate above, not a superseded scientific evaluation.

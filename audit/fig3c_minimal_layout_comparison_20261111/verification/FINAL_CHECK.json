@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "PDFs": [
+    {
+      "file": "Fig3_A.pdf",
+      "sha256": "6d19d83cb55c6f322f96c07b2c648d3a1daed8699484997f80d816022fdcbc6b",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 57,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "changed_pixels_outside_c_PDF150": 0
+    },
+    {
+      "file": "Fig3c_A.pdf",
+      "sha256": "eea16e255bff7da7b49ceab2045db850127b466aa5950a2ff9cdc0e9ba6186a4",
+      "font_identity": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 43,
+          "all_outlines_identical": true
+        }
+      ],
+      "changed_pixels_outside_c_PDF150": 0
+    },
+    {
+      "file": "Fig3_B.pdf",
+      "sha256": "250b72ec4cace947566a65ff541e6f6bb8ccd6e86fa2c3a12d557e81c4581114",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 57,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "changed_pixels_outside_c_PDF150": 0
+    },
+    {
+      "file": "Fig3c_B.pdf",
+      "sha256": "b03bf074a8d71fd30ecbb0bdae2a337166faed477a4297b952d2e17b93b115f7",
+      "font_identity": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 43,
+          "all_outlines_identical": true
+        }
+      ],
+      "changed_pixels_outside_c_PDF150": 0
+    }
+  ],
+  "protected_seals": [
+    {
+      "package": "revalidation/fig3c_enrichment_frozen_style_v26_20261107",
+      "files": 28,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_lollipop_redesign_20261110",
+      "files": 74,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    },
+    {
+      "package": "manuscript/figure3_candidate_v22",
+      "files": 21,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_annotation_enrichment_layout_20261110",
+      "files": 68,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_regional_schematic_AP_20261111",
+      "files": 94,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_genomic_minischematics_AP_20261111",
+      "files": 52,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_track_style_refinement_20261111",
+      "files": 65,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_paired_tracks_AP_20261111",
+      "files": 68,
+      "status": "PASS"
+    }
+  ],
+  "actual_glyph_outlines_match_Arial": true,
+  "no_scientific_evaluation": true,
+  "native_alias_quirk": "Inherited subset aliases; actual Arial glyph contours verified"
+}

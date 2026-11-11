@@ -1,0 +1,53 @@
+c
+
+H3K4me3                                        TSS ±2 kb
+
+
+
+Predicted
+
+
+
+Measured
+
+
+
+
+                    Marked             Unmarked
+
+Random AP                          0.6163
+
+Phytoformer                                      0.8756
+
+Position mean                               0.6853
+
+Position max                           0.6382
+
+                0                0.5             1.0
+
+H3K27me3                                       Gene body
+
+
+
+Predicted
+
+
+
+Measured
+
+
+
+
+                    Marked              Unmarked
+
+Random AP            0.2122
+
+Phytoformer                            0.6246
+
+Position mean          0.1781
+
+Position max            0.2122
+
+                0                0.5             1.0
+                        Average precision
+

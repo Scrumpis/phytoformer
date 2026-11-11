@@ -1,0 +1,156 @@
+[
+  {
+    "mark": "H3K4me3",
+    "fictional_coordinates": true,
+    "illustrative": true,
+    "toy_span_bp": 20000,
+    "profiles": [
+      {
+        "role": "prediction",
+        "span_pt": [
+          44,
+          89
+        ],
+        "baseline_pt": 68,
+        "height_pt": 20
+      },
+      {
+        "role": "experimental",
+        "span_pt": [
+          44,
+          89
+        ],
+        "baseline_pt": 96,
+        "height_pt": 20
+      }
+    ],
+    "genes": [
+      [
+        5000,
+        9600
+      ],
+      [
+        15000,
+        19600
+      ]
+    ],
+    "gene_y_pt": 109,
+    "status_y_pt": 124,
+    "examples": [
+      {
+        "gene_bp": [
+          5000,
+          9600
+        ],
+        "TSS_bp": 5000,
+        "region_bp": [
+          3000,
+          7000
+        ],
+        "observed_label": 1,
+        "core_overlap_toy_bp": 1600,
+        "fictional_region_mean_for_drawing_check": 0.15078212332970026
+      },
+      {
+        "gene_bp": [
+          15000,
+          19600
+        ],
+        "TSS_bp": 15000,
+        "region_bp": [
+          13000,
+          17000
+        ],
+        "observed_label": 0,
+        "core_overlap_toy_bp": 0,
+        "fictional_region_mean_for_drawing_check": 0.3547959784496472
+      }
+    ],
+    "independent_peak_cores_bp": [
+      [
+        4600,
+        6200
+      ]
+    ],
+    "peak_core_row_drawn": false,
+    "misconception_avoided": "negative is ranked above marked region; no predicted-positive decision rule or false-positive call",
+    "real_scientific_metrics_recomputed": false
+  },
+  {
+    "mark": "H3K27me3",
+    "fictional_coordinates": true,
+    "illustrative": true,
+    "toy_span_bp": 20000,
+    "profiles": [
+      {
+        "role": "prediction",
+        "span_pt": [
+          105,
+          150
+        ],
+        "baseline_pt": 68,
+        "height_pt": 20
+      },
+      {
+        "role": "experimental",
+        "span_pt": [
+          105,
+          150
+        ],
+        "baseline_pt": 96,
+        "height_pt": 20
+      }
+    ],
+    "genes": [
+      [
+        2000,
+        8500
+      ],
+      [
+        12000,
+        18500
+      ]
+    ],
+    "gene_y_pt": 109,
+    "status_y_pt": 124,
+    "examples": [
+      {
+        "gene_bp": [
+          2000,
+          8500
+        ],
+        "TSS_bp": 2000,
+        "region_bp": [
+          2000,
+          8500
+        ],
+        "observed_label": 1,
+        "core_overlap_toy_bp": 4000,
+        "fictional_region_mean_for_drawing_check": 0.20816014969071783
+      },
+      {
+        "gene_bp": [
+          12000,
+          18500
+        ],
+        "TSS_bp": 12000,
+        "region_bp": [
+          12000,
+          18500
+        ],
+        "observed_label": 0,
+        "core_overlap_toy_bp": 0,
+        "fictional_region_mean_for_drawing_check": 0.5241919979040326
+      }
+    ],
+    "independent_peak_cores_bp": [
+      [
+        3000,
+        7000
+      ]
+    ],
+    "peak_core_row_drawn": false,
+    "misconception_avoided": "negative is ranked above marked region; no predicted-positive decision rule or false-positive call",
+    "real_scientific_metrics_recomputed": false
+  }
+]
