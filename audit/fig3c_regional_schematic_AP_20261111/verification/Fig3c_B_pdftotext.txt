@@ -1,0 +1,54 @@
+c
+
+    H3K4me3                                  29,994; 15 groups
+
+    TSS ±2 kb
+                                              Random 0.6163
+
+
+
+                                                            0.8756
+                         Phytoformer
+       TSS
+
+                                                       0.6853
+       Region mean       Position mean
+
+    Scores      Labels
+
+                  +                                   0.6382
+                         Position max
+                  −
+                  +
+                                         0            0.5       1.0
+    Rank → AP
+
+
+
+
+    H3K27me3                                 29,987; 28 groups
+
+    Gene body
+                                              Random 0.2122
+
+
+
+                                                      0.6246
+                         Phytoformer
+
+
+                                         0.1781
+       Region mean       Position mean
+
+    Scores      Labels
+
+                  +                          0.2122
+                         Position max
+                  −
+                  +
+                                         0            0.5       1.0
+    Rank → AP
+
+
+                                         Average precision
+

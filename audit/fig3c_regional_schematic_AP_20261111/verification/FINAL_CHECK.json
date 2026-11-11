@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "PDFs": [
+    {
+      "stem": "Fig3_A",
+      "pdf_sha256": "79e333e73678d658341d2aa9ce46940caf8af92d878cb09d3f3afcf4dae9d0c0",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 60,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3c_A",
+      "pdf_sha256": "47d8e0099ced33b036bb89925e6cd0c628e42fc790b6b81c5b4fd3bbf4ae0f3b",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 47,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3_B",
+      "pdf_sha256": "880dfb18cfdc47a02ccac912177034adab2ff41886ecc43be0bff9ca3b0286f9",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 60,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 3,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3c_B",
+      "pdf_sha256": "cd5b6514353a2feac6a84194cd31ddf9a07239e1ad67b5c20f972e6d25771a5a",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 47,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 3,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    }
+  ],
+  "protected_seals": [
+    {
+      "package": "revalidation/fig3c_enrichment_frozen_style_v26_20261107",
+      "files": 28,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_lollipop_redesign_20261110",
+      "files": 74,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    },
+    {
+      "package": "manuscript/figure3_candidate_v22",
+      "files": 21,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_annotation_enrichment_layout_20261110",
+      "files": 68,
+      "status": "PASS"
+    }
+  ],
+  "no_numerical_reanalysis": true,
+  "no_manuscript_or_original_figure_edits": true
+}

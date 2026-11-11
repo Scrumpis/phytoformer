@@ -1,0 +1,200 @@
+{
+  "population": {
+    "reference_bp": 197897279,
+    "major_bp": 194182311,
+    "major_full_bins": 1517044,
+    "major_finite_bins": 1511924,
+    "major_ACGT_finite_bins": 1346562,
+    "eligible_bp": 172359936,
+    "runs": 2011,
+    "lengths": {
+      "scaffold_1": 33132539,
+      "scaffold_2": 19320864,
+      "scaffold_3": 24464547,
+      "scaffold_4": 23328337,
+      "scaffold_5": 21221946,
+      "scaffold_6": 25113588,
+      "scaffold_7": 24649197,
+      "scaffold_8": 22951293,
+      "scaffold_9": 1906741,
+      "scaffold_10": 461865,
+      "scaffold_11": 440609,
+      "scaffold_13": 274490,
+      "scaffold_14": 361337,
+      "scaffold_15": 269926
+    }
+  },
+  "annotation": {
+    "gene_units": 30301,
+    "gene_records": 30301,
+    "outside_reference_gene_features": 772,
+    "feature_counts": {
+      "gene": 31073,
+      "mRNA": 33132,
+      "CDS": 169384,
+      "five_prime_UTR": 40703,
+      "three_prime_UTR": 34714
+    },
+    "genes_with_multiple_transcripts": 1810,
+    "unique_TSS": 30301
+  },
+  "references": {
+    "H3K4me3": {
+      "edges": 16841,
+      "ambiguous_left": 0,
+      "ambiguous_right": 0,
+      "rep1": 18972,
+      "rep2": 18907,
+      "pairs": 16841,
+      "retained": 16697,
+      "masked_bp": 10626196,
+      "partial": 42,
+      "median_width": 602.0
+    },
+    "H3K27me3": {
+      "edges": 10278,
+      "ambiguous_left": 0,
+      "ambiguous_right": 0,
+      "rep1": 12606,
+      "rep2": 15893,
+      "pairs": 10278,
+      "retained": 10156,
+      "masked_bp": 15222277,
+      "partial": 69,
+      "median_width": 1107.0
+    }
+  },
+  "baselines": {
+    "H3K4me3": {
+      "n": 29994,
+      "positive": 18486,
+      "prevalence": 0.6163232646529306,
+      "finite_random_AP_expectation": 0.6164497282424706,
+      "controls": {
+        "position_mean": {
+          "AP": 0.6852512900863096,
+          "unique": 22005,
+          "min": -1603.7150943396227,
+          "max": -218.864,
+          "median": -883.2555,
+          "positive_median": -845.808,
+          "negative_median": -943.52,
+          "spearman_eligible_bp": -0.0024701862083122707
+        },
+        "position_max": {
+          "AP": 0.6382024323293349,
+          "unique": 104,
+          "min": -1268.5,
+          "max": -0.5,
+          "median": -25.5,
+          "positive_median": -24.5,
+          "negative_median": -28.5,
+          "spearman_eligible_bp": 0.028765666945484523
+        },
+        "prevalence": {
+          "AP": 0.6163232646529306,
+          "unique": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "positive_median": 0.0,
+          "negative_median": 0.0,
+          "spearman_eligible_bp": null
+        },
+        "annotation_length": {
+          "AP": 0.6226354227492946,
+          "unique": 288,
+          "min": 6.523562306149512,
+          "max": 8.294299608857235,
+          "median": 8.294299608857235,
+          "positive_median": 8.294299608857235,
+          "negative_median": 8.294299608857235,
+          "spearman_eligible_bp": 0.9999999999999998
+        }
+      },
+      "regions_overlapping_another": 22243,
+      "union_bp": 92602499,
+      "partial_regions": 862,
+      "length_quantiles": [
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0,
+        4000.0
+      ],
+      "positive_length_median": 4000.0,
+      "negative_length_median": 4000.0,
+      "max_below_one": 29994,
+      "max_below_one_positive": null
+    },
+    "H3K27me3": {
+      "n": 29987,
+      "positive": 6364,
+      "prevalence": 0.21222529762897255,
+      "finite_random_AP_expectation": 0.21248501032831296,
+      "controls": {
+        "position_mean": {
+          "AP": 0.178125829234941,
+          "unique": 28616,
+          "min": 0.5994791666666667,
+          "max": 1.0,
+          "median": 0.9804732763615296,
+          "positive_median": 0.9764456063217883,
+          "negative_median": 0.9814029966235228,
+          "spearman_eligible_bp": 0.8234963085555098
+        },
+        "position_max": {
+          "AP": 0.21223173274991575,
+          "unique": 32,
+          "min": 0.625,
+          "max": 1.0,
+          "median": 1.0,
+          "positive_median": 1.0,
+          "negative_median": 1.0,
+          "spearman_eligible_bp": 0.08960665683794397
+        },
+        "prevalence": {
+          "AP": 0.21222529762897258,
+          "unique": 1,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "positive_median": 0.0,
+          "negative_median": 0.0,
+          "spearman_eligible_bp": null
+        },
+        "annotation_length": {
+          "AP": 0.18438139529973818,
+          "unique": 5976,
+          "min": 4.976733742420574,
+          "max": 10.187425123082926,
+          "median": 7.584773077612199,
+          "positive_median": 7.432779228486984,
+          "negative_median": 7.624130585661289,
+          "spearman_eligible_bp": 0.9999999999999998
+        }
+      },
+      "regions_overlapping_another": 331,
+      "union_bp": 70321838,
+      "partial_regions": 418,
+      "length_quantiles": [
+        150.0,
+        1255.0,
+        1972.0,
+        2963.0,
+        26566.0
+      ],
+      "positive_length_median": 1693.0,
+      "negative_length_median": 2049.0,
+      "max_below_one": 81,
+      "max_below_one_positive": 17
+    }
+  },
+  "software": {
+    "python": "3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]",
+    "numpy": "1.26.4",
+    "scipy": "1.15.2",
+    "pyBigWig": "0.3.22",
+    "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35"
+  }
+}
