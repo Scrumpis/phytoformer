@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "layouts": [
+    {
+      "layout": "A",
+      "AP_values_verified": 8,
+      "curve_vertices_verified": 34,
+      "retained_ab_subtrees": 173,
+      "changed_pixels_outside_c": 0,
+      "png_size": [
+        3189,
+        2941
+      ],
+      "new_c_font_sizes": [
+        5,
+        5.5,
+        5.7,
+        5.8,
+        6,
+        7
+      ],
+      "new_c_text_objects": 48,
+      "new_c_characters": 445,
+      "text_collisions": [],
+      "original_c_label_position_preserved": true,
+      "canvas_and_slot_preserved": true,
+      "interval_precision_recall_absent": true
+    },
+    {
+      "layout": "B",
+      "AP_values_verified": 8,
+      "curve_vertices_verified": 34,
+      "retained_ab_subtrees": 173,
+      "changed_pixels_outside_c": 0,
+      "png_size": [
+        3189,
+        2941
+      ],
+      "new_c_font_sizes": [
+        5,
+        5.5,
+        5.7,
+        5.8,
+        6,
+        7
+      ],
+      "new_c_text_objects": 50,
+      "new_c_characters": 371,
+      "text_collisions": [],
+      "original_c_label_position_preserved": true,
+      "canvas_and_slot_preserved": true,
+      "interval_precision_recall_absent": true
+    }
+  ],
+  "previous_AP_bar_panel_characters": 919
+}

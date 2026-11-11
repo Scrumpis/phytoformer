@@ -6,6 +6,15 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest assembled AP + enrichment candidates:** `audit/fig3c_annotation_enrichment_layout_20261110/`.
+  User explicitly requested removal of interval P/R and reuse of the prior enrichment curves in
+  the exact assembled c slot. `figures/Fig3_B.{svg,pdf,png}` is recommended; A is the conservative
+  stacked-AP alternative. `Fig3c_B.*`/`Fig3c_A.*` are standalone c exports. Canvas/slot/c-tag and
+  a/b pixels are preserved; no manuscript or selected/frozen original is overwritten or promoted.
+  The caption explicitly distinguishes primary gene-region AP from the historical95-window,
+  validation-selected42/81coverage-bin enrichment curves. All data/definitions remain fixed.
+  Read the package README, LEGEND, CHANGELOG, COMMANDS and verification/FINAL_CHECK.json.
+  The preceding AP/bar candidate below remains a preserved prior presentation.
 - **New Fig3c_A candidate:** `audit/fig3c_lollipop_redesign_20261110/figures/Fig3c_A.{svg,pdf,png}`.
   Horizontal region-AP lollipops plus separate genome-wide interval precision/recall bars.
   User says this is probably the direction for publishing Figure 3; it is **not quite done**.

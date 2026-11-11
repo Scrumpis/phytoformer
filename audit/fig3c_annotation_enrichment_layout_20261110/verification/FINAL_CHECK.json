@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "PDFs": [
+    {
+      "stem": "Fig3_A",
+      "pdf_sha256": "7f263e78c1a79b0213a02813aea8a7478e372d39699f05c2b28ab2fbf1f34d1c",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 61,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3c_A",
+      "pdf_sha256": "0404f178bd4dc45cf4e408783728b89fae62198c923097c3922a5ed57efd4cc7",
+      "font_identity": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 54,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3_B",
+      "pdf_sha256": "c84bc54dc42fac30f85df8d6cc734609fc24056fdc408dd4f35b8f462c074da9",
+      "font_identity": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 62,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    },
+    {
+      "stem": "Fig3c_B",
+      "pdf_sha256": "7bb9dbdcd942c229ecc8cada29f7a62f30d5893ebedab874cdb8654cdf0f2950",
+      "font_identity": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 55,
+          "all_outlines_identical": true
+        }
+      ],
+      "pdf_pixel_changes_outside_c": 0,
+      "native_Cairo_alias_quirk": "Subset font aliases are malformed as in the source PDF; actual embedded contours independently match repository Arial regular/bold",
+      "precise_slot_canvas_geometry": true
+    }
+  ],
+  "protected_seals": [
+    {
+      "package": "revalidation/fig3c_enrichment_frozen_style_v26_20261107",
+      "files": 28,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_lollipop_redesign_20261110",
+      "files": 74,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    },
+    {
+      "package": "manuscript/figure3_candidate_v22",
+      "files": 21,
+      "status": "PASS"
+    }
+  ],
+  "no_numerical_reanalysis": true,
+  "no_manuscript_or_original_figure_edits": true
+}

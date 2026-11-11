@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "base": {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_enrichment_frozen_style_v26_20261107/Fig3_v26.svg",
+    "role": "selected assembled geometry and unchanged a/b",
+    "bytes": 1064926,
+    "sha256": "2c07270c1bfbd1fc34149bc5fd94447d8c6e7e46ea98485e74d68efc52d7c476"
+  },
+  "canvas_pt": [
+    510.24,
+    470.55
+  ],
+  "canvas_mm": [
+    180.00133333333332,
+    165.9995833333333
+  ],
+  "c_slot_pt": [
+    354.0,
+    140.0,
+    156.24,
+    330.55
+  ],
+  "c_label_global_pt": [
+    355.97,
+    148.58
+  ],
+  "c_label_size_pt": 7,
+  "old_bottom_x_title_y": 466.16,
+  "new_bottom_x_title_y": 466.16,
+  "unchanged_ab_subtrees": 173,
+  "unchanged_ab_digest": "778f90a326b188d079dd338fffd7b0fb6ba41b5c8d5a8af36559b147ce01405e",
+  "new_curve_x_mapping": [
+    13.216994399058654,
+    81.92651742366309
+  ],
+  "a_b_rescaled": false,
+  "canvas_expanded": false,
+  "new_analysis": false,
+  "model_scores": "region mean",
+  "lower_task": "Historical validation-selected42/81; independently top-q predicted/processed observed bins; not annotation-restricted or input-controlled peak recovery"
+}

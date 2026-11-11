@@ -1,0 +1,3 @@
+PASS built A/B in exact old c slot; a/b subtrees and bottom axis alignment preserved
+PASS built A/B in exact old c slot; a/b subtrees and bottom axis alignment preserved
+PASS: final code reproduces all4SVGs byte-for-byte using originals and local snapshots
