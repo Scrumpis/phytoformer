@@ -1,0 +1,62 @@
+{
+  "H3K4me3": {
+    "n": 29994,
+    "positive": 18486,
+    "prevalence": 0.6163232646529306,
+    "channels": 17,
+    "groups": 15,
+    "AP": {
+      "model_mean": 0.8755603027409202,
+      "position_mean": 0.6852512900863097,
+      "position_max": 0.6382024323293348,
+      "prevalence": 0.6163232646529304
+    },
+    "AUROC": {
+      "model_mean": 0.8560708473213479,
+      "position_mean": 0.599954228436396,
+      "position_max": 0.5373031215912116,
+      "prevalence": 0.5
+    },
+    "selected_control": "position_mean",
+    "AP_gain_over_control": 0.19030901265461053,
+    "AP_gain_over_prevalence": 0.2592370380879896,
+    "group_AP_gain_min": 0.16316230221984673,
+    "group_AP_gain_max": 0.20370921531879937,
+    "groups_above_control": 15,
+    "model_curve_integral": 0.8755603027409198,
+    "control_curve_integral": 0.6852512900863096,
+    "curve_knots": 18487,
+    "mean_score_aggregation": "per-output AP, within donor BioProject mean, then equal donor-group mean; no score averaging or pooling",
+    "sklearn_max_AP_difference": 2.220446049250313e-16
+  },
+  "H3K27me3": {
+    "n": 29987,
+    "positive": 6364,
+    "prevalence": 0.21222529762897255,
+    "channels": 32,
+    "groups": 28,
+    "AP": {
+      "model_mean": 0.6245541878340818,
+      "position_mean": 0.178125829234941,
+      "position_max": 0.21223173274991577,
+      "prevalence": 0.2122252976289725
+    },
+    "AUROC": {
+      "model_mean": 0.8665683312852902,
+      "position_mean": 0.4197547822830731,
+      "position_max": 0.500019296676132,
+      "prevalence": 0.5
+    },
+    "selected_control": "position_max",
+    "AP_gain_over_control": 0.412322455084166,
+    "AP_gain_over_prevalence": 0.4123288902051092,
+    "group_AP_gain_min": 0.30939229815881497,
+    "group_AP_gain_max": 0.4317043342698291,
+    "groups_above_control": 28,
+    "model_curve_integral": 0.6245541878340817,
+    "control_curve_integral": 0.21223173274991564,
+    "curve_knots": 6365,
+    "mean_score_aggregation": "per-output AP, within donor BioProject mean, then equal donor-group mean; no score averaging or pooling",
+    "sklearn_max_AP_difference": 2.220446049250313e-16
+  }
+}

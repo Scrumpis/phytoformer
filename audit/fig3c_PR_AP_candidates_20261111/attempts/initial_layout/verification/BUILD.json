@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "canvas_pt": [
+    510.24,
+    470.55
+  ],
+  "standalone_width_mm": 89,
+  "builds": [
+    {
+      "candidate": "PR",
+      "standalone_pt": [
+        252.28346456692913,
+        180
+      ],
+      "inset_pt": [
+        156.24,
+        330.55
+      ],
+      "composite_origin_pt": [
+        354,
+        140
+      ],
+      "panel_label_size_pt_standalone": 8,
+      "panel_label_size_pt_composite": 7
+    },
+    {
+      "candidate": "AP",
+      "standalone_pt": [
+        252.28346456692913,
+        172
+      ],
+      "inset_pt": [
+        156.24,
+        172
+      ],
+      "composite_origin_pt": [
+        354,
+        219.275
+      ],
+      "panel_label_size_pt_standalone": 8,
+      "panel_label_size_pt_composite": 7
+    }
+  ],
+  "no_schematics": true,
+  "means_from": "independently recomputed results/SUMMARY.json",
+  "AP_control_selection": "higher AP of prior mean/max for each assay"
+}

@@ -1,0 +1,6 @@
+3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]
+numpy 1.26.4
+scipy 1.15.2
+sklearn 1.7.2
+matplotlib 3.10.0
+fontTools 4.63.0

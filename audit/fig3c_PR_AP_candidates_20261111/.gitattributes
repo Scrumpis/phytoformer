@@ -1,0 +1,2 @@
+# Immutable copied source tables retain their exact original bytes/EOLs.
+source_data/*.tsv -text -diff

@@ -1,0 +1,18 @@
+[
+  {
+    "mark": "H3K4me3",
+    "x0": 30,
+    "x1": 149,
+    "y0": 42,
+    "y1": 118,
+    "grid_file": "H3K4me3_PLOT_PR.npz"
+  },
+  {
+    "mark": "H3K27me3",
+    "x0": 30,
+    "x1": 149,
+    "y0": 196,
+    "y1": 272,
+    "grid_file": "H3K27me3_PLOT_PR.npz"
+  }
+]

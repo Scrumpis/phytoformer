@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "files": [
+    {
+      "file": "figures/Fig3_PR.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    },
+    {
+      "file": "figures/Fig3c_PR.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    },
+    {
+      "file": "figures/Fig3c_PR_inset.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    },
+    {
+      "file": "figures/Fig3_AP.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    },
+    {
+      "file": "figures/Fig3c_AP.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    },
+    {
+      "file": "figures/Fig3c_AP_inset.pdf",
+      "pdfinfo": "PASS",
+      "pdffonts": "PASS",
+      "pdfimages": "PASS",
+      "pdftotext": "PASS"
+    }
+  ]
+}

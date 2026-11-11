@@ -1,0 +1,33 @@
+[
+  {
+    "mark": "H3K4me3",
+    "mean_curve_recall_fraction_above": 0.999242670128746,
+    "below": 0.0007573298712539218,
+    "tied": 0.0,
+    "strict_sign_switches": 2,
+    "below_intervals": [
+      {
+        "direction": -1,
+        "recall_start": 5.409499080385156e-05,
+        "recall_end": 0.0008114248620577734,
+        "width": 0.0007573298712539218
+      }
+    ],
+    "below_max_width": 0.0007573298712539218,
+    "max_control_precision_advantage": 0.24302692190793324,
+    "group_above_fraction_min": 0.9892350968300335,
+    "group_above_fraction_max": 1.0
+  },
+  {
+    "mark": "H3K27me3",
+    "mean_curve_recall_fraction_above": 1.0,
+    "below": 0.0,
+    "tied": 0.0,
+    "strict_sign_switches": 0,
+    "below_intervals": [],
+    "below_max_width": 0,
+    "max_control_precision_advantage": 0.0,
+    "group_above_fraction_min": 0.9981143934632306,
+    "group_above_fraction_max": 1.0
+  }
+]

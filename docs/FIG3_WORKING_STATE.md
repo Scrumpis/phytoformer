@@ -6,16 +6,20 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
-- **Latest minimal comparison; selected design B:** `audit/fig3c_minimal_layout_comparison_20261111/`.
-  Current user direction: simplify, remove peak-core row/repeated exon cartoons/extra labels,
-  compare separated columns(A) with coherent stacked assay sections(B) at print size. B was
-  selected for wider tracks/AP axes and direct value labels; A remains preserved. Only sparse
-  gray gene spans remain, with non-evaluated portions gray on both tracks and one conceptual
-  negative ranked above a marked region per assay. No predicted-positive/false-positive call.
-  Exact audited scoring/label rules,8AP/reference values and a/b pixels/vectors unchanged.
-  `figures/Fig3.*` selected full; `Fig3c.*` selected isolated; `Fig3c_A.*`/`Fig3c_B.*` previews.
-  Read LAYOUT_COMPARISON,README,LEGEND,COMMANDS and verification/. Same canvas/c tag and
-  slot; no manuscript promotion/edit or push. Content hashes/SHA256SUMS avoid timestamp use.
+- **Latest schematic-free PR/AP candidates, recommend AP pending review:**
+  `audit/fig3c_PR_AP_candidates_20261111/`. User requests a fresh two-design comparison,
+  independent metric reproduction and only the strongest prior control per assay. Fresh tied-score
+  AP/PR/AUROC from retained region scores/labels matches all8original quantities to≤2.22e-16.
+  H3K4me3 control=position mean; H3K27me3=position max; same units/labels and group weights.
+  `figures/Fig3c_PR.*` and `Fig3c_AP.*` are89mm standalones; `Fig3_PR.*`/`Fig3_AP.*` are full
+  a/b-preserving composites. AP inset compact/recentered only, PR stacked; fonts not scaled.
+  No schematics, interval metrics, ROC plot, or redundant controls. REPORT.md explains exact
+  macro-PR steps and tiny initial H3K4me3 control advantage; all donor groups improve in AP.
+  Read REPORT,LEGEND_AP/PR,README,COMMANDS,results/verification and SHA256SUMS. Nothing
+  replaces the current main figure; both designs await author review. No manuscript edit or push.
+- **Previous minimal comparison/main candidate remains unchanged:**
+  `audit/fig3c_minimal_layout_comparison_20261111/`. Its selected stacked B output is preserved;
+  it supplied the latest full assembly for the schematic-free candidates above.
 - **Previous paired tracks candidate:** `audit/fig3c_paired_tracks_AP_20261111/`.
   Preserved unchanged; it supplied the latest assembled figure and source values for the
   simplification comparison above. It is a preceding presentation, not new scientific evidence.
