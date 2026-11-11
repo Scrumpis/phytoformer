@@ -1,0 +1,206 @@
+a                                                                                                    A. thaliana tissues                                                                                Pearson’s r
+                                                        seedling   leaf     root    shoot   flower     pollen   seed        guard cell   mesophyll      rosette         unknown
+                                                                                                                                                                                        −0.630                0               0.630
+    A. lyrata (young leaf)
+
+
+
+                              H3K4me3
+                                (active)
+
+
+
+                              H3K27me3
+                             (repressive)
+                                               11 3
+
+
+
+                                                       (n= 9ac
+
+                                                      (n= 27ac
+
+
+
+
+                                                                             27 3
+
+
+
+
+                                                                                             (n= A.Z
+
+
+
+
+                                                                                                                          41 3
+
+
+
+
+                                                                                                                                                     (n= me1
+
+
+                                                                                                                                                               (n= GE
+
+
+
+
+                                                                                                                                                                                                                                           (n= 3
+                                                                                                                                                                                                   (n= AC
+
+
+
+
+                                                                                                                                                                                                                                              1)
+                                            (n= 6me
+
+
+
+
+                                                                          (n= 4me
+
+
+
+
+                                                                                                                       (n= 7me
+
+
+
+
+                                                                                                                                                                                                                                              H
+                                                                                                                                                                                                         )
+                                                                                                   )
+
+
+
+
+                                                                                                                                                                                                      64
+                                                                                                                                                                  3)
+                                                                                                11
+                                                      H3 )
+
+
+
+
+                                                                                                                                                                                                     AT
+                                                                                                                                                                CA
+                                                                               )
+
+
+
+
+                                                                                               H2
+                                                          K
+
+
+
+                                                          5)
+                                                           5
+
+
+
+
+                                                                                                                            )
+
+
+
+
+                                                                                                                                                        8)
+                                                 )
+
+
+
+
+                                                                                                                                                       K4
+                                                         K
+                                                       H3
+                                              K3
+
+
+
+
+                                                                             K
+
+
+
+
+                                                                                                                         K2
+                                                                          H3
+
+
+
+
+                                                                                                                                                 H3
+                                            H3
+
+
+
+
+                                                                                                                       H3
+                                                                                                                                  A. thaliana
+
+
+b                                                                                                                                                      r = 0.75            c
+                              H3K36me3
+                                                                                                                                                                                                 H3K4me3                      H3K27me3
+                                                                                                                                                                                                  TSS ±2 kb                    Gene body
+
+                                                                                                                                                       r = 0.83
+
+                                H3K9ac                                                                                                                                     Predicted
+                                                                                                                                                                           mean score
+
+
+                                                                                                                                                       r = 0.88
+    Active
+
+
+
+
+                               H3K27ac                                                                                                                                     Measured
+
+
+
+                                                                                                                                                                           Peak cores
+                                                                                                                                                       r = 0.88
+                                                                                                                                                                           Genes
+                               H3K4me3
+
+
+                                                                                                                                                                           Observed            Marked     Unmarked          Marked     Unmarked
+
+
+                               Measured
+                               H3K4me3                                                                                                                                     Random AP                    0.6163              0.2122
+    Context-dependent
+
+
+
+
+                                                                                                                                                                                                               0.8756                 0.6246
+                                                                                                                        Active r = 0.38 / Repressive r = 0.64
+                                                                                                                                                                           Phytoformer
+                                 H2A.Z
+
+
+
+
+                                                                                                                                                                                                         0.6853         0.1781
+                                                                                                                                                       r = 0.78
+                                                                                                                                                                           Position mean
+                              H3K27me3
+    Repressive
+
+
+
+
+                                                                                                                                                                                                        0.6382              0.2122
+                                                                                                                                                                           Position max
+                              Measured
+                              H3K27me3
+
+
+                                                                                                                                                                                           0            0.5       1.0   0            0.5       1.0
+                                                                                     Scaffold 4:21.90–21.95 Mb                                                                                                Average precision
+

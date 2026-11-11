@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "AP_values_and_guides_verified": 8,
+  "retained_ab_subtrees": 173,
+  "all_root_objects_outside_c_identical": true,
+  "changed_pixels_outside_c": 0,
+  "paired_tracks_same_coordinates": true,
+  "toy_annotation_and_peak_label_rules_verified": true,
+  "real_scientific_metrics_recomputed": false,
+  "AP_rows_pt": [
+    209,
+    249,
+    289
+  ],
+  "schematic_bottom_pt": 155,
+  "text_objects": 34,
+  "text_characters": 236,
+  "font_sizes": [
+    5,
+    5.2,
+    5.5,
+    5.8,
+    6.2,
+    7
+  ],
+  "text_collisions": []
+}

@@ -6,16 +6,20 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
-- **Latest track-style refinement + compact AP candidate:** `audit/fig3c_track_style_refinement_20261111/`.
-  Same two-column scientific organization, refined toward b: irregular filled illustrative tracks,
-  no outlines/large tinted boxes; narrow annotation bands with fine boundary marks and gene
-  models. AP spacing61→32pt; first model row36pt below last schematic boundary versus57pt
-  previously. Same158characters/8frozen AP references, no new scientific evaluation or text.
-  `figures/Fig3.{svg,pdf,png}` is assembled; `Fig3c.*` is standalone. Exact canvas/c frame/tag
-  and a/b vectors/pixels preserved; internal AP axis moves upward with compression. Extra
-  space below compact content is white, not cropped from the fixed slot. Read README,
-  LEGEND,COMMANDS and verification/. Timestamp-independent SHA256SUMS and retained inputs.
-  This remains an unpromoted candidate; no manuscript change or push.
+- **Latest paired conceptual tracks + AP candidate:** `audit/fig3c_paired_tracks_AP_20261111/`.
+  Current direction: larger/wider two-column schematics with green/purple prediction, orange
+  measured signal/independent peak cores, two coordinate-aligned gene regions and observed
+  marked/unmarked labels per mark. Shared left labels explain prediction region means and
+  experimental label source, without workflow arrows or added metrics. Upper section155pt;
+  AP rows209/249/289pt, axis309pt/title326.16pt fill the previous whitespace. All8AP/ref
+  values unchanged; no scientific evaluation rerun. Exact latest full canvas/c slot/tag and
+  a/b pixels/vectors preserved. `figures/Fig3.*` assembled; `Fig3c.*` isolated enlarged preview.
+  Read README,LEGEND,COMMANDS and verification/. Raw metadata decoding repair is documented;
+  actual embedded Arial glyphs pass. Timestamp-independent SHA256SUMS. Candidate unpromoted;
+  no manuscript change or push.
+- **Previous track-style refinement:** `audit/fig3c_track_style_refinement_20261111/`.
+  Preserved unchanged; this was the producing code/full assembly used by the paired-track
+  candidate above, not a superseded scientific evaluation.
 - **Previous smooth mini-schematics + AP candidate:** `audit/fig3c_genomic_minischematics_AP_20261111/`.
   Preserved unchanged; superseded in current aesthetic direction by the track-style refinement.
 - **Previous regional workflow candidates:** `audit/fig3c_regional_schematic_AP_20261111/`.

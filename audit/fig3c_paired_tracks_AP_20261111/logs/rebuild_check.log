@@ -1,0 +1,2 @@
+PASS paired conceptual tracks + unchanged AP; latest assembly a/b and canvas preserved
+PASS both SVGs reproduce byte-for-byte from final code and local source snapshots
