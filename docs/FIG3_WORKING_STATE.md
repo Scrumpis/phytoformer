@@ -6,16 +6,18 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
-- **Latest compact genomic mini-schematic + AP candidate:** `audit/fig3c_genomic_minischematics_AP_20261111/`.
-  This is the current user-requested direction: remove the entire workflow, show only two
-  compact smooth filled signal/gene schematics above their aligned AP columns. Green TSS±2kb
-  and purple entire-gene shading; no arrows, ranking bars, calls, thresholds or repeated mark
-  names. Counts and methodology are in LEGEND.md. `figures/Fig3.{svg,pdf,png}` is assembled;
-  `Fig3c.*` is standalone. Scientific AP values remain frozen and all8values/guides pass.
-  New text158characters versus301previously; minimum5.7pt, schematic ends at94pt. Exact
-  canvas/c slot/tag/a-b vectors/pixels preserved. No manuscript or selected-figure promotion.
-  Read README,LEGEND,COMMANDS,source_data/ and verification/; SHA256SUMS is independent
-  of filesystem timestamps. Final code reproduces both SVGs byte-for-byte.
+- **Latest track-style refinement + compact AP candidate:** `audit/fig3c_track_style_refinement_20261111/`.
+  Same two-column scientific organization, refined toward b: irregular filled illustrative tracks,
+  no outlines/large tinted boxes; narrow annotation bands with fine boundary marks and gene
+  models. AP spacing61→32pt; first model row36pt below last schematic boundary versus57pt
+  previously. Same158characters/8frozen AP references, no new scientific evaluation or text.
+  `figures/Fig3.{svg,pdf,png}` is assembled; `Fig3c.*` is standalone. Exact canvas/c frame/tag
+  and a/b vectors/pixels preserved; internal AP axis moves upward with compression. Extra
+  space below compact content is white, not cropped from the fixed slot. Read README,
+  LEGEND,COMMANDS and verification/. Timestamp-independent SHA256SUMS and retained inputs.
+  This remains an unpromoted candidate; no manuscript change or push.
+- **Previous smooth mini-schematics + AP candidate:** `audit/fig3c_genomic_minischematics_AP_20261111/`.
+  Preserved unchanged; superseded in current aesthetic direction by the track-style refinement.
 - **Previous regional workflow candidates:** `audit/fig3c_regional_schematic_AP_20261111/`.
   These A/B candidates are preserved but superseded in current presentation direction by
   the genomic mini-schematic package above. No historical bytes or seals changed.

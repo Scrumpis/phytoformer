@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "builder_sha256": "a5ab0d36608a663876e6bf036892b3db1e84d8fdd9ed0672f58d9cc01200373d",
+  "comparisons": [
+    {
+      "file": "Fig3.svg",
+      "sha256": "3d2537234353a85bf6134c71eecadf22eeb0218807429d3063fa40b4d7b33b25",
+      "byte_identical": true
+    },
+    {
+      "file": "Fig3c.svg",
+      "sha256": "18a40f9a07ea31082ec15fc00d71ac97ed43ea79f527da5687e9e40b0917d27a",
+      "byte_identical": true
+    }
+  ]
+}

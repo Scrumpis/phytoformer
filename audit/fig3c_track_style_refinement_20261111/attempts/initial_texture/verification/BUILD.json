@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "canvas_pt": [
+    510.24,
+    470.55
+  ],
+  "canvas_mm": [
+    180.00133333333332,
+    165.9995833333333
+  ],
+  "c_slot_pt": [
+    354.0,
+    140.0,
+    156.24,
+    330.55
+  ],
+  "c_label_global_pt": [
+    355.97,
+    148.58
+  ],
+  "c_label_size_pt": 7,
+  "unchanged_ab_subtrees": 173,
+  "unchanged_ab_digest": "778f90a326b188d079dd338fffd7b0fb6ba41b5c8d5a8af36559b147ce01405e",
+  "canvas_expanded": false,
+  "a_b_rescaled": false,
+  "new_analysis": false,
+  "schematic_height_pt": 74,
+  "schematic_bottom_pt": 98,
+  "AP_axes_pt": [
+    [
+      43,
+      91
+    ],
+    [
+      101,
+      149
+    ]
+  ],
+  "schematic": "Illustrative irregular filled step profiles and fine exon-intron genes; narrow annotation band/boundary ticks; not measured or to scale",
+  "label_rule": ">=128 eligible bp overlap with union of independent input-controlled replicate-concordant peak cores",
+  "model_score": "eligible-base-weighted region mean",
+  "rank_unit": "one equal-weight gene-associated region",
+  "AP_row_spacing_pt": 32,
+  "previous_AP_row_spacing_pt": 61,
+  "AP_axis_y_pt": 226,
+  "AP_title_y_pt": 248.16,
+  "removed": [
+    "pastel schematic boxes",
+    "smooth signal outlines",
+    "excessive inter-row gaps",
+    "workflow arrows",
+    "region mean labels",
+    "ranking bars",
+    "observed label signs",
+    "AP arrow",
+    "titles",
+    "region/group metadata",
+    "enrichment",
+    "interval precision/recall"
+  ]
+}
