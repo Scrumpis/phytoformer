@@ -6,6 +6,16 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest final alignment and separate baseline check:**
+  `audit/fig3c_final_alignment_baseline_check_20261112/`. Only requested edits to the preceding
+  hierarchy candidate: remove Schematic word, lower AP legend9pt, align b/c x-title baselines
+  exactly at466.11pt (c title up2.89pt). Strict SVG comparison proves all other c content and
+  data-area geometry identical; a/b object/pixel preservation passes. `figures/Fig3.*` and
+  `Fig3c.*` export SVG/PDF/450dpiPNG. BASELINE_AUDIT.md separately explains prevalence,
+  positional definitions and H3K27me3 near-constant-null/rounding mechanism; existing control
+  APs reproduced from retained region labels/scores, no changed methodology or new baseline.
+  Caption remains byte-identical. README/COMMANDS/verification/SHA256SUMS identify outputs.
+  New review candidate, not manuscript promotion; no scientific result or manuscript edited.
 - **Latest focused hierarchy refinement: miniature overlays + dominant AP:**
   `audit/fig3c_AP_hierarchy_refinement_20261112/`. Builds from the preceding recommended C1,
   with two same-baseline transparent signal miniatures above wider/spaced AP dumbbells.

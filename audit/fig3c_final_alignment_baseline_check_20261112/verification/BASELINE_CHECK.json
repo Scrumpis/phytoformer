@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "scope": "existing region scores/labels; no score fitting or changed evaluation",
+  "inputs": [
+    {
+      "path": "audit/fig3c_independent_publication_audit_20261110/results/H3K4me3_INDEPENDENT_SCORES.npz",
+      "sha256": "43438ebf7cf68b4f21f29cffc7f260296386b8753a3bb404acbb95bd24e23a06"
+    },
+    {
+      "path": "audit/fig3c_independent_publication_audit_20261110/results/H3K27me3_INDEPENDENT_SCORES.npz",
+      "sha256": "fcc863dc01a4a6696f18b4612a620e686971271d406ddd483fd8d24818165c7f"
+    },
+    {
+      "path": "audit/fig3c_independent_publication_audit_20261110/results/H3K27me3_POSITION_MAX_TIES.tsv",
+      "sha256": "d6ba79f2f9f6bf7df0801a7c6dd1fbd74ec6888d328d2c9cc7eeb4ccf52afa02"
+    }
+  ],
+  "results": [
+    {
+      "mark": "H3K4me3",
+      "n": 29994,
+      "positive": 18486,
+      "selected_control": "position_mean",
+      "prevalence": 0.6163232646529306,
+      "constant_score_AP": 0.6163232646529306,
+      "control_AP": 0.6852512900863096,
+      "difference_control_minus_prevalence": 0.06892802543337895,
+      "unique_control_scores": 22005,
+      "control_score_min": -1603.7150943396227,
+      "control_score_max": -218.864,
+      "full_region_coverage": 29132,
+      "partial_region_coverage": 862,
+      "finite_random_permutation_expected_AP": 0.6164497282424706,
+      "displayed_random": "0.616",
+      "displayed_control": "0.685",
+      "baseline_construction": "inspected independent reconstruction; saved region scores reused, no native-bin reconstruction in this pass",
+      "existing_score_quartile_prevalence": [
+        {
+          "quartile": 1,
+          "n": 7458,
+          "positive": 3788,
+          "prevalence": 0.5079109680879592
+        },
+        {
+          "quartile": 2,
+          "n": 7539,
+          "positive": 4297,
+          "prevalence": 0.569969491975063
+        },
+        {
+          "quartile": 3,
+          "n": 7498,
+          "positive": 5057,
+          "prevalence": 0.6744465190717525
+        },
+        {
+          "quartile": 4,
+          "n": 7499,
+          "positive": 5344,
+          "prevalence": 0.7126283504467262
+        }
+      ]
+    },
+    {
+      "mark": "H3K27me3",
+      "n": 29987,
+      "positive": 6364,
+      "selected_control": "position_max",
+      "prevalence": 0.21222529762897255,
+      "constant_score_AP": 0.21222529762897255,
+      "control_AP": 0.21223173274991575,
+      "difference_control_minus_prevalence": 6.43512094319898e-06,
+      "unique_control_scores": 32,
+      "control_score_min": 0.625,
+      "control_score_max": 1.0,
+      "full_region_coverage": 29569,
+      "partial_region_coverage": 418,
+      "finite_random_permutation_expected_AP": 0.21248501032831296,
+      "displayed_random": "0.212",
+      "displayed_control": "0.212",
+      "baseline_construction": "inspected independent reconstruction; saved region scores reused, no native-bin reconstruction in this pass",
+      "maximum_membership_one": 29906,
+      "maximum_membership_one_positive": 6347,
+      "lower_membership": 81,
+      "lower_membership_positive": 17,
+      "membership_one_fraction": 0.9972988294927803
+    }
+  ],
+  "H3K27me3_all_ties_match_existing": true
+}
