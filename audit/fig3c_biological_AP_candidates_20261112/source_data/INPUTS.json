@@ -1,0 +1,57 @@
+[
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/figures/Fig3_AP.svg",
+    "snapshot": "source_data/BASE_ASSEMBLY.svg",
+    "sha256": "773aa736b860f7693fcba0c7fbc1c76bb6132219721f0d62a1786251a39b9c98"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/figures/Fig3_AP.pdf",
+    "snapshot": "source_data/BASE_ASSEMBLY.pdf",
+    "sha256": "5ba32955d8604e4970ad71940778b1aae0f3eb18a50a3898650c9302a1426f69"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/figures/Fig3_AP.png",
+    "snapshot": "source_data/BASE_ASSEMBLY.png",
+    "sha256": "54c5891e9aeced35f5dda5ef7c873d947e557600e8ff08a9f6c693cb712eb27c"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/figures/Fig3c_AP.svg",
+    "snapshot": "source_data/APPROVED_AP.svg",
+    "sha256": "729cf836c99765d8fdb6077c264ce16ba9753592ff75067bf203b596b1892812"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/code/plot.py",
+    "snapshot": "source_data/APPROVED_plot.py",
+    "sha256": "d3064f853735c7a37c02deb487066ce969cf21dd8baff077a867e4c9d8be3249"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/results/SUMMARY.json",
+    "snapshot": "source_data/SUMMARY.json",
+    "sha256": "b485aad643ffac2c757b6dce529c90578287520c6bc5d1d2f0a1056cde879bf7"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/results/VERIFIED_PRIMARY_METRICS.tsv",
+    "snapshot": "source_data/VERIFIED_PRIMARY_METRICS.tsv",
+    "sha256": "1e29438a48d73c325b5de7526abe74b542a6373ee7951a8d5c214f2cc14d3b10"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/results/METRIC_VERIFICATION.tsv",
+    "snapshot": "source_data/METRIC_VERIFICATION.tsv",
+    "sha256": "15d4b88597a7d11b6f806871c18bb08cae61d8d4bbfdb2eedce5f633d49f7f46"
+  },
+  {
+    "source": "audit/fig3c_PR_AP_candidates_20261111/verification/NUMERICAL_CHECK.json",
+    "snapshot": "source_data/PRIOR_NUMERICAL_CHECK.json",
+    "sha256": "b2c53f50c7059953249cf84c033458133314ac85606fccdfbe0bd9adffcbfd36"
+  },
+  {
+    "source": "audit/fig3c_independent_publication_audit_20261110/code/reconstruct.py",
+    "snapshot": "source_data/INDEPENDENT_reconstruct.py",
+    "sha256": "42021225d3d0f9dadf0bc88be2d6ac38fc1f4cc7a2471d79c22d35fc35cc4195"
+  },
+  {
+    "source": "audit/fig3c_independent_publication_audit_20261110/METHODS_RECONSTRUCTION.md",
+    "snapshot": "source_data/METHODS_RECONSTRUCTION.md",
+    "sha256": "4e572643088e7eb207ff73f1a667af08fa29dd29c862f15e8dd1cfbd10f681a3"
+  }
+]

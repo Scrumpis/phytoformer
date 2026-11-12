@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "fixtures": {
+    "status": "PASS",
+    "tied_score_AP": true,
+    "constant_score_prevalence": true,
+    "AP_step_area": true,
+    "equal_group_not_channel_weights": true
+  },
+  "AP_checks": 8,
+  "independent_region_score_level_recomputation": true,
+  "full_PR_curves_match_sklearn": true,
+  "macro_step_area_matches_macro_AP": true,
+  "old_audit_functions_imported": false
+}

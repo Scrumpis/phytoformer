@@ -6,6 +6,17 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest biological schematic + approved minimal AP, recommend C1 pending review:**
+  `audit/fig3c_biological_AP_candidates_20261112/`. User selected the previous Candidate B
+  AP design and requests a simple biological introduction above it. C1 has two stacked
+  signal/gene examples; C2 shares one gene annotation. Both preserve the validated model,
+  strongest positional controls and prevalence; display values now have three decimals and
+  guides read Random expectation. `figures/Fig3c_C1.*` / `Fig3c_C2.*` are native-size
+  standalones; `Fig3_C1.*` / `Fig3_C2.*` preserve the full a/b assembly. Original tall c slot
+  and letter coordinates restored. No workflow, thresholds, bin calls, enrichment or interval
+  metrics; conceptual signals are explicitly labeled Schematic. REPORT/LEGEND/README,
+  source snapshots, producing code, exact commands and preservation checks are supplied.
+  Both await author review; neither replaces manuscript artwork. No scientific reanalysis.
 - **Latest schematic-free PR/AP candidates, recommend AP pending review:**
   `audit/fig3c_PR_AP_candidates_20261111/`. User requests a fresh two-design comparison,
   independent metric reproduction and only the strongest prior control per assay. Fresh tied-score
