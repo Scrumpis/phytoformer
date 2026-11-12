@@ -1,0 +1,160 @@
+{
+  "status": "PASS",
+  "scope": "existing renderer refactor/layout only; no scientific computations",
+  "checks": [
+    {
+      "mark": "H3K4me3",
+      "metric": "model",
+      "value": 0.8755603027409202,
+      "display": "0.876"
+    },
+    {
+      "mark": "H3K4me3",
+      "metric": "control",
+      "value": 0.6852512900863097,
+      "display": "0.685"
+    },
+    {
+      "mark": "H3K4me3",
+      "metric": "random",
+      "value": 0.6163232646529306,
+      "display": "0.616"
+    },
+    {
+      "mark": "H3K4me3",
+      "header_y": 52,
+      "signal_baseline": 85,
+      "gene_y": 97,
+      "AP_y": 124,
+      "identical_internal_layout": true,
+      "graphical_trace_scale_x": 1.5909090909090908,
+      "graphical_trace_scale_y": 2
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "model",
+      "value": 0.6245541878340818,
+      "display": "0.625"
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "control",
+      "value": 0.21223173274991577,
+      "display": "0.212"
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "random",
+      "value": 0.21222529762897255,
+      "display": "0.212"
+    },
+    {
+      "mark": "H3K27me3",
+      "header_y": 190,
+      "signal_baseline": 223,
+      "gene_y": 235,
+      "AP_y": 262,
+      "identical_internal_layout": true,
+      "graphical_trace_scale_x": 1.5909090909090908,
+      "graphical_trace_scale_y": 2
+    }
+  ],
+  "same_text_and_graphical_object_counts": true,
+  "one_shared_signal_legend": true,
+  "one_shared_AP_legend": true,
+  "one_shared_AP_axis": true,
+  "typography_pt": {
+    "annotation": 5.0,
+    "axis_text": 5.0,
+    "legend": 5.0,
+    "region": 5.0,
+    "category": 5.0,
+    "axis_title": 6.0,
+    "panel_tag": 7.0
+  },
+  "all_typography_unchanged": true,
+  "no_clipped_text": true,
+  "no_text_collisions": true,
+  "axis_title_global_baseline_pt": 466.11,
+  "same_module_geometry": true,
+  "pixel_checks": [
+    {
+      "dpi": 450,
+      "changed_outside_c": 0
+    },
+    {
+      "dpi": 150,
+      "changed_outside_c": 0
+    }
+  ],
+  "PDF_fonts": [
+    {
+      "file": "Fig3.pdf",
+      "fonts": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 56,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ]
+    },
+    {
+      "file": "Fig3c.pdf",
+      "fonts": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 44,
+          "all_outlines_identical": true
+        }
+      ]
+    }
+  ],
+  "byte_identical_rebuild": true,
+  "protected_seals": [
+    {
+      "package": "audit/fig3c_theme_spacing_refinement_20261112",
+      "files": 63,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_final_alignment_baseline_check_20261112",
+      "files": 63,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_PR_AP_candidates_20261111",
+      "files": 181,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    },
+    {
+      "package": "manuscript/figure3_candidate_v22",
+      "files": 21,
+      "status": "PASS"
+    }
+  ]
+}

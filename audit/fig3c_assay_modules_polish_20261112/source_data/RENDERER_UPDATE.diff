@@ -1,0 +1,122 @@
+--- previous/code/build.py
++++ updated/code/build.py
+@@ -17,6 +17,7 @@
+ NS = {'s': SVG}
+ E.register_namespace('', SVG)
+ W, HEIGHT = 156.24, 330.55
++PLOT_LEFT,PLOT_RIGHT=8,148
+ COLORS = {'H3K4me3': '#2E8B57', 'H3K27me3': '#7B3294'}
+ ORANGE = '#F28E1C'
+ DATA = json.loads((H / 'source_data/SUMMARY.json').read_text())
+@@ -66,7 +67,7 @@
+         self.text(98, 20.7, 'Measured', role='legend')
+ 
+     @staticmethod
+-    def xp(g): return 58 + g / 12000 * 88
++    def xp(g): return PLOT_LEFT + g / 12000 * (PLOT_RIGHT-PLOT_LEFT)
+ 
+     def domain(self, mark, top, bottom):
+         lo, hi = (1500, 5500) if mark=='H3K4me3' else (3500, 10500)
+@@ -108,52 +109,57 @@
+         # Minimal gene: three exons, one intron-direction chevron, one small TSS tick.
+         add(group,'line',x1=self.xp(3500),x2=self.xp(10500),y1=y,y2=y,stroke='#777777',stroke_width=.3)
+         for s,e in [(3500,4000),(6500,7150),(10000,10500)]:
+-            add(group,'rect',x=self.xp(s),y=y-1,width=self.xp(e)-self.xp(s),height=2,fill='#777777')
++            add(group,'rect',x=self.xp(s),y=y-1.6,width=self.xp(e)-self.xp(s),height=3.2,fill='#777777')
+         for g in [8250]:
+             x=self.xp(g)
+-            add(group,'path',d=f'M {x-1} {y-1} L {x+1} {y} L {x-1} {y+1}',
++            add(group,'path',d=f'M {x-1.35} {y-1.35} L {x+1.35} {y} L {x-1.35} {y+1.35}',
+                 fill='none',stroke='#777777',stroke_width=.3)
+         # TSS tick: not a signal threshold or a call.
+-        self.line(self.xp(3500),y-3.5,self.xp(3500),y-1,color='#777777',width=.3)
++        self.line(self.xp(3500),y-5.5,self.xp(3500),y-1.6,color='#777777',width=.3)
+ 
+     def refine(self):
+         self.signal_key()
++        self.AP_key()
+         for i,mark in enumerate(COLORS):
+-            # Move the first complete unit up5pt; second stays put. Gap grows9→14pt
+-            # without extending the compact schematic's existing lower boundary.
+-            offset=[-5,31][i]
+-            self.text(12,38+offset,'TSS ±2 kb' if i==0 else 'Gene body',color=COLORS[mark],role='region')
+-            self.domain(mark,27+offset,49+offset)
+-            # Both fictional profiles share one baseline; overlaid fills have equal opacity.
+-            self.signal(mark,'predicted',40+offset,10)
+-            self.signal(mark,'measured',40+offset,9.2)
+-            self.line(self.xp(0),40+offset,self.xp(12000),40+offset,color='#AAAAAA',width=.2)
+-            self.gene(47+offset,mark+'_gene')
+-            self.contexts.append(dict(mark=mark,prediction_baseline=40+offset,measured_baseline=40+offset,gene_y=47+offset))
+-        self.AP()
++            # Repeat the same internal geometry; whitespace alone separates assays.
++            top=52+i*138
++            self.text(PLOT_LEFT,top,mark,role='category',color=COLORS[mark])
++            self.text(PLOT_RIGHT,top,'TSS ±2 kb' if i==0 else 'Gene body',color=COLORS[mark],role='region',anchor='end')
++            self.domain(mark,top+10,top+49)
++            # Same conceptual profiles, uniformly enlarged; no new signal examples.
++            self.signal(mark,'predicted',top+33,20)
++            self.signal(mark,'measured',top+33,18.4)
++            self.line(self.xp(0),top+33,self.xp(12000),top+33,color='#AAAAAA',width=.2)
++            self.gene(top+45,mark+'_gene')
++            self.AP(mark,top+72)
++            self.contexts.append(dict(mark=mark,header_y=top,prediction_baseline=top+33,
++                measured_baseline=top+33,gene_y=top+45,AP_y=top+72))
++        self.AP_axis()
+ 
+-    def AP(self):
+-        # Original B dumbbell; three-decimal typography, unchanged full-precision geometry.
+-        self.dot(13,128,COLORS['H3K4me3'],r=1.4)
+-        self.dot(17,128,COLORS['H3K27me3'],r=1.4)
+-        self.text(22,129.8,'Phytoformer',role='legend')
+-        self.dot(84,128,'#858585',r=1.5)
+-        self.text(89,129.8,'Position-only control',role='legend')
+-        x0,x1=15,144
+-        for i,mark in enumerate(COLORS):
+-            y=182+i*76
+-            d=DATA[mark];model=d['AP']['model_mean'];control=d['AP'][d['selected_control']];random=d['prevalence']
+-            xp=x0+(x1-x0)*model;xc=x0+(x1-x0)*control;xr=x0+(x1-x0)*random
+-            self.text(12,y-25,mark,role='category',color=COLORS[mark])
+-            self.line(xr,y-19,xr,y+7,color='#AAAAAA',width=.3,dash='1.5 1.5',gid=mark+'_random',value=random)
+-            self.line(xc,y,xp,y,color='#999999',width=.4)
+-            self.dot(xc,y,'#858585',r=2,gid=mark+'_control',value=control)
+-            self.dot(xp,y,COLORS[mark],r=2.5,gid=mark+'_model',value=model)
+-            self.text(xp,y-9,f'{model:.3f}',anchor='middle',gid=mark+'_model_value')
+-            self.text(xc,y+11,f'{control:.3f}',anchor='middle',color='#777777',gid=mark+'_control_value')
+-            self.text(xr,y+22,f'Random expectation {random:.3f}',anchor='middle',color='#777777',gid=mark+'_random_value')
+-            for key,value,x in [('model',model,xp),('control',control,xc),('random',random,xr)]:
+-                self.values.append(dict(mark=mark,metric=key,value=value,display=f'{value:.3f}',x=x,y=y))
++    def AP_key(self):
++        self.dot(13,33,COLORS['H3K4me3'],r=1.4)
++        self.dot(17,33,COLORS['H3K27me3'],r=1.4)
++        self.text(22,34.8,'Phytoformer',role='legend')
++        self.dot(84,33,'#858585',r=1.5)
++        self.text(89,34.8,'Position-only control',role='legend')
++
++    def AP(self,mark,y):
++        # Existing AP dumbbell, now placed directly under its annotation schematic.
++        x0,x1=PLOT_LEFT,PLOT_RIGHT
++        d=DATA[mark];model=d['AP']['model_mean'];control=d['AP'][d['selected_control']];random=d['prevalence']
++        xp=x0+(x1-x0)*model;xc=x0+(x1-x0)*control;xr=x0+(x1-x0)*random
++        self.line(xr,y-17,xr,y+7,color='#AAAAAA',width=.3,dash='1.5 1.5',gid=mark+'_random',value=random)
++        self.line(xc,y,xp,y,color='#999999',width=.4)
++        self.dot(xc,y,'#858585',r=2.2,gid=mark+'_control',value=control)
++        self.dot(xp,y,COLORS[mark],r=2.8,gid=mark+'_model',value=model)
++        self.text(xp,y-9,f'{model:.3f}',anchor='middle',gid=mark+'_model_value')
++        self.text(xc,y+11,f'{control:.3f}',anchor='middle',color='#777777',gid=mark+'_control_value')
++        self.text(xr,y+22,f'Random expectation {random:.3f}',anchor='middle',color='#777777',gid=mark+'_random_value')
++        for key,value,x in [('model',model,xp),('control',control,xc),('random',random,xr)]:
++            self.values.append(dict(mark=mark,metric=key,value=value,display=f'{value:.3f}',x=x,y=y))
++
++    def AP_axis(self):
++        x0,x1=PLOT_LEFT,PLOT_RIGHT
+         self.line(x0,311,x1,311,color='#333333')
+         for v in [0,.5,1]:
+             x=x0+(x1-x0)*v;self.line(x,311,x,313,color='#333333')
+@@ -179,6 +185,6 @@
+         (H/f'source_data/PLOTTED_VALUES_{kind}.json').write_text(json.dumps(drawing.values,indent=2)+'\n')
+         (H/f'source_data/SCHEMATIC_{kind}.json').write_text(json.dumps(dict(conceptual=True,coordinate_unit='arbitrary illustrative bp',
+             coordinate_span=[0,12000],gene=[3500,10500],TSS=3500,strand='+',H3K4me3=[1500,5500],H3K27me3=[3500,10500],contexts=drawing.contexts),indent=2)+'\n')
+-    print('PASS theme-driven typography / miniature gap14pt / lower compact AP; axis baseline and statistics unchanged')
++    print('PASS two schematic-AP modules; enlarged graphics, unchanged typography/statistics; preserved canvas and bottom title baseline')
+ 
+ if __name__=='__main__': main()

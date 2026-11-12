@@ -1,0 +1,39 @@
+{
+  "theme_numeric_constants": {
+    "TEXT_MIN_SIZE": 5.0,
+    "AXIS_TEXT_SIZE": 5.0,
+    "LEGEND_TEXT_SIZE": 5.0,
+    "ANNOTATION_SIZE": 5.0,
+    "AXIS_TITLE_SIZE": 6.0,
+    "LARGE_TEXT_SIZE": 7.0,
+    "PANEL_LABEL_SIZE": 8.0,
+    "LEGEND_TITLE_SIZE": 6.0,
+    "HEATMAP_CELL_SIZE": 5.0,
+    "TRACK_LABEL_SIZE": 5.0,
+    "REGION_LABEL_SIZE": 5.0,
+    "NATURE_SINGLE_COLUMN_MM": 89.0,
+    "NATURE_DOUBLE_COLUMN_MM": 183.0,
+    "NATURE_MAX_MAIN_HEIGHT_MM": 170.0,
+    "STROKE_HAIRLINE_PT": 0.25,
+    "STROKE_AXIS_PT": 0.5,
+    "STROKE_STANDARD_PT": 0.6,
+    "STROKE_EMPHASIS_PT": 0.9,
+    "TICK_LENGTH_PT": 2.5,
+    "PANEL_TAG_Y": 1.0,
+    "PANEL_TAG_HJUST": 0.0,
+    "PANEL_TAG_VJUST": 1.0,
+    "PANEL_TAG_FULL_WIDTH_X_CORRECTION": 0.00758,
+    "FIGURE_PREVIEW_DPI": 450.0
+  },
+  "applied_roles": {
+    "annotation": 5.0,
+    "axis_text": 5.0,
+    "legend": 5.0,
+    "region": 5.0,
+    "category": 5.0,
+    "axis_title": 6.0,
+    "panel_tag": 7.0
+  },
+  "category_note": "Assay names use TRACK_LABEL_SIZE, matching a/b assay-label roles; LARGE_TEXT_SIZE is not a default for every heading",
+  "tag_note": "Preserved a/b/c7pt keys for this existing composition; general theme8pt is recorded explicitly"
+}

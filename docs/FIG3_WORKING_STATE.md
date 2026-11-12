@@ -6,6 +6,16 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest assay-module layout polish:**
+  `audit/fig3c_assay_modules_polish_20261112/`. Existing renderer refactored as two vertically
+  stacked assay modules, each schematic immediately followed by its AP comparison. Common140pt
+  horizontal span; same illustrative traces uniformly enlarged1.59×wide/2×high, larger simple
+  genes/region bands and slightly larger AP dots. One shared signal legend/one AP legend,
+  identical5pt/6pt theme typography and all scientific values. Full/cropped SVG/PDF/450dpiPNG in
+  figures/Fig3.* and Fig3c.*; full canvas/a-b pixels/title baseline466.11pt unchanged. Renderer
+  update diff/source snapshot supplied; no disconnected plotting engine or new analysis.
+  README/COMMANDS/verification/SHA256SUMS record provenance. No remaining layout issue found
+  on print-size review. New review candidate only, no manuscript-artwork promotion.
 - **Latest theme/vertical-spacing refinement:**
   `audit/fig3c_theme_spacing_refinement_20261112/`. Rendering only: schematic-unit gap9→14pt
   without larger tracks or a lower schematic boundary; AP legend16pt lower, AP rows182/258pt

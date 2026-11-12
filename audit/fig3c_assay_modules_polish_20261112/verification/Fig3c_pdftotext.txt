@@ -1,0 +1,39 @@
+c
+          Predicted                      Measured
+
+         Phytoformer                 Position-only control
+
+
+    H3K4me3                                          TSS ±2 kb
+
+
+
+
+                                                     0.876
+
+
+                                         0.685
+
+                          Random expectation 0.616
+
+
+
+
+    H3K27me3                                         Gene body
+
+
+
+
+                                     0.625
+
+
+              0.212
+
+    Random expectation 0.212
+
+
+
+
+    0                          0.5                           1
+                       Average precision
+
