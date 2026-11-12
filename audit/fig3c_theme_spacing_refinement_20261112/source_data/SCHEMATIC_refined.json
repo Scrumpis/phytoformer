@@ -1,0 +1,36 @@
+{
+  "conceptual": true,
+  "coordinate_unit": "arbitrary illustrative bp",
+  "coordinate_span": [
+    0,
+    12000
+  ],
+  "gene": [
+    3500,
+    10500
+  ],
+  "TSS": 3500,
+  "strand": "+",
+  "H3K4me3": [
+    1500,
+    5500
+  ],
+  "H3K27me3": [
+    3500,
+    10500
+  ],
+  "contexts": [
+    {
+      "mark": "H3K4me3",
+      "prediction_baseline": 35,
+      "measured_baseline": 35,
+      "gene_y": 42
+    },
+    {
+      "mark": "H3K27me3",
+      "prediction_baseline": 71,
+      "measured_baseline": 71,
+      "gene_y": 78
+    }
+  ]
+}

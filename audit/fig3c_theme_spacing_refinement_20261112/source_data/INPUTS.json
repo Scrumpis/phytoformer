@@ -1,0 +1,47 @@
+[
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/figures/Fig3.svg",
+    "snapshot": "source_data/BASE_ASSEMBLY.svg",
+    "sha256": "2f071118496f83c8d40adc537a3b1c1f94bd5289c7c01c67622e5d7ca9ec1394"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/figures/Fig3.pdf",
+    "snapshot": "source_data/BASE_ASSEMBLY.pdf",
+    "sha256": "df7ac6f7d822b9b640919ff95e0d1e1689dfa8baa632a658a7a410bcad5896da"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/figures/Fig3.png",
+    "snapshot": "source_data/BASE_ASSEMBLY.png",
+    "sha256": "5ac60a6b2f613ca65bd68d12b99981a855decab8653446f38eebeb545b4c9e7d"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/figures/Fig3c.svg",
+    "snapshot": "source_data/PREVIOUS_PANEL.svg",
+    "sha256": "71707a155bcc606dd9dc65c536d8d3e5c187e25af3b9cb6b5d18180e60a8cb4b"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/source_data/SUMMARY.json",
+    "snapshot": "source_data/SUMMARY.json",
+    "sha256": "b485aad643ffac2c757b6dce529c90578287520c6bc5d1d2f0a1056cde879bf7"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/source_data/VERIFIED_PRIMARY_METRICS.tsv",
+    "snapshot": "source_data/VERIFIED_PRIMARY_METRICS.tsv",
+    "sha256": "1e29438a48d73c325b5de7526abe74b542a6373ee7951a8d5c214f2cc14d3b10"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/source_data/PRIOR_NUMERICAL_CHECK.json",
+    "snapshot": "source_data/PRIOR_NUMERICAL_CHECK.json",
+    "sha256": "b2c53f50c7059953249cf84c033458133314ac85606fccdfbe0bd9adffcbfd36"
+  },
+  {
+    "source": "audit/fig3c_final_alignment_baseline_check_20261112/code/build.py",
+    "snapshot": "source_data/PREVIOUS_build.py",
+    "sha256": "060375d4a4a2b16a36932febb92e7cd950d0b083eb678f882eca33576267b78f"
+  },
+  {
+    "source": "plots/fig1_theme.R",
+    "snapshot": "source_data/fig1_theme.R",
+    "sha256": "96a07fb12852b2e12e1d712ffd456813a65b600a03e5ca4c4b62a73b3d02e991"
+  }
+]

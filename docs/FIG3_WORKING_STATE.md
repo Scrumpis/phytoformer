@@ -6,6 +6,15 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest theme/vertical-spacing refinement:**
+  `audit/fig3c_theme_spacing_refinement_20261112/`. Rendering only: schematic-unit gap9→14pt
+  without larger tracks or a lower schematic boundary; AP legend16pt lower, AP rows182/258pt
+  instead of157/253pt(separation96→76pt), reduced control/random-label offsets. Actual shared
+  plots/fig1_theme.R constants drive5pt category/legend/numeric/tick labels and6pt axis title.
+  Existing a/b/c7pt keys retained for this composition. Bottom b/c title baseline466.11pt fixed;
+  all content, x coordinates, colors, values and a/b SVG/pixels unchanged. `figures/Fig3.*` and
+  `Fig3c.*` contain SVG/PDF/450dpiPNG. README,COMMANDS,theme snapshot/role comparisons,
+  verification and SHA256SUMS record exact provenance. New review candidate, not promotion.
 - **Latest final alignment and separate baseline check:**
   `audit/fig3c_final_alignment_baseline_check_20261112/`. Only requested edits to the preceding
   hierarchy candidate: remove Schematic word, lower AP legend9pt, align b/c x-title baselines
