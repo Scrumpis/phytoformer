@@ -6,6 +6,14 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest focused hierarchy refinement: miniature overlays + dominant AP:**
+  `audit/fig3c_AP_hierarchy_refinement_20261112/`. Builds from the preceding recommended C1,
+  with two same-baseline transparent signal miniatures above wider/spaced AP dumbbells.
+  Schematic allocation24.8%, AP75.2%; full-precision values and three-decimal displays unchanged.
+  `figures/Fig3.*` and `Fig3c.*` supply SVG/PDF/450dpiPNG. No a/b objects/pixels changed;
+  original canvas/c boundaries/letter preserved. Actual print-size and detail outputs inspected,
+  text/font/overlay/domain/value/rebuild checks PASS. Read README,REPORT,LEGEND,COMMANDS,
+  verification and SHA256SUMS. New review candidate only; manuscript/artwork not promoted.
 - **Latest biological schematic + approved minimal AP, recommend C1 pending review:**
   `audit/fig3c_biological_AP_candidates_20261112/`. User selected the previous Candidate B
   AP design and requests a simple biological introduction above it. C1 has two stacked
