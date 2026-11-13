@@ -1,0 +1,22 @@
+[
+  {
+    "package": "manuscript/figure3_canonical_20261112",
+    "files": 16,
+    "status": "PASS"
+  },
+  {
+    "package": "audit/fig3c_independent_publication_audit_20261110",
+    "files": 110,
+    "status": "PASS"
+  },
+  {
+    "package": "audit/fig3c_annotation_aware_evaluation_20261109",
+    "files": 408,
+    "status": "PASS"
+  },
+  {
+    "package": "audit/fig3c_top_axis_title_20261112",
+    "files": 59,
+    "status": "PASS"
+  }
+]

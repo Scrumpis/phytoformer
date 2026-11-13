@@ -1,0 +1,5 @@
+mark	region	metric	value	groups	verification
+H3K4me3	tss_pm2kb	signal_Pearson	0.6503569781063827	15	Existing per-track values reaggregated; no signal-array recomputation
+H3K4me3	tss_pm2kb	signal_Spearman	0.4590734668457385	15	Existing per-track values reaggregated; no signal-array recomputation
+H3K27me3	gene_body	signal_Pearson	0.5972232341069911	28	Existing per-track values reaggregated; no signal-array recomputation
+H3K27me3	gene_body	signal_Spearman	0.4288007142373054	28	Existing per-track values reaggregated; no signal-array recomputation

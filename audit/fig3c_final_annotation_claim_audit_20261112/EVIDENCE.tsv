@@ -1,0 +1,12 @@
+claim	implementation	result
+Gene units/TSS/duplicate/isoform rules	audit/fig3c_annotation_aware_evaluation_20261109/code/prepare.py:17	audit/fig3c_independent_publication_audit_20261110/results/REGIONS.tsv
+Region scoring and peak-derived labels	audit/fig3c_annotation_aware_evaluation_20261109/code/analyze.py:40	results/REGIONAL_LABEL_DIAGNOSTICS.tsv
+Weighted regional mean	audit/fig3c_annotation_aware_evaluation_20261109/code/common.py:88	results/CHECK.json
+MACS execution/filter/parameters	revalidation/matched_assay_20261028/scripts/symmetric_q30.slurm:13	revalidation/matched_assay_20261028/symmetric_mapq30/controlled/H3K27me3.SRR1162931_peaks.xls
+Replicate one-to-one cores	revalidation/phytoformer_cre_model_20261027/scripts/make_replicate_consensus.py:27	results/CHECK.json
+Metadata-only eligibility and broad tissues	audit/fig3c_genomewide_metadata_matched_20261108/code/freeze_metadata.py:6	audit/fig3c_independent_publication_audit_20261110/TRACK_INVENTORY.tsv
+Source/recipient finite eligibility mask	audit/fig3c_genomewide_metadata_matched_20261108/code/prepare.py:50	audit/fig3c_genomewide_metadata_matched_20261108/results/POPULATION.json
+AP formula and equal-group aggregation	audit/fig3c_annotation_aware_evaluation_20261109/code/common.py:55	results/METRIC_CHECK.tsv
+Existing continuous correlations	audit/fig3c_annotation_aware_evaluation_20261109/code/analyze.py:102	results/EXISTING_CONTINUOUS_RESULTS.tsv
+Fixed illustrated profiles are conceptual	audit/fig3c_top_axis_title_20261112/code/build.py:84	manuscript/figure3_canonical_20261112/source_data/LEGEND_c.md
+Position/length/proxy stratification	audit/fig3c_independent_publication_audit_20261110/code/reconstruct.py:221	audit/fig3c_independent_publication_audit_20261110/results/STRATA_SUMMARY.tsv
