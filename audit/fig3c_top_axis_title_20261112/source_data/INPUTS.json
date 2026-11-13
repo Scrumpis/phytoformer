@@ -1,0 +1,37 @@
+[
+  {
+    "source": "audit/fig3c_micro_polish_20261112/figures/Fig3.svg",
+    "snapshot": "source_data/BASE_ASSEMBLY.svg",
+    "sha256": "d35e73daf2ca8f73a9dda41a6943f1fa6ca5ba4c5670a8831c4e9eae3c5ebf8d"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/figures/Fig3.pdf",
+    "snapshot": "source_data/BASE_ASSEMBLY.pdf",
+    "sha256": "6883a1dec6e2581180917fc7b3960c87a2e35b9275c8a26d9b1a0fa32d9b8633"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/figures/Fig3.png",
+    "snapshot": "source_data/BASE_ASSEMBLY.png",
+    "sha256": "95c307438cde90cb9e125e0dfad00d1b82ce582f2d6618c6ffe642dfeb006b7e"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/figures/Fig3c.svg",
+    "snapshot": "source_data/PREVIOUS_PANEL.svg",
+    "sha256": "211ce39c25d7c0a278f6d9427a43b9ae777bef8fc981fe07dd0b35cdba5cc4ac"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/source_data/SUMMARY.json",
+    "snapshot": "source_data/SUMMARY.json",
+    "sha256": "b485aad643ffac2c757b6dce529c90578287520c6bc5d1d2f0a1056cde879bf7"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/source_data/fig1_theme.R",
+    "snapshot": "source_data/fig1_theme.R",
+    "sha256": "96a07fb12852b2e12e1d712ffd456813a65b600a03e5ca4c4b62a73b3d02e991"
+  },
+  {
+    "source": "audit/fig3c_micro_polish_20261112/code/build.py",
+    "snapshot": "source_data/PREVIOUS_build.py",
+    "sha256": "36354e598ce233d159715f171e9b43e9d44a84b476dc0f3ee4ecbaf82237d356"
+  }
+]

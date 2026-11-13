@@ -1,0 +1,46 @@
+c
+    H3K4me3
+
+       Predicted            Measured             Gene annotation
+
+
+
+
+               TSS ±2 kb
+
+
+                                         Random AP = 0.616
+
+    Phytoformer                                                0.876
+
+
+    Position-only control                              0.685
+
+
+
+                            0                  0.5              1
+                                  Average precision
+
+
+    H3K27me3
+
+       Predicted            Measured             Gene annotation
+
+
+
+
+                                 Gene body
+
+
+                       Random AP = 0.212
+
+    Phytoformer                                      0.625
+
+
+    Position-only control              0.212
+
+
+
+                            0                  0.5              1
+                                  Average precision
+

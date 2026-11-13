@@ -6,6 +6,12 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest one-label refinement:** `audit/fig3c_top_axis_title_20261112/`.
+  Adds only matching Arial6pt "Average precision" beneath upper AP axis; all other
+  SVG objects and values identical to micro-polish candidate, including b alignment.
+  Full/cropped figures/Fig3.* and Fig3c.* in SVG/PDF/450dpiPNG. README/verification/
+  SHA256SUMS retain exact source and change provenance. No promotion or push.
+
 - **Latest final micro polish (user-corrected label alignment):**
   `audit/fig3c_micro_polish_20261112/`. Identical scientific content/profiles and full
   footprint. Each c module compresses4pt; upper-tick-to-lower-heading gap20→28pt.

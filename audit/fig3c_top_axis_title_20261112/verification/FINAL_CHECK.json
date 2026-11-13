@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "file": "Fig3.svg",
+      "only_change": "one matching6pt axis title",
+      "status": "PASS"
+    },
+    {
+      "file": "Fig3c.svg",
+      "only_change": "one matching6pt axis title",
+      "status": "PASS"
+    }
+  ],
+  "no_text_collisions": true,
+  "no_clipping": true,
+  "previous_seal": "PASS",
+  "all_other_elements_and_values_identical": true
+}

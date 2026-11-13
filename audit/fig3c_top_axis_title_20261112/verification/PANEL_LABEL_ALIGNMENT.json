@@ -1,0 +1,13 @@
+{
+  "method": "User correction: b/c vertical placement was correct; align b left anchor with a",
+  "original_b_x_pt": 2.3,
+  "final_b_x_pt": 2.3,
+  "b_shift_x_pt": 0.0,
+  "original_b_y_pt": 148.58,
+  "final_b_y_pt": 148.58,
+  "b_shift_y_pt": 0,
+  "a_x_pt": 2.3,
+  "b_c_baseline_pt": 148.58,
+  "b_contents_moved": false,
+  "a_c_tags_unchanged": true
+}
