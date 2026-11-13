@@ -1,0 +1,114 @@
+[
+  {
+    "text": "Pearson's ",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "transform": "translate(15.93,78.16) rotate(-90)",
+      "style": "font-size: 6.02px; font-family: \"Arial\";",
+      "textLength": "28.25px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "transform": "translate(15.93,78.16) rotate(-90)",
+      "style": "font-size: 6px; font-family: \"Arial\";",
+      "textLength": "28.15614618px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  },
+  {
+    "text": "r",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "transform": "translate(15.93,49.91) rotate(-90)",
+      "style": "font-size: 6.02px; font-style: italic; font-family: \"Arial\";",
+      "textLength": "2.00px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "transform": "translate(15.93,49.91) rotate(-90)",
+      "style": "font-size: 6px; font-style: italic; font-family: \"Arial\";",
+      "textLength": "1.99335548px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  },
+  {
+    "text": "Active",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "transform": "translate(15.97,236.65) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6.02px; font-family: \"Arial\";",
+      "textLength": "16.41px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "transform": "translate(15.97,236.65) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6px; font-family: \"Arial\";",
+      "textLength": "16.35548173px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  },
+  {
+    "text": "Context-dependent",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "transform": "translate(15.97,355.54) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6.02px; font-family: \"Arial\";",
+      "textLength": "51.16px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "transform": "translate(15.97,355.54) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6px; font-family: \"Arial\";",
+      "textLength": "50.99003322px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  },
+  {
+    "text": "Repressive",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "transform": "translate(15.97,416.47) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6.02px; font-family: \"Arial\";",
+      "textLength": "30.11px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "transform": "translate(15.97,416.47) rotate(-90)",
+      "text-anchor": "middle",
+      "style": "font-size: 6px; font-family: \"Arial\";",
+      "textLength": "30.00996678px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  },
+  {
+    "text": "Scaffold 4:21.90\u201321.95 Mb",
+    "before_pt": 6.02,
+    "after_pt": 6.0,
+    "old_attributes": {
+      "x": "198.62",
+      "y": "466.11",
+      "text-anchor": "middle",
+      "style": "font-size: 6.02px; font-family: \"Arial\";",
+      "textLength": "71.80px",
+      "lengthAdjust": "spacingAndGlyphs"
+    },
+    "new_attributes": {
+      "x": "198.62",
+      "y": "466.11",
+      "text-anchor": "middle",
+      "style": "font-size: 6px; font-family: \"Arial\";",
+      "textLength": "71.56146179px",
+      "lengthAdjust": "spacingAndGlyphs"
+    }
+  }
+]

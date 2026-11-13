@@ -1,0 +1,40 @@
+--- previous/code/build.py
++++ updated/code/build.py
+@@ -12,0 +13 @@
++from axis_titles import normalize_axis_titles
+@@ -127,9 +128,9 @@
+-            top=22+i*173
+-            self.text(PLOT_LEFT,top,mark,role='category',color=COLORS[mark])
+-            self.signal_key(mark,top+12)
+-            lo,hi=self.domain(mark,top+17,top+56)
+-            self.signal(mark,'predicted',top+40,20)
+-            self.signal(mark,'measured',top+40,18.4)
+-            self.line(self.xp(0),top+40,self.xp(12000),top+40,color='#AAAAAA')
+-            self.gene(top+52,mark+'_gene')
+-            self.text((self.xp(lo)+self.xp(hi))/2,top+64,'TSS ±2 kb' if i==0 else 'Gene body',
++            top=22+i*159
++            self.text(PLOT_LEFT,top,mark,role='assay_heading',color=COLORS[mark])
++            self.signal_key(mark,top+14)
++            lo,hi=self.domain(mark,top+22,top+61)
++            self.signal(mark,'predicted',top+45,20)
++            self.signal(mark,'measured',top+45,18.4)
++            self.line(self.xp(0),top+45,self.xp(12000),top+45,color='#AAAAAA')
++            self.gene(top+57,mark+'_gene')
++            self.text((self.xp(lo)+self.xp(hi))/2,top+69,'TSS ±2 kb' if i==0 else 'Gene body',
+@@ -137,5 +138,5 @@
+-            self.AP(mark,top+86,top+102,top+116)
+-            self.AP_axis(mark,top+116)
+-            self.contexts.append(dict(mark=mark,header_y=top,prediction_baseline=top+40,
+-                measured_baseline=top+40,gene_y=top+52,model_row_y=top+86,
+-                control_row_y=top+102,axis_y=top+116))
++            self.AP(mark,top+95,top+113,top+130)
++            self.AP_axis(mark,top+130)
++            self.contexts.append(dict(mark=mark,header_y=top,prediction_baseline=top+45,
++                measured_baseline=top+45,gene_y=top+57,model_row_y=top+95,
++                control_row_y=top+113,axis_y=top+130))
+@@ -174,0 +176,2 @@
++    axis_changes=normalize_axis_titles(base)
++    (H/'verification/AXIS_TITLE_CHANGES.json').write_text(json.dumps(axis_changes,indent=2)+'\n')
+@@ -187 +190 @@
+-    print('PASS self-contained assay blocks, two direct AP rows and separate equal0–1axes; same profiles/metrics; no uncertainty bars')
++    print('PASS fixed anchors,7pt assay headings,6pt all axis titles, reduced20pt inter-assay gap; same graphics and scientific values')

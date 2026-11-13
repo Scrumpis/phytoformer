@@ -1,0 +1,42 @@
+[
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/figures/Fig3.svg",
+    "snapshot": "source_data/BASE_ASSEMBLY.svg",
+    "sha256": "df156ced6b43579e0113d372539823f4d92a72f76b2655b2fcee10da4cb10a2d"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/figures/Fig3.pdf",
+    "snapshot": "source_data/BASE_ASSEMBLY.pdf",
+    "sha256": "c53c750fb670b05f347241d88d8558fec52883b98012fd8236a1f0f691d7cc81"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/figures/Fig3.png",
+    "snapshot": "source_data/BASE_ASSEMBLY.png",
+    "sha256": "ccbb643a90cf8ebf98b03842a2d8053d5b98bdb1b8f653761b508497c88740f8"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/figures/Fig3c.svg",
+    "snapshot": "source_data/PREVIOUS_PANEL.svg",
+    "sha256": "c96d20549e212612d00c01c72a62d0f7fe3b49beae2df485263e8f75f547b918"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/source_data/SUMMARY.json",
+    "snapshot": "source_data/SUMMARY.json",
+    "sha256": "b485aad643ffac2c757b6dce529c90578287520c6bc5d1d2f0a1056cde879bf7"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/source_data/VERIFIED_PRIMARY_METRICS.tsv",
+    "snapshot": "source_data/VERIFIED_PRIMARY_METRICS.tsv",
+    "sha256": "1e29438a48d73c325b5de7526abe74b542a6373ee7951a8d5c214f2cc14d3b10"
+  },
+  {
+    "source": "audit/fig3c_direct_rows_final_20261112/code/build.py",
+    "snapshot": "source_data/PREVIOUS_build.py",
+    "sha256": "da8682e2f735723ab95b015a5c518e13498ab23d8ed99f779378f0f89c714367"
+  },
+  {
+    "source": "plots/fig1_theme.R",
+    "snapshot": "source_data/fig1_theme.R",
+    "sha256": "96a07fb12852b2e12e1d712ffd456813a65b600a03e5ca4c4b62a73b3d02e991"
+  }
+]

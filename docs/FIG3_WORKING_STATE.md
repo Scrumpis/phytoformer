@@ -6,6 +6,15 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest fixed-anchor typography/spacing polish:**
+  `audit/fig3c_anchor_spacing_final_20261112/`. Same direct-row/independent-axis design with
+ 7pt assay headings,6pt axis titles and5pt supporting c text. H3K4me3heading baseline22pt
+  and APtitle326.11pt fixed; H3K27me3heading195→181pt, inter-group baseline gap48→20pt.
+  Internal spacing is identical across both groups; scientific content/graphics unchanged.
+  Narrow a/b axis-title normalization6.02→6pt only, with all other objects/pixels unchanged.
+  Full and panel SVG/PDF/450dpiPNG in figures/Fig3.* and Fig3c.*. README/COMMANDS/axis-title
+  attribute record/verification/SHA256SUMS provide provenance; initial selector guard preserved.
+  No constraint deviation or remaining layout issue. New review candidate, no promotion.
 - **Latest direct-row AP/final self-contained blocks:**
   `audit/fig3c_direct_rows_final_20261112/`. Current renderer updated to assay-specific compact
   predicted/measured/gene keys, preserved profiles/genes, centered window labels beneath the

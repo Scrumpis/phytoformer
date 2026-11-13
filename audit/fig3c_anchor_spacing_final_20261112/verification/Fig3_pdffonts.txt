@@ -1,0 +1,5 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+HCEZPN+j蜛                          TrueType          WinAnsi          yes yes yes      6  0
+VBMBPC+K褛                          TrueType          WinAnsi          yes yes yes      7  0
+KCRXSR+蔛                          CID TrueType      Identity-H       yes yes yes      8  0

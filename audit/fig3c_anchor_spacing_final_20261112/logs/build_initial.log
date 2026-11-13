@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_anchor_spacing_final_20261112/code/build.py", line 192, in <module>
+    if __name__=='__main__': main()
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_anchor_spacing_final_20261112/code/build.py", line 176, in main
+    axis_changes=normalize_axis_titles(base)
+  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_anchor_spacing_final_20261112/code/axis_titles.py", line 16, in normalize_axis_titles
+    assert abs(before-6.02)<1e-12,'Unexpected original axis-title typography'
+AssertionError: Unexpected original axis-title typography
