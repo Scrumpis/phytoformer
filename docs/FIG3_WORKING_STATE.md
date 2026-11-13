@@ -4,7 +4,16 @@ This record identifies work by role, paths and SHA256 content hashes. Filesystem
 must not be used to choose versions after recursive `touch`. Dates in directory names identify
 analysis packages; they are not instructions to select the newest-looking filesystem entry.
 
-## Current publishing direction: work in progress, not promoted
+## Current canonical Figure 3 — explicitly frozen12November2026
+
+**Use `manuscript/figure3_canonical_20261112/Fig3.{svg,pdf,png}`.** The author approved
+and froze the exact final artwork from source commit1d1bb79. No rerender or further
+visual changes. FREEZE.json/SHA256SUMS bind canonical bytes, the source commit and
+scientific audit; read-only code/verify_freeze.py checks current registry pointers.
+Panel3c is annotation-aware AP; earlier enrichment main-panel selections are
+superseded. Panels a/b science is unchanged. Manuscript text is a separate task.
+
+## Preserved development history (candidate status below predates this freeze)
 
 - **Latest one-label refinement:** `audit/fig3c_top_axis_title_20261112/`.
   Adds only matching Arial6pt "Average precision" beneath upper AP axis; all other

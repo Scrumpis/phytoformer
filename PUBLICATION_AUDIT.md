@@ -1,3 +1,10 @@
+> **Current Figure3 freeze —12November2026:** explicit user approval promotes
+> `manuscript/figure3_canonical_20261112/` as the current canonical Figure3.
+> `FREEZE.json`, SHA256SUMS and CANONICAL_SCIENTIFIC_MANIFEST.json bind the exact
+> approved artwork. Panels3a/3b retain their existing lineage; primary3c now uses
+> independently audited annotation-aware AP. Older v22/enrichment authority statements
+> below are historical. Manuscript wording reconciliation remains separate.
+
 > Current cross-figure scientific authority: `CANONICAL_SCIENTIFIC_MANIFEST.json` (12 October 2026; Nature Genetics). September 4 v2 supplies all Figure 3 panels/statistics; August 31 downstream Figure 3 references below are historical. Existing component provenance remains valid where retained by the manifest.
 
 # Current canonical manuscript Figure 2 — 2026-10-04
