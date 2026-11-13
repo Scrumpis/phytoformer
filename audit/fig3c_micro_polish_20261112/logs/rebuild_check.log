@@ -1,0 +1,2 @@
+PASS symmetric micro spacing,6pt row labels/6.5pt headings/5pt ticks; a/b left anchors aligned, b/c baselines preserved; science unchanged
+PASS exact final-code independent-output-directory rebuild of both SVGs

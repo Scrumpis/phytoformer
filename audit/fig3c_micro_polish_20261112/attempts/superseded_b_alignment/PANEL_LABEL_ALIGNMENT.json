@@ -1,0 +1,17 @@
+{
+  "method": "Arial Bold outline ink-top alignment; original b/c baselines were already equal",
+  "original_b_y_pt": 148.58,
+  "final_b_y_pt": 149.878828125,
+  "b_shift_pt": 1.298828125,
+  "fixed_c_global_baseline_pt": 148.58,
+  "final_b_c_ink_top_pt": 144.8680859375,
+  "ink_ascent_pt": {
+    "a": 3.7119140625,
+    "b": 5.0107421875,
+    "c": 3.7119140625
+  },
+  "old_b_ink_top_pt": 143.5692578125,
+  "font_size_pt": 7.0,
+  "b_contents_moved": false,
+  "a_c_tags_unchanged": true
+}

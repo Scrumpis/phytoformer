@@ -6,6 +6,17 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest final micro polish (user-corrected label alignment):**
+  `audit/fig3c_micro_polish_20261112/`. Identical scientific content/profiles and full
+  footprint. Each c module compresses4pt; upper-tick-to-lower-heading gap20→28pt.
+  Headings6.5pt, AP rows/title6pt, supporting text/ticks5pt (publication minimum).
+  Two aligned82ptAPaxes shift4pt right for6pt labels; title baseline466.11pt fixed.
+  b x0.92→2.30pt aligns with a; b/c vertical placement unchanged per user correction.
+  No other a/b objects/pixels change. Full/cropped SVG/PDF/450dpiPNG in figures/;
+  README/COMMANDS/verification/SHA256SUMS bind exact source and output identities.
+  Superseded optical attempt preserved and not delivered. New review candidate only;
+  no main-artwork promotion or push.
+
 - **Latest fixed-anchor typography/spacing polish:**
   `audit/fig3c_anchor_spacing_final_20261112/`. Same direct-row/independent-axis design with
  7pt assay headings,6pt axis titles and5pt supporting c text. H3K4me3heading baseline22pt
