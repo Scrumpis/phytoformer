@@ -1,0 +1,169 @@
+{
+  "status": "PASS",
+  "scope": "presentation and metadata audit only; unchanged scientific metrics",
+  "values": [
+    {
+      "mark": "H3K4me3",
+      "metric": "model",
+      "value": 0.8755603027409202,
+      "display": "0.876",
+      "x": 131.79594482475545,
+      "y": 108
+    },
+    {
+      "mark": "H3K4me3",
+      "metric": "control",
+      "value": 0.6852512900863097,
+      "display": "0.685",
+      "x": 116.1906057870774,
+      "y": 124
+    },
+    {
+      "mark": "H3K4me3",
+      "metric": "random",
+      "value": 0.6163232646529306,
+      "display": "0.616",
+      "x": 110.53850770154031,
+      "y": 138
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "model",
+      "value": 0.6245541878340818,
+      "display": "0.625",
+      "x": 111.21344340239472,
+      "y": 281
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "control",
+      "value": 0.21223173274991577,
+      "display": "0.212",
+      "x": 77.40300208549309,
+      "y": 297
+    },
+    {
+      "mark": "H3K27me3",
+      "metric": "random",
+      "value": 0.21222529762897255,
+      "display": "0.212",
+      "x": 77.40247440557575,
+      "y": 311
+    }
+  ],
+  "axes": {
+    "count": 2,
+    "left_pt": 60,
+    "right_pt": 142,
+    "width_pt": 82,
+    "ticks": [
+      0,
+      0.5,
+      1
+    ],
+    "baselines_pt": [
+      138,
+      311
+    ]
+  },
+  "no_y_axes": true,
+  "no_connecting_segments": true,
+  "no_gridlines": true,
+  "no_error_bars": true,
+  "separate_assay_legends": true,
+  "centered_window_labels": true,
+  "reference_points_render_above_lines": true,
+  "no_text_collisions": true,
+  "no_clipped_text": true,
+  "typography_pt": {
+    "annotation": 5.0,
+    "axis_text": 5.0,
+    "legend": 5.0,
+    "region": 5.0,
+    "category": 5.0,
+    "axis_title": 6.0,
+    "panel_tag": 7.0
+  },
+  "stroke_theme_pt": {
+    "STROKE_AXIS_PT": 0.5,
+    "STROKE_HAIRLINE_PT": 0.25,
+    "TICK_LENGTH_PT": 2.5
+  },
+  "original_profiles_and_gene_features_preserved": true,
+  "pixel_checks": [
+    {
+      "dpi": 450,
+      "changed_outside_c": 0
+    },
+    {
+      "dpi": 150,
+      "changed_outside_c": 0
+    }
+  ],
+  "PDF_fonts": [
+    {
+      "file": "Fig3.pdf",
+      "fonts": [
+        {
+          "font_stream": 12,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 4,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 17,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 56,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 22,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        }
+      ]
+    },
+    {
+      "file": "Fig3c.pdf",
+      "fonts": [
+        {
+          "font_stream": 11,
+          "matched_source": "ArialBold.ttf",
+          "nonempty_glyphs": 2,
+          "all_outlines_identical": true
+        },
+        {
+          "font_stream": 16,
+          "matched_source": "arial.ttf",
+          "nonempty_glyphs": 44,
+          "all_outlines_identical": true
+        }
+      ]
+    }
+  ],
+  "axis_title_global_baseline_pt": 466.11,
+  "byte_identical_rebuild": true,
+  "protected_seals": [
+    {
+      "package": "audit/fig3c_assay_modules_polish_20261112",
+      "files": 63,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_theme_spacing_refinement_20261112",
+      "files": 63,
+      "status": "PASS"
+    },
+    {
+      "package": "audit/fig3c_independent_publication_audit_20261110",
+      "files": 110,
+      "status": "PASS"
+    },
+    {
+      "package": "manuscript/figure3_candidate_v22",
+      "files": 21,
+      "status": "PASS"
+    }
+  ]
+}

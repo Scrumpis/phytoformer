@@ -1,0 +1,254 @@
+[
+  {
+    "text": "c",
+    "role": "panel_tag",
+    "size": 7.0,
+    "left": 1.97,
+    "right": 5.862656250000001,
+    "top": 4.867812499999999,
+    "bottom": 8.66203125
+  },
+  {
+    "text": "H3K4me3",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 30.2328125,
+    "top": 18.40625,
+    "bottom": 22.06328125
+  },
+  {
+    "text": "Predicted",
+    "role": "legend",
+    "size": 5.0,
+    "left": 17,
+    "right": 38.121875,
+    "top": 32.12109375,
+    "bottom": 35.75859375
+  },
+  {
+    "text": "Measured",
+    "role": "legend",
+    "size": 5.0,
+    "left": 63,
+    "right": 85.23203125,
+    "top": 32.12109375,
+    "bottom": 35.75859375
+  },
+  {
+    "text": "Gene annotation",
+    "role": "legend",
+    "size": 5.0,
+    "left": 108,
+    "right": 144.971875,
+    "top": 32.060156250000006,
+    "bottom": 35.760937500000004
+  },
+  {
+    "text": "TSS \u00b12 kb",
+    "role": "region",
+    "size": 5.0,
+    "left": 37.17942708333333,
+    "right": 60.487239583333334,
+    "top": 82.36015624999999,
+    "bottom": 86.0609375
+  },
+  {
+    "text": "Random AP = 0.616",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 88.1365545765403,
+    "right": 132.94046082654032,
+    "top": 95.40625,
+    "bottom": 99.0609375
+  },
+  {
+    "text": "Phytoformer",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 35.2296875,
+    "top": 106.06015625,
+    "bottom": 110.75234375000001
+  },
+  {
+    "text": "Position-only control",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 53.01953125,
+    "top": 122.12109375000001,
+    "bottom": 126.75234375000001
+  },
+  {
+    "text": "0.876",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 136.79594482475545,
+    "right": 149.30688232475546,
+    "top": 106.10625,
+    "bottom": 109.7609375
+  },
+  {
+    "text": "0.685",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 121.1906057870774,
+    "right": 133.7015432870774,
+    "top": 122.10625,
+    "bottom": 125.7609375
+  },
+  {
+    "text": "0",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 58.609765625,
+    "right": 61.390234375,
+    "top": 143.40625,
+    "bottom": 147.0609375
+  },
+  {
+    "text": "0.5",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 97.525,
+    "right": 104.47500000000001,
+    "top": 143.40625,
+    "bottom": 147.0609375
+  },
+  {
+    "text": "1",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 140.609765625,
+    "right": 143.390234375,
+    "top": 143.40625,
+    "bottom": 147.0
+  },
+  {
+    "text": "H3K27me3",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 33.013281250000006,
+    "top": 191.40625,
+    "bottom": 195.06328125
+  },
+  {
+    "text": "Predicted",
+    "role": "legend",
+    "size": 5.0,
+    "left": 17,
+    "right": 38.121875,
+    "top": 205.12109375,
+    "bottom": 208.75859375
+  },
+  {
+    "text": "Measured",
+    "role": "legend",
+    "size": 5.0,
+    "left": 63,
+    "right": 85.23203125,
+    "top": 205.12109375,
+    "bottom": 208.75859375
+  },
+  {
+    "text": "Gene annotation",
+    "role": "legend",
+    "size": 5.0,
+    "left": 108,
+    "right": 144.971875,
+    "top": 205.06015624999998,
+    "bottom": 208.76093749999998
+  },
+  {
+    "text": "Gene body",
+    "role": "region",
+    "size": 5.0,
+    "left": 77.43619791666667,
+    "right": 101.89713541666667,
+    "top": 255.36015625000002,
+    "bottom": 260.05234375
+  },
+  {
+    "text": "Random AP = 0.212",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 55.00052128057574,
+    "right": 99.80442753057574,
+    "top": 268.40625,
+    "bottom": 272.0609375
+  },
+  {
+    "text": "Phytoformer",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 35.2296875,
+    "top": 279.06015625,
+    "bottom": 283.75234374999997
+  },
+  {
+    "text": "Position-only control",
+    "role": "category",
+    "size": 5.0,
+    "left": 8,
+    "right": 53.01953125,
+    "top": 295.12109374999994,
+    "bottom": 299.75234374999997
+  },
+  {
+    "text": "0.625",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 116.21344340239472,
+    "right": 128.72438090239473,
+    "top": 279.10625,
+    "bottom": 282.7609375
+  },
+  {
+    "text": "0.212",
+    "role": "annotation",
+    "size": 5.0,
+    "left": 82.40300208549309,
+    "right": 94.91393958549308,
+    "top": 295.10625,
+    "bottom": 298.7609375
+  },
+  {
+    "text": "0",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 58.609765625,
+    "right": 61.390234375,
+    "top": 316.40625,
+    "bottom": 320.0609375
+  },
+  {
+    "text": "0.5",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 97.525,
+    "right": 104.47500000000001,
+    "top": 316.40625,
+    "bottom": 320.0609375
+  },
+  {
+    "text": "1",
+    "role": "axis_text",
+    "size": 5.0,
+    "left": 140.609765625,
+    "right": 143.390234375,
+    "top": 316.40625,
+    "bottom": 320.0
+  },
+  {
+    "text": "Average precision",
+    "role": "axis_title",
+    "size": 6.0,
+    "left": 77.04078125000001,
+    "right": 124.95921875,
+    "top": 321.8153125,
+    "bottom": 327.3728125
+  }
+]

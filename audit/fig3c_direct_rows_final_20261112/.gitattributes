@@ -1,0 +1,2 @@
+# Preserve original inventory bytes/EOLs as provenance, rather than Git text normalization.
+source_data/*INVENTORY.tsv -text -diff

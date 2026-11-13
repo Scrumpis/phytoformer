@@ -6,6 +6,18 @@ analysis packages; they are not instructions to select the newest-looking filesy
 
 ## Current publishing direction: work in progress, not promoted
 
+- **Latest direct-row AP/final self-contained blocks:**
+  `audit/fig3c_direct_rows_final_20261112/`. Current renderer updated to assay-specific compact
+  predicted/measured/gene keys, preserved profiles/genes, centered window labels beneath the
+  shaded intervals, and two directly labeled individual AP rows. No connecting segments,
+  y-axes/spines/ticks, grids or AP legend. Separate numerical0–1axes have identical82ptwidth
+  and x60/101/142tickpositions; lower title remains globally466.11pt aligned with b. Random
+  AP labels replace Random expectation; null lines reach axes and render behind points.
+  All metrics/controls unchanged, gray H3K27me3 point visually centered without rounding its
+  coordinate. Separate UNCERTAINTY_AUDIT recommends descriptive points/no95%CIs from current
+  dependent outputs/one-recipient study; no interval or new analysis performed. Full/panel
+  SVG/PDF/450dpiPNG in figures/Fig3.* and Fig3c.*; README/LEGEND/COMMANDS/source/verification/
+  SHA256SUMS retained. Panels a/b unchanged. New review candidate, no manuscript promotion.
 - **Latest assay-module layout polish:**
   `audit/fig3c_assay_modules_polish_20261112/`. Existing renderer refactored as two vertically
   stacked assay modules, each schematic immediately followed by its AP comparison. Common140pt
