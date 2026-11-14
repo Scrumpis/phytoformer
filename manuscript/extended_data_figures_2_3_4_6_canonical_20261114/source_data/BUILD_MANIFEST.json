@@ -1,0 +1,106 @@
+{
+  "branch": "main",
+  "base_commit": "4229e2a37f46344e76520f9706180df38a0653f9",
+  "scope": "Formatting-only source revisions and regenerated ED2/3/4/6 outputs; no canonical promotion or manuscript modification.",
+  "container_sha256": "c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c",
+  "runtime_evidence": "Same verified image used by docs/ed1_revision_20261114/exports/BUILD_MANIFEST.json; Python3.10.12 Matplotlib3.10.0",
+  "scripts": [
+    {
+      "path": "code/figures.py",
+      "sha256": "9f0d124333872c7935f09c47048acc8e75f6973b2eaf19253092cc1de28584ad",
+      "bytes": 6890
+    },
+    {
+      "path": "code/formatting.py",
+      "sha256": "14bcdc6851d3ab42744276caca042de49c7da8af9901a70acfc6772a4cb7e038",
+      "bytes": 7987
+    },
+    {
+      "path": "code/make_previews.sh",
+      "sha256": "22c0288642ccef26e6c845daa90cf6043f96c6c71c1f48a5a15bb3d323e3f963",
+      "bytes": 1334
+    },
+    {
+      "path": "code/render_ed6.py",
+      "sha256": "fb3ea19d5fc92142bde5b8dcfa4ff6ca1f20700861aa9cc061b299c758e693ac",
+      "bytes": 4804
+    },
+    {
+      "path": "code/validate_svg.py",
+      "sha256": "f17fe43063fb46f854dcc275a057106a1af303a23377dcd00338742962a46e00",
+      "bytes": 2399
+    },
+    {
+      "path": "code/verify_outputs.py",
+      "sha256": "8d5b9b718ab14db6eb9a3fa713471c7bf61743b633c20d51062f427f928f3f2d",
+      "bytes": 6119
+    }
+  ],
+  "exports": [
+    {
+      "path": "donor_figures/Extended_data_fig2.pdf",
+      "sha256": "1ea44c5c415a265c20467d5f03073ee8897631dcbc9af58f11cbadc455dd8e0c",
+      "bytes": 67692
+    },
+    {
+      "path": "donor_figures/Extended_data_fig2.png",
+      "sha256": "636036e6281ceabc548e2596d675739ea48f4e7bc36a5beac0716661a448075e",
+      "bytes": 204167
+    },
+    {
+      "path": "donor_figures/Extended_data_fig2.svg",
+      "sha256": "caada317132696b725d3424ee24f59a43bf5544ad2356846b74c6b92726cfba3",
+      "bytes": 191208
+    },
+    {
+      "path": "donor_figures/Extended_data_fig3.pdf",
+      "sha256": "6872f9688b3c1ffaa605e824a0ee5be5763e797a1e3205a18f6dc95374d46236",
+      "bytes": 50191
+    },
+    {
+      "path": "donor_figures/Extended_data_fig3.png",
+      "sha256": "f0dfe52f556d78fbc4951aff14252ea871f3c3b6ebe03d50d86d236a8dd38e21",
+      "bytes": 177350
+    },
+    {
+      "path": "donor_figures/Extended_data_fig3.svg",
+      "sha256": "10ba96720ea15c1060cde82aa2afd08e4708586122be8aa3d75ef1a9c86cd05d",
+      "bytes": 115129
+    },
+    {
+      "path": "donor_figures/Extended_data_fig4.pdf",
+      "sha256": "6e99aa98af79e928473bc46d796c09ee6b36ace3a768efba56589747b583d6f8",
+      "bytes": 41717
+    },
+    {
+      "path": "donor_figures/Extended_data_fig4.png",
+      "sha256": "4a14b51e9ef19c821a66814d966329f3423b23bd51cacdcd50eb19349aeaf6e7",
+      "bytes": 110586
+    },
+    {
+      "path": "donor_figures/Extended_data_fig4.svg",
+      "sha256": "418bc325ae7daa5ce6892947548f20bfde4dc21eedaa5e002b612c29c25da7e1",
+      "bytes": 55499
+    },
+    {
+      "path": "ed6/Extended_data_fig6.pdf",
+      "sha256": "6c9041ccbe9fe5903fcd959c23bf625e13d39efe4a386dfeaf41f5d4ada21780",
+      "bytes": 73659
+    },
+    {
+      "path": "ed6/Extended_data_fig6.png",
+      "sha256": "c31beef25c6c4aaa36dd53e374e8a970d72b6a529ac3c18f342a9df063ceb50d",
+      "bytes": 273043
+    },
+    {
+      "path": "ed6/Extended_data_fig6.svg",
+      "sha256": "dc1bdee6e3bd98a4015caf0dd59f36ebb7324e1d1f5b999a186e8191c18e81ce",
+      "bytes": 142786
+    }
+  ],
+  "verification": {
+    "path": "verification.json",
+    "sha256": "646fdda8c339e71679814aa940aef4f546208aa3747de717c8ee97b3bd70b0ed",
+    "bytes": 1640
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "status": "FROZEN_USER_APPROVED_CURRENT_CANONICAL",
+  "figures": [
+    2,
+    3,
+    4,
+    6
+  ],
+  "approval_date": "2026-11-14",
+  "approval_quote": "Perfect! Great work. Freeze those as canoncical figs for the manuscript and commit.",
+  "branch": "main",
+  "base_commit": "4229e2a37f46344e76520f9706180df38a0653f9",
+  "canonical_root": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114",
+  "approved_source_root": "audit/extended_data_formatting_20261114",
+  "approved_source_seal": {
+    "path": "audit/extended_data_formatting_20261114/SHA256SUMS",
+    "sha256": "37d88544a89d18533c9541b77322213cf049f27608a9b49df4a8058ea08ee821",
+    "bytes": 5901
+  },
+  "exact_copies": [
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig2.png",
+        "sha256": "636036e6281ceabc548e2596d675739ea48f4e7bc36a5beac0716661a448075e",
+        "bytes": 204167
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig2.png",
+        "sha256": "636036e6281ceabc548e2596d675739ea48f4e7bc36a5beac0716661a448075e",
+        "bytes": 204167
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig2.svg",
+        "sha256": "caada317132696b725d3424ee24f59a43bf5544ad2356846b74c6b92726cfba3",
+        "bytes": 191208
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig2.svg",
+        "sha256": "caada317132696b725d3424ee24f59a43bf5544ad2356846b74c6b92726cfba3",
+        "bytes": 191208
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig2.pdf",
+        "sha256": "1ea44c5c415a265c20467d5f03073ee8897631dcbc9af58f11cbadc455dd8e0c",
+        "bytes": 67692
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig2.pdf",
+        "sha256": "1ea44c5c415a265c20467d5f03073ee8897631dcbc9af58f11cbadc455dd8e0c",
+        "bytes": 67692
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig2_formatting.json",
+        "sha256": "d8ed624b20d701176798ec70b2ec1f2b7e0242e7a233e9c077f4ec07ce163d79",
+        "bytes": 1473
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/Extended_data_fig2_formatting.json",
+        "sha256": "d8ed624b20d701176798ec70b2ec1f2b7e0242e7a233e9c077f4ec07ce163d79",
+        "bytes": 1473
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig3.png",
+        "sha256": "f0dfe52f556d78fbc4951aff14252ea871f3c3b6ebe03d50d86d236a8dd38e21",
+        "bytes": 177350
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig3.png",
+        "sha256": "f0dfe52f556d78fbc4951aff14252ea871f3c3b6ebe03d50d86d236a8dd38e21",
+        "bytes": 177350
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig3.svg",
+        "sha256": "10ba96720ea15c1060cde82aa2afd08e4708586122be8aa3d75ef1a9c86cd05d",
+        "bytes": 115129
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig3.svg",
+        "sha256": "10ba96720ea15c1060cde82aa2afd08e4708586122be8aa3d75ef1a9c86cd05d",
+        "bytes": 115129
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig3.pdf",
+        "sha256": "6872f9688b3c1ffaa605e824a0ee5be5763e797a1e3205a18f6dc95374d46236",
+        "bytes": 50191
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig3.pdf",
+        "sha256": "6872f9688b3c1ffaa605e824a0ee5be5763e797a1e3205a18f6dc95374d46236",
+        "bytes": 50191
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig3_formatting.json",
+        "sha256": "e9a8a9c002b6498f3530eef98cd644c8e5f17d064fc2f15d9da71a25b6956950",
+        "bytes": 964
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/Extended_data_fig3_formatting.json",
+        "sha256": "e9a8a9c002b6498f3530eef98cd644c8e5f17d064fc2f15d9da71a25b6956950",
+        "bytes": 964
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig4.png",
+        "sha256": "4a14b51e9ef19c821a66814d966329f3423b23bd51cacdcd50eb19349aeaf6e7",
+        "bytes": 110586
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig4.png",
+        "sha256": "4a14b51e9ef19c821a66814d966329f3423b23bd51cacdcd50eb19349aeaf6e7",
+        "bytes": 110586
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig4.svg",
+        "sha256": "418bc325ae7daa5ce6892947548f20bfde4dc21eedaa5e002b612c29c25da7e1",
+        "bytes": 55499
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig4.svg",
+        "sha256": "418bc325ae7daa5ce6892947548f20bfde4dc21eedaa5e002b612c29c25da7e1",
+        "bytes": 55499
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig4.pdf",
+        "sha256": "6e99aa98af79e928473bc46d796c09ee6b36ace3a768efba56589747b583d6f8",
+        "bytes": 41717
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig4.pdf",
+        "sha256": "6e99aa98af79e928473bc46d796c09ee6b36ace3a768efba56589747b583d6f8",
+        "bytes": 41717
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/donor_figures/Extended_data_fig4_formatting.json",
+        "sha256": "fab547ad761da4af8a570ae48f73c1d1a4a806245f8f8b3a51dfd2a37926c87b",
+        "bytes": 1314
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/Extended_data_fig4_formatting.json",
+        "sha256": "fab547ad761da4af8a570ae48f73c1d1a4a806245f8f8b3a51dfd2a37926c87b",
+        "bytes": 1314
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/ed6/Extended_data_fig6.png",
+        "sha256": "c31beef25c6c4aaa36dd53e374e8a970d72b6a529ac3c18f342a9df063ceb50d",
+        "bytes": 273043
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig6.png",
+        "sha256": "c31beef25c6c4aaa36dd53e374e8a970d72b6a529ac3c18f342a9df063ceb50d",
+        "bytes": 273043
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/ed6/Extended_data_fig6.svg",
+        "sha256": "dc1bdee6e3bd98a4015caf0dd59f36ebb7324e1d1f5b999a186e8191c18e81ce",
+        "bytes": 142786
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig6.svg",
+        "sha256": "dc1bdee6e3bd98a4015caf0dd59f36ebb7324e1d1f5b999a186e8191c18e81ce",
+        "bytes": 142786
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/ed6/Extended_data_fig6.pdf",
+        "sha256": "6c9041ccbe9fe5903fcd959c23bf625e13d39efe4a386dfeaf41f5d4ada21780",
+        "bytes": 73659
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/Extended_data_fig6.pdf",
+        "sha256": "6c9041ccbe9fe5903fcd959c23bf625e13d39efe4a386dfeaf41f5d4ada21780",
+        "bytes": 73659
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/ed6/Extended_data_fig6_formatting.json",
+        "sha256": "a49f626f5f5de1e18c584255a0e6441dc29bda29ae9c2dafc3fdadc1a0f5bb1e",
+        "bytes": 1230
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/Extended_data_fig6_formatting.json",
+        "sha256": "a49f626f5f5de1e18c584255a0e6441dc29bda29ae9c2dafc3fdadc1a0f5bb1e",
+        "bytes": 1230
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/code/figures.py",
+        "sha256": "9f0d124333872c7935f09c47048acc8e75f6973b2eaf19253092cc1de28584ad",
+        "bytes": 6890
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/code/figures.py",
+        "sha256": "9f0d124333872c7935f09c47048acc8e75f6973b2eaf19253092cc1de28584ad",
+        "bytes": 6890
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/code/render_ed6.py",
+        "sha256": "fb3ea19d5fc92142bde5b8dcfa4ff6ca1f20700861aa9cc061b299c758e693ac",
+        "bytes": 4804
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/code/render_ed6.py",
+        "sha256": "fb3ea19d5fc92142bde5b8dcfa4ff6ca1f20700861aa9cc061b299c758e693ac",
+        "bytes": 4804
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/code/formatting.py",
+        "sha256": "14bcdc6851d3ab42744276caca042de49c7da8af9901a70acfc6772a4cb7e038",
+        "bytes": 7987
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/code/formatting.py",
+        "sha256": "14bcdc6851d3ab42744276caca042de49c7da8af9901a70acfc6772a4cb7e038",
+        "bytes": 7987
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/INPUT_IDENTITIES.json",
+        "sha256": "e040b5fa051908e80a628750c502a31a353b7ef35bb4b3f80d917e479ec6228c",
+        "bytes": 12120
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/INPUT_IDENTITIES.json",
+        "sha256": "e040b5fa051908e80a628750c502a31a353b7ef35bb4b3f80d917e479ec6228c",
+        "bytes": 12120
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/BUILD_MANIFEST.json",
+        "sha256": "be84272d7e813dd2c744aadbb1b205c7f953fc4e1ee4f5b9e6ef70c478d03eec",
+        "bytes": 3608
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/BUILD_MANIFEST.json",
+        "sha256": "be84272d7e813dd2c744aadbb1b205c7f953fc4e1ee4f5b9e6ef70c478d03eec",
+        "bytes": 3608
+      }
+    },
+    {
+      "source": {
+        "path": "audit/extended_data_formatting_20261114/verification.json",
+        "sha256": "646fdda8c339e71679814aa940aef4f546208aa3747de717c8ee97b3bd70b0ed",
+        "bytes": 1640
+      },
+      "destination": {
+        "path": "manuscript/extended_data_figures_2_3_4_6_canonical_20261114/source_data/verification.json",
+        "sha256": "646fdda8c339e71679814aa940aef4f546208aa3747de717c8ee97b3bd70b0ed",
+        "bytes": 1640
+      }
+    }
+  ],
+  "render_dependencies": [
+    {
+      "path": "plots/arial.ttf",
+      "sha256": "413c78f91bd39e134f3c0bb204b1d5a90f29df9efddc8fd26950a178058d5d74",
+      "bytes": 367112
+    },
+    {
+      "path": "plots/ArialBold.ttf",
+      "sha256": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+      "bytes": 750984
+    },
+    {
+      "path": "revalidation/fig1_donor_structure_20261022/analysis.py",
+      "sha256": "e1ee9d1a599b9e3a7b0459b9bf996b9dfa8e67907aefe587f7697dcd0e56ddf2",
+      "bytes": 17328
+    }
+  ],
+  "changes_during_promotion": "Exact file-copy promotion only; no rendering, analysis or manuscript edit.",
+  "numbering_decision": {
+    "previous_registry_key": "supplementary.extended_data_figure2",
+    "preserved_as": "supplementary.extended_data_figure5",
+    "scientific_identity": "The retained scratch-versus-fine-tuning comparison is current manuscript ED5. The complete old entry, statistics and artifact paths are preserved unchanged.",
+    "previous_files_renamed": false
+  },
+  "runtime": {
+    "container_sha256": "c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c",
+    "status": "Recorded successful approved rendering; no container run during promotion."
+  },
+  "preserved_frozen_packages": [
+    "manuscript/extended_data_figure1_canonical_20261114",
+    "manuscript/extended_data_figure2_canonical_20261004",
+    "manuscript/figure3_canonical_20261112"
+  ],
+  "scope": "Formatting-only artwork authority update. Underlying data, statistical results, scales and dimensions remain as verified in the approved source package.",
+  "limitations": [
+    "Correlation labels are editable Arial vector outlines, with italic r generated by an explicit 12-degree oblique transform.",
+    "Figure regeneration requires existing project result tables and recorded locus inputs, not only this artwork directory.",
+    "Old frozen ED1 verifier asserts equality with its earlier full registry snapshot; use this package verifier for current ED1 seal/pointer validation."
+  ]
+}

@@ -1,3 +1,10 @@
+> **Current Extended Data Figures 2/3/4/6 freeze — 14 November 2026:**
+> author-approved formatting revisions are canonical at
+> `manuscript/extended_data_figures_2_3_4_6_canonical_20261114/`. Registry entries
+> and hashes bind exact approved PNG/SVG/PDF and generation source. The historical
+> scratch-comparison package named extended_data_figure2 is current manuscript ED5;
+> its unchanged registry record is now under ED5. No manuscript or result changed.
+
 > **Current Extended Data Figure 1 freeze — 14 November 2026:** author-approved
 > cropped scripted ED1 is canonical at
 > `manuscript/extended_data_figure1_canonical_20261114/`. The canonical manifest,
