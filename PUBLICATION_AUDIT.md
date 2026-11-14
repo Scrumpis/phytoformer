@@ -1,3 +1,9 @@
+> **Current Extended Data Figure 1 freeze — 14 November 2026:** author-approved
+> cropped scripted ED1 is canonical at
+> `manuscript/extended_data_figure1_canonical_20261114/`. The canonical manifest,
+> `FREEZE.json` and hashes bind exact approved PNG/SVG/PDF and reusable source.
+> Earlier ED1 missing-source/staging statements are historical. Word is unchanged.
+
 > **Current Figure3 freeze —12November2026:** explicit user approval promotes
 > `manuscript/figure3_canonical_20261112/` as the current canonical Figure3.
 > `FREEZE.json`, SHA256SUMS and CANONICAL_SCIENTIFIC_MANIFEST.json bind the exact

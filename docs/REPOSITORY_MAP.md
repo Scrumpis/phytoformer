@@ -2,6 +2,7 @@
 
 | Physical location | Purpose |
 |---|---|
+| `manuscript/extended_data_figure1_canonical_20261114/` | Frozen author-approved cropped ED1 workflow, reusable vector builder and hashes |
 | `manuscript/figure1_canonical_20261004/` | Frozen Figure 1, exact source tables, code and hashes |
 | `manuscript/figure2_canonical_20261012/` | Frozen recovered Figure 2 with scratch overlay |
 | `manuscript/extended_data_figure2_canonical_20261004/` | Frozen paired scratch/fine-tuning comparison |

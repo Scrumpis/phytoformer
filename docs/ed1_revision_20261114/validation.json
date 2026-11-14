@@ -1,0 +1,32 @@
+{
+  "exports": {
+    "status": "PASS",
+    "png_pixels": [
+      1576,
+      2248
+    ],
+    "svg_image_elements": 0,
+    "phylogenetic_footer_labels": [],
+    "shaded_labels_contained": true,
+    "source_and_export_hashes": "PASS"
+  },
+  "with_extension": {
+    "status": "PASS",
+    "png_pixels": [
+      1576,
+      2803
+    ],
+    "svg_image_elements": 0,
+    "phylogenetic_footer_labels": [
+      "A. lyrata",
+      "A. thaliana",
+      "Brassica",
+      "Clover",
+      "Increasing phylogenetic distance",
+      "Poplar",
+      "Tomato"
+    ],
+    "shaded_labels_contained": true,
+    "source_and_export_hashes": "PASS"
+  }
+}

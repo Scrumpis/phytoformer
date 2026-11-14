@@ -1,0 +1,85 @@
+{
+  "status": "STAGED_NOT_PROMOTED",
+  "command": [
+    "docs/ed1_revision_20261114/build_ed1.py",
+    "--include-phylogenetic-extension",
+    "--out",
+    "docs/ed1_revision_20261114/with_extension"
+  ],
+  "python": "3.10.12 (main, Jul 15 2026, 23:40:17) [GCC 11.4.0]",
+  "matplotlib": "3.10.0",
+  "width_mm": 89.0,
+  "height_mm": 158.22222222222223,
+  "original_coordinates": [
+    540,
+    960
+  ],
+  "canvas_coordinates": [
+    540,
+    960
+  ],
+  "include_phylogenetic_extension": true,
+  "shaded_label_containment": {
+    "Trunk": true,
+    "Head": true
+  },
+  "qc_peak_height": 20,
+  "schematic_profile_ids": {
+    "zero_shot": 1,
+    "fine_tuned": 3,
+    "observed": 0
+  },
+  "base_source": {
+    "source": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/manuscript_v1_audit_20261114/ed1_staging/build_ed1.py",
+    "source_sha256": "0a49b2992936b4c85626919dfa65bfef5fb3c234a14cdaa5a2ff74e394f0d1d8",
+    "base_exports": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/manuscript_v1_audit_20261114/ed1_staging/final_v2"
+  },
+  "theme": {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/plots/fig1_theme.R",
+    "sha256": "96a07fb12852b2e12e1d712ffd456813a65b600a03e5ca4c4b62a73b3d02e991",
+    "bytes": 5998
+  },
+  "fonts": [
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/plots/arial.ttf",
+      "sha256": "413c78f91bd39e134f3c0bb204b1d5a90f29df9efddc8fd26950a178058d5d74",
+      "bytes": 367112
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/plots/ArialBold.ttf",
+      "sha256": "d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0",
+      "bytes": 750984
+    }
+  ],
+  "source": {
+    "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/ed1_revision_20261114/build_ed1.py",
+    "sha256": "071ea147ac75340aa40dcc41c5570cf3dc19f98a9d3a1ba30e350ced969e4a0f",
+    "bytes": 17310
+  },
+  "text_objects": 54,
+  "text_outside_canvas": [],
+  "limitations": [
+    "No editable PowerPoint original located in bounded project search",
+    "Hand-reconstructed plant silhouettes, cloud outline, and decorative signal profiles",
+    "Original bitmap does not encode exact paths, original font settings, or icon sources",
+    "Italic labels are editable vector outlines with a 12-degree oblique transform; other labels remain SVG text",
+    "Illustrative profiles edited by author request; numeric example values unchanged; no scientific result recomputed"
+  ],
+  "exports": [
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/ed1_revision_20261114/with_extension/Extended_data_fig1.svg",
+      "sha256": "388d363de2ec4ae7a9124d628cf705abde31a234cea840dd598c038027d38f9b",
+      "bytes": 255606
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/ed1_revision_20261114/with_extension/Extended_data_fig1.pdf",
+      "sha256": "2209206645a3c91f5a53926a8e67286fed40efbf496a1037f22e52d801fb1c11",
+      "bytes": 118514
+    },
+    {
+      "path": "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/docs/ed1_revision_20261114/with_extension/Extended_data_fig1.png",
+      "sha256": "9501504c90d4b5d7ba0c71972d35a178715d0a3b5bc7d1e5d87389aff8465d0d",
+      "bytes": 498569
+    }
+  ]
+}
