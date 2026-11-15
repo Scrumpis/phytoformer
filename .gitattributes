@@ -1,0 +1,8 @@
+# Release archive exclusions; existing scientific artwork remains unchanged in Git.
+*.ttf export-ignore
+*.otf export-ignore
+*.woff export-ignore
+*.woff2 export-ignore
+# Two historical PDFs have a non-subset font flag and need separate rights review.
+archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1/Fig3_heatmap_candidate.pdf export-ignore
+audit/fig3c_annotation_enrichment_layout_20261110/attempts/initial_layout/figures/Fig3_A.pdf export-ignore

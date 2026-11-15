@@ -1,0 +1,10 @@
+# Open fonts are installed by the recipe; optional licensed fonts use runtime mounts.
+*.ttf
+*.otf
+**/*.ttf
+**/*.otf
+**/*.ttc
+**/*.woff
+**/*.woff2
+**/*.TTF
+**/*.OTF

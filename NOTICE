@@ -1,0 +1,10 @@
+Phytoformer
+Original software licensed under Apache License, Version 2.0, by owner approval on 2026-11-14.
+
+Bundled Basenji-derived preprocessing code under preprocess/docker/basenji_minimal/
+contains copyright notices for Calico LLC (including 2017 and other years retained in file headers)
+and Apache License, Version 2.0 notices. Preserve those notices. Exact upstream revision is pending
+provenance recovery; do not imply this notice supplies that missing revision.
+
+Third-party model implementations, model weights, data, fonts and manuscript assets have separate
+terms. This notice grants no additional rights in them. See docs/LICENSING.md.
