@@ -1,0 +1,29 @@
+# syntax=docker/dockerfile:1.7
+# Supply the verified OCI counterpart of the c10042... HPC-tested SIF by digest.
+# No floating default and no numerical-runtime package installation.
+ARG MODEL_RUNTIME_IMAGE
+FROM ${MODEL_RUNTIME_IMAGE} AS runtime
+WORKDIR /workspace
+ENV PYTHONDONTWRITEBYTECODE=1 HF_HUB_DISABLE_TELEMETRY=1
+COPY frozen-runtime-packages.json /opt/phytoformer/frozen-runtime-packages.json
+COPY check_release_runtime.py /opt/phytoformer/check_release_runtime.py
+COPY constraints-frozen.txt /opt/phytoformer/constraints-frozen.txt
+RUN python -B /opt/phytoformer/check_release_runtime.py \
+    --expected /opt/phytoformer/frozen-runtime-packages.json --imports
+CMD ["bash"]
+
+# HDF5-based preprocessing/audits are optional, not core model inference.
+FROM runtime AS analysis
+RUN python -m pip install --no-deps h5py==3.12.1 && \
+    python -m pip check && \
+    python -B /opt/phytoformer/check_release_runtime.py \
+    --expected /opt/phytoformer/frozen-runtime-packages.json --imports
+
+# Test-only tooling; never changes the versions pinned in the runtime layer.
+FROM analysis AS test
+COPY requirements-test.txt /opt/phytoformer/requirements-test.txt
+RUN python -m pip install --no-deps -r /opt/phytoformer/requirements-test.txt && \
+    python -m pip check && \
+    python -B /opt/phytoformer/check_release_runtime.py \
+    --expected /opt/phytoformer/frozen-runtime-packages.json --imports && \
+    python -m pytest --version

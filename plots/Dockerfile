@@ -18,7 +18,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libcurl4-openssl-dev \
     libssl-dev \
     libxml2-dev \
+    fontconfig \
+    fonts-liberation2 \
     && rm -rf /var/lib/apt/lists/*
+
+# Open font for new public plots; no local font files are copied into the image.
+RUN test "$(fc-match -f '%{family}' 'Liberation Sans')" = 'Liberation Sans'
 
 # R 4.3 uses Bioconductor 3.18.
 RUN Rscript -e ' \

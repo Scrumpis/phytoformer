@@ -1,0 +1,74 @@
+name: Container candidates (build only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_model:
+        description: 'Also build the large model image (requires adequate runner storage)'
+        type: boolean
+        default: false
+      model_runtime_image:
+        description: 'Verified OCI counterpart of the HPC-tested runtime, as image@sha256:digest'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    if: ${{ inputs.build_model }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build frozen-runtime and test-layer candidates
+        env:
+          MODEL_RUNTIME_IMAGE: ${{ inputs.model_runtime_image }}
+        run: |
+          bash containers/build_model_candidate.sh runtime
+          bash containers/build_model_candidate.sh test
+      - name: Model CLI startup without downloading weights
+        run: |
+          docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/zero_shot/run_zero_shot.py --help
+          docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/finetune/finetune_enformer.py --help
+      - name: Scientific CPU contracts in the candidate runtime
+        run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only -m 'not hpc'
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: preprocess
+            context: preprocess/docker
+            file: preprocess/docker/basenji-preprocess/Dockerfile
+          - image: plots
+            context: plots
+            file: plots/Dockerfile
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build candidate without registry login or push
+        env:
+          IMAGE: ${{ matrix.image }}
+          CONTEXT: ${{ matrix.context }}
+          RECIPE: ${{ matrix.file }}
+        run: docker build --tag "phytoformer-${IMAGE}:candidate" --file "$RECIPE" "$CONTEXT"
+      - name: Candidate environment sanity
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          case "$IMAGE" in
+            preprocess)
+              docker run --rm --entrypoint python3 phytoformer-preprocess:candidate -c 'import tensorflow, pyBigWig, pysam; print("imports PASS")'
+              docker run --rm --entrypoint python3 -v "$PWD:/repo:ro" phytoformer-preprocess:candidate /repo/preprocess/scripts/filter_metadata.py --help
+              ;;
+            plots)
+              docker run --rm --entrypoint Rscript phytoformer-plots:candidate -e 'stopifnot(requireNamespace("rtracklayer", quietly=TRUE), requireNamespace("Rsamtools", quietly=TRUE))'
+              ;;
+          esac
