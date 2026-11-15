@@ -70,6 +70,12 @@ def get_args():
     p.add_argument("--target-bins", type=int, default=896, help="Output bins per forward pass.")
     p.add_argument("--stride-bins", type=int, default=896, help="Stride (in output bins) between windows.")
     p.add_argument("--min-chrom-len", type=int, default=5_000, help="Skip contigs shorter than this.")
+    p.add_argument("--chromosomes", nargs="+", default=None,
+                   help="Optional exact chromosome/contig names to process.")
+    p.add_argument("--terminal-only", action="store_true",
+                   help="Predict only the final bin-aligned window for each selected chromosome, "
+                        "emitting bins after the preceding regular window. Intended for targeted "
+                        "terminal revalidation; requires --chromosomes.")
 
     # Misc
     p.add_argument("--genome-id", type=str, default=None,
@@ -101,6 +107,63 @@ def fasta_iter(fa_path: str):
 
 def fasta_chrom_sizes(fa_path: str) -> Dict[str,int]:
     return {c: len(s) for c,s in fasta_iter(fa_path)}
+
+def plan_input_starts(
+    chrom_len: int,
+    sequence_length: int,
+    stride_bp: int,
+    bin_bp: int,
+) -> List[int]:
+    """Return full-length input starts while preserving the output-bin phase.
+
+    Regular windows begin on the chromosome origin and advance by a whole
+    number of output bins. The terminal window is therefore placed at the
+    latest bin-aligned start that still fits inside the chromosome. End-aligning
+    the input sequence itself can shift the terminal prediction grid by a
+    partial bin, leaving an uncovered seam after overlapping bins are removed.
+    Bases that cannot form a complete output bin at the chromosome end remain
+    uncovered; no signal is padded or extrapolated.
+    """
+    if sequence_length <= 0 or stride_bp <= 0 or bin_bp <= 0:
+        raise ValueError("sequence_length, stride_bp, and bin_bp must be positive")
+    if stride_bp % bin_bp:
+        raise ValueError("stride_bp must be an integer multiple of bin_bp")
+    if chrom_len < sequence_length:
+        return []
+
+    last_full_start = chrom_len - sequence_length
+    final_start = (last_full_start // bin_bp) * bin_bp
+    starts = list(range(0, last_full_start + 1, stride_bp))
+    if not starts or starts[-1] != final_start:
+        starts.append(final_start)
+    return starts
+
+
+def terminal_window_and_emit_start(
+    chrom_len: int,
+    sequence_length: int,
+    stride_bp: int,
+    bin_bp: int,
+    target_bins: int,
+) -> Optional[Tuple[int, int]]:
+    """Return (terminal input start, first new output-bin start), if terminal-only.
+
+    The previous regular window is defined by the same tiling as full inference.
+    Its final emitted end is the lower bound for the terminal window, so duplicate
+    bins are discarded while its newly predicted nonoverlapping bins are retained.
+    """
+    starts = plan_input_starts(chrom_len, sequence_length, stride_bp, bin_bp)
+    if len(starts) < 2:
+        return None
+    regular_last_start = ((chrom_len - sequence_length) // stride_bp) * stride_bp
+    if starts[-1] == regular_last_start:
+        return None
+    output_span = int(target_bins) * int(bin_bp)
+    offset = (int(sequence_length) - output_span) // 2
+    if offset < 0:
+        raise ValueError("sequence_length must be >= target_bins * bin")
+    previous_window_end = starts[-2] + offset + output_span
+    return starts[-1], min(previous_window_end, chrom_len)
 
 
 # ------------------------- one-hot -------------------------
@@ -397,6 +460,14 @@ def main():
     args = get_args()
     device = torch.device(args.device)
 
+    if args.terminal_only and not args.chromosomes:
+        raise SystemExit("[ERR] --terminal-only requires an explicit --chromosomes list.")
+
+    # New terminal-only runs must never truncate existing whole-genome outputs.
+    # Keep historical full-mode overwrite behavior outside this bounded fix.
+    if args.terminal_only and os.path.lexists(args.outdir):
+        raise SystemExit("[ERR] Terminal-only output path already exists; use a distinct new directory.")
+
     BIN = int(args.bin)
     SEQ = int(args.sequence_length)
     TBINS = int(args.target_bins)
@@ -505,10 +576,27 @@ def main():
         print(f"[INFO] Fine-tuned mode: head='{chosen_head_name}' with {num_tracks_expected} tracks expected.")
 
     # --- chrom sizes & writers ---
-    chrom_sizes = {c: L for c,L in fasta_chrom_sizes(args.fasta).items() if L >= args.min_chrom_len}
+    all_chrom_sizes = fasta_chrom_sizes(args.fasta)
+    if args.chromosomes:
+        requested = set(args.chromosomes)
+        missing = requested - set(all_chrom_sizes)
+        if missing:
+            raise SystemExit(f"[ERR] Requested chromosome(s) absent from FASTA: {sorted(missing)}")
+        chrom_sizes = {c: all_chrom_sizes[c] for c in all_chrom_sizes
+                       if c in requested and all_chrom_sizes[c] >= args.min_chrom_len}
+    else:
+        chrom_sizes = {c: L for c,L in all_chrom_sizes.items() if L >= args.min_chrom_len}
     if not chrom_sizes:
         raise SystemExit("[ERR] No chromosomes >= --min-chrom-len.")
-    os.makedirs(args.outdir, exist_ok=True)
+    if args.terminal_only:
+        # Atomic reservation rechecks races/aliases after model and input setup,
+        # before opening any prediction file or invoking the forward pass.
+        try:
+            os.makedirs(args.outdir, exist_ok=False)
+        except FileExistsError as exc:
+            raise SystemExit("[ERR] Terminal-only output path already exists; use a distinct new directory.") from exc
+    else:
+        os.makedirs(args.outdir, exist_ok=True)
     writers, last_written = open_bw_writers(args.outdir, chrom_sizes, rows, BIN)
 
     # --- inference ---
@@ -520,9 +608,20 @@ def main():
             L = len(seq)
             if chrom not in chrom_sizes or L < SEQ:
                 continue
-            starts = list(range(0, L - SEQ + 1, STRIDE_BP))
-            if starts[-1] != L - SEQ:
-                starts.append(L - SEQ)
+            starts = plan_input_starts(L, SEQ, STRIDE_BP, BIN)
+            if args.terminal_only:
+                terminal = terminal_window_and_emit_start(L, SEQ, STRIDE_BP, BIN, TBINS)
+                if terminal is None:
+                    print(f"[INFO] No appended terminal window for {chrom}; skipping.")
+                    continue
+                terminal_start, first_new_bin = terminal
+                starts = [terminal_start]
+                # Seed the writer at the end of the preceding regular window.
+                # This keeps only the terminal window's novel, nonoverlapping bins.
+                for track_idx in target_indices:
+                    last_written[int(track_idx)][chrom] = first_new_bin
+                print(f"[INFO] Terminal-only {chrom}: input_start={terminal_start}, "
+                      f"first_new_bin={first_new_bin}, length={L}")
 
             batch_oh: List[torch.Tensor] = []
             batch_st: List[int] = []
