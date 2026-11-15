@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "status": "COMMITTED_SOURCE_REVIEW_POLICY_NOT_PUBLICATION_APPROVAL",
+  "include_new": [],
+  "exclude_paths": [
+    "plots/arial.ttf",
+    "plots/Arial Bold.ttf",
+    "plots/ArialBold.ttf",
+    "archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1/Fig3_heatmap_candidate.pdf",
+    "audit/fig3c_annotation_enrichment_layout_20261110/attempts/initial_layout/figures/Fig3_A.pdf"
+  ],
+  "reason": "Standalone restricted fonts prohibited; two historical PDFs held for non-subset embedding review. Originals retained, no history/index mutation.",
+  "existing_history_action": "Completed, independently verified two-font-only history update in the existing canonical repository; all 683 commits represented. Remote main/dev start at 13842b5; obsolete audit branch retired. Old GitHub SHA/content retention remains unresolved. No replacement repository or public-release approval.",
+  "preexisting_scientific_edits": "Unapproved scientific working-tree edits must not enter engineering release commits. Build final artifacts only from a clean checkout of the approved commit; this worktree-export tool remains review-only.",
+  "prior_untracked_hpc_prerequisites": [
+    "tests/publication_readiness/test_zero_shot_boundary_geometry.py",
+    "tests/publication_readiness/test_merge_terminal_predictions.py",
+    "revalidation/merge_terminal_predictions.py"
+  ],
+  "prior_untracked_review": "Unchanged source used by the completed CPU/GPU smoke profiles; explicitly included for a runnable handoff, not newly implemented scientific behavior or authorization to stage."
+}

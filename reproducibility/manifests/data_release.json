@@ -1,0 +1,948 @@
+{
+  "schema_version": 1,
+  "status": "PREPARATION_ONLY_PRIVATE_DEPOSIT_CONTENTS_UNVERIFIED",
+  "publication_authority": "../../CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "existing_deposition": {
+    "record_id": "20388787",
+    "doi": "10.5281/zenodo.20388787",
+    "owner_confirmation": "Owner confirms private record; plans access with GitHub at preprint submission",
+    "record_type": "Unknown: draft, restricted published version and concept/version DOI not distinguished by owner statement",
+    "public_inspection": "Record and API inaccessible through available browser; no absence inferred",
+    "action": "Inspect owner-side metadata and file inventory; reuse record or linked version, do not create a duplicate DOI"
+  },
+  "upstream_model": {
+    "identifier": "EleutherAI/enformer-official-rough",
+    "revision": "affe5713ae9017460706a44108289b13c5fee16c",
+    "weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+    "status": "required for architecture construction; upstream terms and downloadable immutable files must be checked separately",
+    "reported_license": "CC-BY-4.0",
+    "license_source": "https://huggingface.co/EleutherAI/enformer-official-rough",
+    "license_verification_scope": "Current public model card and main file listing (revision prefix affe571); exact pinned README/API retrieval unavailable. Preserve attribution/version/adaptation disclosures; original Apache software license does not license these weights."
+  },
+  "artifacts": [
+    {
+      "destination": "datasets/athaliana/sequences.bed",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 15792,
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/statistics.json",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 211,
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/targets.txt",
+      "roles": [
+        "retraining",
+        "manuscript",
+        "inference"
+      ],
+      "bytes": 29817,
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/tfrecords/test-0.tfr",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 15752611,
+      "sha256": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/tfrecords/train-0.tfr",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 87777113,
+      "sha256": "71940734112e766331da17cfb9e92b01ee493d4eec81ec8c4bc97c30640509b1",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/tfrecords/train-1.tfr",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 74415781,
+      "sha256": "8c4cab4fbd7551a31cd06a62fa0e6e639e50ccc5a863b469cf03c17eb211977e",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/athaliana/tfrecords/valid-0.tfr",
+      "roles": [
+        "retraining",
+        "manuscript"
+      ],
+      "bytes": 15736683,
+      "sha256": "66eb87b0e11cb93822b2c70931a5af2bd65fa52b3a084cd0b8fdc443363c1600",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "TAIR10 dataset_403c3e65774b1253; target accessions in targets.txt",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "models/athaliana/full176/model.pth",
+      "roles": [
+        "inference",
+        "manuscript"
+      ],
+      "bytes": 1007316143,
+      "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Validation-selected seed42 epoch66/stopped74 HeadAdapterWrapper176; initialization EleutherAI/enformer-official-rough affe5713ae9017460706a44108289b13c5fee16c",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "references/athaliana/GCF_000001735.4_TAIR10.1_genomic_clean.fa",
+      "roles": [
+        "inference",
+        "manuscript",
+        "preprocessing"
+      ],
+      "bytes": 120635709,
+      "sha256": "6d1af248f5361fadac8d177fc33bb907314596defccad4e317b75704f312ea60",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "NCBI GCF_000001735.4 TAIR10.1; exact cleaned sequence used by this study",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash_matches_record"
+    },
+    {
+      "destination": "datasets/alyrata/sequences.bed",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 32110,
+      "sha256": "0a1d413e55345fd52775574123cf9183d5f53253770696692af78c80af7b3154",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/statistics.json",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 209,
+      "sha256": "431a1954f6420e50674fbc0a542fe93912568ae815fbfefc18c7af994da9a8a9",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/targets.txt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 543,
+      "sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/tfrecords/test-0.tfr",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 5174563,
+      "sha256": "48ae76f1136a036fed2b710b751561ebdcf3501ae79a8690628ba573cf2ffeee",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/tfrecords/train-0.tfr",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 13686380,
+      "sha256": "a7e7a409a2b5c52b424e3032c213b7540c5beddb99c5cee0d5ca2219356ba959",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/tfrecords/train-1.tfr",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 13893389,
+      "sha256": "81e59f7d8d45cf9f6b40c8121132e58b9b96b4fc666a3f44492f74509772645d",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/tfrecords/train-2.tfr",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 13726301,
+      "sha256": "57cc4ab83ebab389bca0aa2e356c80fefcce73f8f000705f0bd12c007298ceeb",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "datasets/alyrata/tfrecords/valid-0.tfr",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 4587328,
+      "sha256": "0273781713e27acc07b502991bb40390e6ccbafeae09ceddc2db0601978363fb",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "A. lyrata final target preprocessing; 761/92/95 split; target-informed softclip192",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "prior_identity_status": "fresh_hash"
+    },
+    {
+      "destination": "models/manuscript/best_model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1007336270,
+      "sha256": "5f2ec399a90b52acd8eb5d1e1f7145728a19cbe1d02111d306f20514d3a7ac5e",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2a/scratch_model",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_1_rep1/run_f6c8c815e811ecdc/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005197159,
+      "sha256": "fca6ce50b7fbc795360159d8f32f7956b393af7690d06fe1f181c8e4aac6b174",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/0",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_1_rep2/run_ac92c0da43f2bfc7/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005197159,
+      "sha256": "93141566493812f16ae28ff49f4442a9d9226bf7674d524caf5dd7d0a8cad3a9",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/1",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_1_rep3/run_1124fbade9d3e602/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005197159,
+      "sha256": "4d84d986f231ebf11b7e0bf8ab8d049ddd66830ed34a0407ad57cf465a9aa04d",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/2",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_2_rep1/run_409b10d5faa171d9/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005221735,
+      "sha256": "ec53fc782d5c3d79b7131c7d5f16a2a40fce3fcdc04c2fdf84943675390fe478",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/3",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_2_rep2/run_da04d6c4047a3374/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005221735,
+      "sha256": "1614397309596b35e9b98bd4194e767c41122018d72b91f86bf158fbeb385ff3",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/4",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_2_rep3/run_f32976eec01736cb/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005221735,
+      "sha256": "923bee15791ebac03d781b7306472c29e6fd40b3e6c8ea7a5ab3a5bd9ce47f1d",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/5",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_4_rep1/run_b7b2c85c72422a01/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005270887,
+      "sha256": "199ad14a635610501688941961703add767c549109250da7f869ba080e51dd02",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/6",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_4_rep2/run_b9035f82e07c48a9/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005270887,
+      "sha256": "8a8157bf51659888cebbd4c27920ecaef1f042e2ef2447b75259a8a34b3289b2",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/7",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_4_rep3/run_07eacda10e7e393d/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005270887,
+      "sha256": "255f6d61965c1a22c9efd096daf529a167a3c39b1402a29f17982c62fac7e34d",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/8",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_8_rep1/run_1d50d34fed129895/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005369255,
+      "sha256": "c41156ef59105229930114b42fee2f7ffcc13e4d2bf2a001093411f69ee2ea95",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/9",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_8_rep2/run_66db538c679780df/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005369255,
+      "sha256": "86f1c2612c4623d0c2f1a9697e6b96b1709f3fc49846a1ff75f68b6360e14f4a",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/10",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_8_rep3/run_28266a972740a5c8/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005369255,
+      "sha256": "07abd62cbcdc28e64e39ec62c61f52bbfd80ccee9d658ad1f11591c75aaf66c7",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/11",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_16_rep1/run_d2ed4e90023e71d5/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005565927,
+      "sha256": "16dd11d469fec36b0f044322108110ad7282ce0e7ffde7ab2d6b7dcdbfa03565",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/12",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_16_rep2/run_c0b070c58d079121/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005565927,
+      "sha256": "cfbd686096563f0ce023945ab6231e190b4f3089b68af46eb9d1ee9afee74234",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/13",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_16_rep3/run_047c1b806d08b8af/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005565927,
+      "sha256": "19a2da1bec9f952c48ffd085f8dd1841d6000c7feb95dec590fb11b368d9eb5f",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/14",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_32_rep1/run_127bede341f528ff/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005959271,
+      "sha256": "2f30f01512c5a58421a432a7e8f929fe97c3d21ce4c53366d339d9e1f0bc021b",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/15",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_32_rep2/run_498afd3740a50c13/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005959271,
+      "sha256": "f15fef8026eb5c2d06aced58abca05bf24bf5eab96653447f10cf317c6020271",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/16",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_32_rep3/run_8ae2d399068d8b26/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005959271,
+      "sha256": "50becd32c2dc587d60cd8dee2569e13b00f2dfac5d36df8402a3b721d944ce07",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/17",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_64_rep1/run_ee922fec5b1a2008/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1006745959,
+      "sha256": "a0f370f9c6403ae1d2ee66b8bb89200fd1e937fa03a33cf9281dbf04d4be6cbd",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/18",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_64_rep2/run_c8f6843270979044/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1006745959,
+      "sha256": "ac67f0fdc7c70b7dfe5d9942e719b8e1a384b6e3b8aa5d4f958857469651bddd",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/19",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/subset_frozen_preprocessing/tair10_targets_64_rep3/run_561b8352c469b251/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1006745959,
+      "sha256": "d1522902a73629075bbf72a65b6518960df7c409c88533994eec1f3b86ef6482",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/20",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_1_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 26605,
+      "sha256": "351f336330b274be9647a0b22343e2fbac7154496b48fbcf67fc5d935196b1aa",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/21",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_1_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 26605,
+      "sha256": "77aad79d5099e082bc7d5689bf2f64d75a221f7cadaed118d87e2a7c1972afe9",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/22",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_1_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 26605,
+      "sha256": "0e010e3f5dc0aea4fe05e0d9fe419bdb6fd6a73ecb9617ecf1b834ab02776f55",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/23",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_2_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 51181,
+      "sha256": "233f4df69b02e37552712d4f2cfd04031e0d336fef41e483a569f9164040993e",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/24",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_2_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 51181,
+      "sha256": "3dff139d46b2fe40be1ba369257916751470c3f82b07c396f496feab2fd49427",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/25",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_2_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 51117,
+      "sha256": "df326df8a3bb4afceebed2c358f91ad427d3d5dc5edfa25f310af084f3e626fd",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/26",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_4_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 100269,
+      "sha256": "430cd3c81a90cc817502140b8bc6b7ae49b66558625fe98f8449f075674b2945",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/27",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_4_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 100269,
+      "sha256": "10cb4f4608fce346101787d65a6f616ebe00042fe3b9b29c7df242ad40c9b723",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/28",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_4_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 100269,
+      "sha256": "d4bc1575be2e1fce712c7cba10562f67750d7643bcd5903947698cd278e620d6",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/29",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_8_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 198637,
+      "sha256": "721fbcb2c63cdd63d5df17b414baa6a16ae05124c2a5a5fbf5a55389887b2ed3",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/30",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_8_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 198637,
+      "sha256": "0ff95cc2b77fec24e763712fbd86d3bc8c8acee87a139590e24e75b7610a2663",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/31",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_8_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 198637,
+      "sha256": "811c2e55673d414944552880c9b9ce32703796adef45e651525f30a3e6f1e1aa",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/32",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_16_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 395309,
+      "sha256": "8a691115ecc88307950047ffa4419c9f53db0bacb9b7adee0a2b416b2670cddf",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/33",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_16_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 395309,
+      "sha256": "7d9299dc539279702463d62d31759a48c436e4e1d29f02aba2b04fd121a081a9",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/34",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_16_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 395309,
+      "sha256": "7e6679b0cd6ea48c69de646784627e59c8e7e6755ffc204033e55163a996fb51",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/35",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_32_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 788653,
+      "sha256": "a5eeced427f2dadd439744c0e52429e0a3c74d780dc5ff3f1442edad41da3114",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/36",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_32_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 788653,
+      "sha256": "0a5d239233de4b97204380c3194402140e29069e43ab8d7c6f9f389d2a6e2482",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/37",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_32_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 788653,
+      "sha256": "d6118f84b64b0f163a5bd1f56756911ac08b375ed32bc8922921f675b09cd4f2",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/38",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_64_rep1/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1575341,
+      "sha256": "4eed103230a9bde6ff09c9fcadc2eb8e88aeb272104e26cde53a09a544e70409",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/39",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_64_rep2/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1575341,
+      "sha256": "ba6ae0fde3fff0750630b5c7573596f20fda506879b2dfa6f652256cc92bf789",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/40",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/athaliana/revalidation/linear_probe_converged_final/runs/tair10_targets_64_rep3/seed42/best_head.pt",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1575341,
+      "sha256": "0f903539cad2457b2590dbb3f7d2f240db5e727a2704c36cb4b07ba5db99a274",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Processed Phytoformer research artifact",
+      "redistribution": "Owner review of input-specific redistribution terms required",
+      "canonical_manifest_pointer": "/panels/2b/model/41",
+      "prior_identity_status": "recorded_hash_not_reverified"
+    },
+    {
+      "destination": "models/manuscript/research/experiments/h2az_only/runs/primary_seed42_bf16_v3/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005184871,
+      "sha256": "0339a25e1752d107eddfd1da84988df7f33ceada88b940719363fe46a045b511",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Current reviewed ED6 H2A.Z or full176 seed-repeat run; selected through analysis_records/20261022, not filename recency",
+      "redistribution": "Upstream initialization/model terms require review; original software Apache-2.0 does not itself license weights",
+      "selection_provenance": "analysis_records/20261022/h2az/replicate_runs.json",
+      "prior_identity_status": "fresh_repository_baseline_hash"
+    },
+    {
+      "destination": "models/manuscript/research/experiments/h2az_only/runs/singletrack_rep2_idx38_bf16_v1/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005184871,
+      "sha256": "f34f0e6e3885e49a688944f67b64c29bb9cc31da55a0cc336409e455734add0a",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Current reviewed ED6 H2A.Z or full176 seed-repeat run; selected through analysis_records/20261022, not filename recency",
+      "redistribution": "Upstream initialization/model terms require review; original software Apache-2.0 does not itself license weights",
+      "selection_provenance": "analysis_records/20261022/h2az/replicate_runs.json",
+      "prior_identity_status": "fresh_repository_baseline_hash"
+    },
+    {
+      "destination": "models/manuscript/research/experiments/h2az_only/runs/singletrack_rep3_idx99_bf16_v1/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1005184871,
+      "sha256": "9ced2e1600b42a932c777c63e1ff3630f9de0cd8065a759f82bd8899c8852ed2",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Current reviewed ED6 H2A.Z or full176 seed-repeat run; selected through analysis_records/20261022, not filename recency",
+      "redistribution": "Upstream initialization/model terms require review; original software Apache-2.0 does not itself license weights",
+      "selection_provenance": "analysis_records/20261022/h2az/replicate_runs.json",
+      "prior_identity_status": "fresh_repository_baseline_hash"
+    },
+    {
+      "destination": "models/manuscript/research/experiments/full176_seed_repeats/runs/seed41_fp16_canonical_v1/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1007316143,
+      "sha256": "590f448c052ca6001f7e5448c8cc03b325843b1e9ab7ae614bbababa75c1a63b",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Current reviewed ED6 H2A.Z or full176 seed-repeat run; selected through analysis_records/20261022, not filename recency",
+      "redistribution": "Upstream initialization/model terms require review; original software Apache-2.0 does not itself license weights",
+      "selection_provenance": "analysis_records/20261022/full176/summary.json",
+      "prior_identity_status": "fresh_repository_baseline_hash"
+    },
+    {
+      "destination": "models/manuscript/research/experiments/full176_seed_repeats/runs/seed43_fp16_canonical_v1/model.pth",
+      "roles": [
+        "manuscript"
+      ],
+      "bytes": 1007316143,
+      "sha256": "09cd77537e8288290bf653fccfca11421c662a78e551c04b25f7f10b8ff0bd9e",
+      "identity_status": "fresh_hash_matches_release_identity",
+      "download_url": null,
+      "origin": "Current reviewed ED6 H2A.Z or full176 seed-repeat run; selected through analysis_records/20261022, not filename recency",
+      "redistribution": "Upstream initialization/model terms require review; original software Apache-2.0 does not itself license weights",
+      "selection_provenance": "analysis_records/20261022/full176/summary.json",
+      "prior_identity_status": "fresh_repository_baseline_hash"
+    }
+  ],
+  "limitations": [
+    "No files uploaded, downloaded, recompressed, modified, or loaded as models",
+    "Missing download_url values intentionally block a claimed public download contract",
+    "Final annotation-aware Fig3c needs corrected predictions, peaks, mask, GFF and score vectors; see dependency coverage report; these are not replaced by TFRecords",
+    "Retraining additionally requires exact configs, base weights and validated preprocessing/model runtimes; weights alone do not reproduce selection",
+    "Five reviewed H2A.Z/seed-repeat checkpoints added after the private submission QC captured the initial60-file core inventory; all are archival manuscript dependencies, not recommended general-use models",
+    "Other historical checkpoints outside the selected65 remain metadata-inventoried, without a full-content validation pass"
+  ],
+  "verification": {
+    "status": "PASS_ALL_65",
+    "method": "tools/verify_release_artifacts.py with private current-layout path overlay",
+    "scope": "All65 recorded sizes and SHA-256 values checked against current files; no model deserialization or scientific evaluation",
+    "bytes": 28537702352
+  },
+  "post_cleanup_verification": {
+    "artifacts": 65,
+    "bytes": 28537702352,
+    "status": "PASS_ALL_SIZES_AND_SHA256",
+    "model_deserialization": false
+  }
+}

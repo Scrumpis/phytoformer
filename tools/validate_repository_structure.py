@@ -30,13 +30,20 @@ def expected_content(root, row):
     return expected
 
 
-def validate(include_local_artifacts=False, root=ROOT):
+def validate(include_local_artifacts=False, root=ROOT, public_export=False):
     rows = json.loads((root/'docs/reorganization/moves.json').read_text())
     policy = {r['path']: r['disposition'] for r in json.loads((root/'docs/integration_audit/artifact_policy.json').read_text())}
     assert set(policy) == {r['new_path'] for r in rows}, 'Artifact policy does not cover every move'
-    checked = external = caches = 0
+    approved_exclusions = {
+        'archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1/Fig3_heatmap_candidate.pdf',
+        'audit/fig3c_annotation_enrichment_layout_20261110/attempts/initial_layout/figures/Fig3_A.pdf',
+    } if public_export else set()
+    checked = external = caches = excluded = 0
     for row in rows:
         target = root/row['new_path']
+        if row['new_path'] in approved_exclusions and not target.exists():
+            excluded += 1
+            continue
         if target.suffix == '.pyc':
             caches += 1
             continue
@@ -53,10 +60,13 @@ def validate(include_local_artifacts=False, root=ROOT):
                 'research/experiments/h2az_only/prepare.py']:
         assert (root/rel).is_file(), rel
     print(f'PASS: {checked} relocated files hashed; {external} declared local artifacts not requested; {caches} regenerable caches excluded')
+    if public_export:
+        print(f'Public export: {excluded} documented historical artwork holds excluded; source hashes remain enforced')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--include-local-artifacts', action='store_true', help='Also hash retained ignored scientific artifacts/logs; requires full local worktree')
+    ap.add_argument('--public-export', action='store_true', help='Permit only the two documented historical PDF holds to be absent; all other source checks remain enforced')
     args = ap.parse_args()
-    validate(args.include_local_artifacts)
+    validate(args.include_local_artifacts, public_export=args.public_export)
