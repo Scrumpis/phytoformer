@@ -1,98 +1,45 @@
-> Current manuscript routing: [reproduction guide](../docs/MANUSCRIPT_REPRODUCTION.md) and [scientific status](../docs/SCIENTIFIC_STATUS.md). Examples below include historical protocols; the hash-bound panel registry and executed provenance take priority over these defaults.
+# Fine-tuning
 
-# Finetune Enformer
+Adapt Enformer to an ordered set of plant signal targets using prebuilt TFRecords.
+You can start here with your own processed data; [preprocessing](../preprocess/README.md) is optional
+when you already have compatible sequences, targets and leakage-safe splits.
 
-## Canonical publication entry points
+Inputs: train/validation TFRecord globs, matching ordered target metadata, sequence/statistics manifests,
+a pinned base-model snapshot, and a CUDA-capable model image. Evaluation additionally needs a held-out
+test split. Keep each split separated at full input-context width; do not select hyperparameters on test data.
 
-- Training: `finetune/finetune_enformer.py`
-- Evaluation: `finetune/eval_enformer.py`
-- Corrected full-data Slurm wrapper:
-  `revalidation/slurm/finetune_full_176_no_overlap.sb`
+Primary interfaces are `finetune_enformer.py` (training) and `eval_enformer.py` (evaluation).
+`training_utils.py` holds shared training contracts; subset study wrappers remain in
+`subset_evaluation/` and the manuscript's frozen revalidation packages.
 
-The publication training submission command is:
-
-```bash
-sbatch revalidation/slurm/finetune_full_176_no_overlap.sb
-```
-
-After that run produces its checkpoint, the canonical full-data test evaluation
-command is:
+From repository root, with `MODEL_SIF`, `INPUTS` and a fresh `OUTPUTS` directory set:
 
 ```bash
-python -u finetune/eval_enformer.py \
-  --baseline finetuned \
-  --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/tair10_targets_no_overlap_finetuned_enformer.pth \
-  --num-tracks 176 \
-  --train-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/train-*.tfr" \
-  --valid-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/valid-*.tfr" \
-  --test-glob "/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap/tfrecords/test-*.tfr" \
-  --eval-split test \
-  --rc-tta \
-  --outdir /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/eval_no_overlap
+singularity exec --nv --cleanenv \
+  --bind "$PWD:/repo:ro,$INPUTS:/inputs:ro,$OUTPUTS:/outputs" --pwd /repo \
+  "${MODEL_SIF:?set the identified model SIF}" \
+  python finetune/finetune_enformer.py \
+  --train_glob '/inputs/tfrecords/train-*.tfr' \
+  --valid_glob '/inputs/tfrecords/valid-*.tfr' \
+  --num_tracks 176 --base_model /inputs/base_model --save_path /outputs/model.pth
 ```
 
-### Run finetune
-```
-python ../../finetune_enformer.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-0.tfr --num_tracks 1 --save_path alyrata_track0.pth
-```
-```
-python ../../finetune_enformer_v28.py --train_glob "tfrecords/train-*.tfr" --valid_glob tfrecords/valid-*.tfr \
---dual_head --base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth --freeze_base_head \
---num_tracks_base 176 --num_tracks_new 1 --save_path alyrata_track0.pth
-```
-Dual head single track (athaliana base, alyrata new) took 15min.
+Set `--num_tracks` to your ordered target count. This command illustrates the existing interface
+and its defaults; it is **not** the frozen paper training protocol. Read `--help` before training and
+budget GPU resources explicitly. Nonfinite losses require diagnosis and preserved logs; restarting
+until a desired result appears is not an acceptable selection rule.
 
-Without replay, just head
-```
-python ../../finetune_small.py \
---train_glob "tfrecords/train-*.tfr" \
---valid_glob "tfrecords/valid-*.tfr" \
---base_ckpt ../../../../athaliana/finetune/fine_tuned_enformer.pth \
---track_idx 48 --unfreeze_last_blocks 0 --l2sp 0 --base_lr 1e-4 \
---head_lr_scale 0.5 --epochs 30 --patience 4 --min_delta 0.002 --accum_steps 4
-```
+Outputs include the selected checkpoint and training logs. Preserve the exact command, selected epoch,
+seed, precision, base-model revision, target order and image identity alongside them. Checkpoints feed
+[zero-shot inference](../zero_shot/README.md). For evaluation inspect `eval_enformer.py --help`;
+the paper's strict evaluator is `revalidation/evaluate_publication_checkpoint.py`.
 
-Notes:
-If you see this ```[WARN] NaN/Inf batch skipped``` begin to consume most of the epochs while finetuning, restart. Sometimes it seems to have a bad seed start or something.
+The manuscript uses distinct full-model, scratch, subset fine-tuning and converged probe protocols.
+Their optimizer/precision/selection settings are not interchangeable. The recommended plant model is
+full176 seed42, validation-selected epoch66/stopped74, SHA-256
+`52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`.
+See [reproduction](../reproducibility/README.md) and [artifact distribution](../docs/DATA_DISTRIBUTION.md).
 
-
-### Eval
-
-##### Out of domain Alyrata zero-shot into held-out track
-```
-python eval_enformer_cross_tracks.py \
-      --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_1/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
-      --model-num-tracks 176 \
-      --tgt-num-tracks 1 \
-      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
-      --batch-size 2 \
-      --rc-tta \
-      --outdir cross_eval_aly_singletrack
-```
-
-##### Out of domain Athaliana into Alyrata
-```
-python eval_enformer_cross_tracks.py \
-      --ckpt /mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth \
-      --model-num-tracks 176   \
-      --tgt-num-tracks 1 \
-      --glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
-      --batch-size 2 \
-      --rc-tta \
-      --outdir cross_eval_aly_singletrack_athaliana_zeroshot
-```
-
-#### In-domain fine-tuned Alyrata Track 0
-```
-python eval_enformer.py \
-      --baseline finetuned --ckpt /mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/fine_tuned_enformer_aly_singlehead.pth \
-      --num-tracks 176 \
-      --train-glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/train-*.tfr" \
-      --valid-glob "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/valid-*.tfr" \
-      --test-glob  "/mnt/gs21/scratch/john7932/enformer/alyrata/finetune/track_0/alyrata_targets/tfrecords/test-*.tfr" \
-      --eval-split test \
-      --rc-tta \
-      --compute-spearman --spearman-batches 5 --spearman-subset-bins 512 \
-      --outdir eval_out_finetuned_alyrata_track0
-```
-For fine-tuning athaliana indexed tracks with new species, first select candidate tracks based on metadata, then correlation second if you have a dataset for the new species.
+[Container status](../docs/CONTAINER_EXECUTION.md): the existing SIF has bounded CLI/CUDA evidence;
+release revalidation against the current recipe is outstanding. The historical launcher templates
+contain site paths and must be reviewed before use. No scheduler submission is needed to inspect a CLI.

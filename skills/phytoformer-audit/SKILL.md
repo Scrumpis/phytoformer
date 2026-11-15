@@ -4,6 +4,11 @@ description: Audit scientific correctness and provenance of a named Phytoformer 
 ---
 
 Read AGENTS.md, PUBLICATION_STATUS.md, PUBLICATION_AUDIT.md and docs/PUBLICATION_READINESS.md.
+Read `docs/CONTAINER_EXECUTION.md` for the current verified image map and runtime boundaries.
+For canonical computations and tests, use the verified Apptainer/Singularity SIF on HPC or the
+corresponding Docker/OCI image on workstations. Do not silently substitute host Python/Conda; if the
+runtime or image is unavailable, record that boundary. Enformer-PyTorch verification is pending the
+maintainer's updated Dockerfile.
 Trace the named result through code and artifacts; older findings must be rechecked. Inspect input-context
 split overlap, coordinate/crop conventions, RC orientation, strict model loading, single Softplus, ordered
 tracks, finite/constant tracks, pooling and replication units. Use focused existing publication_readiness

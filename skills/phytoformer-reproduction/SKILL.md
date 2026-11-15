@@ -3,11 +3,16 @@ name: phytoformer-reproduction
 description: Trace and reproduce named manuscript panels from recorded evidence.
 ---
 
-Read docs/MANUSCRIPT_REPRODUCTION.md and the named panel in CANONICAL_SCIENTIFIC_MANIFEST.json.
+Read docs/MANUSCRIPT_REPRODUCTION.md, docs/CONTAINER_EXECUTION.md and the named panel in
+CANONICAL_SCIENTIFIC_MANIFEST.json.
+Run canonical computational steps only in the verified workflow container: Apptainer/Singularity SIF
+on HPC or corresponding Docker/OCI image on workstations. Do not silently substitute host Python/Conda;
+if the image is unavailable or unvalidated, report that boundary. Enformer-PyTorch validation is pending
+the maintainer's updated Dockerfile.
 Use docs/reorganization/moves.json for relocated paths; aliases retain old identities. Check the recorded
 source dataset, coordinates, splits, ordered tracks, head/checkpoint, preprocessing and metric dimensions.
 Use revalidation/PUBLICATION_COMMAND_LEDGER.md and executed run provenance, not reconstructed defaults.
 Do not run frozen builders in place. First run python analysis_records/20261022/verify_record.py and
 python tools/validate_repository_structure.py. Report a claim-to-input/output map, missing dependencies, exact commands and which outcomes are reproduced
-versus independently validated. Check current freeze state in the manifest; as of 2026-10-24, Figure3 artwork
-is frozen at manuscript/figure3_candidate_v22 while September4v2 remains the scientific authority.
+versus independently validated. Check current freeze state in the manifest; the current Fig.3 freeze is manuscript/figure3_canonical_20261112. Preserve historical
+a/b and corrected annotation-aware c prediction generations. Current ED1/2/3/4/6 are the November14 freezes.

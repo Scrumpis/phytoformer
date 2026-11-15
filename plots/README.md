@@ -1,6 +1,18 @@
 > Current manuscript routing: [reproduction guide](../docs/MANUSCRIPT_REPRODUCTION.md) and [scientific status](../docs/SCIENTIFIC_STATUS.md). Examples below include historical protocols; the hash-bound panel registry and executed provenance take priority over these defaults.
 
 # Scripts for plots used in the paper
+
+For new public plots, use `Rscript plots/run_public_plot.R histogram INPUT NEW_OUTPUT_DIR`
+or `subset-comparison INPUT NEW_OUTPUT_DIR`; see [font requirements](../docs/MANUSCRIPT_REPRODUCTION.md#font-requirements).
+The historical manuscript commands below remain unchanged.
+
+> **Container status (2026-10-24):** The retained plots SIF starts and R 4.3.3
+> loads `rtracklayer`, `Rsamtools`, and `GenomicAlignments`. The current wrappers
+> still execute preparation/validation stages outside the plotting container, so
+> this does not certify Figures 1–3 as container-first reproducible workflows.
+> See [container execution](../docs/CONTAINER_EXECUTION.md) for the exact tested
+> image and current workflow boundaries.
+
 **Pull container image:**
 ```
 singularity pull phytoformer-plots.sif docker://scrumpis/phytoformer-plots:0.0.1

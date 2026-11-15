@@ -10,10 +10,13 @@ The preferred `.agents/skills/` destination is **blocked by this session's expli
 Claude Code and other agents can read these same files directly and use `AGENTS.md` as project
 guidance; automatic skill discovery is not claimed. No provider-specific config was overwritten.
 
-For development, use the existing scientific environment and execute relevant tests. Training scripts
-parse CLI arguments at import time: inspect or use the established test import helpers rather than
-importing them casually. CLI `--help` is not guaranteed to avoid heavyweight imports.
-Run `python tools/validate_repository_structure.py` to verify relocations and compatibility aliases.
+For computational work, first follow [container execution](CONTAINER_EXECUTION.md) and the named
+workflow README. Use the documented SIF on HPC; use its corresponding immutable OCI image on a
+workstation. Do not silently fall back to host Python/Conda or build an unrelated environment when a
+supported image exists. The Enformer SIF is pending release validation against the maintainer's
+updated Dockerfile. CLI `--help` can import heavyweight dependencies, so run it inside the mapped
+image. Run `python tools/validate_repository_structure.py` for the explicitly portable source/layout
+check; that utility is not a scientific workflow or substitute for the container test suite.
 Use the report's command log for tested scope. Reproduction and independent validation are distinct:
 matching an archived table cannot alone establish correct target geometry or absence of leakage.
 

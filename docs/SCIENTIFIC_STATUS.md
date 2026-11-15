@@ -1,10 +1,16 @@
+> Current release-preparation update (14 November 2026): use [reproduction](../reproducibility/README.md)
+> and [release report](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). Fig.3 is the November12 freeze;
+> ED1/2/3/4/6 are the November14 freezes. Earlier v22/manuscript-availability findings below
+> describe older snapshots and must not override the current registry or Word identity.
+
 # Scientific status
 
 Classification is scientific ownership, not a claim that every file in a directory was executed.
 The manifest and `docs/reorganization/inventory.json` distinguish approved, inferred and unknown uses.
 
-- **Manuscript:** frozen Figures 1/2/Extended Data 2, active unfrozen Figure 3 v16, selected
-  supplementary tables and scratch evidence. Shared implementations remain outside panel folders.
+- **Manuscript:** current Figure3 is the November12 freeze, preserving historical a/b and corrected
+  annotation-aware c prediction generations. ED1/2/3/4/6 are the November14 freezes; the root scientific
+  manifest binds the current panels. This documentation does not change scientific approval or outputs.
 - **Current research:** H2A.Z and seed repeats are reviewed numerical results and appear in the
   newly accessible draft. Their registry still says supplementary candidates; this cleanup does not
   silently promote additional artwork or replace approved checkpoints. Donor and runtime supplements

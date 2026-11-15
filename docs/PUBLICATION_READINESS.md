@@ -1,3 +1,8 @@
+> Current release-preparation update (14 November 2026): use [reproduction](../reproducibility/README.md)
+> and [release report](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). Fig.3 is the November12 freeze;
+> ED1/2/3/4/6 are the November14 freezes. Earlier v22/manuscript-availability findings below
+> describe older snapshots and must not override the current registry or Word identity.
+
 > October 24 integration update: see section 10 of [FINAL_INTEGRATION_AUDIT.md](FINAL_INTEGRATION_AUDIT.md).
 > Figure1/2 now render in a documented mixed-runtime smoke; frozen artwork is unchanged.
 > Figure3 artwork was explicitly frozen as candidate v22 on 2026-10-24; its scientific authority remains

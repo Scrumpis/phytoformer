@@ -24,9 +24,22 @@ fix, add a deterministic test that detects a realistic defect, then run narrow a
 Separate CPU checks from weights/container/GPU/HPC validation. Report exact commands and actual
 outcomes, skipped checks and remaining uncertainty. Never fabricate results or provenance.
 
+## Container-first execution
+
+Canonical computational workflows use the exact documented Apptainer/Singularity SIF on HPC or its
+corresponding Docker/OCI image on workstations. Verify the image identity and workflow-to-image mapping
+before execution. If the supported image or runtime is unavailable, stop at that boundary and report it;
+do not silently substitute host Python/Conda, create an unrelated environment, or claim container
+validation. Native Python is a secondary route only when explicitly documented for that workflow. Read
+`docs/CONTAINER_EXECUTION.md` before running computational commands; its verification boundaries are
+current, while older workflow commands may be historical. The current Enformer-PyTorch SIF passes
+bounded CLI/CUDA smoke checks but remains pending release revalidation against the user's updated
+Dockerfile.
+
 ## Organization and safe work
 
-- `manuscript/`: selected paper packages/support; Figure 3 candidate remains unfrozen.
+- `manuscript/`: selected paper packages/support; current Fig.3 is the November12 freeze, with original a/b and corrected
+  annotation-aware c prediction generations. Current ED1/2/3/4/6 were frozen November14.
 - `research/`: current work without automatic paper approval.
 - `archive/deprecated/`: preserved superseded presentations; not safe to delete.
 - `triage/unknown/`: unpromoted material, including former dev code; not automatically deprecated.

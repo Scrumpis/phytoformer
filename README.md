@@ -1,54 +1,48 @@
 # Phytoformer
 
 Phytoformer adapts mammalian Enformer representations to plant regulatory signal prediction.
-This research checkout contains manuscript workflows, reusable software, and preserved experimental history.
+Use it to predict genomic signal tracks, fine-tune on processed plant data, and evaluate transfer
+across species. Workflows remain organized by stage; enter at the stage your data support.
 
-Start with [repository map](docs/REPOSITORY_MAP.md), [manuscript reproduction](docs/MANUSCRIPT_REPRODUCTION.md),
-and [scientific status](docs/SCIENTIFIC_STATUS.md). Agents should read [AGENTS.md](AGENTS.md)
-and [agent guide](docs/AGENT_GUIDE.md).
-
-The [scientific manifest](CANONICAL_SCIENTIFIC_MANIFEST.json) binds approved panel data,
-models, checkpoints and artwork. Figures 1 and 2 are frozen; Figure 3 is an **unfrozen v16 candidate**.
-Historical manifest statements that the current manuscript is unavailable are superseded by the
-[2026-10-23 draft reconciliation](docs/PUBLICATION_READINESS.md).
-
-| Task | Implementation / instructions |
+| Your starting point | Start here |
 |---|---|
-| Prepare signal tracks and leakage-safe TFRecords | [preprocess](preprocess/README.md) |
-| Fine-tune plant heads | `finetune/finetune_enformer.py` |
-| Strict held-out checkpoint evaluation | `revalidation/evaluate_publication_checkpoint.py` |
-| Predict another genome | `zero_shot/run_zero_shot.py` |
-| Compare predicted and observed tracks | `zero_shot/eval_zero_shot.py` |
-| Reproduce manuscript panels | [reproduction guide](docs/MANUSCRIPT_REPRODUCTION.md) |
-| H2A.Z / seed-repeat research | `research/experiments/` and [reviewed results](CURRENT_ANALYSIS_RESULTS.md) |
+| Genome and compatible pretrained checkpoint | [Zero-shot prediction and evaluation](zero_shot/README.md) |
+| Processed TFRecords and ordered target metadata | [Fine-tuning](finetune/README.md) |
+| Sequencing accessions or signal BigWigs | [Preprocessing](preprocess/README.md) |
+| Predicted and experimental tracks | [Annotation and signal retrieval](annotation/README.md) |
+| Manuscript results or figure source tables | [Manuscript reproduction](reproducibility/README.md) |
 
-Use the recorded containers, not a newly resolved environment. Build recipes remain at
-`zero_shot/docker/Dockerfile`, `preprocess/docker/basenji-preprocess/Dockerfile`, and `plots/Dockerfile`;
-recorded hardware/packages are in `reproducibility/`. These recipes are not substitutes for
-historical image hashes. Local HPC paths are in ignored `PUBLICATION_PATHS.local.yaml`.
-See the [command ledger](revalidation/PUBLICATION_COMMAND_LEDGER.md) for recorded Singularity usage.
-No checkpoint or raw-data download is needed for structural checks:
+[Installation](docs/INSTALLATION.md) explains the supported container route and current limitations.
+The validated local runtimes are not yet bound to a verified public image download contract.
+No `pip install phytoformer` distribution is claimed. The stage scripts are the supported interfaces;
+a scientist with processed data can start directly with prediction or fine-tuning.
+
+The owner confirms that the [data/model Zenodo record](https://doi.org/10.5281/zenodo.20388787)
+is currently private and plans to open it with GitHub at preprint submission. Its downloadable inventory
+is not yet independently verified. See [artifact identities and distribution plan](docs/DATA_DISTRIBUTION.md).
+The recommended plant checkpoint is the validation-selected full176 seed42 model, SHA-256
+`52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`.
+
+For CPU-only source checks, with Python 3.11+ and Bash:
 
 ```bash
-python tools/validate_repository_structure.py
-python analysis_records/20261022/verify_record.py
-# In the existing scientific environment:
-python -m pytest -m "not hpc" tests/publication_readiness tests/h2az_only tests/reorganization tests/integration
+python -B tools/check_release_source.py
+python -B tools/verify_release_artifacts.py --validate-manifest
+python -B -m unittest discover -s tests/release_checks -v
 ```
 
-Tests establish bounded contracts, not biological validity. Full reproduction needs the original
-references, target tracks, TFRecords, model weights and containers; their availability is recorded in
-the reproduction guide. Do not rerun writing workflows into frozen output directories.
+These commands need no weights, GPU, scientific packages, or private dataset. See [testing](docs/TESTING.md)
+for the separate scientific/container checks and [contributing](CONTRIBUTING.md) before changing code.
 
-Earlier paths are relative compatibility symlinks; physical ownership is described in the map.
-No source or scientific artifact was intentionally deleted. See [reorganization report](docs/REORGANIZATION_REPORT.md)
-for byte-level accounting and [release blockers](docs/PUBLICATION_READINESS.md).
+The [scientific manifest](CANONICAL_SCIENTIFIC_MANIFEST.json) is the sole panel authority.
+Current Fig. 3 is the November 12 freeze; current ED1/2/3/4/6 are November 14 freezes.
+Fig. 3a/b and annotation-aware Fig. 3c retain distinct prediction generations.
+[Repository map](docs/REPOSITORY_MAP.md) distinguishes reusable software, manuscript packages,
+research, and preserved history. Frozen results are not regenerated in place.
 
-Post-reorganization review: [final integration audit](docs/FINAL_INTEGRATION_AUDIT.md).
-Portable structural checks exclude explicitly inventoried local artifacts; use
-`python tools/validate_repository_structure.py --include-local-artifacts` to verify them in this full worktree.
+Original software is [Apache-2.0](LICENSE), approved by the owner on November 14, 2026.
+[NOTICE](NOTICE) and [licensing boundaries](docs/LICENSING.md) describe third-party code,
+fonts, data and model obligations. Citation metadata is in [CITATION.cff](CITATION.cff);
+use a verified version DOI when the private record is opened. No public software release tag is asserted.
 
-Integration does not confer publication or redistribution approval. Figure3 draft statistics still
-require reconciliation; licensing, bundled Arial font rights and external artifact deposition remain
-release blockers. A Git archive currently includes those fonts. Do not use a repository archive as a
-public release package before resolving the [release limitations](docs/FINAL_INTEGRATION_AUDIT.md).
+Release preparation and remaining gates: [report](docs/release_preparation_20261114/PUBLIC_RELEASE_GATE.md).

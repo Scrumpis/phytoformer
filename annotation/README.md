@@ -1,51 +1,34 @@
-# Cis-Regulatory Element Annotation from Predicted BigWigs
-***THIS METHOD IS FOR ANALYSIS AND PROOF OF CONCEPT, NOT A BENCHMARKED ANNOTATION TOOL***  
+# Annotation-aware evaluation and signal retrieval
 
-## True peak retreival from prediction statistics
-```
-python regulatory_retrieval_metrics.py \
---pred-bw /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR29564189_avg2.pred.bin128.bw \
---true-bw /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw \
---out-prefix H3K4me3_genome_top0.01_retrieval \
---bin-size 128 --peak-quantile 0.0001 --scale rank --write-bed
-```
-Run the wrapper for many comparisons, such as to build line plots of fold enrichment x peak threshold.
+Score predicted BigWigs against experimental signal or inspect candidate regulatory regions.
+These utilities are research methods, not a calibrated genome annotation service.
 
-## Annotation Experimental
-### Alyrata Track0
-Best Athaliana track (81) from zero-shot  
-Preds
-```
-python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR25249657_avg2.pred.bin128.bw \
---assay chip --antibody H3K27me3 --track-label H3K27me3_seedling_2d-4Cstrat_23C_16-8h --out-gff alyrata_track0_pred_annotation.gff --mode region
-```
-True
-```
-python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162931_avg2.dedup.bw \
---assay chip --antibody H3K27me3 --track-label H3K27me3_young-leaf_16-8h_22.5C --out-gff alyrata_track0_true_annotation.gff --mode region
-```
-  
-### Alyrata Track1
-Best Athaliana track (48) from zero-shot  
-Preds
-```
-python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/zero_shot/predictions/SRR27927418_avg2.pred.bin128.bw \
---assay chip --antibody H3K27me3 --track-label H3K4me3_21d-seedling_3d-4C_20C --out-gff alyrata_track1_pred_annotation.gff --mode region
-```
-True
-```
-python bw2cre.py --bigwig /mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw \
---assay chip --antibody H3K4me3 --track-label H3K4me3_young-leaf_16-8h_22.5C --out-gff alyrata_track1_true_annotation.gff --mode region
+Inputs are predicted and observed BigWigs with compatible genome names, binning and evaluation regions.
+Optional gene annotations must use the same assembly and coordinates. Use the model runtime described
+in [installation](../docs/INSTALLATION.md); scientific evaluation requires the recorded environment.
+
+`regulatory_retrieval_metrics.py` computes top-fraction bin overlap and enrichment.
+From repository root, with `MODEL_SIF`, `INPUTS` and `OUTPUTS` set:
+
+```bash
+singularity exec --cleanenv \
+  --bind "$PWD:/repo:ro,$INPUTS:/inputs:ro,$OUTPUTS:/outputs" --pwd /repo \
+  "${MODEL_SIF:?set the identified model SIF}" \
+  python annotation/regulatory_retrieval_metrics.py \
+  --pred-bw /inputs/predicted.bw --true-bw /inputs/observed.bw \
+  --out-prefix /outputs/retrieval --bin-size 128 --peak-quantile 0.001 --scale rank --write-bed
 ```
 
-## Venn Diagram
-Alyrata track0
-```
-python venn_gff_overlap.py --gffA alyrata_track0_pred_annotation.gff --labelA Predicted --gffB alyrata_track0_true_annotation.gff --labelB Targets --min-overlap-bp 1 --out alyrata0_venn_pred_vs_true.png --out-tsv alyrata0_venn_clusters.tsv
-```
-Alyrata track1
-```
-python venn_gff_overlap.py --gffA alyrata_track1_pred_annotation.gff --labelA Predicted \
---gffB alyrata_track1_true_annotation.gff --labelB Targets --min-overlap-bp 1 \
---out alyrata1_venn_pred_vs_true.png --out-tsv alyrata1_venn_clusters.tsv
-```
+It writes summary CSV and JSON files and optional BED outputs beside the prefix. Ranking here
+uses the stated bin population and top-fraction definition; it does not establish independently
+called ChIP-seq peaks, regional average precision, causal function or calibrated uncertainty.
+Outputs can support diagnostic comparisons or later figure preparation.
+
+`ranked_bin_analysis.py` supplies related ranked-bin analyses. Additional locally developed annotation utilities have separate validation histories and are not
+part of the engineering source selection or manuscript/general-use defaults.
+
+The primary current manuscript Fig.3c uses **annotation-aware regional AP**, not the top-q retrieval
+example above. Its frozen metrics, producer, corrected prediction grid, GFF/peak labels, common mask,
+position controls and equal BioProject weighting are routed in
+[manuscript reproduction](../reproducibility/README.md) and the canonical manifest.
+Historical output selections and enrichment workflows remain preserved as provenance.
