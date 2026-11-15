@@ -1,0 +1,2 @@
+# Source metadata checks only; no scientific environment is installed by PR CI.
+PyYAML==6.0.2

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite the specific source commit and the verified model/data version used. Publication and release metadata remain pending author approval."
+title: Phytoformer
+type: software
+authors:
+  - name: Phytoformer contributors
+repository-code: "https://github.com/Scrumpis/phytoformer"
+url: "https://github.com/Scrumpis/phytoformer"
+license: Apache-2.0
+abstract: "Stage-based computational workflows for adapting mammalian Enformer representations to plant regulatory signal prediction."

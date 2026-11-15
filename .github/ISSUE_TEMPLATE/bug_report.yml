@@ -1,0 +1,17 @@
+name: Workflow bug
+description: Report a reproducible software or documentation defect.
+body:
+  - type: textarea
+    id: environment
+    attributes:
+      label: Source and environment identity
+      description: Include commit, workflow stage, image digest/SIF SHA-256, runtime and CPU/GPU details.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal command, expected result and actual result
+      description: Include input schemas, coordinate conventions and a small synthetic example where possible. Remove credentials and private data from logs.
+    validations:
+      required: true
