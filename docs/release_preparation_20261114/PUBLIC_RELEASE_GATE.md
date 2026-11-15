@@ -1,35 +1,31 @@
-# Final public-release gate
+# Public distribution gate
 
-**Supported-HPC startup and bounded CPU/GPU validation: resolved / PASS.**
-**Public software release: NO-GO pending the gates below. Manuscript submission is assessed separately.**
+The accepted baseline is cleaned dev `e1f0554`: 689 preserved commits including approved S.
+This gate covers the [initial source/reproduction-record scope](../PUBLIC_DISTRIBUTION.md).
+It supersedes earlier pending-S/PDF-hold statements; older dated audits remain historical evidence.
 
-| Blocker / gate | Evidence | Resolved? | Next action | User approval/input needed? |
-|---|---|---|---|---|
-| HPC startup | CPU09kThc/GPUtKA4SS logs: image identities, evaluation, six geometry tests, merge, metadata; strict H200 output(1,896,176) | Yes, supported HPC | Preserve logs; no unchanged repeat | No |
-| Scientific protection | Canonical manifest, inference source, frozen images/results/checkpoints and Word preserved | Yes for engineering scope | Keep scientific edits separate | Separate scientific change approval only |
-| Restricted standalone fonts | Verified two-font-only update; all 683 commits preserved; main/dev at 13842b5; review export exclusions retained | Yes in cleaned branch histories | Keep originals/private archives outside source release | Final source/publication approval later |
-| Font usage in artwork |429SVGs no detected font-data URI; current canonicalPDFs embedded subsets; two historical non-subset flags | Current artwork preserved; two PDFs held | Keep Arial externally licensed for frozen builders; separate public entry point defaults to Liberation Sans | Rights review if held PDFs are later included |
-| GitHub retained content/privacy | Old commit still returned by authenticated REST; prior old-SHA fetch recovered both fonts despite clean branch refs | No blanket clearance | Resolve retained-object/cache risk with GitHub or permission; review source privacy; keep PRIVATE | Owner action/rights evidence and separate visibility approval |
-| Model release build | Immutable-base wrapper checks98frozenversions; separate optionalHDF5/test layers | Prepared, not built | Obtain matching OCI digest; build and run dependency/fullpytest checks | Supply/recover verified digest; publication later |
-| Preprocess/plot release builds |00f954…target versus5b63…metadata image mapping known; historical profiles retained | Partial | Recover aligner provenance/locks; build/test new images | Scientific dependency changes need approval |
-| Data access/license/DOI |65artifact manifest,28,537,702,352bytes; owner controls existing private20388787 | Pending owner metadata | Reconcile draft/concept/version DOI, deposited files/licenses/access; no new record | Owner metadata/inventory and opening approval |
-| Commit boundaries | 17 initially dirty / 22 recovered tracked edits; 65 selected additions; old checkout/index preserved | Reviewed proposal only | Review preserved five-commit sequence and separate scientific patch on dev; no bulk staging | Commit approval required |
-| Source tests | 24 engineering checks, source/metadata/schema, 2083 structure and 72 result identities pass in cleaned dev recovery | Lightweight checks pass | Build/test actual image; complete actionlint/CFF and third-party review | No approval for safe checks; external publication separate |
+| Gate | Current disposition | Remaining action |
+|---|---|---|
+| Scientific source/results | S approved;41 focused SIF tests and prior bounded H200 evidence retained. No scientific rerun in this final distribution pass. | Preserve frozen results and historical executed-source identities. |
+| Standalone Arial programs | Absent from cleaned reachable history and excluded from archives/contexts. Private originals retained. | New-repository server/object-access check before visibility. |
+| Two historical PDFs | Actual embedded streams are small Arial subsets; matched source fonts permit document embedding. Retain unchanged; prior non-subset labels were misleading. | Author confirmation of licensed font use and artwork ownership, not a technical full-font hold. |
+| Software attribution | Apache LICENSE retained; Calico source compared with pinned reference; installed enformer-pytorch0.8.10 MIT text verified; exact pinned upstream weight card declares CC BY4.0. | Review final notices; confirm original contributor/institutional authority. |
+| Included scientific assets | Frozen figures and derived source tables/arrays/coordinate records retained, no new/raw data payloads. Provider identities and terms recorded. | Author confirmation of ownership and any source-specific redistribution permission. No blanket Apache data/artwork grant. |
+| Model/data/OCI release | Weights, TFRecords, full reference downloads and built images external, not part of initial source distribution. | Later deposit/image metadata/build validation remain separate; public guides state unavailable acquisition contract. |
+| Source/packaging checks | Targeted checks and exact contents ledger are recorded in the final private distribution report. | Commit reviewed documentation/policy changes, then verify artifacts from that actual final HEAD. |
+| GitHub transition | Existing repository remains PRIVATE; independent private staging/rename/visibility not performed. Old original SHA remains server-accessible in historical repo. | Explicit owner approval for transition; verify new ID/non-fork/refs/archives/old-SHA access; separate visibility approval. |
 
-The HPC passes are bounded contracts, not full pipeline validation. The Codex socket/FUSE restriction is
-process-specific, not a scientific software failure. A recipe/export is not a built or published release.
-Embedded document subsets, font-family references/outlines and standalone font programs are distinct.
+**Public visibility: NO-GO until rights confirmations, final committed-source verification and the
+approved GitHub transition checks.** OCI image publication and opening Zenodo are not silently
+included in approval of this narrower source scope. No extra history rewrite is needed for the PDFs.
 
-## Manuscript submission readiness — separate from software release
+Citation metadata remains provisional development metadata; no release version, DOI or publication
+claim is invented. Approve named citation metadata when assigning a versioned scientific release.
+The root README is concise; [installation](../INSTALLATION.md) states the runtime limits.
 
-Mechanical package verification passes:234real files =233checksum entries plus SHA256SUMS itself;
-`01_READY_TO_SUBMIT/` contains only the current Word, byte-identical to its original source. No submission
-file was modified. Current artwork/source packages remain separate from historical99_ARCHIVE material.
-Author/editorial sign-off remains for cover letter, final Word/citation/comments/SE wording, applicable
-reporting forms, availability/access/version statements and durable backup. Those are manuscript
-submission prerequisites; successful HPC tests do not resolve them. A public software release is not
-asserted by mechanically valid submission packaging.
+## Manuscript submission — separate
 
-See [the short decision](PUBLIC_RELEASE_GATE.md), [fonts](../../plots/FONTS.md),
-[distribution checklist](DISTRIBUTION_CHECKLIST.md), [test handoff](HPC_VALIDATION.md),
-[container commands](CONTAINER_COMMANDS.md), and [Git review](../../CONTRIBUTING.md).
+The existing package and original manuscript/artwork are unchanged. Earlier mechanical verification
+accounted for234real files=233checksum entries plus SHA256SUMS. Editorial/author sign-off, cover letter,
+applicable reporting forms and availability statements remain separate from software source visibility.
+No manuscript, figure or numerical result was regenerated or revised here.

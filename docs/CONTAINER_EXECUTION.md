@@ -31,7 +31,6 @@ See [release commands](release_preparation_20261114/CONTAINER_COMMANDS.md),
 [font requirements](../plots/FONTS.md), and [final decision](release_preparation_20261114/PUBLIC_RELEASE_GATE.md).
 Historical and corrected Fig.3 prediction generations remain distinct and all frozen outputs are untouched.
 
-The portable boundary/terminal smoke profile additionally requires the separately reviewed scientific
-correction, two boundary/merge test files and merge helper. They are held outside the engineering
-commits pending approval. Without them, the optional handoff stops at its explicit source preflight;
-the isolated engineering checks do not require them. Existing successful HPC evidence is retained.
+The boundary/terminal correction, merger and permanent regression tests are approved in S commit
+`e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
+This source approval does not validate a newly built OCI image or rerun frozen manuscript results.

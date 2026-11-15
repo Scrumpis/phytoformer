@@ -31,9 +31,9 @@ The outputs are per-channel `*.pred.bin128.bw` tracks and run metadata. These fe
 Evaluation additionally needs observed targets and an explicitly selected evaluation population;
 a whole-genome pooled correlation differs from held-out TFRecord evaluation or regional AP.
 
-A separately reviewed development correction aligns terminal windows to the 128-bp grid; it is
-held outside the engineering commits pending author approval. The baseline inference script is
-not silently replaced by that correction.
+The terminal-alignment correction and output-safety guards are approved in S commit `e1f0554`.
+Terminal-only runs require a distinct new output path; the merger validates the canonical terminal
+replacement before publishing outputs. The focused scientific SIF suite passed 41 tests.
 The manuscript preserves historical Fig.3a/b predictions and corrected Fig.3c predictions;
 current inference must not silently replace the earlier generation.
 [Reproduction guide](../reproducibility/README.md) records that distinction and final Fig.3c's

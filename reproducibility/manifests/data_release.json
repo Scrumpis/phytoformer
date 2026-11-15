@@ -16,8 +16,8 @@
     "weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
     "status": "required for architecture construction; upstream terms and downloadable immutable files must be checked separately",
     "reported_license": "CC-BY-4.0",
-    "license_source": "https://huggingface.co/EleutherAI/enformer-official-rough",
-    "license_verification_scope": "Current public model card and main file listing (revision prefix affe571); exact pinned README/API retrieval unavailable. Preserve attribution/version/adaptation disclosures; original Apache software license does not license these weights."
+    "license_source": "https://huggingface.co/EleutherAI/enformer-official-rough/blob/affe5713ae9017460706a44108289b13c5fee16c/README.md",
+    "license_verification_scope": "Exact README at recorded revision affe5713ae9017460706a44108289b13c5fee16c retrieved with HTTP200 and declares CC-BY-4.0. Source-only Git distribution ships no weights. Preserve attribution/version/adaptation disclosures for any later checkpoint distribution."
   },
   "artifacts": [
     {

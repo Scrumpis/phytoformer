@@ -59,7 +59,6 @@ Actual command outcomes, failures, skips and limits are in
 that GitHub executed the workflow. Full actionlint/CFF schema/history-secret tools remain separate
 release checks; YAML parsing alone does not validate GitHub workflow semantics.
 
-The portable boundary/terminal smoke profile additionally requires the separately reviewed scientific
-correction, two boundary/merge test files and merge helper. They are held outside the engineering
-commits pending approval. Without them, the optional handoff stops at its explicit source preflight;
-the isolated engineering checks do not require them. Existing successful HPC evidence is retained.
+The boundary/terminal correction, merger and permanent regression tests are approved in S commit
+`e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
+This source approval does not validate a newly built OCI image or rerun frozen manuscript results.

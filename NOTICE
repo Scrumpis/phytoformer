@@ -1,10 +1,26 @@
 Phytoformer
-Original software licensed under Apache License, Version 2.0, by owner approval on 2026-11-14.
+Original software is licensed under the Apache License, Version 2.0.
 
-Bundled Basenji-derived preprocessing code under preprocess/docker/basenji_minimal/
-contains copyright notices for Calico LLC (including 2017 and other years retained in file headers)
-and Apache License, Version 2.0 notices. Preserve those notices. Exact upstream revision is pending
-provenance recovery; do not imply this notice supplies that missing revision.
+Redistributed Basenji-derived source:
+  preprocess/docker/basenji_minimal/
+  preprocess/scripts/basenji_data_read.py
+Calico LLC copyright notices (2017/2019 where present) and Apache-2.0 notices
+are retained. A comparison reference is calico/basenji commit
+06ce5d387e20b47184d05433b3983163c5f923cd; it is not asserted to be the import date.
+Existing local changes include the marked GZIP TFRecord writer and the marked
+float32 percentile/clipping patch in the standalone reader, plus Python3
+interpreter/whitespace changes. Historical executed versions remain preserved.
 
-Third-party model implementations, model weights, data, fonts and manuscript assets have separate
-terms. This notice grants no additional rights in them. See docs/LICENSING.md.
+Imported dependencies and upstream models (not bundled implementations/weights):
+  DeepMind Enformer implementation: Apache-2.0; credit DeepMind and Avsec et al.
+  enformer-pytorch: Copyright (c) 2021 Phil Wang; MIT.
+  EleutherAI/enformer-official-rough: DeepMind weights ported to PyTorch;
+  the recorded upstream model card declares CC BY 4.0.
+Retain applicable package notices when distributing installed dependencies.
+The verified enformer-pytorch license is in docs/licenses/enformer-pytorch-MIT.txt.
+
+Plant fine-tuning/output-head adaptation does not relicense upstream weights
+under this software license. No upstream endorsement is implied. Model, data,
+font and artwork rights are distinct; no additional rights in them are granted
+by this notice. See docs/LICENSING.md, docs/MODEL_PROVENANCE.md and
+docs/PUBLIC_DISTRIBUTION.md for scope and attribution requirements.

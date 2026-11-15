@@ -4,6 +4,9 @@ Phytoformer adapts mammalian Enformer representations to plant regulatory signal
 Use it to predict genomic signal tracks, fine-tune on processed plant data, and evaluate transfer
 across species. Workflows remain organized by stage; enter at the stage your data support.
 
+The initial [distribution scope](docs/PUBLIC_DISTRIBUTION.md) is source and existing reproduction
+records. Model/data deposits and built container images are separate distributions.
+
 | Your starting point | Start here |
 |---|---|
 | Genome and compatible pretrained checkpoint | [Zero-shot prediction and evaluation](zero_shot/README.md) |

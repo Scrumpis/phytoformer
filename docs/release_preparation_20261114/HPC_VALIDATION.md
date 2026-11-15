@@ -42,7 +42,6 @@ Remaining new-image checks use the test target from [CONTAINER_COMMANDS.md](CONT
 The frozen production SIF intentionally lacks pytest; do not install test tools into it or equate the
 successful bounded profile with the full scientific suite, preprocessing pipeline or manuscript reproduction.
 
-The portable boundary/terminal smoke profile additionally requires the separately reviewed scientific
-correction, two boundary/merge test files and merge helper. They are held outside the engineering
-commits pending approval. Without them, the optional handoff stops at its explicit source preflight;
-the isolated engineering checks do not require them. Existing successful HPC evidence is retained.
+The boundary/terminal correction, merger and permanent regression tests are approved in S commit
+`e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
+This source approval does not validate a newly built OCI image or rerun frozen manuscript results.
