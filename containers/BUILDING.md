@@ -6,7 +6,7 @@ SIF. Its missing pytest/h5py and PyYAML mismatch are reconciled by separating de
 
 | Layer | Dependencies and verification |
 |---|---|
-| runtime | Immutable verified OCI counterpart of c10042…; no package installation; required 98 package versions checked, including PyYAML 6.0.3 |
+| runtime | Immutable verified OCI counterpart of c10042…; no package installation; required 85 active package versions checked, including PyYAML 6.0.3 |
 | analysis | Optional h5py 3.12.1, installed without changing dependencies; needed for HDF5 preprocessing/audits, not the successful core model path |
 | test | pytest 7.4.0 and explicit test dependencies, reusing frozen versions where already present; production versions checked again |
 
@@ -65,12 +65,15 @@ These future commands are not uploads or authorization to publish. Store source 
 OCI digest, SIF hash, package/license inventory and test receipts. A converted SIF may have different bytes;
 the old profile's checksum must not be silently repointed at it.
 
-## Active inventory discrepancy
+## Active inventory correction
 
-The existing98-entry static inventory is not an accurate active-distribution contract. A fresh check
-in the unchanged SIF fails10 entries even without test tooling: recorded versions/missing global
-packages originate in vendored dist-info (notably setuptools/pip tooling). All corresponding scientific
-execution used the same SIF identity; no dependencies were installed or upgraded to pass this check.
-`frozen-runtime-packages.json`, constraints and the candidate recipe are preserved unchanged.
-Reconcile active versus vendored metadata explicitly before building or certifying a release image;
-the current mandatory recipe check must not be described as passed.
+The former static inventory contained **93 entries**, not the 98 stated in older reports. Ten mismatches
+came from setuptools’ vendored dist-info: eight packages were not independently installed; packaging
+and importlib_metadata had different active versions. The corrected contract checks **85 active
+packages** and retains all 10 vendor records separately with their metadata paths and original versions.
+The paired constraints now describe the active environment. No package was installed, removed or upgraded.
+
+A fresh `check_release_runtime.py --imports` passes all 85 identities in the unchanged c10042… SIF
+with user-site packages disabled and no test overlay. Three regression tests protect active/vendor
+separation and fail-closed version checks. This resolves the inventory defect, **not** the missing
+OCI digest, unexecuted build, whole-image equivalence or full training validation.

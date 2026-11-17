@@ -126,6 +126,19 @@ class FinalReleaseTests(unittest.TestCase):
 
 
 class RuntimeInventoryTests(unittest.TestCase):
+    def test_artifact_authority_pointers_resolve_current_manifest(self):
+        authority=json.loads((ROOT/'reproducibility/manifest.json').read_text())
+        inventory=json.loads((ROOT/'reproducibility/manifests/data_release.json').read_text())
+        pointers=[row['canonical_manifest_pointer'] for row in inventory['artifacts']
+                  if 'canonical_manifest_pointer' in row]
+        self.assertEqual(len(pointers),43)
+        for pointer in pointers:
+            value=authority
+            for token in pointer.lstrip('/').split('/'):
+                value=value[token.replace('~1','/').replace('~0','~')]
+            self.assertTrue(value)
+
+
     def test_vendored_only_packages_are_not_global_requirements(self):
         contract=json.loads((ROOT/'zero_shot/docker/frozen-runtime-packages.json').read_text())
         self.assertEqual(len(contract['packages']),85)

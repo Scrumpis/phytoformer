@@ -1,8 +1,14 @@
 # Phytoformer
 
-Phytoformer predicts plant regulatory signals from DNA sequence using Enformer representations.
-Its workflows support adapting a mammalian-pretrained model to plant genomic assays and evaluating
-how those predictions transfer across species.
+Phytoformer is an Enformer-based computational framework for plant regulatory genomics. It supports
+transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions across plant species.
+The neural-network architecture comes from [Enformer](https://doi.org/10.1038/s41592-021-01252-x),
+using Phil Wang’s [enformer-pytorch](https://github.com/lucidrains/enformer-pytorch) implementation.
+Phytoformer supplies plant data preparation, model adaptation, inference and manuscript evaluation workflows.
+
+The study evaluates mammalian-to-plant transfer, adaptation to 176 *Arabidopsis thaliana* regulatory
+tracks, and transfer to *A. lyrata*. The documented workflows and scientific evidence cover these
+species and assay settings.
 
 ## What you can do
 
@@ -57,6 +63,8 @@ figure, its scientific authority, source tables, generating code and external in
 saved-record verification, figure rendering, evaluation, inference and preprocessing/training.
 The guide provides one current builder per figure, retained numerical sources and independent regional
 evaluation, with clear boundaries between saved-source rendering and raw-input recomputation.
+See the [publication-readiness assessment](reproducibility/PUBLICATION_READINESS.md) for current access
+requirements and the scope of demonstrated reproduction.
 
 ## Documentation and development
 

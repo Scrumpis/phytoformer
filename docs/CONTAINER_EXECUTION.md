@@ -47,8 +47,7 @@ until that open font is supplied by the plotting environment; the unbuilt plots 
 For synthetic tests only, `PHYTOFORMER_PLOT_FONT="DejaVu Sans"` selected its already installed
 Matplotlib font explicitly. No font substitution or historical image modification was performed.
 
-A separate release-inventory check fails10 of98 static metadata entries in the unchanged SIF,
-including missing global packages and versions belonging to vendored distributions. This also
-happens without the test overlay. Scientific CPU tests and numerical reproduction pass; the
-release-image active-package inventory needs correction before candidate build certification.
-No historical package versions or image bytes were changed.
+The corrected release-runtime check passes85 active distribution identities in this unchanged SIF.
+The10 former mismatches were setuptools vendored metadata, recorded separately rather than installed
+as global packages. See [the inventory correction](../containers/BUILDING.md#active-inventory-correction).
+This metadata repair does not identify the historical OCI source or validate a newly built image.

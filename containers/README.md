@@ -9,7 +9,7 @@ Immutable source OCI digests remain unrecovered; no arbitrary rebuild is claimed
 | Image role | Canonical recipe | Build context | Evidence / blocker |
 |---|---|---|---|
 | Preprocess | `preprocess/docker/basenji-preprocess/Dockerfile` | `preprocess/docker` | Includes sibling `basenji_minimal/`; building from the recipe directory alone misses COPY inputs. Missing bwa-mem2; floating scientific dependencies; two historical SIF hashes |
-| Model | `zero_shot/docker/Dockerfile.release` | `zero_shot/docker` | Requires verified immutable OCI counterpart of HPC-tested SIF; runtime preserves all 98 recorded versions; optional HDF5/test layers. Original Dockerfile unchanged; new build pending |
+| Model | `zero_shot/docker/Dockerfile.release` | `zero_shot/docker` | Requires verified immutable OCI counterpart of HPC-tested SIF; runtime preserves all 85 active versions; optional HDF5/test layers. Original Dockerfile unchanged; new build pending |
 | Plots | `plots/Dockerfile` | `plots` | Historical R4.3.3/Bioconductor smoke; packages/base not locked to immutable build artifacts; mixed Python/R figure chain |
 | Metadata acquisition | `preprocess/docker/geoquery/Dockerfile` | `preprocess/docker/geoquery` | Existing separate R/GEOquery tool; preserve while acquisition dependencies are reconciled; no automatic extra GHCR image |
 
@@ -60,19 +60,22 @@ a different SIF file even for the same OCI source. Extend mounts explicitly for 
 writable output directory. Preprocessing/plots use the same pattern without GPU flags.
 No OCI pull/conversion/build or GPU command was run in this task.
 Detailed runtime/analysis/test targets, dependency roles and exact verification commands are in
-[CONTAINER_COMMANDS.md](BUILDING.md). PyYAML 6.0.3 is
+[build and verification commands](BUILDING.md). PyYAML 6.0.3 is
 a frozen production dependency; h5py is optional for the core model path, required by HDF5 workflows;
 pytest is test-only. Source CI's separate PyYAML 6.0.2 pin is not the scientific runtime.
 
 See [execution evidence](../docs/CONTAINER_EXECUTION.md), [testing](../docs/TESTING.md), and
 [release gate](../docs/PUBLIC_DISTRIBUTION.md).
 
-## Active inventory discrepancy
+## Active inventory correction
 
-The existing98-entry static inventory is not an accurate active-distribution contract. A fresh check
-in the unchanged SIF fails10 entries even without test tooling: recorded versions/missing global
-packages originate in vendored dist-info (notably setuptools/pip tooling). All corresponding scientific
-execution used the same SIF identity; no dependencies were installed or upgraded to pass this check.
-`frozen-runtime-packages.json`, constraints and the candidate recipe are preserved unchanged.
-Reconcile active versus vendored metadata explicitly before building or certifying a release image;
-the current mandatory recipe check must not be described as passed.
+The former static inventory contained **93 entries**, not the 98 stated in older reports. Ten mismatches
+came from setuptools’ vendored dist-info: eight packages were not independently installed; packaging
+and importlib_metadata had different active versions. The corrected contract checks **85 active
+packages** and retains all 10 vendor records separately with their metadata paths and original versions.
+The paired constraints now describe the active environment. No package was installed, removed or upgraded.
+
+A fresh `check_release_runtime.py --imports` passes all 85 identities in the unchanged c10042… SIF
+with user-site packages disabled and no test overlay. Three regression tests protect active/vendor
+separation and fail-closed version checks. This resolves the inventory defect, **not** the missing
+OCI digest, unexecuted build, whole-image equivalence or full training validation.

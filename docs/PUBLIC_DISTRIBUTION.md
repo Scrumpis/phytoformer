@@ -23,9 +23,16 @@ this simplification does not rewrite history or claim their GitHub object deleti
    results and any future genome/annotation redistribution. Full external inputs remain provider links.
 4. Reconcile the existing private Zenodo record/version/file metadata and populate actual immutable
    download URLs in the [data inventory](../reproducibility/manifests/data_release.json).
-5. Validate and publish the intended immutable OCI environments separately, then review actual CI
-   on the integrated source and approve repository visibility. Both repositories remain private.
+5. Supply and test an accessible, provenance-matched execution route. Versioned OCI publication is one
+   option, not a journal-mandated registry requirement; the current recipes remain unbuilt candidates.
+   Review actual CI on the integrated source and approve repository visibility separately. Both repositories remain private.
 
 See [licensing](LICENSING.md), [model provenance](MODEL_PROVENANCE.md),
 [data access](DATA_DISTRIBUTION.md) and [reproduction status](../reproducibility/README.md).
 No local test, source export or historical object check substitutes for these author decisions.
+
+[The current publication assessment](../reproducibility/PUBLICATION_READINESS.md) supersedes older
+release-gate interpretations. Current-tree exclusions do not clear all historical content. The fresh
+local reachable-history screen found no proprietary font programs or bounded credential-pattern matches;
+internal historical records still need owner disclosure/redistribution review. This is not evidence
+that all historical records are prohibited, nor authorization for another history rewrite.

@@ -57,9 +57,13 @@ passed previously; no new training, whole-genome inference or GPU work was run f
 additionally checks recorded execution-relative originals without restoring root aliases. The default
 command verifies current saved records only. Historical `original` fields remain unchanged.
 
-Current local results:265 scientific CPU tests passed with zero failures/skips;38 source/release
-tests and3 integration contracts passed. All9 figures rendered in the mapped environments.
-The existing98-entry release-runtime metadata check failed10 entries; see the explicit
-[active-inventory discrepancy](../containers/BUILDING.md#active-inventory-discrepancy).
-The missing-Liberation probe also fails clearly in the frozen model SIF; explicit installed-font
-selection and the no-substitution failure path are tested. No new image build or Actions run is claimed.
+The simplification phase reported 265 scientific CPU tests, 38 source/release tests and 3 integration
+contracts passing, plus all 9 figures rendered in their mapped environments. Those scientific/rendering
+receipts were inspected, not rerun wholesale for the publication audit. The new metadata-only correction
+has 42 passing source/release tests (including 3 inventory and 1 authority-pointer regression), 3 passing integration contracts and
+85 passing active runtime identities/imports in the unchanged SIF. The [readiness report](../reproducibility/PUBLICATION_READINESS.md#8-changes-and-validation)
+separates freshly executed checks from prior scientific/H200 evidence.
+
+The model SIF’s missing-Liberation probe fails clearly; this is a public-preview plotting dependency,
+not a failed model calculation. The plots candidate installs it. Exact manuscript fonts remain external.
+No new image build, GPU test or GitHub Actions execution is claimed.

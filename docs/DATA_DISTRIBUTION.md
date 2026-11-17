@@ -8,7 +8,7 @@ before creating any new record or changing the manuscript's citation. No upload 
 
 [The release artifact manifest](../reproducibility/manifests/data_release.json) lists65 exact destinations,
 byte counts, SHA-256 values, roles and identity-verification status. The fresh checks match the canonical
-full176 plant checkpoint and all seven TAIR10 dataset files. All65 selected artifact sizes and SHA-256 values now match fresh native file-verifier checks;
+full176 plant checkpoint and all seven TAIR10 dataset files. All65 selected artifact sizes and SHA-256 values matched the preceding release-preparation native file-verifier checks;
 no checkpoint was loaded and no model prediction was run. The complete historical candidate catalogue stays local.
 
 | Download group | Current measured payload | Required companion inputs |
@@ -20,7 +20,7 @@ no checkpoint was loaded and no model prediction was run. The complete historica
 
 The role `manuscript` in this manifest is a dependency inventory, **not a complete self-contained
 manuscript reproduction bundle**. The [coverage report](../reproducibility/README.md)
-and root panel registry record additional prerequisites and historical-model distinctions.
+and current manuscript manifest record additional prerequisites and historical-model distinctions.
 No A.lyrata-fine-tuned model is required for the main zero-shot transfer claim; do not deposit an unrelated
 recipient-trained checkpoint merely because an older availability statement mentioned one.
 
@@ -76,3 +76,22 @@ use `python -B tools/verify_release_artifacts.py --download --root "$PHYTOFORMER
 With the current unresolved URLs it fails before network I/O; no manual directory rearrangement is needed
 when the selected individual files become available at the declared destinations. Archive extraction is
 not automated by this file downloader.
+
+## Remaining manuscript input bundles
+
+The current manifest also links [178 original-grid Fig3a/b tracks](../reproducibility/data/fig3ab_inputs.json)
+(1,625,244,479bytes) and [62 corrected-grid Fig3c inputs](../reproducibility/data/fig3c_inputs.json)
+(722,065,477bytes). Their row identities/destinations are exact; they are not downloadable merely because
+an inventory exists. Keep original/corrected predictions separate even where basenames match. Full
+FASTA/GFF/observations need provider-specific clearance or authoritative acquisition instructions.
+The public metadata and local cached bytes for the two upstream snapshot files have now been checked;
+their revision-pinned source URLs are recorded under `upstream_model` in the existing artifact inventory.
+No private plant deposit contents or DOI-version relationships were inferred from this public check.
+
+There are305 catalog rows across the three input manifests, with overlaps. Lossless per-workflow archives
+with both archive and member checksums can avoid Zenodo’s100-file cap; compression/archived sizes remain
+unmeasured. Owner tasks: confirm the existing record’s scope/version DOI, creators and contributor roles,
+licenses/permissions per payload, embargo/reviewer access, file inventory and permanent file URLs. Link a
+versioned software deposit and research-data record without creating duplicate records for the same content.
+The [publication report](../reproducibility/PUBLICATION_READINESS.md#5-artifact-publication-inventory)
+identifies release necessity and separates access blockers from optional mirrors.

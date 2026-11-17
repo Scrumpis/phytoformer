@@ -501,5 +501,18 @@
     "fig3c_independent_math": {
       "scope": "Thirteen original independent reconstruction function ASTs preserved; hashes bound by current SHA256SUMS; primary AP only"
     }
+  },
+  "workflow_level_scope": "Existing levels A/B/C select workflow depth, not publication evidence grades; see publication_readiness.",
+  "publication_readiness": {
+    "report": "reproducibility/PUBLICATION_READINESS.md",
+    "date": "2026-11-17",
+    "basis": "Prior numerical/render receipts inspected; fresh identity, runtime and source checks distinguished in report. No model training or inference rerun.",
+    "evidence_grades": {
+      "A": "Calculation and rendering reproduced within stated input boundary",
+      "B": "Calculation reproduced; graphics differ for non-scientific reasons",
+      "C": "Artifact and provenance verified; not all calculations rerun",
+      "D": "Essential material missing"
+    },
+    "scope_warning": "Grades apply to each stated calculation boundary, not a claim of raw-read-to-trained-model reproduction."
   }
 }

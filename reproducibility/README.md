@@ -5,15 +5,15 @@ single current scientific authority: producers, expected numerical results, appr
 model identities, inputs and validations. [SHA256SUMS](SHA256SUMS) binds current sources and immutable
 references. No historical figure-revision chain or root compatibility aliases are needed.
 
-## Choose a reproduction level
+## Choose a workflow
 
-- **A — Saved sources:** verify statistics and render retained numerical/vector sources. No models or
+- **Saved sources:** verify statistics and render retained numerical/vector sources. No models or
   training are needed. This does not independently recompute predictions or experimental evaluations.
-- **B — Evaluation:** recompute metrics from frozen predictions, experimental signals, peaks and
+- **Evaluation:** recompute metrics from frozen predictions, experimental signals, peaks and
   annotations. Check every external input identity; do not substitute another prediction generation.
-- **C — Models and data:** repeat inference, preprocessing or training with the exact checkpoint,
+- **Models and data:** repeat inference, preprocessing or training with the exact checkpoint,
   upstream initialization, ordered targets, splits, configuration and scientific environment.
-  GPUs, substantial storage/time and external data are required. Training is unnecessary for level A/B.
+  GPUs, substantial storage/time and external data are required. Training is unnecessary for saved-source rendering/evaluation.
 
 ## Find a figure
 
@@ -32,7 +32,7 @@ Fig3 is the November12 freeze; ED1/2/3/4/6 are the November14 freezes. All33 app
 reference files are unchanged under `figures/*/reference/`. Frozen `analysis_records/20261022` tables
 remain reviewed supporting records, not competing authority or automatic manuscript promotion.
 
-## A: verify and render saved sources
+## Verify and render saved sources
 
 Native source/identity checks:
 
@@ -74,7 +74,7 @@ Exact publication typography needs [external licensed fonts](../docs/MANUSCRIPT_
 General-purpose public plots separately default to Liberation Sans. The R user-library and native
 export versions are additional dependencies; a newly built plots image has not been certified.
 
-## B: recompute numerical evaluations
+## Recompute numerical evaluations
 
 The current Fig3c producer was recovered from its hash-verified original source. The primary workflow
 uses both original producer mathematics and independent raw-input primitives, comparing them and
@@ -105,7 +105,7 @@ Default1000 paired candidate draws and100000 category permutations preserve the 
 these ranges describe candidate-set sensitivity, not genomic replication. Optional `--predictions`
 and `--targets` enable the distinct raw-array correlation check; saved-source success does not imply it ran.
 
-## C: inference, preprocessing and training
+## Inference, preprocessing and training
 
 Use [prediction](../zero_shot/README.md), [fine-tuning](../finetune/README.md),
 [preprocessing](../preprocess/README.md) and the retained [scientific protocols](../revalidation/README.md).
@@ -117,7 +117,7 @@ No large payloads or newly published container images are supplied in Git.
 Current inference uses corrected terminal alignment. To reproduce original Fig3a/b predictions,
 [the exact baseline inference source](analyses/fig3/inference_original_grid.py) is retained solely for
 that historical grid; it is not the recommended general-use CLI. Frozen corrected Fig3c predictions
-must never be substituted into a/b. Historical C-level shell/Slurm protocols require explicit HPC
+must never be substituted into a/b. Historical model-level shell/Slurm protocols require explicit HPC
 path/resource configuration and fresh output roots. Full-context split separation, target order,
 checkpoint selection and preprocessing identities are scientific requirements.
 
@@ -147,5 +147,12 @@ their original generation source is identified in the manifest. They were checke
 not independently rebuilt from external inputs in this pass.
 
 Concrete remaining gaps: public immutable data/model URLs; self-contained locked figure environments;
-full raw-to-figure reproduction for Fig3 vector components; independent full C-level reruns;
+full raw-to-figure reproduction for Fig3 vector components; independent full model-level reruns;
 and author/provider redistribution confirmation. These do not change the frozen scientific results.
+
+The [publication-readiness report](PUBLICATION_READINESS.md) classifies **demonstrated evidence** as
+A (full calculation/render reproduction within the stated input boundary), B (scientific calculation
+reproduced; graphics differences), C (artifact/provenance verified) or D (essential material missing).
+These evidence grades are distinct from the three workflow choices above. The manifest retains its
+existing A/B/C workflow keys for compatibility; they are not evidence grades. Exact byte identity is
+reported separately. A frozen-prediction evaluation pass does not establish inference or training reproduction.

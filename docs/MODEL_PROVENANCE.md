@@ -58,3 +58,39 @@ The initial source distribution includes no checkpoint or processed training-dat
 existing numerical reproduction records remain included. Link to the authoritative
 upstream model/provider accessions; the owner-controlled plant-data deposit remains separate.
 No model weights or datasets were downloaded, changed or uploaded in preparing these notices.
+
+## Architecture, initialization and scientific contribution
+
+Phytoformer is the framework; Enformer is the inherited architecture. The inspected model paths import
+`Enformer`, `from_pretrained` and the library’s standard `HeadAdapterWrapper`. Its plant head is a
+3072-feature Linear layer plus Softplus with 176 outputs; the default adapted embedding is taken after
+the final pointwise block. No new trunk architecture was identified. A different output head is task
+adaptation, not evidence that Enformer’s architectural innovations originate here.
+
+- **Pretrained initialization:** load the pinned EleutherAI mammalian checkpoint through enformer-pytorch.
+- **Plant fine-tuning:** train the plant head and unfrozen trunk on the frozen TAIR10 target tensor.
+- **Scratch comparison:** `revalidation/scratch_control/control.py` constructs `Enformer(config)` from
+  the upstream architecture configuration, while explicitly forbidding learned-state initialization.
+  Its selected candidate B uses a different learning rate/training ceiling from full-model fine-tuning;
+  this is the documented comparison, not an assertion of identical optimizer budgets.
+- **Cross-species application:** apply the A.thaliana-trained weights to A.lyrata without recipient weight
+  fitting. Recipient observations still inform target processing/evaluation; recipient-label-guided
+  channel selection in a separate analysis is selection adaptation, not fully label-free transfer.
+
+The contribution is the plant adaptation/experimental design and computational workflow: full-context
+split protection, ordered target construction, controlled pretrained/scratch/subset/probe comparisons,
+coordinate-safe inference, region/annotation-aware evaluation and portable provenance-bound reproduction.
+Custom scripts are implementations; they are not each claimed as novel methods. Empirical results concern
+predictive associations and the tested transfer setting, not causal regulatory mechanisms or universal
+plant/assay generalization. The [readiness report](../reproducibility/PUBLICATION_READINESS.md#2-scientific-identity-and-contributions)
+separates architectural, methodological, software and empirical contributions.
+
+## Verified upstream acquisition identity
+
+At revision `affe5713ae9017460706a44108289b13c5fee16c`, the public Hugging Face metadata matches
+`pytorch_model.bin` (1,005,149,571 bytes, SHA-256 above) and `config.json` (439 bytes,
+SHA-256 `ad7a0e07b2fe40fd4c93a8528416406b4429f303946f5a93209ef26f160a034f`).
+Both local files were freshly hashed on 2026-11-17; no weights were downloaded or loaded for that check.
+The [existing artifact inventory](../reproducibility/manifests/data_release.json) records their
+revision-pinned source URLs separately from the 65 owner-controlled payloads. Obtaining the plant model
+still requires owner-provided access; the upstream model alone does not reproduce the plant checkpoint.
