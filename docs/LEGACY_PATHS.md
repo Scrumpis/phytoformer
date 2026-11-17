@@ -1,7 +1,8 @@
 # Legacy paths and HPC migration
 
-The default checkout no longer exposes historical figure packages and launchers as root symlinks.
-Their physical targets and scientific bytes remain unchanged. The exact old-name→target map is
+The default checkout no longer exposes historical figure packages, launchers or scientific/journal records at root paths.
+Owned targets, scientific JSON and frozen source bytes remain unchanged. Human-facing analysis
+links/framing were updated separately; historical scientific explanations retain their dated bytes. The exact old-name→target map is
 [retired_root_aliases.json](reorganization/retired_root_aliases.json); the earlier
 [moves.json](reorganization/moves.json) is preserved as generation-time evidence.
 
@@ -20,13 +21,16 @@ python -B tools/legacy_paths.py --resolve publication_figures_20261005_fig3a_fin
 ```
 
 Python maintenance tools can use `tools.legacy_paths.canonical_path(repo, recorded_path)`.
+The scientific JSON files now live in `reproducibility/manifests/`, the additional-analysis index
+in `analysis_records/20261022/`, and earlier Markdown/journal records in
+`docs/reorganization/historical_root/`. Scientific JSON paths remain repository-root-relative.
 Frozen manifests retain old spellings and hashes; the crosswalk changes locations, not scientific
 identities. Ordinary structure checks still require every distributed source/result target and hash.
 An optional restored link must point to the declared target; drift/collisions fail explicitly.
 
 ## Frozen scripts and exact historical reproduction
 
-Some frozen builders concatenate root-level legacy names, and some historical Slurm scripts contain
+Frozen Figure1/Figure3/Extended Data verifiers and some scientific audit tools read root manifest names directly. Some frozen builders concatenate root-level legacy names, and some historical Slurm scripts contain
 site paths. Their original source is intentionally unchanged. Before using those scripts, make a
 **separate disposable clone/source copy**, then restore compatibility aliases there:
 
@@ -51,3 +55,8 @@ Deliberate compatibility break: direct calls such as `./run_subset_grid_lr1e-4_f
 `experiments/h2az_only/...` no longer exist in the default root. Migrate saved HPC job commands to
 their canonical paths, or opt into aliases in the disposable reproduction copy. Unknown external
 callers cannot be certified as migrated; no jobs or external workspaces were changed here.
+
+The archived publication journal is read-only historical context, not a new task log. Restoring its
+old name exposes only its previously committed bytes. Private local journal additions were preserved
+separately and are never supplied by this compatibility mechanism. New tasks follow AGENTS.md and
+the maintained task guide instead of appending to historical records.

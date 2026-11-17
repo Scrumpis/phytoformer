@@ -17,9 +17,9 @@ This is scoped access evidence, not a GitHub-wide purge claim. No further histor
 
 | Gate | Current evidence | Required action |
 |---|---|---|
-| Organization/presentation | Root aliases retired on a local review branch, owned scientific packages retained; old paths have an explicit migration map. | Review patch/root layout and validate clean source before push/merge. |
+| Organization/presentation | Remote dev includes alias retirement at `13fcda0`; root-record relocation/navigation is under separate local review, with owned packages retained. | Review patch/root layout and validate clean source before push/merge. |
 | Source tests | Local exact commands/results are recorded with the review. | Use only executed checks as evidence; synthetic/CLI checks do not certify a full pipeline. |
-| GitHub Actions | Latest authenticated API reports zero runs. Owner reports Actions has just been enabled. | Obtain an actual Source checks run and inspect its result/logs; no CI pass is claimed. Do not dispatch container builds for this check. |
+| GitHub Actions | [Source checks passed on dev `13fcda0`](https://github.com/Scrumpis/phytoformer/actions/runs/44007918364). | New local root-record changes require their own post-integration CI run; a baseline pass does not validate an unpublished revision. No container build is implied. |
 | Author rights | Apache software choice is approved; original artwork/derived-record permissions and licensed font use remain author confirmations. | Confirm ownership/provider obligations or name file-specific exceptions; see [distribution boundaries](../PUBLIC_DISTRIBUTION.md). |
 | Citation | Collective development credit, no invented release version/publication/DOI. | Approve named contributors and paper/version metadata when issuing a versioned release. |
 | Public visibility | Both repositories remain PRIVATE. | Separate explicit owner approval, then recheck anonymous access and excluded old objects. Never expose the original archive. |

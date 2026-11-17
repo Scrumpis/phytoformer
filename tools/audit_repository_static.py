@@ -64,7 +64,7 @@ def main():
         if Path(old).is_symlink() and not Path(old).exists():
             results['broken_symlinks'].append(old)
     (dest / 'static_checks.json').write_text(json.dumps(results, indent=2) + '\n')
-    manifest = json.loads(Path('CANONICAL_SCIENTIFIC_MANIFEST.json').read_text())
+    manifest = json.loads(canonical_path(ROOT, 'CANONICAL_SCIENTIFIC_MANIFEST.json').read_text())
     deps = {}
     def walk(value):
         if isinstance(value, dict):

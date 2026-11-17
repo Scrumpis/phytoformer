@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "baseline_commit": "cdacbef544cebfc02010780bba5ef4bc946fba29",
-  "purpose": "Location-only crosswalk. Frozen sources, numerical hashes and manifests retain execution-time paths. Default root aliases retired; restore only in a disposable reproduction copy.",
+  "purpose": "Location-only crosswalk for retired root aliases and records. Scientific JSON, frozen sources and recorded identities remain unchanged. Restore historical root views only in a disposable reproduction copy.",
   "aliases": [
     {
       "name": "FIG1_OBSERVED_VS_NULL_STATS_20261001",
@@ -320,6 +320,60 @@
       "target": "docs/reorganization/historical_root/PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
       "kind": "relocated_historical_document",
       "sha256": "bcae5815396352bf4a4ca171b6ac3c15497dff915f0dd7a7b6a9e10f3f2340f6"
+    },
+    {
+      "name": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+      "target": "reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json",
+      "kind": "relocated_root_record",
+      "sha256": "430fdeb7b2fcb310587a2a04b63cafb54926e762822d395b8b4dc94680ee4e8e"
+    },
+    {
+      "name": "CANONICAL_MANUSCRIPT_FIG1.json",
+      "target": "reproducibility/manifests/CANONICAL_MANUSCRIPT_FIG1.json",
+      "kind": "relocated_root_record",
+      "sha256": "a3d1a3cb18603ab46f7d6530f94537ea07eda38f9ac053a1d15a7a2b50e1e883"
+    },
+    {
+      "name": "CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json",
+      "target": "reproducibility/manifests/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json",
+      "kind": "relocated_root_record",
+      "sha256": "8731fa5d4e46c0e14f096d297f41e6383e80f5432631f29e84731d2aeeca0f8e"
+    },
+    {
+      "name": "CANONICAL_SCIENTIFIC_MANIFEST.md",
+      "target": "docs/reorganization/historical_root/CANONICAL_SCIENTIFIC_MANIFEST.md",
+      "kind": "relocated_root_record",
+      "sha256": "fb12944884ce4e34a0dc83c117b10c2eb0b48d4caa45e62293018ae68028aa1c"
+    },
+    {
+      "name": "CANONICAL_MANUSCRIPT_FIG1.md",
+      "target": "docs/reorganization/historical_root/CANONICAL_MANUSCRIPT_FIG1.md",
+      "kind": "relocated_root_record",
+      "sha256": "434d779751b23158861010fa5f882078c6f4734e6ef46105a5bb0bbb397595cd"
+    },
+    {
+      "name": "CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md",
+      "target": "docs/reorganization/historical_root/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md",
+      "kind": "relocated_root_record",
+      "sha256": "55b7b7719baace7c4e9f833ef0c5549307082aad9b68dabb3fa4bc09882f3c33"
+    },
+    {
+      "name": "CURRENT_ANALYSIS_RESULTS.json",
+      "target": "analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.json",
+      "kind": "relocated_root_record",
+      "sha256": "13c85d445148cc2d0ab58e52fb911068ea88997cea836e8af5ae3aa007d5a511"
+    },
+    {
+      "name": "CURRENT_ANALYSIS_RESULTS.md",
+      "target": "analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.md",
+      "kind": "relocated_root_record",
+      "sha256": "2a1498218a36321be377aaff1c3b20c14efc97b85f50a433376220232dd9f88c"
+    },
+    {
+      "name": "PUBLICATION_STATUS.md",
+      "target": "docs/reorganization/historical_root/PUBLICATION_STATUS.md",
+      "kind": "relocated_root_record",
+      "sha256": "d3f14a34d21a5c999118414f5dddf00319d5dccde55aac3ca94fdf810bb1618b"
     }
   ],
   "moved_documents": [
@@ -334,6 +388,70 @@
       "new_path": "docs/reorganization/historical_root/PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
       "sha256": "bcae5815396352bf4a4ca171b6ac3c15497dff915f0dd7a7b6a9e10f3f2340f6",
       "bytes": 16612
+    },
+    {
+      "old_path": "CANONICAL_SCIENTIFIC_MANIFEST.json",
+      "new_path": "reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json",
+      "sha256": "430fdeb7b2fcb310587a2a04b63cafb54926e762822d395b8b4dc94680ee4e8e",
+      "bytes": 457800,
+      "preserved_source_sha256": "430fdeb7b2fcb310587a2a04b63cafb54926e762822d395b8b4dc94680ee4e8e"
+    },
+    {
+      "old_path": "CANONICAL_MANUSCRIPT_FIG1.json",
+      "new_path": "reproducibility/manifests/CANONICAL_MANUSCRIPT_FIG1.json",
+      "sha256": "a3d1a3cb18603ab46f7d6530f94537ea07eda38f9ac053a1d15a7a2b50e1e883",
+      "bytes": 1150,
+      "preserved_source_sha256": "a3d1a3cb18603ab46f7d6530f94537ea07eda38f9ac053a1d15a7a2b50e1e883"
+    },
+    {
+      "old_path": "CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json",
+      "new_path": "reproducibility/manifests/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json",
+      "sha256": "8731fa5d4e46c0e14f096d297f41e6383e80f5432631f29e84731d2aeeca0f8e",
+      "bytes": 1474,
+      "preserved_source_sha256": "8731fa5d4e46c0e14f096d297f41e6383e80f5432631f29e84731d2aeeca0f8e"
+    },
+    {
+      "old_path": "CANONICAL_SCIENTIFIC_MANIFEST.md",
+      "new_path": "docs/reorganization/historical_root/CANONICAL_SCIENTIFIC_MANIFEST.md",
+      "sha256": "fb12944884ce4e34a0dc83c117b10c2eb0b48d4caa45e62293018ae68028aa1c",
+      "bytes": 4312,
+      "preserved_source_sha256": "fb12944884ce4e34a0dc83c117b10c2eb0b48d4caa45e62293018ae68028aa1c"
+    },
+    {
+      "old_path": "CANONICAL_MANUSCRIPT_FIG1.md",
+      "new_path": "docs/reorganization/historical_root/CANONICAL_MANUSCRIPT_FIG1.md",
+      "sha256": "434d779751b23158861010fa5f882078c6f4734e6ef46105a5bb0bbb397595cd",
+      "bytes": 1699,
+      "preserved_source_sha256": "434d779751b23158861010fa5f882078c6f4734e6ef46105a5bb0bbb397595cd"
+    },
+    {
+      "old_path": "CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md",
+      "new_path": "docs/reorganization/historical_root/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md",
+      "sha256": "55b7b7719baace7c4e9f833ef0c5549307082aad9b68dabb3fa4bc09882f3c33",
+      "bytes": 1126,
+      "preserved_source_sha256": "55b7b7719baace7c4e9f833ef0c5549307082aad9b68dabb3fa4bc09882f3c33"
+    },
+    {
+      "old_path": "CURRENT_ANALYSIS_RESULTS.json",
+      "new_path": "analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.json",
+      "sha256": "13c85d445148cc2d0ab58e52fb911068ea88997cea836e8af5ae3aa007d5a511",
+      "bytes": 3085,
+      "preserved_source_sha256": "13c85d445148cc2d0ab58e52fb911068ea88997cea836e8af5ae3aa007d5a511"
+    },
+    {
+      "old_path": "CURRENT_ANALYSIS_RESULTS.md",
+      "new_path": "analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.md",
+      "sha256": "2a1498218a36321be377aaff1c3b20c14efc97b85f50a433376220232dd9f88c",
+      "bytes": 5400,
+      "preserved_source_sha256": "7451c77075ab9b32f0332e1e6f061dc7eca532a890ac7fa25c39a24b8bcfa80c",
+      "editorial_changes": "Relative links and dated framing only; numerical text and scientific conclusions retained"
+    },
+    {
+      "old_path": "PUBLICATION_STATUS.md",
+      "new_path": "docs/reorganization/historical_root/PUBLICATION_STATUS.md",
+      "sha256": "d3f14a34d21a5c999118414f5dddf00319d5dccde55aac3ca94fdf810bb1618b",
+      "bytes": 761635,
+      "preserved_source_sha256": "d3f14a34d21a5c999118414f5dddf00319d5dccde55aac3ca94fdf810bb1618b"
     }
   ],
   "retired_nonsoftware_documents": [

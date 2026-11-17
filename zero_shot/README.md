@@ -1,13 +1,17 @@
 # Zero-shot prediction and evaluation
 
+[Project](../README.md) · [Installation](../docs/INSTALLATION.md) · [Manuscript reproduction](../reproducibility/README.md)
+
 Predict per-track BigWigs from a genome using a compatible fine-tuned checkpoint or the mammalian
 base model. No TFRecord preparation is needed for inference. Compare those predictions with
 experimental tracks using `eval_zero_shot.py`.
 
 Required inputs: FASTA, ordered Basenji-style target metadata, compatible checkpoint and pinned
 Enformer base snapshot. Select the model image using [installation](../docs/INSTALLATION.md).
-For the released plant head, the target order must match all176 outputs. A channel index is a model
+For the recorded plant head, the target order must match all176 outputs. A channel index is a model
 output identity, not an interchangeable experimental assay label.
+
+## Run
 
 From repository root, with `INPUTS`, `OUTPUTS` and `MODEL_SIF` set:
 

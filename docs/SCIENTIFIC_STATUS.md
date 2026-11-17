@@ -9,8 +9,8 @@ Classification is scientific ownership, not a claim that every file in a directo
 The manifest and `docs/reorganization/inventory.json` distinguish approved, inferred and unknown uses.
 
 - **Manuscript:** current Figure3 is the November12 freeze, preserving historical a/b and corrected
-  annotation-aware c prediction generations. ED1/2/3/4/6 are the November14 freezes; the root scientific
-  manifest binds the current panels. This documentation does not change scientific approval or outputs.
+  annotation-aware c prediction generations. ED1/2/3/4/6 are the November14 freezes; the [scientific
+  manifest](../reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json) binds the current panels. This documentation does not change scientific approval or outputs.
 - **Current research:** H2A.Z and seed repeats are reviewed numerical results and appear in the
   newly accessible draft. Their registry still says supplementary candidates; this cleanup does not
   silently promote additional artwork or replace approved checkpoints. Donor and runtime supplements
@@ -23,7 +23,7 @@ The manifest and `docs/reorganization/inventory.json` distinguish approved, infe
   independent current canonical role was not established. No implication of scientific invalidity.
 - **Shared / mixed-age evidence:** training, preprocessing, inference, scoring, plots and revalidation
   remain in place to preserve imports/build contexts. A similarly named legacy launcher is not a
-  substitute for a manifest-linked command. No Borzoi implementation was located by filename search.
+  substitute for a manifest-linked command.
 
 Original tracked/untracked/ignored state, byte sizes, hashes and classification rationale are in
 `docs/reorganization/`. Generated logs and arrays are not canonical source; failed runs remain visible.

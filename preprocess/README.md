@@ -1,5 +1,7 @@
 # Preprocessing
 
+[Project](../README.md) · [Installation](../docs/INSTALLATION.md) · [Manuscript reproduction](../reproducibility/README.md)
+
 Convert curated public accessions into replicate-average signal BigWigs and leakage-safe TFRecords.
 If you already have TFRecords, go directly to [fine-tuning](../finetune/README.md).
 If you need predictions from a genome, start at [zero-shot](../zero_shot/README.md).

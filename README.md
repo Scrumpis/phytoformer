@@ -1,15 +1,15 @@
 # Phytoformer
 
-Phytoformer predicts plant regulatory signals from DNA sequence using representations learned
-by Enformer. It provides workflows for adapting a mammalian-pretrained model to plant genomic
-assays and evaluating how those predictions transfer across species.
+Phytoformer predicts plant regulatory signals from DNA sequence using Enformer representations.
+Its workflows support adapting a mammalian-pretrained model to plant genomic assays and evaluating
+how those predictions transfer across species.
 
-Use Phytoformer to:
+## What you can do
 
-- **Predict regulatory signal** along a reference genome, with per-track BigWig outputs.
-- **Fine-tune on plant data** using processed TFRecords and ordered assay metadata.
-- **Evaluate cross-species transfer**, including zero-shot predictions and annotation-aware comparisons.
-- **Reproduce the manuscript** from recorded datasets, model identities, numerical results and figure sources.
+- **Predict genomic signal tracks** from a reference genome and compatible model, with per-track BigWig output.
+- **Fine-tune on plant data** using processed TFRecords, ordered assay targets and held-out splits.
+- **Evaluate cross-species transfer** against experimental signal and annotation-aware regions.
+- **Reproduce manuscript analyses** using recorded model/data identities, numerical results and figure sources.
 
 ## Installation
 
@@ -18,16 +18,16 @@ git clone https://github.com/Scrumpis/phytoformer.git
 cd phytoformer
 ```
 
-Scientific workflows use stage-specific Singularity/Apptainer or Docker environments. Follow the
-[installation guide](docs/INSTALLATION.md) to select the appropriate runtime and configure input
-and output paths. Public image and plant model/data download links are still being finalized;
-the guide describes the existing environments and current access options.
+Scientific scripts run in the recorded Singularity/Apptainer or Docker environment for their stage.
+The [installation guide](docs/INSTALLATION.md) explains runtime selection and input/output mounts.
+Public plant model/data downloads and verified versioned images are still being prepared;
+[model and data access](docs/DATA_DISTRIBUTION.md) describes the current artifact inventory.
 
-## Getting started
+## Quick start
 
-If you already have a genome and a compatible checkpoint, start with
-[prediction](zero_shot/README.md). You do not need to repeat preprocessing.
-To inspect prediction options without loading model weights, set `MODEL_SIF` to your model image:
+With a genome and compatible checkpoint, start at [prediction](zero_shot/README.md);
+preprocessing is not required. To inspect the interface without loading weights or requiring a GPU,
+set `MODEL_SIF` to the identified model environment:
 
 ```bash
 export MODEL_SIF=/path/to/verified-model.sif
@@ -35,31 +35,37 @@ singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
   "$MODEL_SIF" python zero_shot/run_zero_shot.py --help
 ```
 
-The prediction guide provides the runnable command and explains the required FASTA, checkpoint,
-upstream model snapshot and target/channel order. If your data are already TFRecords, go directly
-to [fine-tuning](finetune/README.md).
+This checks CLI startup; it is not an inference demonstration. The prediction guide gives the
+command and required FASTA, checkpoint, upstream snapshot and target order. With your own processed
+TFRecords, go directly to [fine-tuning](finetune/README.md).
 
-## Workflows and documentation
+## Workflows
 
 - [Prediction and zero-shot evaluation](zero_shot/README.md)
-- [Fine-tuning and held-out evaluation](finetune/README.md)
-- [Preprocessing sequencing data and signal tracks](preprocess/README.md)
-- [Annotation-aware evaluation and signal retrieval](annotation/README.md)
-- [Model and data access](docs/DATA_DISTRIBUTION.md)
-- [Manuscript reproducibility](reproducibility/README.md)
+- [Plant fine-tuning and held-out evaluation](finetune/README.md)
+- [Preprocessing accessions and signal tracks](preprocess/README.md)
+- [Annotation-aware evaluation and retrieval](annotation/README.md)
+- [Plotting](plots/README.md)
 
-Each stage describes its inputs, commands and outputs. The [repository map](docs/REPOSITORY_MAP.md)
-locates maintained software, frozen manuscript packages and historical material. Developer guidance
-and test commands are in [CONTRIBUTING.md](CONTRIBUTING.md).
+Each stage documents inputs, entry points, outputs and prerequisites. You can enter at the stage
+your data support instead of following the entire pipeline.
 
-## Manuscript and citation
+## Manuscript reproducibility
 
-The [reproduction guide](reproducibility/README.md) connects manuscript analyses to their numerical
-records and figure sources. Citation metadata is maintained in [CITATION.cff](CITATION.cff);
-the manuscript citation will be added when available. Record the software commit and model/data
-version used in your analysis.
+[Start with the reproduction guide](reproducibility/README.md) to locate each main/Extended Data
+figure, its scientific authority, source tables, generating code and external inputs. It distinguishes
+saved-record verification, figure rendering, evaluation, inference and preprocessing/training.
+Frozen results and historical prediction generations remain identifiable without rerunning them.
 
-## License
+## Documentation and development
 
-Original Phytoformer software is licensed under [Apache-2.0](LICENSE).
-See [NOTICE](NOTICE) and [third-party licensing](docs/LICENSING.md) for dependency and asset terms.
+The [repository map](docs/REPOSITORY_MAP.md) separates maintained software, manuscript records and
+historical material. See [contributing](CONTRIBUTING.md) and [testing](docs/TESTING.md) for development,
+and [the task guide](docs/AGENT_GUIDE.md) for code ownership, scientific safeguards and repository skills.
+
+## Citation and license
+
+Use [CITATION.cff](CITATION.cff) for current software citation metadata; the manuscript citation will
+be added when available. Record the software commit and model/data version used in your analysis.
+Original Phytoformer software is [Apache-2.0](LICENSE). [NOTICE](NOTICE) and
+[licensing boundaries](docs/LICENSING.md) describe third-party code, model and asset terms.

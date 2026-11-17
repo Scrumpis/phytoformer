@@ -33,3 +33,10 @@ Frozen builders/manifests retain their original spelling and bytes; the
 [legacy migration guide](docs/LEGACY_PATHS.md) provides explicit compatibility in a separate copy.
 Preserve old figures, source tables, numerical arrays and provenance. A superseded presentation can
 still be a required build dependency. No scientific module is changed by alias retirement.
+
+## Development navigation
+
+[The task guide](docs/AGENT_GUIDE.md) locates inference, preprocessing, model-extension contracts,
+scientific review and repository skills. [Reproduction](reproducibility/README.md) routes current
+figures; dated journals are optional historical context, not task prerequisites. Keep private task
+notes local and document lasting interfaces in their owned guides. Do not append to archived journals.

@@ -1,68 +1,68 @@
-# Agent guide
+# Developer and agent task guide
 
-Read root `AGENTS.md`, current publication status and the repository map. Choose a named claim
-and trace its manifest entry before editing. Repository skills are at `skills/*/SKILL.md`:
-usage, development, manuscript reproduction, auditing and scientific challenge.
+Read [AGENTS.md](../AGENTS.md) and select a workflow from the [repository map](REPOSITORY_MAP.md).
+The same source and review rules apply to human contributors and coding agents. No chronological
+publication log or provider-specific installation is required to understand the project.
 
-The preferred `.agents/skills/` destination is **blocked by this session's explicitly read-only
-`.agents/` permission rule**. No bypass or permission change was attempted. Skills are supplied in
-`skills/` for manual loading; an authorized maintainer can later copy them into `.agents/skills/`.
-Claude Code and other agents can read these same files directly and use `AGENTS.md` as project
-guidance; automatic skill discovery is not claimed. No provider-specific config was overwritten.
+## Find the implementation
 
-For computational work, first follow [container execution](CONTAINER_EXECUTION.md) and the named
-workflow README. Use the documented SIF on HPC; use its corresponding immutable OCI image on a
-workstation. Do not silently fall back to host Python/Conda or build an unrelated environment when a
-supported image exists. The Enformer SIF is pending release validation against the maintainer's
-updated Dockerfile. CLI `--help` can import heavyweight dependencies, so run it inside the mapped
-image. Run `python tools/validate_repository_structure.py` for the explicitly portable source/layout
-check; that utility is not a scientific workflow or substitute for the container test suite.
-Use the report's command log for tested scope. Reproduction and independent validation are distinct:
-matching an archived table cannot alone establish correct target geometry or absence of leakage.
+| Task | Maintained entry point / contract |
+|---|---|
+| Inference and terminal geometry | `zero_shot/run_zero_shot.py`; tests in `tests/publication_readiness/` |
+| Training and held-out evaluation | `finetune/finetune_enformer.py`, `eval_enformer.py`, `training_utils.py` |
+| Metadata, coverage and TFRecords | `preprocess/scripts/` and its recorded Basenji runtime |
+| Signal retrieval and annotation metrics | `annotation/`; manuscript regional AP has its own named audit producer |
+| New public plots | `plots/run_public_plot.R`; frozen builders remain in manuscript packages |
+| Source layout and historical paths | `tools/validate_repository_structure.py`, `tools/legacy_paths.py` |
 
-Deliver a concise account of changes, scientific implications, executed commands, failures, inaccessible
-dependencies and next actions. Append substantive work to `PUBLICATION_STATUS.md`.
+For a new model implementation, first identify the stage's input/target/output contracts and add an
+explicit adapter beside that stage's maintained code. Keep model-specific context width, crop, bins,
+head activation and checkpoint format explicit. Do not change the existing implementation or introduce
+a packaging hierarchy merely to anticipate another model. No additional architecture is implemented here.
 
-## Verified discovery limitation
+## Scientific review
 
-The directory has UNIX mode0555 and the session explicitly grants `.agents/` read-only access.
-The available writable roots are this repository (excluding protected paths) and `/tmp`; no authorized
-user-scoped discovery location is writable here. No chmod, protected-directory write, or installation
-over an existing skill was attempted. Codex supports repository `.agents/skills`, user
-`$HOME/.agents/skills`, and symlinked skill folders according to the
-[official local skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
-Those are documentation-supported locations, not verified automatic discovery in this session.
-Use the five explicit file paths in root AGENTS.md. All five frontmatters and referenced operations
-were validated; see docs/FINAL_INTEGRATION_AUDIT.md.
+Trace a named claim through assembly, coordinates, split population, preprocessing, target order,
+model/head/checkpoint, metric and source artwork before changing it. Validate separation at the full
+input-context width. Test crop/bin orientation, reverse-complement augmentation/TTA, chromosome
+names, constant/nonfinite tracks, strict loading and a single intended activation. Distinguish pooled
+correlations, per-track summaries and replicate-level uncertainty. A. lyrata label-guided channel
+selection is target-species adaptation of selection even when weights are zero-shot.
 
-Test-tool versions are declared in `reproducibility/requirements-audit.txt`. The executed audit used
-the existing scientific environment plus inherited HPC pytest; a clean environment build is not certified.
-Inspect recorded runtime versions and use an isolated environment for future dependency resolution.
+[Manuscript reproduction](../reproducibility/README.md) identifies current approvals and old lineages.
+Figure3's November12 freeze and the November14 ED freezes supersede older explanatory Markdown;
+the scratch-comparison directory historically named ED2 is current ED5. Preserve scientific JSON,
+SHA inventories, original/corrected prediction grids and frozen source bytes. When a historical script
+needs root paths, use [explicit compatibility](LEGACY_PATHS.md) in a disposable copy, never the original
+scientific workspace. Some renderers write beside inputs; output arguments alone do not protect them.
 
-## Installation from a fresh clone
+## Execution and tests
 
-Manual loading works immediately from a clone: read the five `skills/*/SKILL.md` paths listed in
-AGENTS.md while working at the repository root. No generated or external data are needed to read them.
-For an ordinary writable clone, an authorized maintainer can install without overwriting an existing
-skill by copying each directory into `.agents/skills/<name>`. For example, from repository root:
+Follow [container execution](CONTAINER_EXECUTION.md) and the stage README before importing scientific
+code or even requesting a heavyweight CLI's help. Use the provenance-matched SIF on HPC or its verified
+OCI counterpart; missing runtimes are a reported boundary, not permission to build an unrelated host
+environment. Frozen SIF smoke evidence does not validate newly built release candidates.
 
-```bash
-python - <<'PY'
-from pathlib import Path
-import shutil
-destination = Path('.agents/skills')
-sources = sorted(Path('skills').glob('phytoformer-*'))
-assert len(sources) == 5
-assert all(not (destination / p.name).exists() and not (destination / p.name).is_symlink()
-           for p in sources), 'Refusing to overwrite installed skills'
-destination.mkdir(parents=True, exist_ok=True)
-for source in sources:
-    shutil.copytree(source, destination / source.name)
-PY
-```
+For source/path work run the [dataset-free checks](TESTING.md). For a scientific change, audit first
+unless implementation is explicitly authorized, state expected behavior independently, add a detecting
+test, then run narrow and broader checks in the proper runtime. Report actual results and external
+data/GPU/container requirements separately; saved outputs are not independent reproduction evidence.
 
-The same copy procedure is validated into a temporary installation directory during integration;
-the protected `.agents/` directory in this worktree is unchanged. Actual client discovery/activation
-must be checked in the receiving client, using its skill selector. File/frontmatter checks do not
-prove discovery. Supported locations and symlinks were rechecked against the
-[official local-skill documentation](https://learn.chatgpt.com/docs/build-skills) on October 24.
+## Task-specific skills and records
+
+Skills are ordinary repository files; load the appropriate one directly:
+
+- [Usage](../skills/phytoformer-usage/SKILL.md)
+- [Development](../skills/phytoformer-development/SKILL.md)
+- [Reproduction](../skills/phytoformer-reproduction/SKILL.md)
+- [Audit](../skills/phytoformer-audit/SKILL.md)
+- [Challenge/negative controls](../skills/phytoformer-challenge/SKILL.md)
+
+File/frontmatter validation does not claim automatic client discovery. No changes to `.agents/`,
+`.codex/`, client settings or global packages are needed for manual use.
+
+Document durable interfaces and scientific decisions in their owned guides/approved records. Keep
+transient task reports, private paths and credentials in ignored local storage. The complete local
+development journal was preserved privately; its previously committed bytes are retained as a
+[historical journal](reorganization/historical_root/PUBLICATION_STATUS.md), not an active authority or
+mandatory task log. Do not append new tasks to that frozen historical document.

@@ -1,7 +1,9 @@
 > Current repository presentation update: the private GitHub transition is complete; use the
 > [current release gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md),
 > [repository map](REPOSITORY_MAP.md) and [legacy-path migration](LEGACY_PATHS.md).
-> Earlier dated findings below remain historical audit evidence, not new scientific conclusions.
+> Scientific authority is now under `reproducibility/manifests/`; root paths in the dated evidence
+> resolve through the existing crosswalk. Earlier findings below remain historical audit evidence,
+> not new scientific conclusions or current manuscript instructions.
 
 > Current release-preparation update (14 November 2026): use [reproduction](../reproducibility/README.md)
 > and [release report](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). Fig.3 is the November12 freeze;

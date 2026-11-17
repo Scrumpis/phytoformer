@@ -1,5 +1,7 @@
 # Fine-tuning
 
+[Project](../README.md) · [Installation](../docs/INSTALLATION.md) · [Manuscript reproduction](../reproducibility/README.md)
+
 Adapt Enformer to an ordered set of plant signal targets using prebuilt TFRecords.
 You can start here with your own processed data; [preprocessing](../preprocess/README.md) is optional
 when you already have compatible sequences, targets and leakage-safe splits.
@@ -11,6 +13,8 @@ test split. Keep each split separated at full input-context width; do not select
 Primary interfaces are `finetune_enformer.py` (training) and `eval_enformer.py` (evaluation).
 `training_utils.py` holds shared training contracts; subset study wrappers remain in
 `subset_evaluation/` and the manuscript's frozen revalidation packages.
+
+## Run
 
 From repository root, with `MODEL_SIF`, `INPUTS` and a fresh `OUTPUTS` directory set:
 

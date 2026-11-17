@@ -18,7 +18,7 @@ signatures. It does not import scientific modules or claim a full history/securi
 Artifact tests detect same-size corruption, missing identities, path traversal, escaping symlinks and
 unknown-group empty selection. Mocked download tests check preflight blocking, corruption cleanup
 and refusal to overwrite an existing mismatched file. Manifest-schema success is distinct from available/verifiable data.
-The structural checker retains the full historical move policy and source/result hashes. The
+The structural checker retains the full historical move policy and source/result hashes, including relocated root-record identities. The
 [legacy-path crosswalk](LEGACY_PATHS.md) resolves retired root aliases without requiring them in the
 default checkout. `--public-export` remains a compatible spelling of the same source check; there
 are no missing-PDF exemptions. Its local-artifact option additionally requires ignored retained
@@ -65,3 +65,16 @@ release checks; YAML parsing alone does not validate GitHub workflow semantics.
 The boundary/terminal correction, merger and permanent regression tests are approved in S commit
 `e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
 This source approval does not validate a newly built OCI image or rerun frozen manuscript results.
+
+## Authority-location checks
+
+The release suite tests literal expected locations for the relocated JSON contracts, resolution of
+the recorded additional-analysis indices, and the hash-bound historical ED2/current ED5 component.
+The source checker parses the relocated JSONs and checks maintained agent/plot guides too.
+These tests do not import scientific libraries or recompute results.
+
+Direct frozen verifiers retain root filenames in their unchanged source. Run them after explicit
+alias restoration in a disposable source copy as documented in
+[reproduction](MANUSCRIPT_REPRODUCTION.md#verify-saved-identities); default source/structure checks
+need no aliases. The older ED1 registry-equality assertion predates later promotions; the current
+combined verifier checks its preserved bytes and current pointers.

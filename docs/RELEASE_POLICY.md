@@ -8,8 +8,8 @@ The [distribution scope](PUBLIC_DISTRIBUTION.md) defines what is currently propo
 
 - `https://github.com/Scrumpis/phytoformer`: independent clean-history repository, ID 1460743453.
 - `https://github.com/Scrumpis/phytoformer-private-archive`: original repository/records, ID 920242704.
-- Both remain PRIVATE. The verified source baseline is `cdacbef` (690 commits) on main/dev.
-  Presentation changes are reviewed locally on a separate branch before push/merge.
+- Both remain PRIVATE. Main retains the accepted `cdacbef` source baseline; dev includes reviewed presentation commit
+  `13fcda0`. Further root-record/navigation edits remain on a dedicated local branch for review.
 - Main holds validated source snapshots; dev is for reviewed development. Never merge contaminated
   ancestors from an old clone. Preserve private original-history bundles and migration maps.
 

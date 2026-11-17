@@ -4,12 +4,12 @@ description: Trace and reproduce named manuscript panels from recorded evidence.
 ---
 
 Read docs/MANUSCRIPT_REPRODUCTION.md, docs/CONTAINER_EXECUTION.md and the named panel in
-CANONICAL_SCIENTIFIC_MANIFEST.json.
+reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json.
 Run canonical computational steps only in the verified workflow container: Apptainer/Singularity SIF
 on HPC or corresponding Docker/OCI image on workstations. Do not silently substitute host Python/Conda;
 if the image is unavailable or unvalidated, report that boundary. Enformer-PyTorch validation is pending
 the maintainer's updated Dockerfile.
-Use docs/reorganization/moves.json for relocated paths; aliases retain old identities. Check the recorded
+Use docs/LEGACY_PATHS.md and the existing location crosswalk; frozen source and recorded paths retain their bytes. Check the recorded
 source dataset, coordinates, splits, ordered tracks, head/checkpoint, preprocessing and metric dimensions.
 Use revalidation/PUBLICATION_COMMAND_LEDGER.md and executed run provenance, not reconstructed defaults.
 Do not run frozen builders in place. First run python analysis_records/20261022/verify_record.py and

@@ -40,7 +40,9 @@ prefer authoritative links for any future input whose redistribution terms are u
 Accepted S validation is reused, not repeated. Fast source/archive checks are independent of
 weights and large datasets. Installation/runtime guides state the existing scientific SIF mapping
 and unavailable public image/download contract; this scope does not claim a complete publicly
-downloadable reproduction bundle. No full pipeline, new image build or GitHub Actions run is asserted.
+downloadable reproduction bundle. No full pipeline or new image build is asserted. The
+[current gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md) records actual baseline source CI;
+new local changes still require their own GitHub run after integration.
 
 Before publication, confirm rights, review the current presentation/source changes and actual CI
 results, and obtain a separate visibility decision. The independent PRIVATE repository's refs and
@@ -61,3 +63,22 @@ checklist, not 2,307 infringement findings. Specific examples include the two hi
 `revalidation/fig3c_final_source_only_assessment_20261031/run/beds/complete_gene_TSS.bed`,
 `promoter_fixed500.bed` in that directory, and the existing independent-score NPZs under
 `audit/fig3c_PR_AP_candidates_20261111/source_data/`. No new permission is inferred here.
+
+## Prioritized scope recommendations (not removals)
+
+1. Keep maintained stages, tests/configuration, notices, current manuscript packages and the exact
+   source/numerical/provenance dependencies needed to explain or reproduce them.
+2. Keep useful `research/` examples and reviewed `analysis_records/` with explicit approval status;
+   they are not automatically alternative manuscript results.
+3. Before excluding any `archive/`, `audit/`, `publication_audit/` or `revalidation/` subtree, trace
+   every current panel's dependencies. Some older artwork/builders and scientific controls are required.
+   Retain those dependencies and attribution; do not remove whole directories by age or filename.
+4. Consider omitting unreferenced superseded presentations, failed/scratch explorations, internal
+   agent reports and unpromoted `triage/` material from a future source snapshot, while preserving the
+   original private archive and a file-level exclusion/retention map. This requires separate review.
+5. Keep large generated data, checkpoints and runtime images in their separately authorized deposits,
+   not Git. Derived records/artwork still require the author/provider sign-off listed above.
+
+This pass relocates root records and improves navigation; it does not implement those broader
+distribution reductions or erase earlier Git history. The historical journal's previously committed
+bytes remain version-controlled; its full locally edited continuation is preserved privately.

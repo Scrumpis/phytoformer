@@ -1,10 +1,10 @@
 # Manuscript reproduction commands and boundaries
 
-Historical root aliases are now optional. Follow [legacy-path migration](LEGACY_PATHS.md) before
+The default source tree has no root compatibility aliases. Frozen commands below require their recorded root view. Follow [legacy-path migration](LEGACY_PATHS.md) before
 running frozen builders in a disposable copy; the original sources and manifest hashes are retained.
 
 Start with [the current panel/result map and reproduction levels](../reproducibility/README.md).
-The root scientific manifest is the sole authority. Figure3 is the November12 canonical freeze;
+[The relocated scientific manifest](../reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json) is the sole cross-figure authority. Figure3 is the November12 canonical freeze;
 ED1/2/3/4/6 are the November14 freezes, and the historical scratch-comparison ED2 directory is current ED5.
 The current local Word identity and exact private submission inventory are in the release report.
 Earlier October PDFs and V1 audit hashes do not identify the latest author-edited Word bytes.
@@ -25,9 +25,16 @@ typography and [font identities](../plots/FONTS.md); the public wrapper does not
 `Rscript plots/run_public_plot.R --check-font` may run natively as a configuration-only probe,
 without loading plotting packages, reading scientific data or rendering output.
 
-Native read-only identity checks, from repository root:
+## Verify saved identities
+
+From the default repository root, run `python -B tools/validate_repository_structure.py` and
+`python -B analysis_records/20261022/verify_record.py`. They resolve historical names directly.
+
+For the exact frozen verifiers below, first use a **separate disposable copy of the same source**.
+Restore its recorded root names, then run the native read-only identity checks:
 
 ```bash
+python -B tools/legacy_paths.py --restore
 python -B analysis_records/20261022/verify_record.py
 python -B tools/validate_repository_structure.py
 python -B manuscript/figure3_canonical_20261112/code/verify_freeze.py
@@ -88,7 +95,7 @@ For levels2–4 follow the recorded commands/configs at their source:
 | Workflow | Recorded command/config authority |
 |---|---|
 | Human→plant inference/evaluation/null | `revalidation/run_fig1_human_zero_shot.sh`, canonical Fig1 source manifest and provenance |
-| Full176 fitting | `revalidation/full_176_protocol_comparison/canonical_fp16_lr2e-4.json`; selected-run logs/recorded trainer in root manifest |
+| Full176 fitting | `revalidation/full_176_protocol_comparison/canonical_fp16_lr2e-4.json`; selected-run logs/recorded trainer in the scientific manifest |
 | Subsets | `revalidation/subset_finetune_frozen_preprocessing/`; pinned trainer, nested indices and21 run manifests |
 | Probes | `revalidation/linear_probe_converged_final/`; frozen feature/cache contract and21 head checkpoints |
 | Scratch | `manuscript/publication_controls/canonical_scratch_20260909/selection.json` and selected trainer/evaluator/config |
