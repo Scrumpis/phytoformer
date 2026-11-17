@@ -3,7 +3,7 @@ name: phytoformer-audit
 description: Audit scientific correctness and provenance of a named Phytoformer result.
 ---
 
-Read AGENTS.md, PUBLICATION_STATUS.md, PUBLICATION_AUDIT.md and docs/PUBLICATION_READINESS.md.
+Read AGENTS.md, PUBLICATION_STATUS.md, docs/reorganization/historical_root/PUBLICATION_AUDIT.md and docs/PUBLICATION_READINESS.md.
 Read `docs/CONTAINER_EXECUTION.md` for the current verified image map and runtime boundaries.
 For canonical computations and tests, use the verified Apptainer/Singularity SIF on HPC or the
 corresponding Docker/OCI image on workstations. Do not silently substitute host Python/Conda; if the

@@ -3,8 +3,8 @@ import unittest
 from pathlib import Path
 import numpy as np
 
-from experiments.full176_seed_repeats.workflow import flanking_seeds, build_training_command, selected_checkpoint_from_log, matching_dataset
-from experiments.full176_seed_repeats.summarize import validate_alignment
+from research.experiments.full176_seed_repeats.workflow import flanking_seeds, build_training_command, selected_checkpoint_from_log, matching_dataset
+from research.experiments.full176_seed_repeats.summarize import validate_alignment
 
 
 class Full176SeedContract(unittest.TestCase):

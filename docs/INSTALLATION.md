@@ -1,14 +1,13 @@
 # Installation and first run
 
-Clone the source when access is available:
+Clone the source:
 
 ```bash
 git clone https://github.com/Scrumpis/phytoformer.git
 cd phytoformer
-python -B tools/check_release_source.py
 ```
 
-Python3.11+ and Bash suffice for source checks. No Python package installation is required for those
+Python 3.11+ and Bash suffice for source checks. No Python package installation is required for those
 checks. This stage-script repository has no published pip package; a packaging rewrite would not make
 its different scientific runtimes interchangeable.
 
@@ -45,3 +44,17 @@ runtime boundary to the site administrator; no host fallback is certified. If CU
 a CPU-capable command from training, which requires CUDA. For mismatched checkpoints, target order,
 chromosome names or missing input paths, resolve the input contract instead of relaxing strict loading.
 Historical Slurm resource requests are observations, not measured minimum requirements.
+
+## First command without model weights
+
+With `MODEL_SIF` set to the identified model environment, this prints the prediction interface:
+
+```bash
+singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
+  "$MODEL_SIF" python zero_shot/run_zero_shot.py --help
+```
+
+This exercises CLI startup/imports, not inference, and needs no checkpoint/data/GPU. The local release
+review executes this command in the identified SIF; no public image download is asserted. Actual
+prediction inputs and commands are in [zero_shot](../zero_shot/README.md). The
+[source testing guide](TESTING.md) covers the separate dataset-free maintenance checks.

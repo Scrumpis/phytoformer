@@ -1,3 +1,8 @@
+> Current repository presentation update: the private GitHub transition is complete; use the
+> [current release gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md),
+> [repository map](REPOSITORY_MAP.md) and [legacy-path migration](LEGACY_PATHS.md).
+> Earlier dated findings below remain historical audit evidence, not new scientific conclusions.
+
 > Current release-preparation update (14 November 2026): use [reproduction](../reproducibility/README.md)
 > and [release report](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). Fig.3 is the November12 freeze;
 > ED1/2/3/4/6 are the November14 freezes. Earlier v22/manuscript-availability findings below

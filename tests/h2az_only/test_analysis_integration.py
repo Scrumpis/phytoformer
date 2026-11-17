@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 import pyBigWig
 
-from experiments.h2az_only.analysis import analyse
-from experiments.h2az_only.prepare import sha
-from experiments.h2az_only.figure import style, figure
+from research.experiments.h2az_only.analysis import analyse
+from research.experiments.h2az_only.prepare import sha
+from research.experiments.h2az_only.figure import style, figure
 
 
 class AnalysisIntegration(unittest.TestCase):

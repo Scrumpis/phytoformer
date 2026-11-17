@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "tools", "tests/release_checks")
 DOCS = ("README.md", "CONTRIBUTING.md", "docs/INSTALLATION.md", "docs/TESTING.md",
         "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/DATA_DISTRIBUTION.md",
-        "docs/MANUSCRIPT_REPRODUCTION.md", "reproducibility/README.md", "containers/README.md",
+        "docs/MANUSCRIPT_REPRODUCTION.md", "docs/LEGACY_PATHS.md", "docs/REPOSITORY_MAP.md",
+        "docs/PUBLIC_DISTRIBUTION.md", "reproducibility/README.md", "containers/README.md",
         "preprocess/README.md", "zero_shot/README.md", "finetune/README.md", "annotation/README.md")
 SECRET = re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}"
                     rb"|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{70,}")

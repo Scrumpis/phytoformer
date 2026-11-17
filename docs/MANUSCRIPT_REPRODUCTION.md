@@ -1,5 +1,8 @@
 # Manuscript reproduction commands and boundaries
 
+Historical root aliases are now optional. Follow [legacy-path migration](LEGACY_PATHS.md) before
+running frozen builders in a disposable copy; the original sources and manifest hashes are retained.
+
 Start with [the current panel/result map and reproduction levels](../reproducibility/README.md).
 The root scientific manifest is the sole authority. Figure3 is the November12 canonical freeze;
 ED1/2/3/4/6 are the November14 freezes, and the historical scratch-comparison ED2 directory is current ED5.

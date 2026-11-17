@@ -71,6 +71,7 @@ def test_static_audit_excludes_preserved_broken_sources_but_fails_on_active_erro
     script = tmp_path/'tools/audit_repository_static.py'
     script.parent.mkdir()
     shutil.copyfile(ROOT/'tools/audit_repository_static.py', script)
+    shutil.copyfile(ROOT/'tools/legacy_paths.py', script.parent/'legacy_paths.py')
     for rel, value in [('docs/reorganization/inventory.json', []),
                        ('docs/reorganization/move_plan.json', {'local-only.log': 'retained/local-only.log'}),
                        ('CANONICAL_SCIENTIFIC_MANIFEST.json', {})]:

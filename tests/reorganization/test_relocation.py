@@ -5,14 +5,16 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+from tools.legacy_paths import canonical_path, check_aliases
 
 
 def test_all_recorded_paths_still_resolve_to_their_owned_destination():
+    check_aliases(ROOT)
     policy = {r['path']: r['disposition'] for r in json.loads((ROOT / 'docs/integration_audit/artifact_policy.json').read_text())}
     for row in json.loads((ROOT / 'docs/reorganization/moves.json').read_text()):
         if policy[row['new_path']] == 'local_external':
             continue
-        old, new = ROOT / row['old_path'], ROOT / row['new_path']
+        old, new = canonical_path(ROOT, row['old_path']), ROOT / row['new_path']
         assert new.exists(), row['new_path']
         assert old.resolve() == new.resolve(), row['old_path']
 
@@ -38,4 +40,4 @@ def test_active_artwork_root_expressions_find_historical_parent_without_running_
         repo = scope.get('REPO', scope.get('repo'))
         parent = scope.get('PARENT', scope.get('parent'))
         assert repo == ROOT
-        assert (parent / 'rows.tsv').is_file()
+        assert (canonical_path(ROOT, str(parent.relative_to(ROOT))) / 'rows.tsv').is_file()

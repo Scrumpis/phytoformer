@@ -5,6 +5,10 @@ This directory is the manuscript-specific entry point. General software remains 
 [finetune](../finetune/README.md) and [annotation](../annotation/README.md).
 Production code and frozen packages are invoked in place; no duplicate evaluation implementation is created.
 
+Frozen manifests preserve execution-time paths. Resolve old names with the
+[legacy path crosswalk](../docs/LEGACY_PATHS.md); historical builders may need explicit alias
+restoration in a disposable reproduction copy. Maintained workflows use physical stage paths.
+
 **One scientific authority:** [CANONICAL_SCIENTIFIC_MANIFEST.json](../CANONICAL_SCIENTIFIC_MANIFEST.json).
 Its panel records bind datasets, channel order, geometry, heads, checkpoints, inputs, scripts, outputs,
 statistics and limitations. Older package manifests remain generation-time evidence.

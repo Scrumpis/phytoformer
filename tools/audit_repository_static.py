@@ -8,6 +8,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legacy_paths import canonical_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,7 +70,9 @@ def main():
         if isinstance(value, dict):
             if isinstance(value.get('path'), str):
                 s = value['path']; p = Path(s)
-                deps[s] = {'exists': p.exists(), 'absolute': p.is_absolute(), 'recorded_sha256': value.get('sha256'), 'note': 'existence only; hash not reverified by availability check'}
+                recorded_absolute = p.is_absolute()
+                if not recorded_absolute: p = canonical_path(ROOT, s)
+                deps[s] = {'exists': p.exists(), 'absolute': recorded_absolute, 'recorded_sha256': value.get('sha256'), 'note': 'existence only; hash not reverified by availability check'}
             for v in value.values(): walk(v)
         elif isinstance(value, list):
             for v in value: walk(v)

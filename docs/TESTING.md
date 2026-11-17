@@ -18,10 +18,12 @@ signatures. It does not import scientific modules or claim a full history/securi
 Artifact tests detect same-size corruption, missing identities, path traversal, escaping symlinks and
 unknown-group empty selection. Mocked download tests check preflight blocking, corruption cleanup
 and refusal to overwrite an existing mismatched file. Manifest-schema success is distinct from available/verifiable data.
-The existing structural checker retains the full historical move policy and compatibility aliases.
-Use `--public-export` in the font-filtered export: only the two named historical artwork holds are
-permitted absent; scientific source hashes remain enforced.
-Its local-artifact option additionally requires ignored retained files, so it is not an ordinary PR check.
+The structural checker retains the full historical move policy and source/result hashes. The
+[legacy-path crosswalk](LEGACY_PATHS.md) resolves retired root aliases without requiring them in the
+default checkout. `--public-export` remains a compatible spelling of the same source check; there
+are no missing-PDF exemptions. Its local-artifact option additionally requires ignored retained
+files, so it is not an ordinary PR check. The two formerly held PDFs are present unchanged under
+the [distribution/author-signoff boundary](PUBLIC_DISTRIBUTION.md).
 
 [Source workflow](../.github/workflows/source-checks.yml) is read-only, time-bounded, action-SHA-pinned,
 and uses no weights, private inputs or GPU. [Container candidates](../.github/workflows/container-candidates.yml)
@@ -44,8 +46,9 @@ pytest and must remain unchanged. The user-run CPU/GPU HPC smoke profiles passed
 4.1.2, including six geometry tests, terminal merge, metadata/evaluation and strict one-context H200
 inference. See [the evidence and portable handoff](release_preparation_20261114/HPC_VALIDATION.md).
 Those bounded passes resolve HPC startup; the Codex process restriction is environment-specific.
-They do not certify the full suite or pipeline. New local-development tests are not automatically
-public release inputs; the export explicitly selects the two passed smoke tests and merge helper.
+They do not certify the full suite or pipeline. The approved S hardening and its permanent regression tests are included in the source baseline;
+the earlier two-test export selection is historical. Root-path migration tests exercise location
+resolution, conflict preflight, idempotent restoration and rollback without scientific computation.
 
 GPU and real-data tests are separate opt-in work: CUDA fixed-input smoke, compatible checkpoint loading,
 bounded BigWig inference/evaluation, dataset schema and full-context split checks, RC/cropping/bin

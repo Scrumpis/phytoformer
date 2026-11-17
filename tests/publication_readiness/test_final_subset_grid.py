@@ -7,7 +7,7 @@ from revalidation.finalize_subset_grid import expected_cells, finalize
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TOP_RUNNER = ROOT / "run_subset_grid_lr1e-4_final.sh"
+TOP_RUNNER = ROOT / "triage/unknown/launchers/run_subset_grid_lr1e-4_final.sh"
 GRID = ROOT / "revalidation" / "run_subsets_no_overlap_sequential.sh"
 TASK = ROOT / "revalidation" / "run_subset_task.sh"
 

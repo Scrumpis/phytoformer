@@ -3,6 +3,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from legacy_paths import canonical_path, check_aliases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,16 +38,14 @@ def validate(include_local_artifacts=False, root=ROOT, public_export=False):
     rows = json.loads((root/'docs/reorganization/moves.json').read_text())
     policy = {r['path']: r['disposition'] for r in json.loads((root/'docs/integration_audit/artifact_policy.json').read_text())}
     assert set(policy) == {r['new_path'] for r in rows}, 'Artifact policy does not cover every move'
-    approved_exclusions = {
-        'archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1/Fig3_heatmap_candidate.pdf',
-        'audit/fig3c_annotation_enrichment_layout_20261110/attempts/initial_layout/figures/Fig3_A.pdf',
-    } if public_export else set()
+    aliases = check_aliases(root)
+    relocations = root/'docs/reorganization/retired_root_aliases.json'
+    if relocations.exists():
+        for row in json.loads(relocations.read_text()).get('moved_documents', []):
+            assert digest(root/row['new_path']) == row['sha256'], row['new_path']
     checked = external = caches = excluded = 0
     for row in rows:
         target = root/row['new_path']
-        if row['new_path'] in approved_exclusions and not target.exists():
-            excluded += 1
-            continue
         if target.suffix == '.pyc':
             caches += 1
             continue
@@ -52,7 +54,7 @@ def validate(include_local_artifacts=False, root=ROOT, public_export=False):
             continue
         assert target.is_file(), f'Missing required file: {target}'
         assert digest(target) == expected_content(root, row), f'Changed content: {target}'
-        assert (root/row['old_path']).resolve() == target.resolve(), row['old_path']
+        assert canonical_path(root, row['old_path'], aliases=aliases).resolve() == target.resolve(), row['old_path']
         checked += 1
     for rel in ['finetune/finetune_enformer.py', 'zero_shot/run_zero_shot.py',
                 'revalidation/evaluate_publication_checkpoint.py',
@@ -61,12 +63,12 @@ def validate(include_local_artifacts=False, root=ROOT, public_export=False):
         assert (root/rel).is_file(), rel
     print(f'PASS: {checked} relocated files hashed; {external} declared local artifacts not requested; {caches} regenerable caches excluded')
     if public_export:
-        print(f'Public export: {excluded} documented historical artwork holds excluded; source hashes remain enforced')
+        print('Public source: all required scientific targets enforced; retired aliases are optional')
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--include-local-artifacts', action='store_true', help='Also hash retained ignored scientific artifacts/logs; requires full local worktree')
-    ap.add_argument('--public-export', action='store_true', help='Permit only the two documented historical PDF holds to be absent; all other source checks remain enforced')
+    ap.add_argument('--public-export', action='store_true', help='Compatibility flag for public-source validation; no scientific target exclusions')
     args = ap.parse_args()
     validate(args.include_local_artifacts, public_export=args.public_export)

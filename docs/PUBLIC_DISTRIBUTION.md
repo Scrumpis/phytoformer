@@ -6,9 +6,9 @@ and any published release remain separate owner decisions.
 
 ## Included
 
-- The accepted 689-commit, font-sanitized development history through `e1f0554`, preserving
-  authorship, dates and chronological attribution. Final licensing/documentation edits need
-  review and a separate commit before an exact final release HEAD is assigned.
+- The accepted 690-commit, font-sanitized source baseline through `cdacbef`, preserving
+  authorship, dates and chronological attribution. The private GitHub transition is complete;
+  organization/presentation changes are under separate local review before push/merge.
 - Stage scripts, shared utilities, configurations, tests, documentation, source-only candidate
   container recipes, and the existing frozen artwork/source tables/provenance records.
 - Calico/Basenji-derived preprocessing source with retained Apache notices; Phil Wang's
@@ -42,6 +42,22 @@ weights and large datasets. Installation/runtime guides state the existing scien
 and unavailable public image/download contract; this scope does not claim a complete publicly
 downloadable reproduction bundle. No full pipeline, new image build or GitHub Actions run is asserted.
 
-Before publication, confirm rights, review/commit the final notices/policy edits, and verify an
-independent new PRIVATE GitHub repository's actual refs, archives and excluded old-object access.
+Before publication, confirm rights, review the current presentation/source changes and actual CI
+results, and obtain a separate visibility decision. The independent PRIVATE repository's refs and
+excluded old-object checks have already passed the documented private-transfer verification.
 Keep the historical repository private. No successful local export alone proves GitHub cache purge.
+
+## Exact author confirmations still required
+
+- Authority to distribute retained original artwork and derived numerical/source records, including
+  contributor/institutional obligations; no blanket artwork/data grant follows from Apache software.
+- Applicable provider obligations for existing derived records (for example JGI/Phytozome-derived
+  gene/TSS/promoter BEDs and assay-derived arrays); uncertain full inputs remain authoritative links.
+- Lawful licensed font use in existing publication documents. Document-subset permission does not
+  establish acquisition rights, and standalone font binaries remain excluded.
+
+The baseline file-level review lists 1,283 artwork and 1,024 derived/provenance paths; it is a sign-off
+checklist, not 2,307 infringement findings. Specific examples include the two historical Fig.3 PDFs,
+`revalidation/fig3c_final_source_only_assessment_20261031/run/beds/complete_gene_TSS.bed`,
+`promoter_fixed500.bed` in that directory, and the existing independent-score NPZs under
+`audit/fig3c_PR_AP_candidates_20261111/source_data/`. No new permission is inferred here.

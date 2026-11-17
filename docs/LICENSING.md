@@ -49,8 +49,9 @@ acquisition. Authors must confirm licensed publication use. See Microsoft's
 No standalone proprietary font may be redistributed. Public plotting uses the existing open
 font configuration; exact manuscript typography needs the user's licensed installation.
 See [font requirements](MANUSCRIPT_REPRODUCTION.md#font-requirements). No artwork was changed.
-Original private font/history archives stay outside distribution. Old GitHub retained objects
-remain a separate server-access check before publication of an independent repository.
+Original private font/history archives stay outside distribution. The independent private repository transition and scoped old-object access checks are complete;
+see the [current gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). The original archive
+remains private; no blanket GitHub-wide cache purge is asserted.
 
 Source recipes are candidates, not certified distributed images. Any later container release
 requires its actual base/package license inventory and validation. Neither future weights/data

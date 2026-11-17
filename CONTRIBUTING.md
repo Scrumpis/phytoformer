@@ -25,3 +25,11 @@ No additional model implementation or dependency change is needed for release or
 Original software is Apache-2.0. Preserve upstream notices and review [licensing boundaries](docs/LICENSING.md)
 before adding dependencies or distributable assets. Release/upload/push actions require maintainer approval;
 see [release policy](docs/RELEASE_POLICY.md).
+
+## Paths and retained evidence
+
+Use physical stage/research paths in new code; do not add historical figure aliases back to the root.
+Frozen builders/manifests retain their original spelling and bytes; the
+[legacy migration guide](docs/LEGACY_PATHS.md) provides explicit compatibility in a separate copy.
+Preserve old figures, source tables, numerical arrays and provenance. A superseded presentation can
+still be a required build dependency. No scientific module is changed by alias retirement.

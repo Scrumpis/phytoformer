@@ -1,6 +1,6 @@
 # Phytoformer scientific software
 
-Read `PUBLICATION_STATUS.md`, `PUBLICATION_AUDIT.md`, ignored `PUBLICATION_PATHS.local.yaml`
+Read `PUBLICATION_STATUS.md`, `docs/reorganization/historical_root/PUBLICATION_AUDIT.md`, ignored `PUBLICATION_PATHS.local.yaml`
 when present, and task-specific guidance before work. Current routing is in `docs/REPOSITORY_MAP.md`;
 `CANONICAL_SCIENTIFIC_MANIFEST.json` binds panel identities. Consult
 `docs/PUBLICATION_READINESS.md` for newer draft reconciliation. Older audit headings are historical.
@@ -48,7 +48,9 @@ Dockerfile.
   follow named manifest entries, never select by filename/date alone.
 - `skills/`: repository skills; `.agents/` is read-only in this session. See agent guide.
 
-Compatibility aliases preserve old HPC references. Do not overwrite frozen files or rewrite their
+Legacy paths are recorded in `docs/reorganization/retired_root_aliases.json`. Use current physical
+paths for maintained code; historical scripts may require `tools/legacy_paths.py --restore` only in
+a disposable reproduction copy. Root aliases are no longer distributed. Do not overwrite frozen files or rewrite their
 hash records. Preserve dirty work, raw data, weights, outputs, logs and failed attempts. Do not reset,
 stash destructively, clean, commit, switch branches, push, open PRs, change external resources,
 install shared/global packages, download large inputs, or submit jobs without explicit authorization.

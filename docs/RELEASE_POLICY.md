@@ -1,32 +1,31 @@
-# Release policy and candidate notes
+# Release and versioning policy
 
-This checkout is release preparation, not an asserted v0.1.0 release. Local tags were empty at inspection.
-The owner plans to open GitHub and the existing private data/model record at preprint submission.
-No source, image or data publication is automated by the prepared workflows.
+Phytoformer separates software source, model/data artifacts and container images. Scientific changes
+require their own evidence and review; a presentation/path-only cleanup does not recompute results.
+The [distribution scope](PUBLIC_DISTRIBUTION.md) defines what is currently proposed for publication.
 
-Use semantic versions for reviewed software interfaces. Record the source commit, exact commands,
-artifact manifest hashes and environment identities for every release. Corrected scientific results require
-a separate approval/provenance record even when the software change is small. A new image build is a
-release candidate until tested against the intended workflow; it is not the historical publication runtime.
+## Repositories and branches
 
-Candidate changes in this task: concise stage guides; current figure routing; source-only CI;
-artifact identity verification with corruption/path-boundary tests; container build-only workflow;
-owner-approved Apache2.0 and third-party boundaries; data/container plans; private submission snapshot.
-No scientific implementation, checkpoint, dataset, statistic or figure was changed.
+- `https://github.com/Scrumpis/phytoformer`: independent clean-history repository, ID 1460743453.
+- `https://github.com/Scrumpis/phytoformer-private-archive`: original repository/records, ID 920242704.
+- Both remain PRIVATE. The verified source baseline is `cdacbef` (690 commits) on main/dev.
+  Presentation changes are reviewed locally on a separate branch before push/merge.
+- Main holds validated source snapshots; dev is for reviewed development. Never merge contaminated
+  ancestors from an old clone. Preserve private original-history bundles and migration maps.
 
-Before a public release, close the [release gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md):
-review Git history/private content and fonts, verify public data access and DOI type, build/test intended
-images, validate scientific tests inside them, review citation authors, and verify a clone with only public
-artifacts. Then the owner can approve a concrete release. This task creates no tags, commits or uploads.
+Private transfer verification matched all 690 accepted commit identities and scientific trees. New-repo
+old-object fetch/API/raw checks rejected the removed font programs; the owner reported both old-SHA
+archive links returned 404 with normal repository access. No GitHub-wide cache/backend purge is claimed.
 
-[CITATION.cff](../CITATION.cff) uses a conservative collective software credit rather than assigning all
-manuscript authors to software authorship. Authors should approve named software contributors and paper
-citation metadata before release. The private DOI is not asserted as an independently verified software DOI.
+## Publication gates
 
-The existing canonical GitHub repository retains its development history after a verified,
-font-binary-only history update. `dev` is the development branch; `main` remains the default
-for validated releases. Both start at cleaned commit `13842b5`. The obsolete audit branch is retired.
-Do not merge old-history clones into either branch. Standalone font programs and the two artwork
-rights holds remain excluded from review exports. This does not establish that old GitHub objects
-or archives are inaccessible. The repository remains private pending the release gate.
-Supported HPC bounded validation passed; new release-image builds/tests remain pending.
+Public visibility, tags/releases, data/DOI publication and registry pushes each need explicit owner
+approval. Choose semantic software versions when assigning a release; no version/tag is invented here.
+Record the actual source commit, tests, artifact checksums and environment identities for a release.
+Only actual CI runs may be reported as passed; local checks are not a GitHub Actions result.
+
+Original software is Apache-2.0; retained artwork/data, dependencies and weights have distinct terms.
+Author redistribution/licensed-font-use sign-off and named citation approval remain separate.
+`CITATION.cff` is conservative development metadata until those citation fields are approved.
+See the [current gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md) and
+[licensing](LICENSING.md). An unbuilt recipe is a candidate, not a validated historical image.

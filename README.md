@@ -1,51 +1,65 @@
 # Phytoformer
 
-Phytoformer adapts mammalian Enformer representations to plant regulatory signal prediction.
-Use it to predict genomic signal tracks, fine-tune on processed plant data, and evaluate transfer
-across species. Workflows remain organized by stage; enter at the stage your data support.
+Phytoformer predicts plant regulatory signals from DNA sequence using representations learned
+by Enformer. It provides workflows for adapting a mammalian-pretrained model to plant genomic
+assays and evaluating how those predictions transfer across species.
 
-The initial [distribution scope](docs/PUBLIC_DISTRIBUTION.md) is source and existing reproduction
-records. Model/data deposits and built container images are separate distributions.
+Use Phytoformer to:
 
-| Your starting point | Start here |
-|---|---|
-| Genome and compatible pretrained checkpoint | [Zero-shot prediction and evaluation](zero_shot/README.md) |
-| Processed TFRecords and ordered target metadata | [Fine-tuning](finetune/README.md) |
-| Sequencing accessions or signal BigWigs | [Preprocessing](preprocess/README.md) |
-| Predicted and experimental tracks | [Annotation and signal retrieval](annotation/README.md) |
-| Manuscript results or figure source tables | [Manuscript reproduction](reproducibility/README.md) |
+- **Predict regulatory signal** along a reference genome, with per-track BigWig outputs.
+- **Fine-tune on plant data** using processed TFRecords and ordered assay metadata.
+- **Evaluate cross-species transfer**, including zero-shot predictions and annotation-aware comparisons.
+- **Reproduce the manuscript** from recorded datasets, model identities, numerical results and figure sources.
 
-[Installation](docs/INSTALLATION.md) explains the supported container route and current limitations.
-The validated local runtimes are not yet bound to a verified public image download contract.
-No `pip install phytoformer` distribution is claimed. The stage scripts are the supported interfaces;
-a scientist with processed data can start directly with prediction or fine-tuning.
-
-The owner confirms that the [data/model Zenodo record](https://doi.org/10.5281/zenodo.20388787)
-is currently private and plans to open it with GitHub at preprint submission. Its downloadable inventory
-is not yet independently verified. See [artifact identities and distribution plan](docs/DATA_DISTRIBUTION.md).
-The recommended plant checkpoint is the validation-selected full176 seed42 model, SHA-256
-`52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`.
-
-For CPU-only source checks, with Python 3.11+ and Bash:
+## Installation
 
 ```bash
-python -B tools/check_release_source.py
-python -B tools/verify_release_artifacts.py --validate-manifest
-python -B -m unittest discover -s tests/release_checks -v
+git clone https://github.com/Scrumpis/phytoformer.git
+cd phytoformer
 ```
 
-These commands need no weights, GPU, scientific packages, or private dataset. See [testing](docs/TESTING.md)
-for the separate scientific/container checks and [contributing](CONTRIBUTING.md) before changing code.
+Scientific workflows use stage-specific Singularity/Apptainer or Docker environments. Follow the
+[installation guide](docs/INSTALLATION.md) to select the appropriate runtime and configure input
+and output paths. Public image and plant model/data download links are still being finalized;
+the guide describes the existing environments and current access options.
 
-The [scientific manifest](CANONICAL_SCIENTIFIC_MANIFEST.json) is the sole panel authority.
-Current Fig. 3 is the November 12 freeze; current ED1/2/3/4/6 are November 14 freezes.
-Fig. 3a/b and annotation-aware Fig. 3c retain distinct prediction generations.
-[Repository map](docs/REPOSITORY_MAP.md) distinguishes reusable software, manuscript packages,
-research, and preserved history. Frozen results are not regenerated in place.
+## Getting started
 
-Original software is [Apache-2.0](LICENSE), approved by the owner on November 14, 2026.
-[NOTICE](NOTICE) and [licensing boundaries](docs/LICENSING.md) describe third-party code,
-fonts, data and model obligations. Citation metadata is in [CITATION.cff](CITATION.cff);
-use a verified version DOI when the private record is opened. No public software release tag is asserted.
+If you already have a genome and a compatible checkpoint, start with
+[prediction](zero_shot/README.md). You do not need to repeat preprocessing.
+To inspect prediction options without loading model weights, set `MODEL_SIF` to your model image:
 
-Release preparation and remaining gates: [report](docs/release_preparation_20261114/PUBLIC_RELEASE_GATE.md).
+```bash
+export MODEL_SIF=/path/to/verified-model.sif
+singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
+  "$MODEL_SIF" python zero_shot/run_zero_shot.py --help
+```
+
+The prediction guide provides the runnable command and explains the required FASTA, checkpoint,
+upstream model snapshot and target/channel order. If your data are already TFRecords, go directly
+to [fine-tuning](finetune/README.md).
+
+## Workflows and documentation
+
+- [Prediction and zero-shot evaluation](zero_shot/README.md)
+- [Fine-tuning and held-out evaluation](finetune/README.md)
+- [Preprocessing sequencing data and signal tracks](preprocess/README.md)
+- [Annotation-aware evaluation and signal retrieval](annotation/README.md)
+- [Model and data access](docs/DATA_DISTRIBUTION.md)
+- [Manuscript reproducibility](reproducibility/README.md)
+
+Each stage describes its inputs, commands and outputs. The [repository map](docs/REPOSITORY_MAP.md)
+locates maintained software, frozen manuscript packages and historical material. Developer guidance
+and test commands are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Manuscript and citation
+
+The [reproduction guide](reproducibility/README.md) connects manuscript analyses to their numerical
+records and figure sources. Citation metadata is maintained in [CITATION.cff](CITATION.cff);
+the manuscript citation will be added when available. Record the software commit and model/data
+version used in your analysis.
+
+## License
+
+Original Phytoformer software is licensed under [Apache-2.0](LICENSE).
+See [NOTICE](NOTICE) and [third-party licensing](docs/LICENSING.md) for dependency and asset terms.

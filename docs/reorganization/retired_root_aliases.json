@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "cdacbef544cebfc02010780bba5ef4bc946fba29",
+  "purpose": "Location-only crosswalk. Frozen sources, numerical hashes and manifests retain execution-time paths. Default root aliases retired; restore only in a disposable reproduction copy.",
+  "aliases": [
+    {
+      "name": "FIG1_OBSERVED_VS_NULL_STATS_20261001",
+      "target": "triage/unknown/FIG1_OBSERVED_VS_NULL_STATS_20261001",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "91da4128a4606cbed129f6ae12ce3a2894210c6e"
+    },
+    {
+      "name": "PRE_TOUCH_PROVENANCE_AUDIT_20260928",
+      "target": "triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "89171313598d2ad181c32de8de33fec1d171545a"
+    },
+    {
+      "name": "experiments",
+      "target": "research/experiments",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "d17fc2c332e382709b05e7ae816a3c58d2e77e7d"
+    },
+    {
+      "name": "publication_controls",
+      "target": "manuscript/publication_controls",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "943b81d8e713cfe31b294874e71b18bae2d2516d"
+    },
+    {
+      "name": "publication_controls_20260727",
+      "target": "triage/unknown/publication_controls_20260727",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "895d83a61bc638a068db73b49906e985ac0c46fe"
+    },
+    {
+      "name": "publication_figures_20260910_scratch_comparison",
+      "target": "archive/deprecated/artwork/publication_figures_20260910_scratch_comparison",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "8dd78ae21210415a57b83e9b2a888fec20f53931"
+    },
+    {
+      "name": "publication_figures_20260914_fig1_collaborator_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260914_fig1_collaborator_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "5ff7d631b273caa4c066c29f61593b447cc09838"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_comparison_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "597f243de80e4cb6b9b1f57a6086df217011f3f6"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_dots_summary_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_summary_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "6c5cd12f18ec8b168a588c414bfbc756fd47d0c6"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_dots_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "42579dd9bfef1c826ddeacb8b43ccedcbe3de950"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_fixed_strips_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_fixed_strips_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "4ebd6ac0500f7a53e8a2faed80d4c4fe350dc495"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_horizontal_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_horizontal_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "bd858de97dd4c6a854b46504f0da9ac967425204"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_matrix_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_matrix_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "ffba31f984523db4ff414fac3b13db35459252a8"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_quantile_dots_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_quantile_dots_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "535ad55641cad0aea0a78cbc9ddae77ae57d4572"
+    },
+    {
+      "name": "publication_figures_20260923_fig1c_stacked_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20260923_fig1c_stacked_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "fe8fca26c418fc35847ddbef098775acaf8eb6c3"
+    },
+    {
+      "name": "publication_figures_20261001_fig1c_larger_wider_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261001_fig1c_larger_wider_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "47a0631801d21dc2ba3e223fbff9008c67aaf7e1"
+    },
+    {
+      "name": "publication_figures_20261004_extended_data_fig2_axes_margins_v2",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_extended_data_fig2_axes_margins_v2",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "ce98a1d4d7586d8197c6b49ff57a7d78e49e045e"
+    },
+    {
+      "name": "publication_figures_20261004_extended_data_fig2_cage_seq_v3",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_extended_data_fig2_cage_seq_v3",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "78c84fcdbcf5e5e04358cffc388660006c5fe163"
+    },
+    {
+      "name": "publication_figures_20261004_extended_data_fig2_polish_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_extended_data_fig2_polish_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "ed49609967572ba2713a38de16d0e913d9c55dc9"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_compact_key_v6",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_compact_key_v6",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "f25a6c5c7c58773415e2427f236d246b1379eb1a"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_key_alignment_v7",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_alignment_v7",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "1194ac1baf77e8ef30bec2ba07a3972d0cab18fc"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_key_spacing_v8",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_key_spacing_v8",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "c29dd659072ebd5699bd042de31d9dbe877331c4"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_legend_key_v3",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v3",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "99a2087da8b6bf3beb1be2c1897f5602bc7edf9c"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_legend_key_v4",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v4",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "18014b3b137f659a48e39511925bc5673556faec"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_legends_measured_v5",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_legends_measured_v5",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "a0b2b5b080387bef2a1a49cb1f3dfbed15031a09"
+    },
+    {
+      "name": "publication_figures_20261004_fig1_polish_v2",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1_polish_v2",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "62a0d6955cecd69b19384e2164e58151fb7e7be2"
+    },
+    {
+      "name": "publication_figures_20261004_fig1c_best_match_null_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1c_best_match_null_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "3551c9959c087afa53f9eab03c2ea6bb13fa560d"
+    },
+    {
+      "name": "publication_figures_20261004_fig1c_paired_violins_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig1c_paired_violins_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "474a15e42221ad7a02c9194c6c4f384db1d9ad51"
+    },
+    {
+      "name": "publication_figures_20261004_fig2c_measured_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig2c_measured_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "5563ad48f8493e1671540cd4b71e381b80be827c"
+    },
+    {
+      "name": "publication_figures_20261004_fig3a_metadata_heatmap_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "0b5e8a91f389b9b6ff3774597eba0256cf061b47"
+    },
+    {
+      "name": "publication_figures_20261004_fig3a_tissue_heatmap_v2",
+      "target": "archive/deprecated/artwork/publication_figures_20261004_fig3a_tissue_heatmap_v2",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "ed9b1dfbc4abeac4b4b63c850c84c6c190854e47"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_bottom_annotations_heatmap_v9",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_bottom_annotations_heatmap_v9",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "0b17b08eb29940376bd1f8b03a1435134e3cf140"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_broad_tissues_heatmap_v8",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_broad_tissues_heatmap_v8",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "5ab116ba9b2a9940e19686746a7abc9523e98b9f"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_centered_top_legend_v11",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_centered_top_legend_v11",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "324c5ec4c2917262579345bc327fe723c14db35e"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_diagonal_heatmap_v5",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_diagonal_heatmap_v5",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "ccb199a1ac6bb56cd03affd4a2562970ed5b7563"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_distinct_tissues_v12",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_distinct_tissues_v12",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "b93315a7b0bf5a20636af1fa5b99f76c3305e3d7"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_finishing_v15",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_finishing_v15",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "f975b9a6462a7407c50e9dd6c5f3aeb7bc83e87a"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_pastel_tissues_v13",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_pastel_tissues_v13",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "005be6bec7db971ff3b7f2dd137ae5aeb61b9537"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_puor_heatmap_v3",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_puor_heatmap_v3",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "13845daf0b704a3bb01b52d2b0879068ebb8e742"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_right_aligned_labels_v14",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_right_aligned_labels_v14",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "f5deb3274b1df00b2986ea9db6fcbd1127cb5820"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_single_top_legend_v10",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_single_top_legend_v10",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "c2d6020e268d565af0b0abd6d11a8123679d897f"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_specific_tissues_heatmap_v7",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_specific_tissues_heatmap_v7",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "96365cc193f55727b0f13e602fcf43f3544656b0"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_top_legends_heatmap_v6",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_top_legends_heatmap_v6",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "a4c1a962e301a2fa6c689b222ed9aa9e16d342de"
+    },
+    {
+      "name": "publication_figures_20261005_fig3a_transposed_heatmap_v4",
+      "target": "archive/deprecated/artwork/publication_figures_20261005_fig3a_transposed_heatmap_v4",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "6679d31fe934b31a22bf2dacd5257b88ea5ec589"
+    },
+    {
+      "name": "publication_figures_20261012_fig2_recovered_measured_v1",
+      "target": "archive/deprecated/artwork/publication_figures_20261012_fig2_recovered_measured_v1",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "9066b4e08de670e59d8f256a7ef453a8e73a9f14"
+    },
+    {
+      "name": "publication_figures_20261012_fig3a_alignment_v16",
+      "target": "manuscript/figure3_candidate_v16",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "985dd795396410785fa576b29fb65308bd09528e"
+    },
+    {
+      "name": "publication_tables_20260910",
+      "target": "manuscript/publication_tables_20260910",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "a49e762267be553d3970f7f609520bdd6fdd5277"
+    },
+    {
+      "name": "run_evaluate_newpreprocess.sh",
+      "target": "triage/unknown/launchers/run_evaluate_newpreprocess.sh",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "e2efff87176d14b375f149f7dcf8edcc7c4cd353"
+    },
+    {
+      "name": "run_finetune_newpreprocess.sh",
+      "target": "triage/unknown/launchers/run_finetune_newpreprocess.sh",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "bddd232fb7c55022fabf94756a532fa274ee087c"
+    },
+    {
+      "name": "run_subset_grid.sb",
+      "target": "triage/unknown/launchers/run_subset_grid.sb",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "02cf392cc68915ddd8987dd4ffe576df10ddb42d"
+    },
+    {
+      "name": "run_subset_grid_lr1e-4_final.sh",
+      "target": "triage/unknown/launchers/run_subset_grid_lr1e-4_final.sh",
+      "kind": "retired_compatibility_symlink",
+      "original_git_blob": "a443a5610c6458fa49af0b8e3647622e5aa67d7a"
+    },
+    {
+      "name": "PUBLICATION_AUDIT.md",
+      "target": "docs/reorganization/historical_root/PUBLICATION_AUDIT.md",
+      "kind": "relocated_historical_document",
+      "sha256": "a0fccd94a98a0d46a68939127460934574ddbd279ce259c7d51e5a25e9234ba2"
+    },
+    {
+      "name": "PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
+      "target": "docs/reorganization/historical_root/PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
+      "kind": "relocated_historical_document",
+      "sha256": "bcae5815396352bf4a4ca171b6ac3c15497dff915f0dd7a7b6a9e10f3f2340f6"
+    }
+  ],
+  "moved_documents": [
+    {
+      "old_path": "PUBLICATION_AUDIT.md",
+      "new_path": "docs/reorganization/historical_root/PUBLICATION_AUDIT.md",
+      "sha256": "a0fccd94a98a0d46a68939127460934574ddbd279ce259c7d51e5a25e9234ba2",
+      "bytes": 74019
+    },
+    {
+      "old_path": "PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
+      "new_path": "docs/reorganization/historical_root/PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md",
+      "sha256": "bcae5815396352bf4a4ca171b6ac3c15497dff915f0dd7a7b6a9e10f3f2340f6",
+      "bytes": 16612
+    }
+  ],
+  "retired_nonsoftware_documents": [
+    {
+      "old_path": "HPC_AUDIT_PROMPT.md",
+      "sha256": "6ea147c9dab1f87ac4ac61cd059f1cbcd8da84f128c2aa28b7a51eab3809f89d",
+      "disposition": "Retired from current source tree; exact record preserved privately and in unchanged Git history",
+      "preserved_source_commit": "cdacbef544cebfc02010780bba5ef4bc946fba29",
+      "private_archive_head": "13842b5fecfe7050132b9c3d2fb8c3ce8fda7be6"
+    }
+  ]
+}
