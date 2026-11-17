@@ -1,3 +1,0 @@
-mark	n	positive	groups	model_AP	control_AP	prevalence	model_group_min	model_group_max	positive_full_length_median	negative_full_length_median	minimum_positive_eligible_fraction	median_positive_eligible_fraction	positive_under10percent	retained_concordant_cores	position_max_below1	partial_regions
-H3K4me3	29994	18486	15	0.87556030274092	0.6852512900863096	0.6163232646529306	0.8484135923061563	0.8889605054051092	4000.0	4000.0	0.032	0.172	2490	16697	29994	862
-H3K27me3	29987	6364	28	0.624554187834082	0.2122317327499158	0.21222529762897255	0.5216240309087307	0.6439360670197449	1693.0	2049.0	0.02566325645916421	0.7966906989968199	101	10156	81	418

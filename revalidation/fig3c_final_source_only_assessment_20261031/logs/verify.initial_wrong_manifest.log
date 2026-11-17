@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_final_source_only_assessment_20261031/verify.py", line 131, in <module>
-    main()
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_final_source_only_assessment_20261031/verify.py", line 80, in main
-    assert e.sha(path)==oldhashes[path.resolve()]
-KeyError: PosixPath('/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/matched_assay_20261028/symmetric_mapq30/controlled/H3K4me3.SRR1162929_peaks.narrowPeak')

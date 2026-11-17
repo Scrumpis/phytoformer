@@ -1,5 +1,0 @@
-name                                 type              encoding         emb sub uni object ID
------------------------------------- ----------------- ---------------- --- --- --- ---------
-AYICBT+.氩                          TrueType          WinAnsi          yes yes yes      6  0
-DCQXGG+Î温                         TrueType          WinAnsi          yes yes yes      7  0
-IJNNAL+漩                         CID TrueType      Identity-H       yes yes yes      8  0

@@ -114,13 +114,13 @@ class FinalReleaseTests(unittest.TestCase):
     def test_public_structure_mode_does_not_hide_missing_scientific_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "docs/reorganization").mkdir(parents=True)
-            (root / "docs/integration_audit").mkdir(parents=True)
-            name = "zero_shot/run_zero_shot.py"
-            (root / "docs/reorganization/moves.json").write_text(json.dumps([
-                {"old_path": "old.py", "new_path": name, "sha256": "0" * 64}]))
-            (root / "docs/integration_audit/artifact_policy.json").write_text(json.dumps([
-                {"path": name, "disposition": "distributed"}]))
+            (root / "reproducibility").mkdir()
+            (root / "reproducibility/manifest.json").write_text(json.dumps({
+                "schema_version":1,"reference_integrity":"reproducibility/SHA256SUMS",
+                "figures":{"fixture":{"approved_artifacts":["zero_shot/run_zero_shot.py"],
+                    "render":{"entrypoint":"zero_shot/run_zero_shot.py","required_inputs":["zero_shot/run_zero_shot.py"]}}},
+                "external_artifacts":[]}))
+            (root / "reproducibility/SHA256SUMS").write_text("0"*64+"  zero_shot/run_zero_shot.py\n")
             with self.assertRaisesRegex(AssertionError, "Missing required file"):
                 structure.validate(root=root, public_export=True)
 

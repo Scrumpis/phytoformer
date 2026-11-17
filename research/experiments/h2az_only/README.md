@@ -1,10 +1,11 @@
 # H2A.Z-only supplementary transfer experiment
 
-This namespace implements the requested focused supplement. It does not change
-canonical training code, data, manuscript figures or their scientific manifest.
-Generated runs are ignored by Git; keep their complete directories for provenance.
-No Phase 3 experiment is launched. Phase 2 controls are deferred until the primary
-result is available and its matched associations warrant the additional compute.
+This namespace contains the three single-track adaptation/analysis protocols supporting ED6.
+It is not a replacement for the full176 model. Reviewed metrics are retained under
+`analysis_records/20261022/h2az/`; the current final renderer is
+`reproducibility/figures/ed6/render_ed6.py`. Generated runs stay outside tracked source.
+The methods below describe their original frozen execution, including original prediction geometry;
+do not substitute new inference defaults for the recorded runs. No new experiment is launched.
 
 ## Fixed primary design
 

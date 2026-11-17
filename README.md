@@ -55,12 +55,13 @@ your data support instead of following the entire pipeline.
 [Start with the reproduction guide](reproducibility/README.md) to locate each main/Extended Data
 figure, its scientific authority, source tables, generating code and external inputs. It distinguishes
 saved-record verification, figure rendering, evaluation, inference and preprocessing/training.
-Frozen results and historical prediction generations remain identifiable without rerunning them.
+The guide provides one current builder per figure, retained numerical sources and independent regional
+evaluation, with clear boundaries between saved-source rendering and raw-input recomputation.
 
 ## Documentation and development
 
 The [repository map](docs/REPOSITORY_MAP.md) separates maintained software, manuscript records and
-historical material. See [contributing](CONTRIBUTING.md) and [testing](docs/TESTING.md) for development,
+supporting records. See [contributing](CONTRIBUTING.md) and [testing](docs/TESTING.md) for development,
 and [the task guide](docs/AGENT_GUIDE.md) for code ownership, scientific safeguards and repository skills.
 
 ## Citation and license

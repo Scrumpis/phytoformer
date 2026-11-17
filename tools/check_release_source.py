@@ -8,10 +8,10 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "tools", "tests/release_checks")
+SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "plots", "containers", "tools", "tests", "reproducibility", "revalidation", "research")
 DOCS = ("README.md", "AGENTS.md", "docs/AGENT_GUIDE.md", "plots/README.md", "CONTRIBUTING.md", "docs/INSTALLATION.md", "docs/TESTING.md",
         "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/DATA_DISTRIBUTION.md",
-        "docs/MANUSCRIPT_REPRODUCTION.md", "docs/LEGACY_PATHS.md", "docs/REPOSITORY_MAP.md",
+        "docs/MANUSCRIPT_REPRODUCTION.md", "docs/REPOSITORY_MAP.md",
         "docs/PUBLIC_DISTRIBUTION.md", "reproducibility/README.md", "containers/README.md",
         "preprocess/README.md", "zero_shot/README.md", "finetune/README.md", "annotation/README.md")
 SECRET = re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}"
@@ -32,7 +32,7 @@ def check(root, export_tree=False):
                 ast.parse(path.read_bytes(), filename=str(path.relative_to(root)))
             except (SyntaxError, ValueError) as exc:
                 errors.append(f"Python syntax: {path.relative_to(root)}: {exc}")
-        if path.suffix in {".sh", ".sb", ".slurm"}:
+        if path.suffix in {".sh", ".sb", ".sbatch", ".slurm"}:
             counts["shell"] += 1
             result = subprocess.run(["bash", "-n", str(path)], capture_output=True, text=True)
             if result.returncode:
@@ -49,7 +49,7 @@ def check(root, export_tree=False):
             target = target.split("#", 1)[0]
             if not (path.parent / target).exists():
                 errors.append(f"Broken link: {name}: {target}")
-    for path in sorted((root / "reproducibility/manifests").glob("*.json")):
+    for path in sorted((root / "reproducibility").rglob("*.json")):
         counts["json"] += 1
         try:
             json.loads(path.read_text())

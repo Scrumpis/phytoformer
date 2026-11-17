@@ -168,7 +168,7 @@ def prepare(out, smoke=False, amp_mode=None, source_index=139):
     sources = [REPO / p for p in ("finetune/finetune_enformer.py", "finetune/training_utils.py",
                "revalidation/evaluate_publication_checkpoint.py", "zero_shot/run_zero_shot.py")]
     sources += list(HERE.glob("*.py")) + [HERE / "config.json"]
-    sources += [REPO / "plots/arial.ttf", REPO / "plots/ArialBold.ttf"]
+    sources += [REPO / "plots/public_font.py"]  # External licensed fonts are never copied into source snapshots.
     for src in sources:
         dest = out / "code" / src.relative_to(REPO)
         dest.parent.mkdir(parents=True, exist_ok=True)

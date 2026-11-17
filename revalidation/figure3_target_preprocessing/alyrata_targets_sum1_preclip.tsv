@@ -1,3 +1,0 @@
-index	genome	identifier	file	scale	sum_stat	description
-0	2	SRR1162931_avg2	/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162931_avg2.dedup.bw	1	sum	CHIP:Al_H3K27me3_rep1 MN47 H3K27me3 (Millipore, 07-449, lot.#DAM1514011) young leaves | 16h light/8h dark | 22.5°C
-1	2	SRR1162929_avg2	/mnt/gs21/scratch/john7932/enformer/alyrata/preprocess/averaged_bws/SRR1162929_avg2.dedup.bw	1	sum	CHIP:Al_H3K4me3_rep1 MN47 H3K4me3 (Millipore, CS200580, lot.#NG1588301) young leaves | 16h light/8h dark | 22.5°C

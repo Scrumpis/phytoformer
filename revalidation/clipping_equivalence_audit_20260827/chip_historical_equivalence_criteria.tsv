@@ -1,6 +1,0 @@
-criterion	new_threshold	note
-same_fraction_positive_bins_affected	2048.0	exact from new=64*old
-same_percentile_rank	2048.0	exact from new=64*old
-same_peak_bin_boundary	2048.0	exact from new=64*old
-same_fraction_signal_mass_compressed_soft_vs_historical_hard	1985.8143055322905	numerical bisection; soft cannot reproduce hard plateau
-exact_hard_transform_equivalence	2048.0	min(new,2048)=64*min(old,32)

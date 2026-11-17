@@ -1,8 +1,0 @@
-11bb642ebe9b1d897c22149f474cad4e9004e0fc HEAD
-b415e111cf2b4f35f25b9cf88f6d76f316670237 refs/heads/main
-11bb642ebe9b1d897c22149f474cad4e9004e0fc refs/heads/publication-audit-hpc
-b415e111cf2b4f35f25b9cf88f6d76f316670237 refs/remotes/origin/HEAD
-b415e111cf2b4f35f25b9cf88f6d76f316670237 refs/remotes/origin/main
-11bb642ebe9b1d897c22149f474cad4e9004e0fc refs/remotes/origin/publication-audit-hpc
-
-STDERR

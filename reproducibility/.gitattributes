@@ -1,0 +1,2 @@
+# Frozen numerical inputs retain their original bytes, including CRLF.
+*.tsv -text whitespace=-blank-at-eol,cr-at-eol

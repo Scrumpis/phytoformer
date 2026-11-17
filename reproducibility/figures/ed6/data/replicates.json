@@ -1,0 +1,23 @@
+[
+  {
+    "replicate": 1,
+    "source_index": 139,
+    "identifier": "SRR11680167_avg2",
+    "locus": "locus_0.tsv",
+    "primary_mark_fraction": 0.1
+  },
+  {
+    "replicate": 2,
+    "source_index": 38,
+    "identifier": "SRR31537811_avg2",
+    "locus": "locus_1.tsv",
+    "primary_mark_fraction": 0.1
+  },
+  {
+    "replicate": 3,
+    "source_index": 99,
+    "identifier": "SRR22306265_avg2",
+    "locus": "locus_2.tsv",
+    "primary_mark_fraction": 0.1
+  }
+]

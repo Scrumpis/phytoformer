@@ -8,8 +8,8 @@ The [distribution scope](PUBLIC_DISTRIBUTION.md) defines what is currently propo
 
 - `https://github.com/Scrumpis/phytoformer`: independent clean-history repository, ID 1460743453.
 - `https://github.com/Scrumpis/phytoformer-private-archive`: original repository/records, ID 920242704.
-- Both remain PRIVATE. Main retains the accepted `cdacbef` source baseline; dev includes reviewed presentation commit
-  `13fcda0`. Further root-record/navigation edits remain on a dedicated local branch for review.
+- Both remain PRIVATE. Main holds the accepted source baseline; dev contains the integrated
+  presentation work. Further scientific simplification is on a dedicated local branch for review.
 - Main holds validated source snapshots; dev is for reviewed development. Never merge contaminated
   ancestors from an old clone. Preserve private original-history bundles and migration maps.
 
@@ -27,5 +27,5 @@ Only actual CI runs may be reported as passed; local checks are not a GitHub Act
 Original software is Apache-2.0; retained artwork/data, dependencies and weights have distinct terms.
 Author redistribution/licensed-font-use sign-off and named citation approval remain separate.
 `CITATION.cff` is conservative development metadata until those citation fields are approved.
-See the [current gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md) and
+See the [current gate](PUBLIC_DISTRIBUTION.md) and
 [licensing](LICENSING.md). An unbuilt recipe is a candidate, not a validated historical image.

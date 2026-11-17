@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/check_serialized_source.py", line 53, in <module>
-    if __name__=='__main__':main()
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/check_serialized_source.py", line 20, in main
-    c,s,e,part=l.split();s=int(s)-40960;e=int(e)+40960;assert s>=0 and e<=len(ref[c])
-AssertionError

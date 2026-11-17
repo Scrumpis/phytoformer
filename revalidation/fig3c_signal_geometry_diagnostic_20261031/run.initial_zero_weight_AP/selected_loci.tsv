@@ -1,7 +1,0 @@
-category	chrom	start	end	feature_start	feature_end	feature_width
-median_top1_failure	scaffold_13	50528	58528	54016	55040	1024
-different_scaffold_top1_failure	scaffold_14	40960	47072	42624	43520	896
-median_reciprocal_success	scaffold_8	20525221	20533221	20529026	20529416	390
-reference_fragmented_by_calls	scaffold_5	14833521	14841521	14837259	14837784	525
-prediction_spanning_multiple_cores	scaffold_1	16122720	16130720	16126336	16127104	768
-median_width_missed_core	scaffold_1	28962084	28970084	28965846	28966322	476

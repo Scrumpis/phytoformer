@@ -1,2 +1,0 @@
-PASS built A/B: schematic + frozen AP only; exact canvas/c slot/a-b vectors preserved
-PASS all4SVGs reproduce byte-for-byte from final code and local source snapshots

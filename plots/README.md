@@ -34,7 +34,7 @@ existing outputs and output paths inside the repository fail explicitly.
 ## Manuscript figures
 
 The files here include historical plotting components. They do not alone identify final manuscript
-artwork: current figures and their exact sources are under `manuscript/`, selected by the
+artwork: current figures and their exact sources are under `reproducibility/figures/`, selected by the
 [reproduction guide](../reproducibility/README.md). Do not render into those frozen packages.
 Original Fig.3a/b and corrected Fig.3c retain distinct prediction histories; older violin/enrichment
 examples are not current panel authorities. Mixed R/Python preparation and parent dependencies are
@@ -43,3 +43,8 @@ documented in [detailed reproduction](../docs/MANUSCRIPT_REPRODUCTION.md).
 [Container status](../docs/CONTAINER_EXECUTION.md) distinguishes retained SIF evidence from candidate
 recipes. A verified public image download is not yet available; no historical image tag is advertised
 as a supported installation command.
+
+Python research previews use `plots/public_font.py`: Liberation Sans by default,
+`PHYTOFORMER_PLOT_FONT` for an explicit installed font, or `PHYTOFORMER_ARIAL_DIR`
+for licensed external Arial. Missing fonts fail explicitly. These previews do not replace
+the separate, font-locked manuscript builders. No font is copied into run snapshots.

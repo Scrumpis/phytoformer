@@ -95,10 +95,11 @@ def main(design, out):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from matplotlib import font_manager
-    for name in ['arial.ttf', 'ArialBold.ttf']:
-        font_manager.fontManager.addfont(str(REPO / 'plots' / name))
-    plt.rcParams.update({'font.family': 'Arial', 'font.size': 6, 'axes.titlesize': 7, 'svg.fonttype': 'none',
+    import sys
+    sys.path.insert(0,str(REPO/'plots'))
+    from public_font import family
+    selected=family()
+    plt.rcParams.update({'font.family': selected, 'font.size': 6, 'axes.titlesize': 7, 'svg.fonttype': 'none',
                          'pdf.fonttype': 42, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': .5})
     colors = ['#3675A9', '#39846B', '#9063A0']
     fig = plt.figure(figsize=(7.2, 3.5))

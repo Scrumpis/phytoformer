@@ -35,6 +35,7 @@ jobs:
         run: |
           python -B tools/verify_release_artifacts.py --validate-manifest
           python -B -m unittest discover -s tests/release_checks -v
+          python -B -m unittest discover -s tests/integration -v
       - name: Frozen portable numerical record identities
         run: python -B analysis_records/20261022/verify_record.py
       - name: Portable retained structure contract

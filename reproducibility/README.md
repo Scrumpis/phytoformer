@@ -1,102 +1,145 @@
 # Reproduce the Phytoformer manuscript
 
-This directory is the manuscript-specific entry point. General software remains in
-[preprocess](../preprocess/README.md), [zero_shot](../zero_shot/README.md),
-[finetune](../finetune/README.md) and [annotation](../annotation/README.md).
-Production code and frozen packages are invoked in place; no duplicate evaluation implementation is created.
-
-Frozen manifests preserve execution-time paths. Resolve old names with the
-[legacy path crosswalk](../docs/LEGACY_PATHS.md); historical builders may need explicit alias
-restoration in a disposable reproduction copy. Maintained workflows use physical stage paths.
-
-## Scientific authority and current manuscript
-
-**One cross-figure authority:** [CANONICAL_SCIENTIFIC_MANIFEST.json](manifests/CANONICAL_SCIENTIFIC_MANIFEST.json).
-Figure3 is the approved November12 freeze; ED1/2/3/4/6 are the November14 freezes.
-The historical scratch-comparison package named ED2 is **current ED5**.
-The [Figure1](manifests/CANONICAL_MANUSCRIPT_FIG1.json) and
-[scratch-comparison](manifests/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json) JSONs are preserved component
-contracts, not competing cross-figure authorities. Earlier explanatory Markdown is retained as
-[dated history](../docs/reorganization/historical_root/README.md); its unfrozen/numbering statements
-must not override the current JSON. All scientific JSON bytes remain unchanged after relocation.
-
-The panel records bind datasets, channel order, geometry, heads, checkpoints, inputs, scripts, outputs,
-statistics and limitations. Older package manifests remain generation-time evidence.
-The [dependency coverage report](../docs/release_preparation_20261114/DEPENDENCY_COVERAGE.md)
-is a derived availability/hash check, not another authority or a recomputation of results.
-The [data-release manifest](manifests/data_release.json) is a download-layout inventory, not a panel approval.
+Start here for the current main and Extended Data figures. [manifest.json](manifest.json) is the
+single current scientific authority: producers, expected numerical results, approved artwork,
+model identities, inputs and validations. [SHA256SUMS](SHA256SUMS) binds current sources and immutable
+references. No historical figure-revision chain or root compatibility aliases are needed.
 
 ## Choose a reproduction level
 
-| Level | What is reproduced | Requirements and current boundary |
+- **A — Saved sources:** verify statistics and render retained numerical/vector sources. No models or
+  training are needed. This does not independently recompute predictions or experimental evaluations.
+- **B — Evaluation:** recompute metrics from frozen predictions, experimental signals, peaks and
+  annotations. Check every external input identity; do not substitute another prediction generation.
+- **C — Models and data:** repeat inference, preprocessing or training with the exact checkpoint,
+  upstream initialization, ordered targets, splits, configuration and scientific environment.
+  GPUs, substantial storage/time and external data are required. Training is unnecessary for level A/B.
+
+## Find a figure
+
+| Figure | Numerical calculation / source | Canonical rendering input |
 |---|---|---|
-| 0: verify retained bytes | Checksums of figures, numerical records, source and artifacts | Native Python standard library; no scientific reproduction implied |
-| 1: render frozen numerical results | Plots from exact saved tables/arrays | Exact plotting/model runtime, source packages, fonts and historical parent builders; several wrappers retain local paths |
-| 2: numerical evaluation | Statistics/controls from saved predictions and fixed experimental labels | Model analysis runtime; full predictions, held-out windows, target order, peak/GFF/mask records; CPU/RAM depends on analysis |
-| 3: inference | Predictions from the frozen model and exact genome | Compatible CUDA image, upstream base snapshot, model head, reference and geometry; preserve panel-specific grids |
-| 4: preprocessing and fitting | Raw-data processing, serialized splits, fine-tuning and controls | Accession metadata, alignment/preprocessing runtime, reads/references, CUDA training resources, exact configs/seeds and selected-checkpoint policy |
+| 1 | [Human-to-plant correlations](../revalidation/regenerate_fig1_human_zero_shot.py); [fixed window selection](../revalidation/prepare_fig1_canonical_panels.py) | [fig1](figures/fig1): observed/null5313×176 correlations, maxima and fixed local signal |
+| 2 | [Strict checkpoint evaluation](../revalidation/evaluate_publication_checkpoint.py); [subset protocol](../revalidation/subset_finetune_frozen_preprocessing/workflow.py) and [linear probe](../revalidation/linear_probe_converged_final/workflow.py) | [fig2](figures/fig2): both176-track distributions,42 subset cells,14 summaries and measured/predicted local tracks |
+| 3a/b | Original September4-v2 BigWigs and [seven local correlation checks](analyses/fig3/local_correlations.py) | [fig3](figures/fig3): numerical heatmap plus saved violin/signal vector components |
+| 3c | [Primary annotation-aware regional AP](analyses/fig3c/recompute.py), [method](analyses/fig3c/README.md), [frozen per-channel reference](analyses/fig3c/reference/CHANNEL_AP.tsv) | Same [fig3 builder](figures/fig3/build.py); unrounded model/control AP |
+| ED1 | Architecture/preprocessing schematic | [ed1](figures/ed1/build_ed1.py) |
+| ED2–4 | [Donor-structure calculation](analyses/donor_structure.py), [reviewed source tables](../analysis_records/20261022/fig1) | [ed234](figures/ed234/figures.py) |
+| ED5 | Scratch/fine-tuning paired176-track results | [ed5](figures/ed5/render.R); historical filename says ED2, current identity is ED5 |
+| ED6 | [Three H2A.Z-only adaptations](../research/experiments/h2az_only/README.md), [replicate summary](../research/experiments/h2az_only/summarize_replicates.py) | [ed6](figures/ed6/render_ed6.py), saved metrics, enrichment and three locus tables |
 
-Levels1–4 were not rerun during release preparation. Stored outputs and prior successful audits do not
-certify a fresh independent reproduction. [Current environment boundaries](../docs/CONTAINER_EXECUTION.md)
-and [test evidence](../docs/release_preparation_20261114/TEST_REPORT.md) distinguish the actual checks.
+Fig3 is the November12 freeze; ED1/2/3/4/6 are the November14 freezes. All33 approved SVG/PDF/PNG
+reference files are unchanged under `figures/*/reference/`. Frozen `analysis_records/20261022` tables
+remain reviewed supporting records, not competing authority or automatic manuscript promotion.
 
-## Find a figure or result
+## A: verify and render saved sources
 
-| Manuscript item | Canonical producer / frozen package | Frozen inputs and dependencies |
-|---|---|---|
-| Fig.1a–d | `manuscript/figure1_canonical_20261004/`; `revalidation/run_fig1_human_zero_shot.sh`; `run_fig1_canonical_figure.sh` | Pinned human5313-output base model; TAIR10 46 test windows;176 targets; observed and matched whole-window-null matrices; local human channel550 examples |
-| Fig.2a | `manuscript/figure2_canonical_20261012/`; `revalidation/figure2_publication/prepare_figure2.py` | Validation-selected full176 plant checkpoint plus separately selected scratch checkpoint; paired176 held-out track correlations |
-| Fig.2b | Same Figure2 package; `revalidation/subset_finetune_frozen_preprocessing/`; `linear_probe_converged_final/` |21 subset fine-tunings and21 converged frozen-trunk heads; exact nested indices and distinct optimizer/precision configs; mean of3 subset medians with SD/√3 |
-| Fig.2c | Same Figure2 package; `revalidation/extract_fig2c_heldout_tracks.py` | Test record5, Chr4:14310000–14325000;119 displayed bins; matched observed/fine-tuned/zero-shot profiles |
-| Fig.3a/b | `manuscript/figure3_canonical_20261112/`; historical `revalidation/run_fig3_final_canonical_checkpoint.sh` | Original September4v2 predictions,176 plant channels,2 observed A.lyrata targets; global and selected-locus evaluations remain distinct |
-| Fig.3c | Same November12 package; `audit/fig3c_annotation_aware_evaluation_20261109/code/{prepare,analyze,common}.py`; final artwork `audit/fig3c_top_axis_title_20261112/code/build.py` | Corrected terminal-grid predictions; primary TSS±2kb/gene-body units, GFF, q30 experimental peak consensus, common eligibility mask; position controls and equal BioProject weighting |
-| ED1 | `manuscript/extended_data_figure1_canonical_20261114/code/build_ed1.py` | Approved cropped schematic, BASE_SOURCE, fonts/theme; schematic values are not a new experiment |
-| ED2/3/4 | `manuscript/extended_data_figures_2_3_4_6_canonical_20261114/code/figures.py` | `revalidation/fig1_donor_structure_20261022/results_v2/`; exact observed/null matrices, donor class definitions and saved balanced-resampling tables |
-| ED5 | `manuscript/extended_data_figure2_canonical_20261004/` | Historical folder name is preserved; current manuscript identity is ED5; paired scratch/fine-tuned176 table and original rendering chain |
-| ED6 | November14 ED package `code/render_ed6.py` | `research/experiments/h2az_only/runs/three_single_track_summary_v1/` metrics, enrichment and3 locus tables; underlying3 trained single-track models remain archival dependencies |
-| Supplementary Tables1/2 | `manuscript/publication_tables_20260910/` | Ordered176 A.thaliana and2 A.lyrata target definitions; current Word contains both tables |
-| Supporting seed/control/runtime results | `analysis_records/20261022/`, [dated additional-analysis index](../analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.md), named manifest records | Distinct seed41/42/43 evidence, donor analyses, H2A.Z controls and recorded resource observations; not automatic replacement of main figures |
-
-Current Fig.3c is **regional annotation-aware AP**, not the historical top-q enrichment panel.
-Its scoring is distinct from genome-pooled correlations. Positions/genes are spatially dependent;
-source-group summaries are not independent recipient biological replicates. No inferential uncertainty
-interval is added during packaging. Historical validation-guided channel selection used recipient labels;
-zero-shot weights do not make such selection label-free. Preserve it where historical results use it.
-Do not unify original Fig.3a/b and corrected Fig.3c prediction grids.
-
-For result-by-result producer/config/input/output records, see the22-unit dependency table in
-[the derived result dependency table](../docs/release_preparation_20261114/RESULT_DEPENDENCIES.md).
-This derived table retains producer/input/output routes without carrying forward the older audit's
-manuscript edit recommendations. Use it together with the current manifest and frozen source records.
-
-Commands and hardware boundaries are in [the detailed reproduction guide](../docs/MANUSCRIPT_REPRODUCTION.md).
-The private model/data record is described in [distribution](../docs/DATA_DISTRIBUTION.md).
-Runtime records already in this directory are historical evidence, not a lockfile for the updated recipe.
-
-## Start with saved records
-
-These source-only checks need Python3.11+ and no model/data download:
+Native source/identity checks:
 
 ```bash
 python -B tools/validate_repository_structure.py
 python -B analysis_records/20261022/verify_record.py
-python -B tools/legacy_paths.py --resolve CANONICAL_SCIENTIFIC_MANIFEST.json
 ```
 
-They verify identities/locations, not numerical correctness or independent reproduction.
-Scientific JSON paths remain repository-root-relative, including their historical spellings; moving
-the JSON files does not make those paths relative to `reproducibility/manifests/`.
+In the verified model SIF:
 
-Frozen verifiers/builders still read some original root filenames. In a **separate disposable copy
-of this source revision**, run `python -B tools/legacy_paths.py --restore` before the exact frozen
-commands. Never edit their source or hash records to accommodate the new layout. The
-[migration guide](../docs/LEGACY_PATHS.md) explains collision handling and input/output protection.
+```bash
+singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo "$MODEL_SIF" \
+  python -B reproducibility/validate_saved_results.py
+```
 
-Included: saved artwork, many source tables, frozen generation code and portable provenance records.
-External: checkpoints, full prediction/observed tracks, TFRecords, complete references/annotations,
-some donor/H2A.Z render inputs and exact runtimes. The [artifact inventory](manifests/data_release.json)
-records expected identities; unavailable downloads are not implied to exist.
-Use [data access](../docs/DATA_DISTRIBUTION.md) and the detailed commands to resolve prerequisites.
-Rendering/evaluation can be CPU work with substantial memory and licensed historical fonts;
-inference/fitting require their documented CUDA environment. No measured end-to-end runtime or memory
-minimum is claimed. Workstation use requires the same scientific contracts, not an arbitrary environment.
+For a final figure, set `OUTPUTS` to an existing writable external parent, `FONTS` to the licensed
+font directory, and select the [recorded environment](../docs/CONTAINER_EXECUTION.md). Example for
+Fig1 (use `fig2`/`ed5` with the R image; `fig3`/`ed1`/`ed234`/`ed6` with the model image):
+
+```bash
+singularity exec --cleanenv --env "R_LIBS=$R_LIBRARY" \
+  --bind "$PWD:/repo:ro,$OUTPUTS:/outputs,$FONTS:/fonts:ro,$R_LIBRARY:$R_LIBRARY:ro" \
+  --pwd /repo "$PLOTS_SIF" python3 -B reproducibility/render.py \
+  fig1 --out /outputs/fig1-new --font-dir /fonts
+```
+
+Every destination must be new and outside the repository. Final labels/export styling are applied by
+one current producer, without replaying historical revisions. `render.json` records completion and
+output identities; a missing marker means an incomplete run. Existing references are never inputs
+that are overwritten. For Fig2/3/ED5, use `--svg-only` when native export is a separate runtime step:
+
+```bash
+python3 -B reproducibility/figures/export_svg.py \
+  --folder "$OUTPUTS/fig2-new" --font-dir "$FONTS" --pixel-fit-white
+# Omit --pixel-fit-white for the recorded Fig3 export policy.
+```
+
+Exact publication typography needs [external licensed fonts](../docs/MANUSCRIPT_REPRODUCTION.md#font-requirements).
+General-purpose public plots separately default to Liberation Sans. The R user-library and native
+export versions are additional dependencies; a newly built plots image has not been certified.
+
+## B: recompute numerical evaluations
+
+The current Fig3c producer was recovered from its hash-verified original source. The primary workflow
+uses both original producer mathematics and independent raw-input primitives, comparing them and
+scikit-learn before checking the saved reference. No fitting, inference, alignment or new peak calling:
+
+```bash
+singularity exec --cleanenv --env OPENBLAS_NUM_THREADS=1,OMP_NUM_THREADS=1 \
+  --bind "$PWD:/repo:ro,$DATA:/data:ro,$OUTPUTS:/outputs" --pwd /repo "$MODEL_SIF" \
+  python -B reproducibility/analyses/fig3c/recompute.py \
+  --data-root /data --out /outputs/fig3c-new
+```
+
+Arrange inputs at the destinations in [fig3c_inputs.json](data/fig3c_inputs.json), or supply an explicit
+private `--path-map` JSON of input IDs to existing files.62 inputs total722,065,477bytes; no URLs are
+invented. Current figures use primary regional AP; older threshold curves/technical proxies are not
+substitutes. The [Fig3a/b inventory](data/fig3ab_inputs.json) deliberately identifies original-grid
+BigWigs separately. `analyses/fig3/local_correlations.py` accepts the same data-root/path-map convention.
+
+Donor statistics are portable from retained observed/null matrices and reviewed annotations:
+`python -B reproducibility/analyses/donor_structure.py --out NEW_EXTERNAL_DIRECTORY` in the model SIF.
+Default1000 paired candidate draws and100000 category permutations preserve the recorded RNG policy;
+these ranges describe candidate-set sensitivity, not genomic replication. Optional `--predictions`
+and `--targets` enable the distinct raw-array correlation check; saved-source success does not imply it ran.
+
+## C: inference, preprocessing and training
+
+Use [prediction](../zero_shot/README.md), [fine-tuning](../finetune/README.md),
+[preprocessing](../preprocess/README.md) and the retained [scientific protocols](../revalidation/README.md).
+[Data release identities](manifests/data_release.json) enumerate split TFRecords, target/split metadata,
+current and historical checkpoints and the upstream snapshot. The [access guide](../docs/DATA_DISTRIBUTION.md)
+records the unpublished acquisition contract; the private Zenodo record must be reconciled by its owner.
+No large payloads or newly published container images are supplied in Git.
+
+Current inference uses corrected terminal alignment. To reproduce original Fig3a/b predictions,
+[the exact baseline inference source](analyses/fig3/inference_original_grid.py) is retained solely for
+that historical grid; it is not the recommended general-use CLI. Frozen corrected Fig3c predictions
+must never be substituted into a/b. Historical C-level shell/Slurm protocols require explicit HPC
+path/resource configuration and fresh output roots. Full-context split separation, target order,
+checkpoint selection and preprocessing identities are scientific requirements.
+
+## What was actually demonstrated
+
+- Saved-source statistics passed:935088 observed/null cells,176 maxima and paired tracks,42 subset
+  cells/14 summaries,352 heatmap values and294 frozen regional AP rows.
+- Full Fig3c **primary numerical recomputation** passed from62 verified raw inputs:49 channels,
+  294 metric rows and12 summaries agree within1e-12; one CPU, about69seconds, peakRSS688MiB.
+- Figure1 donor statistics were recomputed with the recorded1000 draws/100000 permutations;
+  the optional raw check also passed for48 predetermined observed/null correlation pairs. This is
+  a bounded independent check, not recomputation of every935088 pair from raw arrays.
+- Seven current Fig3b local correlations independently matched original-grid BigWigs;2001 display
+  bins include the final single bp. This is not whole-genome correlation re-evaluation.
+- All nine main/Extended Data figures rendered from current packages in their mapped environments.
+  Fig1/2/3/ED1/ED5 and standalone2c/3c SVGs match approved bytes. Fig1/3/ED1/ED2/ED3/ED4/ED6 PNGs
+  match approved bytes. Fig2/ED5 SVGs match while PNG rasterization differs; PDF exports differ in
+  metadata/runtime. ED2/3/4/6 SVG timestamps/IDs may differ despite identical PNG pixels.
+- Fig3a violin shapes and3b signal curves are retained frozen vector components. Composition
+  success is **not** independent regeneration of those components from raw scientific values.
+- Prior strict checkpoint/H200 smoke evidence is reused. No training, full raw preprocessing,
+  whole-genome inference or new OCI build is claimed. Further current test outcomes are in
+  [testing](../docs/TESTING.md); local passes are not a GitHub Actions run.
+
+The three canonical supplementary tables are retained byte-for-byte in [data/tables](data/tables);
+their original generation source is identified in the manifest. They were checked for identity,
+not independently rebuilt from external inputs in this pass.
+
+Concrete remaining gaps: public immutable data/model URLs; self-contained locked figure environments;
+full raw-to-figure reproduction for Fig3 vector components; independent full C-level reruns;
+and author/provider redistribution confirmation. These do not change the frozen scientific results.

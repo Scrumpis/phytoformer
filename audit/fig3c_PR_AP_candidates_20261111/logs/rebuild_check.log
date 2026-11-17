@@ -1,2 +1,0 @@
-PASS fresh PR and AP candidates,89mm standalone and unscaled-font composite insets; a/b unchanged
-PASS all6SVGs reproduce byte-for-byte from recomputed data and final code

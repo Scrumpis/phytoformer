@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "PREPARATION_ONLY_PRIVATE_DEPOSIT_CONTENTS_UNVERIFIED",
-  "publication_authority": "../../CANONICAL_SCIENTIFIC_MANIFEST.json",
+  "publication_authority": "../manifest.json",
   "existing_deposition": {
     "record_id": "20388787",
     "doi": "10.5281/zenodo.20388787",
@@ -938,11 +938,5 @@
     "method": "tools/verify_release_artifacts.py with private current-layout path overlay",
     "scope": "All65 recorded sizes and SHA-256 values checked against current files; no model deserialization or scientific evaluation",
     "bytes": 28537702352
-  },
-  "post_cleanup_verification": {
-    "artifacts": 65,
-    "bytes": 28537702352,
-    "status": "PASS_ALL_SIZES_AND_SHA256",
-    "model_deserialization": false
   }
 }

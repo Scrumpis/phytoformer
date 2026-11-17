@@ -35,7 +35,7 @@ jobs:
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/zero_shot/run_zero_shot.py --help
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/finetune/finetune_enformer.py --help
       - name: Scientific CPU contracts in the candidate runtime
-        run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only -m 'not hpc'
+        run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility -m 'not hpc'
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90

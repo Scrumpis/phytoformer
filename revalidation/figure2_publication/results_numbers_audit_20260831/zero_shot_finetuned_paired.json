@@ -1,9 +1,0 @@
-{
-  "difference_of_global_medians": 0.5525672019212728,
-  "improved_count": 176,
-  "unchanged_count_exact": 0,
-  "worse_count": 0,
-  "improved_percent": 100.0,
-  "wilcoxon_statistic": 0.0,
-  "wilcoxon_pvalue_two_sided": 1.2393170660537839e-30
-}

@@ -7,7 +7,7 @@ from revalidation.finalize_subset_grid import expected_cells, finalize
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TOP_RUNNER = ROOT / "triage/unknown/launchers/run_subset_grid_lr1e-4_final.sh"
+TOP_RUNNER = ROOT / "revalidation/launchers/run_subset_grid_lr1e-4_final.sh"
 GRID = ROOT / "revalidation" / "run_subsets_no_overlap_sequential.sh"
 TASK = ROOT / "revalidation" / "run_subset_task.sh"
 
@@ -170,7 +170,8 @@ def make_top_runner_harness(tmp_path, preflight_fail=False):
         "subset_grid_lr1e-4_final_20260724",
         str(output_root),
     )
-    runner = root / TOP_RUNNER.name
+    runner = root / "revalidation" / "launchers" / TOP_RUNNER.name
+    runner.parent.mkdir(exist_ok=True)
     runner.write_text(text)
     runner.chmod(0o755)
     task_stub = root / "revalidation" / "run_subset_task.sh"

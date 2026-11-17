@@ -1,8 +1,0 @@
-stage	command	exit_status	result
-syntax	bash -n revalidation/run_clipping_equivalence_audit.sh	0	PASS
-compile	python -m py_compile revalidation/run_clipping_equivalence_audit.py	0	PASS
-dry_run	bash revalidation/run_clipping_equivalence_audit.sh --dry-run	0	176 ordered tracks validated; no arrays opened
-full_attempt_1	bash revalidation/run_clipping_equivalence_audit.sh	1	failed at zero-shot memmap centering; upstream audit tables written; canonical cache unchanged
-fix	make explicit writable copy of each read-only human-prediction chunk	0	focused defect correction
-full_attempt_2	bash revalidation/run_clipping_equivalence_audit.sh	0	COMPLETE
-postprocess	python revalidation/summarize_clipping_equivalence.py --tensor ... --manifest ... --audit-dir ...	0	coherence and compact summaries generated

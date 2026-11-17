@@ -1,6 +1,0 @@
-assay	target_index	identifier	bins	bit_identical	max_abs_difference	mean_abs_difference	old_clip	current_clip
-ATAC	21	SRR12362023_avg4	41216	False	293.5	4.348534246409161	nan	256.0
-active_ChIP	1	SRR31357461_avg2	41216	False	858.0	67.55004663719154	nan	608.0
-repressive_ChIP	18	SRR13520467_avg2	41216	False	769.5	50.35814672171699	nan	608.0
-H2AZ	24	SRR11685306_avg2	41216	False	644.5	13.7169070804133	nan	608.0
-CAGE	142	SRR10881981_avg3	41216	True	0.0	0.0	nan	64.0

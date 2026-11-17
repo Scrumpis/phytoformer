@@ -1,6 +1,0 @@
-target_index	identifier	assay	region	bins	below_threshold_bins	above_threshold_bins	max_abs_rebuilt_vs_h5	max_abs_h5_vs_fig1_fig2_archive	bit_identical_rebuilt_h5	bit_identical_h5_archive_float16
-21	SRR12362023_avg4	ATAC	Chr4:14210432-14325120	896	894	2	0.0	0.0	True	True
-1	SRR31357461_avg2	CHIP	Chr4:14210432-14325120	896	896	0	0.0	0.0	True	True
-18	SRR13520467_avg2	CHIP	Chr4:14210432-14325120	896	896	0	0.0	0.0	True	True
-24	SRR11685306_avg2	CHIP	Chr4:14210432-14325120	896	896	0	0.0	0.0	True	True
-142	SRR10881981_avg3	CAGE	Chr4:14210432-14325120	896	896	0	0.0	0.0	True	True

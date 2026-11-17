@@ -1,0 +1,8 @@
+track_row	assay	prediction_identifier	target_index	previous_genome_wide_r	n_valid_bins	window_r	interval	observed_id	prediction_id
+1	H3K36me3	SRR17488650_avg2	1	0.500920238320928	2001	0.750739216469719	scaffold_4:21900000-21950000	observed/SRR1162929_avg2.sum1.softclip192.bin128.bw	original-grid/SRR17488650_avg2.pred.bin128.bw
+2	H3K9ac	SRR15853578_avg2	1	0.591170095812815	2001	0.827066996774063	scaffold_4:21900000-21950000	observed/SRR1162929_avg2.sum1.softclip192.bin128.bw	original-grid/SRR15853578_avg2.pred.bin128.bw
+3	H3K27ac	SRR15853579_avg2	1	0.622621595961096	2001	0.876044808491161	scaffold_4:21900000-21950000	observed/SRR1162929_avg2.sum1.softclip192.bin128.bw	original-grid/SRR15853579_avg2.pred.bin128.bw
+4	H3K4me3	SRR27927418_avg2	1	0.629785234172928	2001	0.877880685162813	scaffold_4:21900000-21950000	observed/SRR1162929_avg2.sum1.softclip192.bin128.bw	original-grid/SRR27927418_avg2.pred.bin128.bw
+6	H2A.Z -> H3K4me3	SRR11680167_avg2	1	0.281220719843861	2001	0.380490646266974	scaffold_4:21900000-21950000	observed/SRR1162929_avg2.sum1.softclip192.bin128.bw	original-grid/SRR11680167_avg2.pred.bin128.bw
+6	H2A.Z -> H3K27me3	SRR11680167_avg2	0	0.315353938993686	2001	0.637552849147755	scaffold_4:21900000-21950000	observed/SRR1162931_avg2.sum1.softclip192.bin128.bw	original-grid/SRR11680167_avg2.pred.bin128.bw
+7	H3K27me3	SRR25249657_avg2	0	0.466425609673727	2001	0.777114670460211	scaffold_4:21900000-21950000	observed/SRR1162931_avg2.sum1.softclip192.bin128.bw	original-grid/SRR25249657_avg2.pred.bin128.bw

@@ -1,0 +1,750 @@
+{
+  "schema_version": 1,
+  "prediction_grid": "corrected_128bp_terminal_grid_for_Fig3c_only",
+  "artifacts": [
+    {
+      "id": "fasta",
+      "destination": "fig3c/reference.fa",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 200724563,
+      "sha256": "b5875028bc45727df0fd9755c1d9c8228a30b5caf10d5515eed563f39ee551a5",
+      "download_url": null,
+      "origin": "primary FASTA",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "gff",
+      "destination": "fig3c/genes.gff3",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 39357891,
+      "sha256": "dc7b530c2a3ea48c42a8e8618efb58c905d12b144f44f9344e533a56dd1b25b5",
+      "download_url": null,
+      "origin": "primary gene GFF3",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "targets",
+      "destination": "fig3c/targets.txt",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 29817,
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d",
+      "download_url": null,
+      "origin": "source output-order manifest",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:5",
+      "destination": "fig3c/predictions/SRR24717967_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9122641,
+      "sha256": "d148aea850fc1a2449d5c604b181d5500ff705de4f75472cdcecee66e25ab29e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:10",
+      "destination": "fig3c/predictions/SRR21449916_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9117539,
+      "sha256": "f94087f2860a5663222c5857e0b18359eeeaabd6afa36e4c89b132dcd2d1f49c",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:11",
+      "destination": "fig3c/predictions/SRR19784279_avg5.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8603771,
+      "sha256": "084d18231befca8ed295f2cb248ad68879940a4acba883ca62d17174abed3194",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:12",
+      "destination": "fig3c/predictions/SRR16770536_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8865379,
+      "sha256": "bb34d9d0b27e5177d923dc5b1595d9cb98cee78fefeb149c7a102ed2a75251d0",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:13",
+      "destination": "fig3c/predictions/SRR16134571_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9839324,
+      "sha256": "a1236d6ca088d46520e8003bd5e332d10e7b112e75e6ee98e56dacc74d22d571",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:14",
+      "destination": "fig3c/predictions/SRR16134565_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9611570,
+      "sha256": "8eb7c56c0eb04ce8b386d0a2298046e438f4c1266c710f9576b0b6c95c6d4b2f",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:15",
+      "destination": "fig3c/predictions/SRR15853573_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9494972,
+      "sha256": "2a3b8c88a842366a42fb6df0dabad6056568524f8ae8e3117f527eaee154f39e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:17",
+      "destination": "fig3c/predictions/SRR15525949_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8960737,
+      "sha256": "b0be1ebda187a3fce05a33568bd43342c1af2921c030585457a05990cd37f6a6",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:18",
+      "destination": "fig3c/predictions/SRR13520467_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8071271,
+      "sha256": "51e771be698bdd2bda5cdaec5acd0e2cf86819df1c14bc38274ee8083218cb07",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:19",
+      "destination": "fig3c/predictions/SRR13169678_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9194555,
+      "sha256": "bc32ead98f5ae7f020db65d7a83407e38f279acf9fdb1dc75bf1c2d63d7c339e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:20",
+      "destination": "fig3c/predictions/SRR13169673_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8139174,
+      "sha256": "704ef2861543559aeb252fc9a06034dbdaf92da3dcbd29e0da604ddf07c8209e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:23",
+      "destination": "fig3c/predictions/SRR12265325_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9573737,
+      "sha256": "d1aaf9ce78fa4b2de33d9f6151552893da5f0f4b1862f57b6d663abe24656010",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:25",
+      "destination": "fig3c/predictions/SRR11095969_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9733501,
+      "sha256": "8f1bdb8366ee9488f7fbb398fceea82bb600668eac9e86b5f71db7953f11a68a",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:26",
+      "destination": "fig3c/predictions/SRR9119436_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9184410,
+      "sha256": "5d7c56e7720050a870002bb46849f7b8a67cf698aa61d79d54296707b5173200",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:30",
+      "destination": "fig3c/predictions/SRR29042753_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 10433327,
+      "sha256": "6a9d90d32adc3fcadae6fe2e6d7e4ddc78b16fefceaf37f3fe82119794d96726",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:31",
+      "destination": "fig3c/predictions/SRR29042759_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9744064,
+      "sha256": "94bda189b546d65ef31ff74e242a19481af9171503433f350d68a1936f726814",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:32",
+      "destination": "fig3c/predictions/SRR18908786_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9492068,
+      "sha256": "fa92901c660e133523906ad0f7d7e269f963d6ab0d93d5d0de895abd6f8eb0b6",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:33",
+      "destination": "fig3c/predictions/SRR18908798_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9750886,
+      "sha256": "a42786562a9778556a86afe85cb5a9d5c736430f8cf1c124cf6b2e4757073477",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:35",
+      "destination": "fig3c/predictions/SRR15737004_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9759367,
+      "sha256": "5499414c9fef3065df0426c42229f4f449932b7f6b02780a34c954a640573ccd",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:42",
+      "destination": "fig3c/predictions/SRR31283454_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9949529,
+      "sha256": "64098d08df1f2ff47b5542bc713d958d56a552d89f6204f05def9274ebfd2233",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:43",
+      "destination": "fig3c/predictions/SRR30853441_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8678930,
+      "sha256": "c82e7ebfaf03e00bf17bf1f13ad24616fc5c655ea3bf75dc5b6c353fcf73cd17",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:45",
+      "destination": "fig3c/predictions/SRR30678084_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 7994793,
+      "sha256": "bb64f0f1e79891e3f74d3cb634d83f26292c52753e7bd2bbcb9367a0bb2f5a10",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:50",
+      "destination": "fig3c/predictions/SRR27927424_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9666973,
+      "sha256": "539485fbe748244082632fb455fe0424244a4416d8b1031f62e304f831ac1fcb",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:51",
+      "destination": "fig3c/predictions/SRR27927423_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9758431,
+      "sha256": "205c1d2f920e166c2f4356da068e3fda8587963b766c0793b8936b8a507109dd",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:58",
+      "destination": "fig3c/predictions/SRR26666725_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8658960,
+      "sha256": "6f377f511bff4e2b1bc068cf6d25d50d6c69cf760621e6ffad5d5208c78dda95",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:59",
+      "destination": "fig3c/predictions/SRR26666726_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8438996,
+      "sha256": "de86b3fc64c22e99b613d3813a16bc620cf23a84beafa80c3c6ece5d2adbe444",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:81",
+      "destination": "fig3c/predictions/SRR25249657_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9967304,
+      "sha256": "ae6e95fc7617d0e21f95b09583e4cae5e32751e5b70cb76a30d6859bb7a46508",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:82",
+      "destination": "fig3c/predictions/SRR24877655_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9037660,
+      "sha256": "0d41096767895df0bffda7ac589e4e798f45247896782d2846d3fa000610c80e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:84",
+      "destination": "fig3c/predictions/SRR24636308_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9188370,
+      "sha256": "1d8e3e3b4e5ef1b50e7d9ffc2453cb14c17350dbf32a3708458f13b2ab338b02",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:106",
+      "destination": "fig3c/predictions/SRR19375287_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8018013,
+      "sha256": "cf039a3c16422af472a522a755dcd025cf31bd2007c4a258b6045d9ad2c73e29",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:107",
+      "destination": "fig3c/predictions/SRR19375310_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9011375,
+      "sha256": "e5479bbaff8cb1160f66326a814eddb7e6072fe33a83c4f997578a67e7a12182",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:110",
+      "destination": "fig3c/predictions/SRR17488636_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8218981,
+      "sha256": "e570fc7a3c820c746bb12d17c51da2de15686ff733c482fbbafa9dc3d77c7f25",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:112",
+      "destination": "fig3c/predictions/SRR17488663_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8604019,
+      "sha256": "c278c989e68beb09cb0c8544bc5a320443c87bb4e59049aa9ac114c3b4522eb9",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:114",
+      "destination": "fig3c/predictions/SRR16131156_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8506541,
+      "sha256": "9dd448f7c7cb56e0830e2e0951ce45aa5f0df7827378ee575dbfba9eadecfa5a",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:118",
+      "destination": "fig3c/predictions/SRR15853571_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9572841,
+      "sha256": "1517ac1d59b068572171d7886196260fe7acac1ccf3ad027f19c320df8554b98",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:124",
+      "destination": "fig3c/predictions/SRR15322708_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9135437,
+      "sha256": "783662584acea65d4eec93261b2257b5e6af791e1a908fd02b1ce5c40dc04c1e",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:125",
+      "destination": "fig3c/predictions/SRR14368901_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8206403,
+      "sha256": "bc1c9ad8cc6553677754b646fd035ebf024f64f60cbfd5b392ece9520e4bed7b",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:132",
+      "destination": "fig3c/predictions/SRR13085090_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9851186,
+      "sha256": "31da828a690b68024269ba24782eb0a6e066dff12e2430228fc6dccde9816b9b",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:133",
+      "destination": "fig3c/predictions/SRR13085083_avg3.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9711939,
+      "sha256": "23c90fd5e991d503c80fd6f010704d2850e2745627d27f99859dc8963b4cd7b6",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:143",
+      "destination": "fig3c/predictions/SRR10423069_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8305616,
+      "sha256": "96cd9d6f77e04e8eee1e17d3abacc65d1a34d4b9ac8670e4bdf0b5dd34f95612",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:144",
+      "destination": "fig3c/predictions/SRR10423065_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8165967,
+      "sha256": "2caefe9e9a9db81f0febb3fc0be3555da4d8ed1de27a4f16571e582627009279",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:148",
+      "destination": "fig3c/predictions/SRR8955908_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9444865,
+      "sha256": "4fbac8259a50c6761cfc188f4db04026aac8a11a7cef7aeaefbcf9130b9b9651",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:151",
+      "destination": "fig3c/predictions/SRR8367101_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9682156,
+      "sha256": "a1e0e89c81bd1c52513787d619b251b90257d41061ec9370d05b719dace128da",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:156",
+      "destination": "fig3c/predictions/SRR7224597_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9778949,
+      "sha256": "5d1cbcb90d7756a16d94e7b7bf158f12e5117a665b01e443f72287a9ed7e2b88",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:163",
+      "destination": "fig3c/predictions/SRR30420603_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8948751,
+      "sha256": "1536e2ab67140c9ecb165a96180770df4834a093c55f7c636c784db247091e24",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:164",
+      "destination": "fig3c/predictions/SRR29564189_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9027735,
+      "sha256": "e6965ddd40c89684416045520f888a1e0ab11d8ee1a1fa0feaa95c9185704a87",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:166",
+      "destination": "fig3c/predictions/SRR29487847_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 9528463,
+      "sha256": "076ca22d3ff31b84c7ea187087b80152a45cc7cf1881678ad0ebc5ffd0a78ee5",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:169",
+      "destination": "fig3c/predictions/SRR28617243_avg4.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 10252713,
+      "sha256": "77fd6ea92b49ac2ab6d21e5ed02efaf44552c2feba5fbf0432b2bf8a2caee88b",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "prediction:174",
+      "destination": "fig3c/predictions/SRR26457584_avg2.pred.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 8306708,
+      "sha256": "a685b37f58cec9dda266991d4e122278fdb130d9239697ae5e4853c0f10bcd99",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "observed:H3K4me3",
+      "destination": "fig3c/observed/SRR1162929_avg2.sum1.softclip192.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 10625231,
+      "sha256": "d274648c339e8d7a80582e4571f98eef2652994fd809a6a2ab1a255c6c4f4bce",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "observed:H3K27me3",
+      "destination": "fig3c/observed/SRR1162931_avg2.sum1.softclip192.bin128.bw",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 10751440,
+      "sha256": "9657246aeb1211162f8208b23f85376d694e4eed48abf3476501af160243c4f6",
+      "download_url": null,
+      "origin": "primary BigWig",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak:SRR1162929",
+      "destination": "fig3c/peaks/H3K4me3.SRR1162929_peaks.narrowPeak",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1727815,
+      "sha256": "027660ead5cf3ec7ae3497c4da2dd6f73b66adce4c60709f3c1c6bb6ce1466f7",
+      "download_url": null,
+      "origin": "replicate MACS peaks",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak_header:SRR1162929",
+      "destination": "fig3c/peaks/H3K4me3.SRR1162929_peaks.xls",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1844847,
+      "sha256": "40994592827bd810d56a70d6788d006f577b95c9ad3382edb4780debacb0cc63",
+      "download_url": null,
+      "origin": "executed MACS header",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak:SRR1162930",
+      "destination": "fig3c/peaks/H3K4me3.SRR1162930_peaks.narrowPeak",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1718069,
+      "sha256": "d96ea3b36ff06a6fe7df462eac9889d8838be66507a5ad712beca08425c1e489",
+      "download_url": null,
+      "origin": "replicate MACS peaks",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak_header:SRR1162930",
+      "destination": "fig3c/peaks/H3K4me3.SRR1162930_peaks.xls",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1838478,
+      "sha256": "48913e80e29b9c5eec87c5ea925a63f8db1b0c1ece6599b0685d49d1080afae4",
+      "download_url": null,
+      "origin": "executed MACS header",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak:SRR1162931",
+      "destination": "fig3c/peaks/H3K27me3.SRR1162931_peaks.broadPeak",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1101382,
+      "sha256": "00af7590f3a2bc060aab0dede23d9d099f7dc587edd127fe07031329b7b539a1",
+      "download_url": null,
+      "origin": "replicate MACS peaks",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak_header:SRR1162931",
+      "destination": "fig3c/peaks/H3K27me3.SRR1162931_peaks.xls",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1168497,
+      "sha256": "e35a4f19f01bfa427191581586b73e9ffb5c353826871a35fd0366e56d7789b0",
+      "download_url": null,
+      "origin": "executed MACS header",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak:SRR1162932",
+      "destination": "fig3c/peaks/H3K27me3.SRR1162932_peaks.broadPeak",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1391076,
+      "sha256": "36cb509a60498a511375b1479bd6c20459c5f4be0eaacce69d518ee3c417e732",
+      "download_url": null,
+      "origin": "replicate MACS peaks",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    },
+    {
+      "id": "peak_header:SRR1162932",
+      "destination": "fig3c/peaks/H3K27me3.SRR1162932_peaks.xls",
+      "roles": [
+        "fig3c_evaluation"
+      ],
+      "bytes": 1475474,
+      "sha256": "ba040bf8ebb86dc7b76e03bc69a03a2784fb11176c8f62701f435cc1166f4b39",
+      "download_url": null,
+      "origin": "executed MACS header",
+      "redistribution": "Provider/author permissions required; source release does not distribute this file"
+    }
+  ]
+}

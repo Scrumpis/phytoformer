@@ -1,6 +1,0 @@
-index	genome	identifier	file	clip	scale	sum_stat	description
-164	2	SRR29564189_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR29564189_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (15d) 16_8h 22C
-33	2	SRR18908798_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR18908798_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (14d) 16_8h 22C 3d_strat_4C 22C K27
-42	2	SRR31283454_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR31283454_avg2.dedup.bw	32	2	mean	CHIP:H3K4me3:seedling (11d) 16_8h 22C
-81	2	SRR25249657_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR25249657_avg2.dedup.bw	32	2	mean	CHIP:H3K27me3:seedling (7d) 16_8h 23C 2d_strat_4C
-139	2	SRR11680167_avg2	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/averaged_bws/SRR11680167_avg2.dedup.bw	32	2	mean	CHIP:H2AZ:seedling (14d) 22C

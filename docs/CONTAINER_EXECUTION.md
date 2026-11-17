@@ -1,36 +1,54 @@
-# Container execution and verification
+# Scientific execution environments
 
-**The bounded CPU and GPU profiles passed on supported HPC.** Evidence is in
-`logs/post-cleanup-scientific-smoke.09kThc/` and `logs/post-cleanup-scientific-smoke.tKA4SS/`.
-Both SIF hashes, evaluation, six zero-shot boundary contracts, terminal merge and metadata filtering pass.
-The GPU run verifies both checkpoints, strict loading and one-context `(1, 896, 176)` inference on H200.
-This is not full preprocessing, training, whole-genome inference or manuscript reproduction.
+Use the exact workflow SIF, or its independently verified immutable OCI counterpart.
+No public validated OCI download/digest is yet supplied. Existing build recipes remain candidates;
+see [build commands](../containers/BUILDING.md) and [data/model access](DATA_DISTRIBUTION.md).
+Never silently replace a publication runtime with host Python/Conda or upgrade its scientific packages.
 
-The earlier FUSE/setuid/Unix-socket restriction applies to the Codex process, not to the successful HPC
-environment or scientific software. No permission/security change or host scientific fallback was used.
-Do not rerun the completed profile merely to replace the existing evidence.
-
-| Workflow | Image identity | Status |
+| Workflow | Recorded SIF SHA-256 | Verification boundary |
 |---|---|---|
-| Core model | c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c | Bounded HPC CPU/H200 validation passed; unchanged |
-| Metadata preprocessing | 5b63e934991a9ac8217c794b5871568e110fdb179efc7c582e9f02248292a84c | Fixture passed; not the canonical full raw pipeline |
-| Historical coverage/target construction | 00f9543d5b1cd3df0529c6f7db3982a942dc972ec372f50b98063ed7f9058e3b | Identity matches executed provenance; full fresh pipeline not run |
-| R plots | 2d9c2eff3bcb67d2b361a0729e322d859b12bb30191b418d2ac6a90670122ebe | Prior R/Bioconductor smoke; full mixed-runtime reproduction separate |
+| Model, evaluation and Python figures | `c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c` | Fresh hash checked; bounded CPU numerical/rendering runs now pass; prior H200 one-context strict load/inference passed |
+| Metadata preprocessing | `5b63e934991a9ac8217c794b5871568e110fdb179efc7c582e9f02248292a84c` | Prior metadata fixture; not complete raw preprocessing |
+| Coverage/target construction | `00f9543d5b1cd3df0529c6f7db3982a942dc972ec372f50b98063ed7f9058e3b` | Executed identity; fresh whole-pipeline run not performed |
+| R figures | `2d9c2eff3bcb67d2b361a0729e322d859b12bb30191b418d2ac6a90670122ebe` | Fresh hash checked; Fig1/2/ED5 rendered using recorded additional R library |
 
-The frozen model runtime has PyYAML 6.0.3 and lacks pytest/h5py. PyYAML is a production transitive
-dependency; pytest is test-only; h5py supports preprocessing and some audits. Missing optional tools
-are not evidence that the successful core model path failed. The old rebuild recipe remains unchanged.
-A separate release recipe preserves runtime versions and layers analysis/test tools explicitly.
+The R SIF is **not self-contained** for these final figures. Set `R_LIBS` to the existing recorded R4.3
+user library (systemfonts1.3.1, ggplot2 3.5.0, patchwork1.2.0, svglite2.2.2), mounted read-only at the
+same path. `R_LIBS_USER` alone selects an older systemfonts1.0.6 in this SIF and fails svglite startup.
+Do not fix that by upgrading the historical image. Public reproducibility needs a distributable locked
+R-library/environment counterpart; its currently private path is not a public acquisition mechanism.
 
-Use the exact mapped SIF on HPC or its verified immutable OCI counterpart. Native Python is for
-source/receipt checks unless a scientific workflow separately documents it. No image digest is invented.
-The public OCI acquisition contract and new candidate builds/full scientific pytest remain pending.
+## Bounded invocation
 
-See [release commands](release_preparation_20261114/CONTAINER_COMMANDS.md),
-[test handoff](release_preparation_20261114/HPC_VALIDATION.md),
-[font requirements](../plots/FONTS.md), and [final decision](release_preparation_20261114/PUBLIC_RELEASE_GATE.md).
-Historical and corrected Fig.3 prediction generations remain distinct and all frozen outputs are untouched.
+Verify `sha256sum "$MODEL_SIF"` or `"$PLOTS_SIF"` against the table. Mount source/data/font inputs
+read-only and only the fresh output parent writable. The model runtime uses Python3.10 with NumPy1.26.4;
+its production PyYAML6.0.3 differs from source CI's6.0.2. pytest is test-only and h5py is an optional
+HDF5 analysis dependency, absent from the unchanged production SIF.
 
-The boundary/terminal correction, merger and permanent regression tests are approved in S commit
-`e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
-This source approval does not validate a newly built OCI image or rerun frozen manuscript results.
+The earlier restricted-process FUSE/setuid limitation is environmental, not a scientific defect.
+The supported HPC Singularity CE4.1.2 route works. Do not disable security mechanisms to bypass it.
+Read-only test-tool layering and its scope are described in [testing](TESTING.md).
+
+## Native vector export
+
+The original figure workflows explicitly used native librsvg/Cairo for final SVG export, a supported
+secondary route for this rendering-only step. Use `reproducibility/figures/export_svg.py` on a **fresh
+SVG-only render directory**; it refuses existing PDF/PNG outputs. It needs native librsvg/Cairo and an
+external licensed font directory, not NumPy, model weights or scientific recomputation.
+
+The inherited HPC module library route reproduces Fig3/3c PNG bytes; a system-library route changes
+rasterization. Fig2/ED5 use the recorded white-canvas, rounded per-axis450dpi policy (`--pixel-fit-white`).
+Their SVGs match the approved bytes, while PNG rasterization still differs; PDFs also differ in export
+metadata/runtime. Keep the original reference artifacts. Matching source SVGs does not justify
+silently replacing approved PNG/PDFs. Record actual library versions for any future image release.
+
+The frozen model SIF lacks Liberation Sans. New research-preview defaults therefore fail clearly
+until that open font is supplied by the plotting environment; the unbuilt plots recipe installs it.
+For synthetic tests only, `PHYTOFORMER_PLOT_FONT="DejaVu Sans"` selected its already installed
+Matplotlib font explicitly. No font substitution or historical image modification was performed.
+
+A separate release-inventory check fails10 of98 static metadata entries in the unchanged SIF,
+including missing global packages and versions belonging to vendored distributions. This also
+happens without the test overlay. Scientific CPU tests and numerical reproduction pass; the
+release-image active-package inventory needs correction before candidate build certification.
+No historical package versions or image bytes were changed.

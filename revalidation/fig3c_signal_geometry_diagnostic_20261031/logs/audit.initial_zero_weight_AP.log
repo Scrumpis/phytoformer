@@ -1,7 +1,0 @@
-Exact cached-score coordinates and experimental coverage verified
-/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/revalidation/fig3c_signal_geometry_diagnostic_20261031/metrics.py:11: RuntimeWarning: invalid value encountered in divide
-  ap=float(np.sum((p/P)*tp/(tp+fp))),prevalence=float(P/(P+N)))
-/usr/local/lib/python3.10/dist-packages/numpy/lib/nanfunctions.py:1545: RuntimeWarning: All-NaN slice encountered
-  return _nanquantile_unchecked(
-Continuous ranking and scaffold-cluster bootstrap complete
-PASS: continuous, top1, geometry, reference and coordinate diagnostics complete

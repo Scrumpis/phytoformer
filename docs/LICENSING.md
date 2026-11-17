@@ -37,20 +37,18 @@ accessions/provider links and respect their terms. Retained figure/source tables
 study outputs, not newly generated data or newly granted rights. Their ownership/redistribution
 authorization needs author confirmation; they are not silently relicensed under Apache-2.0.
 
-The two previously held historical PDFs were inspected at their actual embedded streams.
-All six fonts are small subsets of the preserved Arial originals; glyph outlines/metrics and
-hint programs match. The source fonts permit installable/editable document embedding and
-have no no-subsetting or bitmap-only flags. The earlier non-subset labels accompany
-incomplete PDF font names; the actual streams contain small subsets. The documents are retained unchanged;
-this conclusion concerns embedding, not ownership of the artwork or proof of licensed font
-acquisition. Authors must confirm licensed publication use. See Microsoft's
-[document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding).
+Earlier historical PDFs were inspected as permitted document font subsets, distinct from standalone
+font programs. Those superseded documents are now retained privately rather than distributed in the
+current source tree. Approved current artwork remains unchanged and still requires author confirmation
+of original asset rights and lawful licensed font use. Microsoft's
+[document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)
+does not establish artwork ownership or font acquisition rights.
 
 No standalone proprietary font may be redistributed. Public plotting uses the existing open
 font configuration; exact manuscript typography needs the user's licensed installation.
 See [font requirements](MANUSCRIPT_REPRODUCTION.md#font-requirements). No artwork was changed.
 Original private font/history archives stay outside distribution. The independent private repository transition and scoped old-object access checks are complete;
-see the [current gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md). The original archive
+see the [current distribution boundaries](PUBLIC_DISTRIBUTION.md). The original archive
 remains private; no blanket GitHub-wide cache purge is asserted.
 
 Source recipes are candidates, not certified distributed images. Any later container release

@@ -2,8 +2,9 @@
 
 Recipes stay in their existing working build contexts. This directory supplies one release map;
 the model release wrapper is distinct from the preserved historical rebuild recipe.
-[The machine inventory](../reproducibility/manifests/containers.json) records recipe hashes and13
-freshly hashed local SIFs. Immutable source OCI digests remain unrecovered.
+The [current scientific manifest](../reproducibility/manifest.json) maps validated figure/model
+runtimes. [Container execution](../docs/CONTAINER_EXECUTION.md) records preprocessing identities.
+Immutable source OCI digests remain unrecovered; no arbitrary rebuild is claimed to match a SIF.
 
 | Image role | Canonical recipe | Build context | Evidence / blocker |
 |---|---|---|---|
@@ -59,9 +60,19 @@ a different SIF file even for the same OCI source. Extend mounts explicitly for 
 writable output directory. Preprocessing/plots use the same pattern without GPU flags.
 No OCI pull/conversion/build or GPU command was run in this task.
 Detailed runtime/analysis/test targets, dependency roles and exact verification commands are in
-[CONTAINER_COMMANDS.md](../docs/release_preparation_20261114/CONTAINER_COMMANDS.md). PyYAML 6.0.3 is
+[CONTAINER_COMMANDS.md](BUILDING.md). PyYAML 6.0.3 is
 a frozen production dependency; h5py is optional for the core model path, required by HDF5 workflows;
 pytest is test-only. Source CI's separate PyYAML 6.0.2 pin is not the scientific runtime.
 
 See [execution evidence](../docs/CONTAINER_EXECUTION.md), [testing](../docs/TESTING.md), and
-[release gate](../docs/release_preparation_20261114/PUBLIC_RELEASE_GATE.md).
+[release gate](../docs/PUBLIC_DISTRIBUTION.md).
+
+## Active inventory discrepancy
+
+The existing98-entry static inventory is not an accurate active-distribution contract. A fresh check
+in the unchanged SIF fails10 entries even without test tooling: recorded versions/missing global
+packages originate in vendored dist-info (notably setuptools/pip tooling). All corresponding scientific
+execution used the same SIF identity; no dependencies were installed or upgraded to pass this check.
+`frozen-runtime-packages.json`, constraints and the candidate recipe are preserved unchanged.
+Reconcile active versus vendored metadata explicitly before building or certifying a release image;
+the current mandatory recipe check must not be described as passed.

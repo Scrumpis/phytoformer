@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "artifacts": {
+    "observed/SRR1162929_avg2.sum1.softclip192.bin128.bw": {
+      "destination": "fig3ab/observed/SRR1162929_avg2.sum1.softclip192.bin128.bw",
+      "bytes": 10625231,
+      "sha256": "d274648c339e8d7a80582e4571f98eef2652994fd809a6a2ab1a255c6c4f4bce",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR17488650_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR17488650_avg2.pred.bin128.bw",
+      "bytes": 8729883,
+      "sha256": "88fbe72dc7146a5debbc608b84be24ab372c731e62ec24e3a0be75a5ddf3c226",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR15853578_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR15853578_avg2.pred.bin128.bw",
+      "bytes": 9796379,
+      "sha256": "8a3cd91b300410acbf476025d5cad95b5a288ad2a062fe87011c9199b4391f3c",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR15853579_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR15853579_avg2.pred.bin128.bw",
+      "bytes": 10046073,
+      "sha256": "ef51bf1fa4d050e709b7228ae35fefabdb05c3be2a21372a0a3af3e0e1af30e7",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR27927418_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR27927418_avg2.pred.bin128.bw",
+      "bytes": 9760716,
+      "sha256": "6d4b008753c17ed03752b0ed2c0c1cd757b1b2c2c7b5a6a331fa31b9af443d30",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR11680167_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR11680167_avg2.pred.bin128.bw",
+      "bytes": 9104566,
+      "sha256": "766ae7db10253e4d0c22aa6b7c53009effe5084058e6c2e139c0f6781d5975ac",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "observed/SRR1162931_avg2.sum1.softclip192.bin128.bw": {
+      "destination": "fig3ab/observed/SRR1162931_avg2.sum1.softclip192.bin128.bw",
+      "bytes": 10751440,
+      "sha256": "9657246aeb1211162f8208b23f85376d694e4eed48abf3476501af160243c4f6",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    },
+    "original-grid/SRR25249657_avg2.pred.bin128.bw": {
+      "destination": "fig3ab/original-grid/SRR25249657_avg2.pred.bin128.bw",
+      "bytes": 9970289,
+      "sha256": "5ea5bc61d4fb608d4f0e20fdcc753e009bde180bc6f63af94c37184ce77d1fff",
+      "download_url": null,
+      "role": "original Fig3a/b grid; never substitute corrected Fig3c predictions"
+    }
+  },
+  "status": "Immutable external inputs; public URLs not supplied"
+}

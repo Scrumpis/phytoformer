@@ -1,49 +1,50 @@
-"""Independent location/identity contracts; no numerical recomputation or data imports."""
-
-import hashlib
-import json
 from pathlib import Path
-import unittest
-
-from tools.legacy_paths import canonical_path
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-class AuthorityLocationsTests(unittest.TestCase):
-    def test_scientific_contracts_resolve_to_literal_owned_locations(self):
-        expected = {
-            'CANONICAL_SCIENTIFIC_MANIFEST.json': 'reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json',
-            'CANONICAL_MANUSCRIPT_FIG1.json': 'reproducibility/manifests/CANONICAL_MANUSCRIPT_FIG1.json',
-            'CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json': 'reproducibility/manifests/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json',
-            'CURRENT_ANALYSIS_RESULTS.json': 'analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.json',
-            'PUBLICATION_STATUS.md': 'docs/reorganization/historical_root/PUBLICATION_STATUS.md',
-        }
-        for old, new in expected.items():
-            with self.subTest(old=old):
-                self.assertEqual(canonical_path(ROOT, old), ROOT / new)
-                self.assertTrue((ROOT / new).is_file())
-                self.assertFalse((ROOT / old).is_file() and not (ROOT / old).is_symlink())
-
-    def test_hash_bound_component_identity_survives_location_change(self):
-        manifest = json.loads((ROOT / 'reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json').read_text())
-        identity = manifest['artifact_inventory']['CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json']
-        # This recorded path must remain unchanged, even though physical ownership moved.
-        self.assertEqual(identity['path'], 'CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json')
-        physical = ROOT / 'reproducibility/manifests/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json'
-        self.assertEqual(canonical_path(ROOT, identity['path']), physical)
-        self.assertEqual(hashlib.sha256(physical.read_bytes()).hexdigest(), identity['sha256'])
-        self.assertEqual(physical.stat().st_size, identity['bytes'])
-
-    def test_recorded_additional_analysis_indices_keep_their_original_spelling(self):
-        manifest = json.loads((ROOT / 'reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json').read_text())
-        records = manifest['current_reviewed_additional_analyses']
-        self.assertEqual(records['index'], 'CURRENT_ANALYSIS_RESULTS.json')
-        self.assertEqual(records['readable_index'], 'CURRENT_ANALYSIS_RESULTS.md')
-        self.assertEqual(canonical_path(ROOT, records['index']), ROOT / 'analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.json')
-        self.assertEqual(canonical_path(ROOT, records['readable_index']), ROOT / 'analysis_records/20261022/CURRENT_ANALYSIS_RESULTS.md')
-        self.assertTrue(canonical_path(ROOT, records['readable_index']).is_file())
+import hashlib,importlib.util,json,tempfile,unittest
+ROOT=Path(__file__).resolve().parents[2]
+spec=importlib.util.spec_from_file_location('structure',ROOT/'tools/validate_repository_structure.py')
+structure=importlib.util.module_from_spec(spec);spec.loader.exec_module(structure)
 
 
-if __name__ == '__main__':
-    unittest.main()
+class CurrentContractTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
+        self.root=Path(self.temp.name)
+        data={'producer.py':b'pass\n','data.tsv':b'value\n1\n','reference.svg':b'<svg/>\n'}
+        for name,body in data.items():(self.root/name).write_bytes(body)
+        (self.root/'reproducibility').mkdir()
+        lock=''.join(hashlib.sha256(body).hexdigest()+'  '+name+'\n' for name,body in data.items())
+        (self.root/'reproducibility/SHA256SUMS').write_text(lock)
+        m={'schema_version':1,'reference_integrity':'reproducibility/SHA256SUMS','external_artifacts':[],
+           'figures':{'fixture':{'approved_artifacts':['reference.svg'],'render':{'entrypoint':'producer.py','required_inputs':['data.tsv']},'numerical_producer':None}}}
+        (self.root/'reproducibility/manifest.json').write_text(json.dumps(m))
+
+    def test_current_contract_passes_without_any_historical_aliases(self):structure.validate(root=self.root)
+
+    def test_missing_scientific_input_fails_in_public_mode(self):
+        (self.root/'data.tsv').unlink()
+        with self.assertRaisesRegex(AssertionError,'Missing required file'):structure.validate(root=self.root,public_export=True)
+
+    def test_changed_reference_fails_closed(self):
+        (self.root/'reference.svg').write_bytes(b'<SVG/>\n')
+        with self.assertRaisesRegex(AssertionError,'Changed content'):structure.validate(root=self.root)
+
+    def test_external_symlink_cannot_replace_a_locked_input(self):
+        (self.root/'data.tsv').unlink();(self.root/'data.tsv').symlink_to('/etc/passwd')
+        with self.assertRaisesRegex(AssertionError,'unsafe symlink'):structure.validate(root=self.root)
+
+    def test_unbound_producer_cannot_silently_escape_integrity_check(self):
+        p=self.root/'reproducibility/SHA256SUMS';p.write_text('\n'.join(x for x in p.read_text().splitlines() if not x.endswith('producer.py'))+'\n')
+        with self.assertRaisesRegex(AssertionError,'Unbound required source'):structure.validate(root=self.root)
+
+    def test_traversal_in_integrity_contract_is_rejected(self):
+        (self.root/'reproducibility/SHA256SUMS').write_text('0'*64+'  ../outside\n')
+        with self.assertRaisesRegex(AssertionError,'Unsafe path'):structure.validate(root=self.root)
+
+    def test_all_nine_main_and_extended_figures_have_references(self):
+        m=json.loads((ROOT/'reproducibility/manifest.json').read_text())
+        self.assertEqual(set(m['figures']),{'fig1','fig2','fig3','ed1','ed234','ed5','ed6'})
+        for entry in m['figures'].values():self.assertTrue(entry['approved_artifacts'])
+        self.assertIn('scratch comparison',m['figures']['ed5']['title'])
+
+
+if __name__=='__main__':unittest.main()

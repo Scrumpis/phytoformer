@@ -1,46 +1,35 @@
-"""Guards against silently restoring genome-wide annotations in Figure 3b."""
+"""Current Fig3b local display geometry, independent of historical directories."""
+import csv
+import importlib.util
 from pathlib import Path
-
 import numpy as np
-import pandas as pd
 import pyBigWig
 import pytest
 
-
-ROOT = Path(__file__).resolve().parents[2]
-AUDIT = (ROOT / "revalidation/figure3_publication" /
-         "canonical_figure3_sum1_softclip192_20260831" /
-         "Fig3b_window_correlations.tsv")
-
-
-def _display_bins(path):
-    bw = pyBigWig.open(str(path))
-    # rtracklayer converts the plotted 1-based inclusive GRanges interval to
-    # this 0-based half-open BigWig query.
-    values = bw.values("scaffold_4", 21_900_000 - 1, 21_950_000, numpy=True)
-    bw.close()
-    return np.asarray([
-        np.nanmean(values[start:start + 25])
-        if np.isfinite(values[start:start + 25]).any() else 0.0
-        for start in range(0, len(values), 25)
-    ])
+ROOT=Path(__file__).resolve().parents[2]
+HERE=ROOT/'reproducibility/analyses/fig3'
+spec=importlib.util.spec_from_file_location('local_correlations',HERE/'local_correlations.py')
+local=importlib.util.module_from_spec(spec);spec.loader.exec_module(local)
 
 
-@pytest.mark.hpc
-@pytest.mark.skipif(not AUDIT.exists(), reason="canonical Figure 3 artifacts unavailable")
-def test_fig3b_window_correlations_match_independent_bigwig_calculation():
-    """Detect broader-region reuse, geometry shifts, or pair-order changes."""
-    audit = pd.read_csv(AUDIT, sep="\t")
-    assert len(audit) == 7
-    assert set(audit.interval) == {"scaffold_4:21900000-21950000"}
-    assert set(audit.n_valid_bins) == {2001}
-    for row in audit.itertuples():
-        prediction = _display_bins(row.prediction_path)
-        observed = _display_bins(row.observed_path)
-        valid = np.isfinite(prediction) & np.isfinite(observed)
-        independently_calculated = np.corrcoef(
-            prediction[valid], observed[valid]
-        )[0, 1]
-        assert valid.sum() == row.n_valid_bins
-        assert independently_calculated == pytest.approx(row.window_r, abs=2e-8)
-        assert round(row.window_r, 2) != round(row.previous_genome_wide_r, 2)
+def test_current_frozen_correlations_are_local_and_original_grid():
+    with (HERE/'local_correlations.tsv').open() as f:rows=list(csv.DictReader(f,delimiter='\t'))
+    assert len(rows)==7
+    assert {r['interval'] for r in rows}=={'scaffold_4:21900000-21950000'}
+    assert {int(r['n_valid_bins']) for r in rows}=={2001}
+    # Independently recorded Sept4-v2 values, not the superseded August31 population.
+    expected=[0.7507392164697188,0.8270669967740621,0.8760448084911606,
+              0.8778806851628131,0.3804906462669737,0.6375528491477555,0.7771146704602112]
+    # Compare every row through its recorded order; raw BigWig verification is the
+    # separate local_correlations.py command, not falsely claimed by this fixture.
+    assert [float(r['window_r']) for r in rows]==pytest.approx(expected,abs=2e-8)
+    assert all(r['prediction_id'].startswith('original-grid/') for r in rows)
+    assert all(round(float(r['window_r']),2)!=round(float(r['previous_genome_wide_r']),2) for r in rows)
+
+
+def test_real_bigwig_display_bins_include_partial_last_bin(tmp_path):
+    path=tmp_path/'display.bw'
+    with pyBigWig.open(str(path),'w') as bw:
+        bw.addHeader([('chr1',53)]);bw.addEntries(['chr1']*3,[0,25,50],ends=[25,50,53],values=[1.,2.,3.])
+    assert np.array_equal(local.display_bins(path,'chr1',0,51,25),[1.,2.,3.])
+    assert local.display_bins(path,'chr1',1,52,25)==pytest.approx([26/25,51/25,3.])

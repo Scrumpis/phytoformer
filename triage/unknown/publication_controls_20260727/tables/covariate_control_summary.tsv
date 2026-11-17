@@ -1,2 +1,0 @@
-pairs	raw_mean	residualized_mean	mean_change	covariate_only_target_mean_pearson	covariates	crossfit_unit
-176	0.21405865086490472	0.1917639276261673	-0.022294723238737435	0.0843982788580644	GC_fraction,N_fraction	evaluation_window

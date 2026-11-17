@@ -13,15 +13,12 @@ import pandas as pd
 
 
 def style():
-    # Use the same checked-in Arial fonts as the manuscript figures.
-    repo = next(p for p in Path(__file__).resolve().parents if (p / 'finetune/finetune_enformer.py').is_file())
-    # In a run snapshot fonts are copied under code/plots by prepare.py.
-    for name in ("arial.ttf", "ArialBold.ttf"):
-        path = repo / "plots" / name
-        if not path.exists():
-            raise FileNotFoundError(f"Required manuscript font: {path}")
-        font_manager.fontManager.addfont(str(path))
-    plt.rcParams.update({"font.family": "Arial", "font.size": 6, "axes.titlesize": 7,
+    import sys
+    repo=next(p for p in Path(__file__).resolve().parents if (p/'finetune/finetune_enformer.py').is_file())
+    sys.path.insert(0,str(repo/'plots'))
+    from public_font import family
+    selected=family()
+    plt.rcParams.update({"font.family": selected, "font.size": 6, "axes.titlesize": 7,
                          "axes.labelsize": 6, "axes.linewidth": .5, "xtick.major.width": .5,
                          "ytick.major.width": .5, "svg.fonttype": "none", "pdf.fonttype": 42,
                          "axes.spines.top": False, "axes.spines.right": False})

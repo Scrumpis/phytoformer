@@ -1,19 +1,11 @@
 {
   "schema_version": 1,
-  "status": "COMMITTED_SOURCE_REVIEW_POLICY_NOT_PUBLICATION_APPROVAL",
+  "status": "Source-only review export; publication requires separate approval",
   "include_new": [],
   "exclude_paths": [
     "plots/arial.ttf",
     "plots/Arial Bold.ttf",
     "plots/ArialBold.ttf"
   ],
-  "reason": "Standalone proprietary font programs remain excluded. Both previously held PDFs contain permitted document subsets and are retained byte-for-byte; author confirmation of original asset rights/licensed publication use remains required.",
-  "existing_history_action": "Audited two-font-only history update preserves all 683 original commits. Six finalized engineering/S commits bring the accepted baseline to689. Minimal source/reproduction-record distribution; existing private repository retained as archive, independent dissertation-URL repository transition prepared only. No new rewrite or GitHub publication performed.",
-  "preexisting_scientific_edits": "S accepted and committed as e1f05545744f601d09e2eb622ed4b4c10abef780. No unreviewed scientific changes may enter distribution; build final artifacts from an approved committed tree. This exporter remains review-only.",
-  "prior_untracked_hpc_prerequisites": [
-    "tests/publication_readiness/test_zero_shot_boundary_geometry.py",
-    "tests/publication_readiness/test_merge_terminal_predictions.py",
-    "revalidation/merge_terminal_predictions.py"
-  ],
-  "prior_untracked_review": "The three formerly untracked prerequisites listed here are committed in accepted S. Their historical executed copies/results remain separately preserved; do not relabel old predictions."
+  "reason": "No standalone proprietary fonts, private archives, runtime images, weights or training-data payloads; canonical document subsets are distinct from standalone font programs."
 }

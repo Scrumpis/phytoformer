@@ -1,3 +1,0 @@
-python3 revalidation/figure2_scratch_comparison/prepare.py
-bash revalidation/figure2_scratch_comparison/render.sh
-python3 revalidation/figure2_scratch_comparison/validate.py

@@ -19,7 +19,7 @@ no checkpoint was loaded and no model prediction was run. The complete historica
 | Other history |747 checkpoint paths inventoried across the external workspace; not all belong to the manuscript | Keep local; use panel/run identity, not filename/date, before selecting archive members |
 
 The role `manuscript` in this manifest is a dependency inventory, **not a complete self-contained
-manuscript reproduction bundle**. The [coverage report](release_preparation_20261114/DEPENDENCY_COVERAGE.md)
+manuscript reproduction bundle**. The [coverage report](../reproducibility/README.md)
 and root panel registry record additional prerequisites and historical-model distinctions.
 No A.lyrata-fine-tuned model is required for the main zero-shot transfer claim; do not deposit an unrelated
 recipient-trained checkpoint merely because an older availability statement mentioned one.

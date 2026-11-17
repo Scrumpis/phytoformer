@@ -1,200 +1,46 @@
+# Local credentials, configuration and private evidence
+.aws/
+.codex/
+.agents/
 PUBLICATION_PATHS.local.yaml
+*.local.yaml
+logs/
+**/local/
+private/
 
-# Python
+# Generated code/runtime caches
 __pycache__/
 *.py[cod]
-*.pyo
-
-# Slurm
-*.out
-*.err
-
-# Local logs
-logs/
-revalidation/logs/
-
-# Misc
-*.log
-
-# Large generated scientific/runtime artifacts (keep hashes/manifests instead)
-*.pth
-*.tfr
-*.npy
-*.npz
-*.sif
-diagnostics.jsonl
-
-# Local metadata
-.uuid
-
-# Reorganization: preserve local artifacts while excluding future generated additions
 .pytest_cache/
-archive/generated/
-research/experiments/*/runs/
+.venv/
 Rplots.pdf
-# Scan/command outputs remain local; concise validation JSON is reviewable.
-docs/reorganization/*.log
 
-# Additional generated model weights and sequencing/alignment artifacts
+# Scientific payloads and transient outputs: external checksum inventories own identities
+*.pth
 *.pt
 *.ckpt
 *.safetensors
+*.tfr
 *.tfrecord
+*.npy
+*.npz
+*.sif
 *.fastq
 *.fastq.gz
 *.fq
 *.fq.gz
 *.bam
 *.bai
+*.bw
+*.bigWig
+*.out
+*.err
+*.log
+diagnostics.jsonl
+research/experiments/*/runs/
 
-# Preserved local reproducibility archives / duplicated large historical tables
-/archive/deprecated/artwork/publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260914_fig1_collaborator_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_horizontal_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/best_match_points/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_comparison_v1/nested_violins/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_stacked_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v3/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1c_best_match_null_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_compact_key_v6/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_key_spacing_v8/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_quantile_dots_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_fixed_strips_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_matrix_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/all_files_pre_touch_20260928.tsv
-/triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928_FINAL.tar.gz
-/triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/PRE_TOUCH_PROVENANCE_AUDIT_20260928.tar.gz
-/triage/unknown/PRE_TOUCH_PROVENANCE_AUDIT_20260928/snapshot.sqlite
-/archive/deprecated/artwork/publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261001_fig1c_larger_wider_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legend_key_v4/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20260923_fig1c_dots_summary_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_legends_measured_v5/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_key_alignment_v7/source_data/fig1_shuffled_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1c_paired_violins_v1/source_data/fig1_shuffled_pairwise_metrics.tsv
-/revalidation/figure2_publication/shared_locus_audit_20260831/shared_locus_candidates.tsv
-/revalidation/figure2_publication/shared_locus_audit_20260831_final_v2/shared_locus_candidates.tsv
-/revalidation/figure2_publication/shared_locus_audit_20260831_final/shared_locus_candidates.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_polish_v2/source_data/fig1_pairwise_metrics.tsv
-/archive/deprecated/artwork/publication_figures_20261004_fig1_polish_v2/source_data/fig1_shuffled_pairwise_metrics.tsv
-
-# Local post-reorganization command logs and unpublished manuscript extraction
-docs/integration_audit/*.log
-docs/integration_audit/manuscript_layout.txt
-
-# Integration execution transcripts and unpublished full-text extraction stay local.
-/audit/figure3_canonical_choice_20261005/manuscript_text.txt
-/docs/integration_audit/*_git_status.txt
-/docs/integration_audit/*_exit.txt
-/docs/reorganization/*git_status*.txt
-
-# Local release inventory, manuscript copies, and private source-path records.
-/docs/release_preparation_20261114/local/
-
-# Licensed local publication fonts. Ignore rules do not untrack existing history;
-# public candidates must use the font-filtered export policy.
-/plots/*.ttf
-/plots/*.otf
-
-# Tiny metadata files are required by unchanged frozen package SHA256SUMS.
-!/manuscript/figure2_canonical_20261012/.uuid
-!/manuscript/figure2_canonical_20261012/code/.uuid
-!/manuscript/figure2_canonical_20261012/panels/.uuid
-!/manuscript/figure2_canonical_20261012/source_data/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/code/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/original_20260910/code/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/code/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/history/polish_v1/source_data/.uuid
-!/manuscript/extended_data_figure2_canonical_20261004/source_data/.uuid
-
-# Private history-remediation approval report and archival metadata.
-/docs/release_preparation_20261114/FONT_HISTORY_FINAL_PLAN.md
-
-# Optional reproduction-only compatibility aliases; absent from the distributed root.
-/FIG1_OBSERVED_VS_NULL_STATS_20261001
-/PRE_TOUCH_PROVENANCE_AUDIT_20260928
-/experiments
-/publication_controls
-/publication_controls_20260727
-/publication_figures_20260910_scratch_comparison
-/publication_figures_20260914_fig1_collaborator_v1
-/publication_figures_20260923_fig1c_comparison_v1
-/publication_figures_20260923_fig1c_dots_summary_v1
-/publication_figures_20260923_fig1c_dots_v1
-/publication_figures_20260923_fig1c_fixed_strips_v1
-/publication_figures_20260923_fig1c_horizontal_v1
-/publication_figures_20260923_fig1c_matrix_v1
-/publication_figures_20260923_fig1c_quantile_dots_v1
-/publication_figures_20260923_fig1c_stacked_v1
-/publication_figures_20261001_fig1c_larger_wider_v1
-/publication_figures_20261004_extended_data_fig2_axes_margins_v2
-/publication_figures_20261004_extended_data_fig2_cage_seq_v3
-/publication_figures_20261004_extended_data_fig2_polish_v1
-/publication_figures_20261004_fig1_compact_key_v6
-/publication_figures_20261004_fig1_key_alignment_v7
-/publication_figures_20261004_fig1_key_spacing_v8
-/publication_figures_20261004_fig1_legend_key_v3
-/publication_figures_20261004_fig1_legend_key_v4
-/publication_figures_20261004_fig1_legends_measured_v5
-/publication_figures_20261004_fig1_polish_v2
-/publication_figures_20261004_fig1c_best_match_null_v1
-/publication_figures_20261004_fig1c_paired_violins_v1
-/publication_figures_20261004_fig2c_measured_v1
-/publication_figures_20261004_fig3a_metadata_heatmap_v1
-/publication_figures_20261004_fig3a_tissue_heatmap_v2
-/publication_figures_20261005_fig3a_bottom_annotations_heatmap_v9
-/publication_figures_20261005_fig3a_broad_tissues_heatmap_v8
-/publication_figures_20261005_fig3a_centered_top_legend_v11
-/publication_figures_20261005_fig3a_diagonal_heatmap_v5
-/publication_figures_20261005_fig3a_distinct_tissues_v12
-/publication_figures_20261005_fig3a_finishing_v15
-/publication_figures_20261005_fig3a_pastel_tissues_v13
-/publication_figures_20261005_fig3a_puor_heatmap_v3
-/publication_figures_20261005_fig3a_right_aligned_labels_v14
-/publication_figures_20261005_fig3a_single_top_legend_v10
-/publication_figures_20261005_fig3a_specific_tissues_heatmap_v7
-/publication_figures_20261005_fig3a_top_legends_heatmap_v6
-/publication_figures_20261005_fig3a_transposed_heatmap_v4
-/publication_figures_20261012_fig2_recovered_measured_v1
-/publication_figures_20261012_fig3a_alignment_v16
-/publication_tables_20260910
-/run_evaluate_newpreprocess.sh
-/run_finetune_newpreprocess.sh
-/run_subset_grid.sb
-/run_subset_grid_lr1e-4_final.sh
-/PUBLICATION_AUDIT.md
-/PUBLICATION_TFR_CROSS_FIGURE_AUDIT.md
-/HPC_AUDIT_PROMPT.md
-
-# Retired root records: optional reproduction aliases stay local.
-/CANONICAL_SCIENTIFIC_MANIFEST.json
-/CANONICAL_MANUSCRIPT_FIG1.json
-/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.json
-/CANONICAL_SCIENTIFIC_MANIFEST.md
-/CANONICAL_MANUSCRIPT_FIG1.md
-/CANONICAL_MANUSCRIPT_EXTENDED_DATA_FIG2.md
-/CURRENT_ANALYSIS_RESULTS.json
-/CURRENT_ANALYSIS_RESULTS.md
-/PUBLICATION_STATUS.md
+# Standalone proprietary font programs must never enter distribution
+*.ttf
+*.otf
+*.woff
+*.woff2

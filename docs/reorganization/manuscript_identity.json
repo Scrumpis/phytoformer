@@ -1,7 +1,0 @@
-{
-  "path": "../phytoformer_manuscript.pdf",
-  "sha256": "2a47ebafe4e133c7949ef43804a2f4e670aacdb43dfab11632e3dfbdbbdc745d",
-  "bytes": 2385270,
-  "extraction_command": "pdftotext ../phytoformer_manuscript.pdf /tmp/phytoformer_manuscript_audit.txt",
-  "note": "Accessible current draft; supersedes old registry claim that draft is unavailable. Not copied or changed."
-}

@@ -1,4 +1,0 @@
-scope	bins	pearson	spearman	note
-all	84160	0.4559024024749427	0.062188533112230875	bin-mean descriptive correlation; no iid-bin inference
-fixed500_promoters	13348	0.5343332435339034	0.5318285301962143	bin-mean descriptive correlation; no iid-bin inference
-fixed349_promoters	9938	0.5035091744269334	0.5249777973384666	bin-mean descriptive correlation; no iid-bin inference

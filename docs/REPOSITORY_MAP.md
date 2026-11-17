@@ -1,48 +1,27 @@
 # Repository map
 
-## Start with your data
-
-- Genome and compatible model → [prediction](../zero_shot/README.md).
-- Processed TFRecords and ordered targets → [fine-tuning](../finetune/README.md).
-- Sequencing accessions or signal tracks → [preprocessing](../preprocess/README.md).
-- Predicted/observed tracks → [annotation-aware evaluation](../annotation/README.md).
-- A manuscript panel or saved result → [reproducibility](../reproducibility/README.md).
-
-The root contains the project homepage, license/citation, contributor/agent guidance and source
-configuration. Scientific authority and development history have their own locations below.
-
-## Ownership and authority
-
-| Location | Purpose |
+| Purpose | Owner / entry point |
 |---|---|
-| `preprocess/`, `zero_shot/`, `finetune/`, `annotation/` | Maintained stage interfaces; enter independently |
-| `plots/` | Public plotting wrapper and preserved historical plotting components |
-| `reproducibility/manifests/` | Single cross-figure authority, hash-bound component contracts and artifact inventories |
-| `manuscript/` | Frozen main/Extended Data packages, source tables/code and required parent generations |
-| `analysis_records/20261022/` | Reviewed additional-analysis index and 72 portable numerical/provenance records |
-| `research/experiments/` | Study implementations and run records; not automatic manuscript approval |
-| `revalidation/` | Evaluation/control workflows and investigations of mixed age; follow a named panel's provenance |
-| `audit/`, `publication_audit/` | Scientific evidence and validation history; not ordinary user entry points |
-| `archive/deprecated/artwork/` | Earlier artwork packages, including dependencies of frozen builders |
-| `archive/generated/root/` | Historical execution logs |
-| `triage/unknown/` | Unpromoted historical implementations/launchers; not supported defaults |
-| `containers/` and stage Dockerfiles | Workflow-to-environment mapping and candidate source recipes |
-| `tests/`, `tools/`, `skills/` | Regression tests, maintenance utilities and task guidance |
-| `docs/reorganization/historical_root/` | Earlier explanations, audits and previously committed development journal |
+| Genome prediction and zero-shot evaluation | [zero_shot](../zero_shot/README.md) |
+| Training, fine-tuning and held-out evaluation | [finetune](../finetune/README.md) |
+| Metadata, signal and TFRecord construction | [preprocess](../preprocess/README.md) |
+| Annotation and retrieval metrics | [annotation](../annotation/README.md) |
+| General-purpose plots | [plots](../plots/README.md) |
+| Exact current paper identities, builders and scientific inputs | [reproducibility](../reproducibility/README.md), [manifest](../reproducibility/manifest.json) |
+| Reviewed supporting numerical records | [analysis_records/20261022](../analysis_records/20261022/RECORD_MANIFEST.json) |
+| Training/evaluation protocols and scientific controls | [revalidation](../revalidation/README.md) |
+| Additional reproducible experiments | [research/experiments](../research/experiments) |
+| Image build candidates | [containers](../containers/README.md) |
+| Tests and developer rules | [testing](TESTING.md), [AGENTS](../AGENTS.md) |
 
-[The scientific manifest](../reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json) is the
-cross-figure authority. The Figure1 and historically named ED2 JSONs are component contracts; the
-latter now supplies current ED5. Old Markdown descriptions are retained as dated evidence and do not
-override the current November12 Figure3 / November14 Extended Data selections.
+Canonical figure packages have one owner under `reproducibility/figures/`; `reference/` files are
+immutable approved outputs, not executable intermediates. `data/` holds compact rendering inputs.
+Shared calculations are called rather than copied into figure packages.
 
-## Historical paths
-
-No root aliases or scientific/log records are required in the default checkout. The
-[location crosswalk](reorganization/retired_root_aliases.json) maps old names to physical locations
-without changing scientific bytes or recorded execution-time paths. It supplements the original
-file-level `moves.json`; it is not another scientific manifest.
-
-Maintained source tools resolve locations directly. Frozen source can still expect root filenames:
-follow [legacy/HPC migration](LEGACY_PATHS.md) in a separate reproduction copy. Unknown external HPC
-callers have not been migrated. Preserve older generations whenever a selected builder depends on them.
-The [agent guide](AGENT_GUIDE.md) gives task routing without requiring the historical journal.
+Superseded figures, typography audits, migration machinery, failed experiments and development
+journals were removed from the current source tree after independent archival verification.
+They remain recoverable privately and in earlier Git history; this cleanup does not rewrite history.
+No root compatibility aliases are needed. Old `manuscript/`, `audit/`, `archive/` and `triage/` paths
+are retired. Use the current manifest rather than restoring historical aliases on an HPC checkout.
+Original execution-time paths inside frozen source/provenance records are historical identifiers;
+current commands resolve external files through explicit arguments and checksum inventories.

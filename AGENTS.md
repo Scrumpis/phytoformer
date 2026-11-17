@@ -1,43 +1,41 @@
 # Working on Phytoformer
 
-Start with the [repository map](docs/REPOSITORY_MAP.md), the relevant workflow README and
-[testing guide](docs/TESTING.md). Detailed task guidance is in [the agent guide](docs/AGENT_GUIDE.md);
-reading the historical development journal is not a prerequisite.
+Start with the relevant stage README and [repository map](docs/REPOSITORY_MAP.md).
+The [current scientific manifest](reproducibility/manifest.json) is the sole manuscript authority;
+[reproduction](reproducibility/README.md) distinguishes rendering, evaluation and model reruns.
 
-## Architecture and authority
+## Code ownership
 
-- Maintained software: [preprocess](preprocess/README.md), [prediction](zero_shot/README.md),
-  [fine-tuning](finetune/README.md), [annotation/evaluation](annotation/README.md) and [plots](plots/README.md).
-- Manuscript work: [reproducibility](reproducibility/README.md) routes every current panel.
-  [The scientific manifest](reproducibility/manifests/CANONICAL_SCIENTIFIC_MANIFEST.json) is the
-  sole cross-figure authority; component manifests and older snapshots are provenance, not alternatives.
-- `manuscript/` contains frozen packages; `analysis_records/` contains reviewed saved results.
-  `research/` is not automatic manuscript approval. `archive/`, `audit/`, `publication_audit/`,
-  `revalidation/` and `triage/` contain mixed-age evidence; follow a named manifest entry.
+- Prediction: `zero_shot/run_zero_shot.py`; evaluation: `zero_shot/eval_zero_shot.py`.
+- Training/model construction: `finetune/finetune_enformer.py`; strict held-out evaluation:
+  `revalidation/evaluate_publication_checkpoint.py`.
+- Preprocessing: `preprocess/scripts/` and licensed `preprocess/docker/basenji_minimal/`.
+- Reusable annotation metrics: `annotation/`; manuscript regional AP: `reproducibility/analyses/fig3c/`.
+- Current manuscript builders and immutable references: `reproducibility/figures/`.
+  Reviewed supporting records: `analysis_records/20261022/`; other `research/` work is not automatic paper approval.
 
-## Scientific and execution rules
+## Scientific rules
 
-Preserve frozen figures, numerical records, manifests, weights, raw data, logs and failed attempts.
-Never regenerate in place or select authority by filename/date alone. Keep original Fig.3a/b and
-corrected annotation-aware Fig.3c prediction generations distinct. Historical paths resolve through
-[the location crosswalk](docs/LEGACY_PATHS.md); never rewrite frozen bytes to tidy a path.
+Never overwrite canonical references, weights or datasets. Render/recompute into new external directories.
+Keep original Fig3a/b and corrected Fig3c prediction grids distinct. ED5 is the scratch comparison.
+Preserve full-context split separation, coordinate/crop/RC conventions, ordered channels, strict checkpoint
+loading, the intended single output activation, precision and explicit missing/nonfinite treatment.
+Do not conflate pooled bins, per-track metrics, regions and biological replicates. Recipient-label-guided
+selection is adaptation of selection, even with frozen weights.
 
-Scientific behavior changes need explicit scope, an independently stated invariant, a minimal fix
-and a deterministic test for a realistic failure. Preserve full-context split separation, coordinate/crop
-and reverse-complement conventions, strict checkpoint loading, single output activation, channel order,
-precision and explicit missing/nonfinite handling. Do not conflate pooled-bin metrics, per-track
-summaries and biological replication; recipient-label-guided selection is adaptation of selection.
+Scientific changes require scoped authorization, an independently stated invariant and a deterministic
+failure-mode regression test. New architectures belong behind explicit model construction and checkpoint
+contracts; do not silently change existing preprocessing assumptions or output geometry.
 
-Use the exact workflow SIF or verified OCI counterpart described in
-[container execution](docs/CONTAINER_EXECUTION.md). No silent host/Conda fallback or dependency changes.
-Native Python is supported for documented source/identity checks. If runtime/data are unavailable,
-report the boundary. Prior smoke tests are not a new image build or full-pipeline reproduction.
+## Execution and validation
 
-## Changes and evidence
+Use the exact [workflow environment](docs/CONTAINER_EXECUTION.md); no silent host/Conda replacement,
+dependency upgrades or unapproved costly jobs. Native Python is supported for source/identity checks.
+Run `python -B tools/check_release_source.py`, `python -B tools/validate_repository_structure.py`,
+and the relevant [scientific tests](docs/TESTING.md). Identity verification is not scientific reproduction.
+Report actual commands, outcomes, skipped boundaries and external inputs.
 
-Use owned physical paths, preserve existing dirty work and keep transient/private evidence out of Git.
-Run source checks and structure validation for path changes; run scientific tests only in their mapped
-environment. Report exact commands, actual outcomes, skips and remaining prerequisites.
-Do not reset/clean history, submit jobs, download large inputs, install shared packages, commit, push,
-publish or change external settings without authorization. Protect the original checkout/private archive.
-Enduring behavior belongs in the relevant guide; historical journals are read-only context.
+Keep scratch/debugging outputs and private records outside tracked source. Record enduring scientific
+decisions in the owning guide, not chronological agent journals. Preserve unrelated working changes.
+No push, publication, history changes or external settings without authorization.
+Detailed task routing and five explicitly loadable skills are in [the agent guide](docs/AGENT_GUIDE.md).

@@ -1,0 +1,4 @@
+{
+  "original_producer_sha256": "0a49b2992936b4c85626919dfa65bfef5fb3c234a14cdaa5a2ff74e394f0d1d8",
+  "changes": "Input/output and externally licensed font locations only; scientific/presentation constants preserved"
+}
