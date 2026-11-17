@@ -125,5 +125,30 @@ class FinalReleaseTests(unittest.TestCase):
                 structure.validate(root=root, public_export=True)
 
 
+class RuntimeInventoryTests(unittest.TestCase):
+    def test_vendored_only_packages_are_not_global_requirements(self):
+        contract=json.loads((ROOT/'zero_shot/docker/frozen-runtime-packages.json').read_text())
+        self.assertEqual(len(contract['packages']),85)
+        self.assertEqual(len(contract['vendored_metadata']),10)
+        self.assertNotIn('tomli',contract['packages'])
+        self.assertNotIn('jaraco.context',contract['packages'])
+        self.assertEqual(contract['packages']['packaging'],'26.3')
+        self.assertEqual(contract['packages']['importlib_metadata'],'9.0.1')
+        self.assertTrue(all('/_vendor/' in v['location'] for v in contract['vendored_metadata']))
+        self.assertFalse(contract['inventory_correction']['environment_changed'])
+
+    def test_constraints_match_every_active_distribution(self):
+        contract=json.loads((ROOT/'zero_shot/docker/frozen-runtime-packages.json').read_text())
+        lines=(ROOT/'zero_shot/docker/constraints-frozen.txt').read_text().splitlines()
+        constraints=dict(line.split('==') for line in lines if line and not line.startswith('#'))
+        self.assertEqual(constraints,contract['packages'])
+
+    def test_unrelated_vendor_presence_never_masks_active_corruption(self):
+        self.assertEqual(runtime.check_versions({'numpy':'1.26.4'},{'setuptools-vendored-numpy':'1.26.4'}),
+                         ['numpy: expected 1.26.4, found missing'])
+        self.assertEqual(runtime.check_versions({'numpy':'1.26.4'},{'numpy':'2.0.0'}),
+                         ['numpy: expected 1.26.4, found 2.0.0'])
+
+
 if __name__ == "__main__":
     unittest.main()
