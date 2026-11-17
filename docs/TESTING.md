@@ -67,3 +67,8 @@ separates freshly executed checks from prior scientific/H200 evidence.
 The model SIF’s missing-Liberation probe fails clearly; this is a public-preview plotting dependency,
 not a failed model calculation. The plots candidate installs it. Exact manuscript fonts remain external.
 No new image build, GPU test or GitHub Actions execution is claimed.
+
+The subsequent [reviewer handoff](../reproducibility/REVIEWER_ACCESS.md) adds 5 dataset-free safety tests
+(47 source/release tests total; 3 integration checks) and two actual real-sequence CPU forward runs.
+The clean recipient reproduced 157,696 values exactly in the same SIF with no development checkout/home
+mount. This does not rerun the 265 scientific tests, H200, manuscript-wide metrics or full training.

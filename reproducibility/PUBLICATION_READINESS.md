@@ -4,12 +4,17 @@ Assessed 2026-11-17 on `simplify/manuscript-repro`, scientific baseline `c38ba62
 This is the current milestone assessment; [manifest.json](manifest.json) remains the scientific authority.
 No manuscript, scientific implementation, accepted artwork, model or input dataset was changed.
 
+**Reviewer-access follow-up:** [the bounded handoff report](REVIEWER_ACCESS.md) now records two successful
+real-sequence CPU forwards, clean-directory numerical agreement and the exact textual corrections.
+Earlier audit statements below about no new inference refer to that earlier audit; no whole-figure
+reproducibility grade is upgraded by the one-context demo. Access authorization/delivery remains pending.
+
 ## 1. Executive assessment
 
 | Milestone | Assessment | What remains |
 |---|---|---|
 | Nature Genetics initial submission | **PARTIAL — author completion needed** | Cover letter, current Word-version reconciliation, editorial checks, truthful availability text and the specific s.e.m. wording correction below. Initial screening need not wait for new model training, exact PDF bytes or a public container registry. |
-| Controlled peer-review access | **BLOCKED until access is supplied** | Give editors/referees the actual source version, usable runtime, checkpoint/test data and access instructions; complete requested reporting/code forms. A private repository URL alone is insufficient. |
+| Controlled peer-review access | **BLOCKED until access is supplied** | The CPU demonstration is prepared and tested; authorize/deliver its code, payloads and matched runtime with access instructions, and complete requested forms. A private repository URL alone is insufficient. |
 | Public software release | **BLOCKED** | Author/provider redistribution clearance, reachable-history disclosure review, accessible model/runtime inputs and final approved source integration/version. |
 | Final publication | **BLOCKED pending the above** | DOI-archived result-producing code, final data/model access statements and permanent inputs/source data, completed applicable reporting and journal production materials. |
 
@@ -70,7 +75,7 @@ that every portal field or editor-specific request has been independently inspec
 | Initial manuscript with methods/figures and cover letter | Required at submission | PARTIAL | Canonical Word and approved artwork preserved | Author cover letter/editorial completion; initial Word/PDF/TeX allowed, final formatting is later | P0 submission; [initial guidance](https://www.nature.com/ng/submission-guidelines/preparing-your-submission), [formats](https://www.nature.com/ng/submission-guidelines/initial-formatting) |
 | Data Availability with sources/restrictions | Required | PARTIAL | Accession/target records and exact artifact catalogs | Replace unverified public-deposit claims; supply minimum supporting inputs to reviewers, then publication access | P0 submission/review/final; [reporting standards](https://www.nature.com/nature-portfolio/editorial-policies/reporting-standards) |
 | Central custom code and software checklist for referees | Required before peer review when applicable | BLOCKED | Retained source, README, scripts and local checks | Supply actual reviewer access and requested checklist | P0 review; [NG policies](https://www.nature.com/ng/editorial-policies) |
-| Installation, dependencies, test/example inputs, outputs and usage | Required for central custom software submission | PARTIAL | CLI startup tested; tensor/geometry/H200 evidence; stage docs | Accessible matched runtime/checkpoint plus small runnable demonstration; do not label `--help` inference | P0 review; [code submission guidance](https://media.nature.com/full/nature-cms/documents/GuidelinesCodePublication.pdf) |
+| Installation, dependencies, test/example inputs, outputs and usage | Required for central custom software submission | PARTIAL | CLI startup tested; tensor/geometry/H200 evidence; stage docs | Small real-sequence CPU demonstration now passes; accessible matched runtime/checkpoint delivery remains pending | P0 review; [code submission guidance](https://media.nature.com/full/nature-cms/documents/GuidelinesCodePublication.pdf) |
 | Code Availability and DOI-deposited code supporting major results | Required by NG before publication | BLOCKED | Versioned Git source; owner-controlled Zenodo identifier | Confirm a permanent exact software snapshot and version DOI; current private data DOI alone does not establish this | P0 final; [NG code editorial](https://www.nature.com/articles/s41588-023-01411-0) |
 | Model weights and test inputs enabling evaluation | Required insofar as essential supporting materials; no specific host mandated | BLOCKED | Exact full176/scratch/upstream identities and previous strict-loading evidence | Give reviewer access; finalize compatible public checkpoint/terms/acquisition | P0 review/public/final; [reporting standards](https://www.nature.com/nature/editorial-policies/reporting-standards) |
 | Life-science Reporting Summary | Required when requested before review/final | PARTIAL | Methods, sample units, controls and preprocessing retained | Authors complete current form, study design and applicable public-data ChIP/plant fields; do not invent wet-lab experiments | P0 at editorial request; [NG policies](https://www.nature.com/ng/editorial-policies), [reference form](https://www.nature.com/documents/nr-reporting-summary-flat.pdf) |
@@ -208,7 +213,7 @@ and computational outputs. No large package or upload was created.
 | Task | Current capability | External gap |
 |---|---|---|
 | Install/inspect | Clone + native source checks; exact-SIF imports and prediction/training/evaluation help freshly pass | No published pip package is claimed/required; matched runtime not publicly obtainable yet |
-| Infer | Maintained CLI, strict176-channel geometry; prior one-context H200 output `(1,896,176)` | No new inference in this audit; provide compatible plant/upstream weights, FASTA,targets and image |
+| Infer | Maintained CLI and prior H200; fresh CPU held-out context and clean-recipient comparison `(1,896,176)` | See reviewer follow-up for fresh inference; authorized delivery of plant/upstream weights, inputs and matched image remains pending |
 | Interpret | BigWig ordered targets,128-bp bins, inverse RC and terminal coverage documented | Do not interpret target-normalized signals as calibrated expression or causal activity |
 | Fine-tune | Real TFRecord/base snapshot CLI; frozen paper protocol retained separately | CUDA and data required; no fresh optimizer/training smoke here |
 | Reproduce a manuscript analysis | Saved-source checks run now; Fig. 3c raw-input workflow ran previously on 1 CPU (~69s, peakRSS688MiB) | Private input access must become reviewer-accessible/public; exact figure environment separate |
