@@ -15,7 +15,7 @@ this simplification does not rewrite history or claim their GitHub object deleti
 
 1. Confirm redistribution authority over retained original artwork in
    `reproducibility/figures/*/reference/` and derived source/numerical records under
-   `reproducibility/figures/*/data/` and `analysis_records/20261022/`, including contributor and
+   `reproducibility/figures/*/data/`, `reproducibility/data/fig3/` and `analysis_records/20261022/`, including contributor and
    institutional obligations. Apache-2.0 software licensing is not a blanket artwork/data grant.
 2. Confirm lawful licensed font use in the existing documents. Document-subset permission does
    not establish acquisition rights; no standalone Arial program is distributed.

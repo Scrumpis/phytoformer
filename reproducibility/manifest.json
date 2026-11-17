@@ -226,7 +226,60 @@
       "external_inputs": [
         "reproducibility/data/fig3ab_inputs.json",
         "reproducibility/data/fig3c_inputs.json"
-      ]
+      ],
+      "global_evaluation": {
+        "producer": "zero_shot/eval_zero_shot.py",
+        "recorded_launcher": "revalidation/run_fig3_final_canonical_checkpoint.sh",
+        "arguments": [
+          "--whole-genome",
+          "--bin",
+          "128",
+          "--use-target-sumstat-from-list"
+        ],
+        "population": {
+          "scaffolds": 14,
+          "anchored_bins": 1546078,
+          "mode": "Whole shared genome, native128bp bins",
+          "observed_processing": "float16 base read -> float32 sum128 -> scale1 -> softclip192 -> extreme quantile cap0.9999999 -> float16; training-region-derived threshold",
+          "source_validation": "reproducibility/data/fig3/TARGET_VALIDATION.json",
+          "original_prediction_grid": true
+        },
+        "saved_metadata": [
+          {
+            "path": "reproducibility/data/fig3/targets.txt",
+            "sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+            "bytes": 543
+          },
+          {
+            "path": "reproducibility/data/fig3/statistics.json",
+            "sha256": "431a1954f6420e50674fbc0a542fe93912568ae815fbfefc18c7af994da9a8a9",
+            "bytes": 209
+          },
+          {
+            "path": "reproducibility/data/fig3/sequences.bed",
+            "sha256": "0a1d413e55345fd52775574123cf9183d5f53253770696692af78c80af7b3154",
+            "bytes": 32110
+          },
+          {
+            "path": "reproducibility/data/fig3/TARGET_VALIDATION.json",
+            "sha256": "9a07f4f733d9325ae6015f20d73a9f59da6e581e6fa8469378974261822239d2",
+            "bytes": 1299
+          },
+          {
+            "path": "reproducibility/data/fig3/canonical_observed_targets.tsv",
+            "sha256": "25746ac257cc742ee5280585da056054b165c34d95733e1010e5700b2db40f28",
+            "bytes": 1604
+          },
+          {
+            "path": "reproducibility/data/fig3/pairwise_metrics.original.csv",
+            "sha256": "793597a2496be3e1594524af952455e85719e7f939d2806dbe52fda6d15dd878",
+            "bytes": 543505
+          }
+        ],
+        "grid_warning": "Recorded launcher must use the retained original-grid inference source for a/b, not the current corrected shared inference defaults",
+        "external_inputs": "reproducibility/data/fig3ab_inputs.json",
+        "validation_scope": "Frozen global metrics checked against display source; complete raw whole-genome reevaluation not rerun"
+      }
     },
     "ed1": {
       "title": "Extended Data Figure 1",

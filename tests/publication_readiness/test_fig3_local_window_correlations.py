@@ -1,5 +1,6 @@
 """Current Fig3b local display geometry, independent of historical directories."""
 import csv
+import json
 import importlib.util
 from pathlib import Path
 import numpy as np
@@ -33,3 +34,12 @@ def test_real_bigwig_display_bins_include_partial_last_bin(tmp_path):
         bw.addHeader([('chr1',53)]);bw.addEntries(['chr1']*3,[0,25,50],ends=[25,50,53],values=[1.,2.,3.])
     assert np.array_equal(local.display_bins(path,'chr1',0,51,25),[1.,2.,3.])
     assert local.display_bins(path,'chr1',1,52,25)==pytest.approx([26/25,51/25,3.])
+
+
+def test_original_grid_inventory_covers_full_global_and_local_populations():
+    m=json.loads((ROOT/'reproducibility/data/fig3ab_inputs.json').read_text())
+    assert len([k for k in m['artifacts'] if k.startswith('original-grid/')])==176
+    assert len(m['local_display_inputs'])==8
+    assert set(m['local_display_inputs'])<=set(m['artifacts'])
+    assert m['global_population']['scaffolds']==14
+    assert m['global_population']['anchored_bins']==1546078

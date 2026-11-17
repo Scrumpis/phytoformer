@@ -48,15 +48,10 @@ def validate(root=ROOT, public_export=False):
         required.update(figure['approved_artifacts']);required.update(figure['render']['required_inputs'])
         required.add(figure['render']['entrypoint'])
         if figure.get('numerical_producer'):required.add(figure['numerical_producer'])
+        if figure.get('global_evaluation'):
+            g=figure['global_evaluation'];required.update([g['producer'],g['recorded_launcher']])
+            required.update(row['path'] for row in g['saved_metadata'])
         for name in figure.get('validation',[]):required.add(name)
-    required.update(m.get('shared_sources',[]))
-    for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
-    required.update(m.get('shared_sources',[]))
-    for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
-    required.update(m.get('shared_sources',[]))
-    for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
-    required.update(m.get('shared_sources',[]))
-    for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
     required.update(m.get('shared_sources',[]))
     for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
     for name in required:

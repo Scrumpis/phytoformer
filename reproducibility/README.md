@@ -91,7 +91,13 @@ Arrange inputs at the destinations in [fig3c_inputs.json](data/fig3c_inputs.json
 private `--path-map` JSON of input IDs to existing files.62 inputs total722,065,477bytes; no URLs are
 invented. Current figures use primary regional AP; older threshold curves/technical proxies are not
 substitutes. The [Fig3a/b inventory](data/fig3ab_inputs.json) deliberately identifies original-grid
-BigWigs separately. `analyses/fig3/local_correlations.py` accepts the same data-root/path-map convention.
+BigWigs separately:176 original-grid outputs and2 observations for whole-genome Figure3a;
+only8 inputs are required for the local Figure3b check. Saved global352-row metrics and the original
+A.lyrata split/target/preprocessing metadata are in [data/fig3](data/fig3). The sealed original track
+hashes were retained; only the local subset was freshly rehashed. The global evaluation uses
+`zero_shot/eval_zero_shot.py --whole-genome --bin 128 --use-target-sumstat-from-list`; see the recorded launcher in the manifest. Do not run its
+prediction step with current corrected defaults when reproducing original a/b.
+`analyses/fig3/local_correlations.py` accepts the same data-root/path-map convention.
 
 Donor statistics are portable from retained observed/null matrices and reviewed annotations:
 `python -B reproducibility/analyses/donor_structure.py --out NEW_EXTERNAL_DIRECTORY` in the model SIF.
@@ -118,7 +124,7 @@ checkpoint selection and preprocessing identities are scientific requirements.
 ## What was actually demonstrated
 
 - Saved-source statistics passed:935088 observed/null cells,176 maxima and paired tracks,42 subset
-  cells/14 summaries,352 heatmap values and294 frozen regional AP rows.
+  cells/14 summaries,352 heatmap values (also matched to the original global-metric rows) and294 frozen regional AP rows.
 - Full Fig3c **primary numerical recomputation** passed from62 verified raw inputs:49 channels,
   294 metric rows and12 summaries agree within1e-12; one CPU, about69seconds, peakRSS688MiB.
 - Figure1 donor statistics were recomputed with the recorded1000 draws/100000 permutations;

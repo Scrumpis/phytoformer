@@ -55,6 +55,13 @@ def main():
     heatmap=pd.read_csv(FIGURES/'fig3/data/heatmap_rows.tsv',sep='\t')
     assert len(heatmap)==176 and heatmap.track_index.nunique()==176
     assert np.isfinite(heatmap[['H3K4me3_correlation','H3K27me3_correlation']]).all().all()
+    global_metrics=pd.read_csv(ROOT/'reproducibility/data/fig3/pairwise_metrics.original.csv')
+    assert len(global_metrics)==352 and not global_metrics[['pred_idx','targ_idx']].duplicated().any()
+    for row in heatmap.itertuples():
+        for target,column in [(1,'H3K4me3_correlation'),(0,'H3K27me3_correlation')]:
+            values=global_metrics[(global_metrics.pred_idx==row.track_index)&(global_metrics.targ_idx==target)].pearson_raw
+            assert len(values)==1
+            same(values.iloc[0],getattr(row,column))
     ap=pd.read_csv(ROOT/'reproducibility/analyses/fig3c/reference/CHANNEL_AP.tsv',sep='\t')
     assert len(ap)==294
     print('PASS: Fig1 935088 observed/null cells and 176 maxima; Fig2/ED5 176 paired tracks; 42 subset cells and 14 independent-subset summaries; Fig3a 352 values and Fig3c 294 frozen AP rows')

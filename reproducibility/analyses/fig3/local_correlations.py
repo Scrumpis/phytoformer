@@ -27,7 +27,8 @@ def display_bins(path, chrom='scaffold_4', start=21899999, end=21950000, width=2
 def run(data_root,out,path_map=None):
     if os.path.lexists(out): raise FileExistsError(out)
     if out.resolve().is_relative_to(ROOT): raise ValueError('Output must be outside the repository')
-    records=json.loads((ROOT/'reproducibility/data/fig3ab_inputs.json').read_text())['artifacts']
+    manifest=json.loads((ROOT/'reproducibility/data/fig3ab_inputs.json').read_text())
+    records={k:manifest['artifacts'][k] for k in manifest['local_display_inputs']}
     mapping=json.loads(path_map.read_text()) if path_map else {}
     signals={}
     for key,row in records.items():

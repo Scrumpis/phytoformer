@@ -57,7 +57,7 @@ passed previously; no new training, whole-genome inference or GPU work was run f
 additionally checks recorded execution-relative originals without restoring root aliases. The default
 command verifies current saved records only. Historical `original` fields remain unchanged.
 
-Current local results:264 scientific CPU tests passed with zero failures/skips;38 source/release
+Current local results:265 scientific CPU tests passed with zero failures/skips;38 source/release
 tests and3 integration contracts passed. All9 figures rendered in the mapped environments.
 The existing98-entry release-runtime metadata check failed10 entries; see the explicit
 [active-inventory discrepancy](../containers/BUILDING.md#active-inventory-discrepancy).
