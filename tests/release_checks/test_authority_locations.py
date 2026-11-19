@@ -47,4 +47,27 @@ class CurrentContractTests(unittest.TestCase):
         self.assertIn('scratch comparison',m['figures']['ed5']['title'])
 
 
+class ReproducibilityLayoutTests(unittest.TestCase):
+    def test_manuscript_material_has_one_home_without_root_aliases(self):
+        for name in ('analysis_records', 'research', 'revalidation'):
+            self.assertFalse((ROOT / name).exists(), name)
+            self.assertFalse((ROOT / name).is_symlink(), name)
+        for name in ('records/20261022', 'experiments/h2az_only',
+                     'experiments/full176_seed_repeats', 'protocols',
+                     'analyses', 'figures', 'data', 'manifests'):
+            path = ROOT / 'reproducibility' / name
+            self.assertTrue(path.is_dir(), name)
+            self.assertFalse(path.is_symlink(), name)
+
+    def test_frozen_reviewed_records_verify_from_an_unrelated_working_directory(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as temp:
+            result = subprocess.run(
+                [sys.executable, '-B', str(ROOT / 'reproducibility/records/20261022/verify_record.py')],
+                cwd=temp, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('72 reviewed result/provenance files', result.stdout)
+
+
 if __name__=='__main__':unittest.main()

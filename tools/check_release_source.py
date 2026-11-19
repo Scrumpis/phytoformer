@@ -8,7 +8,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "plots", "containers", "tools", "tests", "reproducibility", "revalidation", "research")
+SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "plots", "containers", "tools", "tests", "reproducibility")
 DOCS = ("README.md", "AGENTS.md", "docs/AGENT_GUIDE.md", "plots/README.md", "CONTRIBUTING.md", "docs/INSTALLATION.md", "docs/TESTING.md",
         "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/DATA_DISTRIBUTION.md",
         "docs/MANUSCRIPT_REPRODUCTION.md", "docs/REPOSITORY_MAP.md",

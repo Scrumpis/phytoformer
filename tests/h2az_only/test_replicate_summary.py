@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from research.experiments.h2az_only.summarize_replicates import common_population, main
+from reproducibility.experiments.h2az_only.summarize_replicates import common_population, main
 
 
 class ReplicateSummary(unittest.TestCase):

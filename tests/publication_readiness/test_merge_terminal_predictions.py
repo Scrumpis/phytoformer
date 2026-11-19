@@ -12,7 +12,7 @@ import pyBigWig
 
 
 ROOT = Path(__file__).resolve().parents[2]
-MERGER = ROOT / "revalidation" / "merge_terminal_predictions.py"
+MERGER = ROOT / "reproducibility" / "protocols" / "merge_terminal_predictions.py"
 
 
 def digest(path):
@@ -92,7 +92,7 @@ class MergeTerminalPredictionsTest(unittest.TestCase):
 import json
 import os
 from unittest.mock import patch
-from revalidation import merge_terminal_predictions as merger
+from reproducibility.protocols import merge_terminal_predictions as merger
 
 def _write_review_bw(path,records,length):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
@@ -123,7 +123,7 @@ class MergerAdversarialChecks(unittest.TestCase):
         return oldlist,newlist,oldrows,newrows,manifest
 
     def invoke(self,old,new,out,defaults=False):
-        args=[sys.executable,str(ROOT/'revalidation/merge_terminal_predictions.py'),'--source-list',str(old),'--overlay-list',str(new),'--outdir',str(out)]
+        args=[sys.executable,str(ROOT/'reproducibility/protocols/merge_terminal_predictions.py'),'--source-list',str(old),'--overlay-list',str(new),'--outdir',str(out)]
         if not defaults:args+=['--expected-total-bins','2','--expected-chromosomes','1']
         return subprocess.run(args,text=True,capture_output=True,timeout=30)
 

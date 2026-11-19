@@ -9,7 +9,7 @@ python -B tools/check_release_source.py
 python -B tools/verify_release_artifacts.py --validate-manifest
 python -B -m unittest discover -s tests/release_checks -v
 python -B -m unittest discover -s tests/integration -v
-python -B analysis_records/20261022/verify_record.py
+python -B reproducibility/records/20261022/verify_record.py
 python -B tools/validate_repository_structure.py
 ```
 
@@ -58,7 +58,7 @@ Local checks are not GitHub Actions runs. No workflow was triggered for this unp
 HPC/GPU smoke evidence is reused separately: strict frozen-checkpoint one-context H200 inference
 passed previously; no new training, whole-genome inference or GPU work was run for this cleanup.
 
-`analysis_records/20261022/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT`
+`reproducibility/records/20261022/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT`
 additionally checks recorded execution-relative originals without restoring root aliases. The default
 command verifies current saved records only. Historical `original` fields remain unchanged.
 

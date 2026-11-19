@@ -2,9 +2,9 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKER = ROOT / "revalidation/subset_finetune_frozen_preprocessing/run_linear_probe.sh"
-ARRAY = ROOT / "revalidation/subset_finetune_frozen_preprocessing/run_linear_probe_array.sbatch"
-RESUME = ROOT / "revalidation/subset_finetune_frozen_preprocessing/run_all_linear_probes_singularity.sh"
+WORKER = ROOT / "reproducibility/protocols/subset_finetune_frozen_preprocessing/run_linear_probe.sh"
+ARRAY = ROOT / "reproducibility/protocols/subset_finetune_frozen_preprocessing/run_linear_probe_array.sbatch"
+RESUME = ROOT / "reproducibility/protocols/subset_finetune_frozen_preprocessing/run_all_linear_probes_singularity.sh"
 
 
 def test_probe_worker_matches_approved_protocol_and_frozen_data():

@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import numpy as np
 
-P=Path(__file__).resolve().parents[2]/"revalidation"/"validate_sparse_peak_thresholds.py"
+P=Path(__file__).resolve().parents[2]/ "reproducibility" / "protocols"/"validate_sparse_peak_thresholds.py"
 spec=importlib.util.spec_from_file_location("sparse",P); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 
 def test_softclip_contract_and_rank():

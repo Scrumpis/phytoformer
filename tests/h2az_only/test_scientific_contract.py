@@ -7,8 +7,8 @@ import json
 from pathlib import Path
 import numpy as np
 
-from research.experiments.h2az_only.analysis import categories, marked, nearest_distance, matched_effect
-from research.experiments.h2az_only.prepare import select_target, validate_target_bytes, train_command, SOURCE_TRACKS
+from reproducibility.experiments.h2az_only.analysis import categories, marked, nearest_distance, matched_effect
+from reproducibility.experiments.h2az_only.prepare import select_target, validate_target_bytes, train_command, SOURCE_TRACKS
 
 
 class ScientificContract(unittest.TestCase):
@@ -24,7 +24,7 @@ class ScientificContract(unittest.TestCase):
                                                description='CHIP:H2AZ:WT seedling')], index)['identifier'], identifier)
 
     def test_precision_restart_changes_only_amp_argument(self):
-        config = json.loads(Path('research/experiments/h2az_only/config.json').read_text())
+        config = json.loads(Path('reproducibility/experiments/h2az_only/config.json').read_text())
         original = train_command(config, Path('/tmp/h2az_contract'))
         override = copy.deepcopy(config)
         override['training']['amp-mode'] = 'bf16'
@@ -111,7 +111,7 @@ class ScientificContract(unittest.TestCase):
 
     def test_common_mask_excludes_gaps_and_partial_bins(self):
         import pyBigWig
-        from research.experiments.h2az_only.analysis import bin_signals
+        from reproducibility.experiments.h2az_only.analysis import bin_signals
         with tempfile.TemporaryDirectory() as tmp:
             path = str(Path(tmp) / "fixture.bw")
             bw = pyBigWig.open(path, "w")
@@ -124,14 +124,14 @@ class ScientificContract(unittest.TestCase):
             bw.close()
 
     def test_gff_tss_conversion_handles_reverse_strand(self):
-        from research.experiments.h2az_only.analysis import read_genes
+        from reproducibility.experiments.h2az_only.analysis import read_genes
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fixture.gff"
             path.write_text("s\tx\tgene\t101\t200\t.\t+\t.\tID=a\ns\tx\tgene\t301\t400\t.\t-\t.\tID=b\n")
             self.assertEqual(read_genes(path), {"s": [(100, "+"), (399, "-")]})
 
     def test_tied_spearman_matches_analytic_expectation(self):
-        from research.experiments.h2az_only.analysis import correlation
+        from reproducibility.experiments.h2az_only.analysis import correlation
         # Average ranks (1.5,1.5,3) versus (1,2,3) give sqrt(3)/2.
         r, rho = correlation(np.array([0., 0., 2.]), np.array([1., 2., 3.]))
         self.assertAlmostEqual(rho, np.sqrt(3) / 2)

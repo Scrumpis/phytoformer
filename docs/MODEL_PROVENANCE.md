@@ -89,7 +89,7 @@ adaptation, not evidence that Enformer’s architectural innovations originate h
 
 - **Pretrained initialization:** load the pinned EleutherAI mammalian checkpoint through enformer-pytorch.
 - **Plant fine-tuning:** train the plant head and unfrozen trunk on the frozen TAIR10 target tensor.
-- **Scratch comparison:** `revalidation/scratch_control/control.py` constructs `Enformer(config)` from
+- **Scratch comparison:** `reproducibility/protocols/scratch_control/control.py` constructs `Enformer(config)` from
   the upstream architecture configuration, while explicitly forbidding learned-state initialization.
   Its selected candidate B uses a different learning rate/training ceiling from full-model fine-tuning;
   this is the documented comparison, not an assertion of identical optimizer budgets.

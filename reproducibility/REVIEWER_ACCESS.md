@@ -37,7 +37,7 @@ Use the section and exact phrase to find them if subsequent edits change numberi
 A fresh check in the exact model SIF independently calculated the sample SD (denominator n−1) and
 SD/√3 from all 42 saved subset medians. All 14 saved error bars agree within1e-12 with both that
 independent calculation and the original `aggregate` function in
-[finalize_fig2b.py](../revalidation/linear_probe_converged_final/finalize_fig2b.py).
+[finalize_fig2b.py](protocols/linear_probe_converged_final/finalize_fig2b.py).
 The [frozen aggregate table](figures/fig2/data/fig2b_subset_aggregate_metrics.tsv) stores SE explicitly;
 [the approved renderer](figures/fig2/assemble_fig2_vector.R) reads it and draws mean±SE, without dividing
 it again. Example, fine-tuned two-track cell: medians 0.6289387643/0.5838541090/0.7944662273,
@@ -89,7 +89,7 @@ items remain those in the existing publication report, not a new checklist gener
 
 Use the existing general-use full176 model; no new checkpoint selection is needed.
 The [distribution inventory](manifests/data_release.json),
-[full176 protocol](../revalidation/full_176_protocol_comparison/canonical_fp16_lr2e-4.json) and
+[full176 protocol](protocols/full_176_protocol_comparison/canonical_fp16_lr2e-4.json) and
 [model provenance](../docs/MODEL_PROVENANCE.md) remain authoritative.
 
 | Required component | Exact identity | Reviewer role |

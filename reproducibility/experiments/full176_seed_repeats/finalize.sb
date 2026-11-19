@@ -1,0 +1,20 @@
+#!/usr/bin/bash --login
+#SBATCH --job-name=full176_seed_report
+#SBATCH --partition=general-short
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=8G
+#SBATCH --time=00:15:00
+#SBATCH --output=reproducibility/experiments/full176_seed_repeats/report-%j.out
+#SBATCH --error=reproducibility/experiments/full176_seed_repeats/report-%j.err
+set -euo pipefail
+repo="${PHYTOFORMER_REPO_ROOT:-${SLURM_SUBMIT_DIR:?Submit from the checkout root or set PHYTOFORMER_REPO_ROOT}}"
+py=/mnt/home/john7932/anaconda3/envs/enformer/bin/python
+out="${1:?Supply fresh output directory}"
+"$py" "$repo/reproducibility/experiments/full176_seed_repeats/summarize.py" --out "$out"
+"$py" "$repo/reproducibility/protocols/runtime_supplement_20261022/build_table.py" --out "$out/runtime_inventory"
+export MPLCONFIGDIR=/tmp/phytoformer-full176-seed-mpl
+export XDG_CACHE_HOME=/tmp/phytoformer-full176-seed-cache
+exec "$py" "$repo/reproducibility/protocols/runtime_supplement_20261022/render_table.py" \
+ --source "$out/runtime_inventory/fine_tuning_summary.tsv" --out "$out/runtime_table_artwork"

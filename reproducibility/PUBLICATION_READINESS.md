@@ -67,7 +67,7 @@ RC and3-bp jitter. Validation selected epoch66/stopped74. The general CLI’s500
 guarantee bitwise determinism: CUDA/TF32 and nondeterministic kernels remain recorded limitations.
 Subset BF16 and frozen-feature FP32 AdamW probes have their own protocols, not shared defaults.
 Original configurations, loss/selection code and checkpoint hashes are retained under
-[revalidation](../revalidation/README.md); training hardware/time requests are observations, not minimums.
+[revalidation](protocols/README.md); training hardware/time requests are observations, not minimums.
 
 ## 3. Requirements, evidence and prioritized blockers
 
@@ -150,7 +150,7 @@ All 33 artwork identities and saved reference checks are freshly rechecked separ
 
 | Figure / analysis | Objective and authoritative inputs / original code | Evidence and grade | Outstanding boundary |
 |---|---|---|---|
-| Fig. 1a/b | Human→plant all-pair/best-match correlations; observed/null5313×176 matrices; `revalidation/regenerate_fig1_human_zero_shot.py`; Fig. 1 package | **C** overall:935,088 pairs per matrix and176 maxima checked;48 predetermined raw correlations independently recomputed; approved SVG reproduced | Full raw pair matrix not independently recomputed; upstream inference external |
+| Fig. 1a/b | Human→plant all-pair/best-match correlations; observed/null5313×176 matrices; `reproducibility/protocols/regenerate_fig1_human_zero_shot.py`; Fig. 1 package | **C** overall:935,088 pairs per matrix and176 maxima checked;48 predetermined raw correlations independently recomputed; approved SVG reproduced | Full raw pair matrix not independently recomputed; upstream inference external |
 | Fig. 1c/d | Donor-category/selected locus; fixed selection table and saved observed/predicted tracks; canonical R producers | **C** overall; source selection/statistics and approved SVG/PNG verified | Local retained source is not fresh inference or all raw tracks |
 | Fig. 2a | Full176 fine-tuning and scratch held-out r; strict evaluator, paired176 TSV, selected checkpoint/protocol | **C**; mean/median/paired differences rederived from retained metrics; SVG exact | Full checkpoint-driven test evaluation not independently rerun in this pass |
 | Fig. 2b |42 subset/probe cells,14 summaries; frozen subset/probe workflows and3 subset selections each | **C**; saved cell aggregation verified, SVG exact; s.e.m. is SD/√3 |42 model evaluations/training not repeated; subset-selection variation is not biological replication |
@@ -287,7 +287,7 @@ Use current editor-provided forms. Editors may request the ML checklist; applica
 Human/clinical and new wet-lab entries must not be fabricated for this public-data analysis.
 
 **Methods-to-code navigation:** preprocessing→`preprocess/`; full-model→`finetune/` plus frozen full176
-configuration; scratch/subsets/probe→`revalidation/`; inference→`zero_shot/`; regional metrics→
+configuration; scratch/subsets/probe→`reproducibility/protocols/`; inference→`zero_shot/`; regional metrics→
 `analyses/fig3c/`; canonical renderers/source tables→`figures/` and manifest. Original Fig. 3a/b inference
 is retained separately. Cite software commit, adapted checkpoint, dataset version and upstream sources;
 CITATION.cff remains provisional pending real creator list, release version/date, publication citation and
@@ -310,7 +310,7 @@ Freshly executed on 2026-11-17:
 - `python -B tools/check_release_source.py`: syntax, Bash, maintained links and bounded current-source screen.
 - `python -B tools/verify_release_artifacts.py --validate-manifest`: artifact contract only, not a download.
 - `python -B tools/validate_repository_structure.py`: **383 hashes/103 dependency paths/305 catalog rows**.
-- `python -B analysis_records/20261022/verify_record.py`: reviewed saved-record identity.
+- `python -B reproducibility/records/20261022/verify_record.py`: reviewed saved-record identity.
 - Exact-SIF `python -B tools/validate_release_metadata.py`: YAML/workflow/CFF contracts (not full actionlint/CFF schema).
 - Exact-SIF `check_release_runtime.py --expected ... --imports`: **85 active identities/imports pass**;
   eight vendored-only entries separated, two actual active metadata versions corrected. No environment change.

@@ -1,0 +1,51 @@
+#!/usr/bin/bash --login
+# Canonical held-out test evaluation of the validation-selected epoch-23 pilot checkpoint.
+# Submit only for the single pilot; this script does not launch experiment cells.
+#SBATCH --job-name=phyto_pilot_e23_eval
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --time=02:00:00
+#SBATCH --output=/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/reproducibility/protocols/logs/pilot_epoch23_eval.%j.out
+#SBATCH --error=/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/reproducibility/protocols/logs/pilot_epoch23_eval.%j.err
+
+set -euo pipefail
+
+REPO_ROOT="${PHYTOFORMER_REPO_ROOT:-${SLURM_SUBMIT_DIR:?Submit from the checkout root or set PHYTOFORMER_REPO_ROOT}}"
+DATA_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_no_overlap"
+SUBSET_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/evaluation/subsets"
+PRESERVED_ROOT="/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/pilot_epoch23_preserved_20260724"
+CHECKPOINT="${PRESERVED_ROOT}/tair10_targets_1_rep1_finetuned_epoch23.pth"
+CHECKPOINT_SHA256="450ebcff1e64d1e7b4cb598f3df23cc6932098713103196bb844a6ffb3a89ee0"
+BASE_MODEL="/mnt/home/john7932/.cache/huggingface/hub/models--EleutherAI--enformer-official-rough/snapshots/affe5713ae9017460706a44108289b13c5fee16c"
+BASE_MODEL_SHA256="99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c"
+OUTDIR="${PRESERVED_ROOT}/publication_eval"
+PYTHON="/mnt/home/john7932/anaconda3/envs/enformer/bin/python"
+
+[[ ! -e "${OUTDIR}" ]] || {
+  echo "Refusing to overwrite preserved evaluation output: ${OUTDIR}" >&2
+  exit 2
+}
+printf '%s  %s\n' "${CHECKPOINT_SHA256}" "${CHECKPOINT}" |
+  sha256sum --check --status
+
+"${PYTHON}" -u "${REPO_ROOT}/reproducibility/protocols/evaluate_publication_checkpoint.py" \
+  --checkpoint "${CHECKPOINT}" \
+  --checkpoint-sha256 "${CHECKPOINT_SHA256}" \
+  --base-model-dir "${BASE_MODEL}" \
+  --base-model-sha256 "${BASE_MODEL_SHA256}" \
+  --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr" \
+  --statistics "${DATA_ROOT}/statistics.json" \
+  --sequences-bed "${DATA_ROOT}/sequences.bed" \
+  --targets "${DATA_ROOT}/targets.txt" \
+  --selected-targets "${SUBSET_ROOT}/tair10_targets_1_rep1.txt" \
+  --model-type finetuned \
+  --outdir "${OUTDIR}" \
+  --repo-root "${REPO_ROOT}" \
+  --batch-size 2 \
+  --seed 42 \
+  --rc-tta \
+  --model-selection-statement \
+  "Epoch 23 was selected solely because validation Poisson loss 2.0603 was the best value satisfying min_delta=0.001 before the epoch-26 nonfinite batch; test metrics were not used for selection, tuning, early stopping, or training."

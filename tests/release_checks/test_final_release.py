@@ -51,7 +51,7 @@ class FinalReleaseTests(unittest.TestCase):
                 "zero_shot/eval_zero_shot.py", "zero_shot/run_zero_shot.py",
                 "tests/publication_readiness/test_zero_shot_boundary_geometry.py",
                 "tests/publication_readiness/test_merge_terminal_predictions.py",
-                "revalidation/merge_terminal_predictions.py",
+                "reproducibility/protocols/merge_terminal_predictions.py",
                 "preprocess/scripts/filter_metadata.py",
             ]
             for name in required:

@@ -1,0 +1,20 @@
+#!/usr/bin/bash --login
+# Submit only after review:
+# sbatch --array=0-41 reproducibility/protocols/slurm/train_subsets_no_overlap_array.sb
+# Tasks 0-20 fine-tune; tasks 21-41 train frozen-trunk linear probes.
+# This script is intended for a fresh Slurm allocation, not an interactive job.
+#SBATCH --job-name=phyto_subset_train
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --time=72:00:00
+#SBATCH --output=/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/logs/subset_train.%A_%a.out
+#SBATCH --error=/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/logs/subset_train.%A_%a.err
+
+set -euo pipefail
+: "${SLURM_ARRAY_TASK_ID:?Submit as an array}"
+exec "${PHYTOFORMER_REPO_ROOT:-${SLURM_SUBMIT_DIR:?Submit from the checkout root or set PHYTOFORMER_REPO_ROOT}}/reproducibility/protocols/run_subset_task.sh" \
+  --stage train --task-id "${SLURM_ARRAY_TASK_ID}" \
+  --runtime "${SUBSET_RUNTIME:-conda}"

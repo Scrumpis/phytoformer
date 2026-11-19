@@ -37,7 +37,7 @@ Rplots.pdf
 *.err
 *.log
 diagnostics.jsonl
-research/experiments/*/runs/
+reproducibility/experiments/*/runs/
 
 # Standalone proprietary font programs must never enter distribution
 *.ttf

@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from revalidation.summarize_publication_subsets import aggregate
+from reproducibility.protocols.summarize_publication_subsets import aggregate
 
 
 def run(replicate, pearson, spearman):

@@ -132,7 +132,7 @@ def render(figure, destination, font_dir, svg_only=False):
             shutil.rmtree(result / 'source_data')
         elif figure == 'fig3': run([sys.executable, str(package / 'build.py'), '--out', str(result)])
         elif figure == 'ed1': run([sys.executable, str(package / 'build_ed1.py'), '--out', str(result)])
-        elif figure == 'ed234': run([sys.executable, str(package / 'figures.py'), '--source', str(ROOT / 'analysis_records/20261022/fig1'), '--out', str(result)])
+        elif figure == 'ed234': run([sys.executable, str(package / 'figures.py'), '--source', str(ROOT / 'reproducibility/records/20261022/fig1'), '--out', str(result)])
         elif figure == 'ed6': run([sys.executable, str(package / 'render_ed6.py'), '--source', str(package / 'data'), '--out', str(result)])
         if figure in {'fig2', 'fig3', 'ed5'}:
             for src in result.glob('*.svg'):

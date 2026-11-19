@@ -13,7 +13,7 @@ from scipy.stats import pearsonr
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 SOURCES=ROOT/'reproducibility/figures/fig1/data'
-ANNOTATIONS=ROOT/'analysis_records/20261022/fig1'
+ANNOTATIONS=ROOT/'reproducibility/records/20261022/fig1'
 ORDER=['Active histone','H2A.Z','Accessibility','Repressive histone','CAGE','Total H3']
 DONORS=['Active histone','H2A.Z','H3.3','Accessibility','Repressive histone','CAGE','Chromatin regulators','Architectural','Transcription machinery','RNA processing','Other protein ChIP','Unclassified ChIP']
 HMAP={'Active-associated histone PTM':'Active histone','Repressive-associated histone PTM':'Repressive histone','Accessibility':'Accessibility','Transcription / CAGE':'CAGE','Chromatin remodeler / epigenetic regulator':'Chromatin regulators','Architectural / cohesin':'Architectural','RNA polymerase / transcription machinery':'Transcription machinery','RNA-binding / splicing':'RNA processing','TF / cofactor':'Other protein ChIP','Other / unclassified':'Unclassified ChIP'}

@@ -8,11 +8,11 @@ The [current scientific manifest](reproducibility/manifest.json) is the sole man
 
 - Prediction: `zero_shot/run_zero_shot.py`; evaluation: `zero_shot/eval_zero_shot.py`.
 - Training/model construction: `finetune/finetune_enformer.py`; strict held-out evaluation:
-  `revalidation/evaluate_publication_checkpoint.py`.
+  `reproducibility/protocols/evaluate_publication_checkpoint.py`.
 - Preprocessing: `preprocess/scripts/` and licensed `preprocess/docker/basenji_minimal/`.
 - Reusable annotation metrics: `annotation/`; manuscript regional AP: `reproducibility/analyses/fig3c/`.
 - Current manuscript builders and immutable references: `reproducibility/figures/`.
-  Reviewed supporting records: `analysis_records/20261022/`; other `research/` work is not automatic paper approval.
+  Reviewed supporting records: `reproducibility/records/20261022/`; additional `reproducibility/experiments/` work is not automatic paper approval.
 
 ## Scientific rules
 

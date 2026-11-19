@@ -49,7 +49,7 @@
       "1": "upstream human head",
       "2/3": "general_use plant176",
       "2a/ED5 scratch": "models/manuscript/best_model.pth; selected candidate_B, SHA-256 in artifact inventory and selection record",
-      "ED6": "Three single-track checkpoints; configurations and per-run identities retained in research/experiments/h2az_only and analysis_records/20261022/h2az"
+      "ED6": "Three single-track checkpoints; configurations and per-run identities retained in reproducibility/experiments/h2az_only and reproducibility/records/20261022/h2az"
     }
   },
   "figures": {
@@ -80,7 +80,7 @@
         "reproducibility/figures/fig1/reference/Fig1.png",
         "reproducibility/figures/fig1/reference/Fig1.svg"
       ],
-      "numerical_producer": "revalidation/regenerate_fig1_human_zero_shot.py",
+      "numerical_producer": "reproducibility/protocols/regenerate_fig1_human_zero_shot.py",
       "expected_statistics": {
         "pairs": 935088,
         "plant_tracks": 176,
@@ -121,7 +121,7 @@
         "reproducibility/figures/fig2/reference/Fig2c.png",
         "reproducibility/figures/fig2/reference/Fig2c.svg"
       ],
-      "numerical_producer": "revalidation/evaluate_publication_checkpoint.py",
+      "numerical_producer": "reproducibility/protocols/evaluate_publication_checkpoint.py",
       "expected_statistics": {
         "n_tracks": 176,
         "windows": 46,
@@ -229,7 +229,7 @@
       ],
       "global_evaluation": {
         "producer": "zero_shot/eval_zero_shot.py",
-        "recorded_launcher": "revalidation/run_fig3_final_canonical_checkpoint.sh",
+        "recorded_launcher": "reproducibility/protocols/run_fig3_final_canonical_checkpoint.sh",
         "arguments": [
           "--whole-genome",
           "--bin",
@@ -314,13 +314,13 @@
         "required_inputs": [
           "reproducibility/figures/ed234/figures.py",
           "reproducibility/figures/ed234/formatting.py",
-          "analysis_records/20261022/fig1/balanced_correspondence.tsv",
-          "analysis_records/20261022/fig1/balanced_transfer.tsv",
-          "analysis_records/20261022/fig1/human_class_counts.tsv",
-          "analysis_records/20261022/fig1/individual_donor_influence.tsv",
-          "analysis_records/20261022/fig1/plant_class_counts.tsv",
-          "analysis_records/20261022/fig1/topk_composition.tsv",
-          "analysis_records/20261022/fig1/transfer_matrices.tsv"
+          "reproducibility/records/20261022/fig1/balanced_correspondence.tsv",
+          "reproducibility/records/20261022/fig1/balanced_transfer.tsv",
+          "reproducibility/records/20261022/fig1/human_class_counts.tsv",
+          "reproducibility/records/20261022/fig1/individual_donor_influence.tsv",
+          "reproducibility/records/20261022/fig1/plant_class_counts.tsv",
+          "reproducibility/records/20261022/fig1/topk_composition.tsv",
+          "reproducibility/records/20261022/fig1/transfer_matrices.tsv"
         ]
       },
       "approved_artifacts": [
@@ -342,7 +342,7 @@
         "human_donor_classes": 12,
         "plant_outputs": 176,
         "unit": "Candidate-subsampling ranges, not genomic confidence intervals",
-        "numerical_reference_directory": "analysis_records/20261022/fig1"
+        "numerical_reference_directory": "reproducibility/records/20261022/fig1"
       },
       "validation": [
         "tools/validate_repository_structure.py",
@@ -403,8 +403,8 @@
       "external_inputs": [
         "reproducibility/manifests/data_release.json"
       ],
-      "training_protocol": "revalidation/scratch_control/trainer.py",
-      "selection_record": "revalidation/scratch_control/selection.json"
+      "training_protocol": "reproducibility/protocols/scratch_control/trainer.py",
+      "selection_record": "reproducibility/protocols/scratch_control/selection.json"
     },
     "ed6": {
       "title": "Extended Data Figure 6",
@@ -418,8 +418,8 @@
           "reproducibility/figures/ed6/data/locus_2.tsv",
           "reproducibility/figures/ed6/data/replicates.json",
           "reproducibility/figures/ed6/render_ed6.py",
-          "analysis_records/20261022/h2az/cross_species_metrics.tsv",
-          "analysis_records/20261022/h2az/chromatin_context_enrichment.tsv"
+          "reproducibility/records/20261022/h2az/cross_species_metrics.tsv",
+          "reproducibility/records/20261022/h2az/chromatin_context_enrichment.tsv"
         ]
       },
       "approved_artifacts": [
@@ -427,7 +427,7 @@
         "reproducibility/figures/ed6/reference/Extended_data_fig6.png",
         "reproducibility/figures/ed6/reference/Extended_data_fig6.svg"
       ],
-      "numerical_producer": "research/experiments/h2az_only/summarize_replicates.py",
+      "numerical_producer": "reproducibility/experiments/h2az_only/summarize_replicates.py",
       "expected_statistics": {
         "datasets": 3,
         "source_indices": [
@@ -438,7 +438,7 @@
         "primary_mark_fraction": 0.1,
         "matching": "promoter_distance_gc",
         "meaning": "Cross-feature association; disjoint assay datasets, not seed replicates",
-        "numerical_reference_directory": "analysis_records/20261022/h2az"
+        "numerical_reference_directory": "reproducibility/records/20261022/h2az"
       },
       "validation": [
         "tools/validate_repository_structure.py",
@@ -450,8 +450,8 @@
     }
   },
   "reviewed_additional_analyses": {
-    "directory": "analysis_records/20261022",
-    "identity_manifest": "analysis_records/20261022/RECORD_MANIFEST.json",
+    "directory": "reproducibility/records/20261022",
+    "identity_manifest": "reproducibility/records/20261022/RECORD_MANIFEST.json",
     "status": "Reviewed supporting analyses, not automatic replacement for manuscript-approved figures"
   },
   "external_artifacts": [
@@ -486,8 +486,8 @@
   "shared_sources": [
     "plots/fig1_theme.R",
     "reproducibility/figures/export_svg.py",
-    "revalidation/scratch_control/source_lock.json",
-    "revalidation/scratch_control/selection.json"
+    "reproducibility/protocols/scratch_control/source_lock.json",
+    "reproducibility/protocols/scratch_control/selection.json"
   ],
   "producer_origins": {
     "fig3_renderer": {

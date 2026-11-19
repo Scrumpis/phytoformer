@@ -1,7 +1,7 @@
 import importlib.util
 from pathlib import Path
 import numpy as np
-P=Path(__file__).resolve().parents[2]/'revalidation'/'audit_sumstat_scale.py'
+P=Path(__file__).resolve().parents[2]/ "reproducibility" / "protocols"/'audit_sumstat_scale.py'
 s=importlib.util.spec_from_file_location('ssa',P); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
 def test_complete_bin_sum_mean_equivalence():
  x=np.arange(256,dtype=float).reshape(2,128); mean=x.mean(1); total=x.sum(1)

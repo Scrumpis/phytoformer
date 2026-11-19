@@ -14,7 +14,7 @@ this simplification does not rewrite history or claim their GitHub object deleti
 ## Author decisions before publication
 
 1. Retain the component-specific licenses for original artwork and derived source records in
-   `reproducibility/figures/`, `reproducibility/data/fig3/` and `analysis_records/20261022/`.
+   `reproducibility/figures/`, `reproducibility/data/fig3/` and `reproducibility/records/20261022/`.
    The Apache-2.0 software license does not assign licenses to those assets.
 2. Confirm lawful licensed font use in the existing documents. Document-subset permission does
    not establish acquisition rights; no standalone Arial program is distributed.

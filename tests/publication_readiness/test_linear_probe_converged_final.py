@@ -9,7 +9,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PATH = ROOT / "revalidation/linear_probe_converged_final/workflow.py"
+PATH = ROOT / "reproducibility/protocols/linear_probe_converged_final/workflow.py"
 SPEC = importlib.util.spec_from_file_location("linear_probe_converged_final", PATH)
 WORKFLOW = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(WORKFLOW)
@@ -27,8 +27,8 @@ def test_global_protocol_is_frozen_and_validation_selected():
 
 def test_grid_contains_exactly_seven_sizes_times_three_replicates(tmp_path, monkeypatch):
     # Exercise original subset_info against retained frozen definitions, without HPC mounts.
-    parent = ROOT / "revalidation/preprocessing_ab_20260828/targets_sum_scale1_softclip_atac256_cage64_chip608.txt"
-    contract = json.loads((ROOT / "revalidation/subset_finetune_frozen_preprocessing/dataset_manifest.json").read_text())
+    parent = ROOT / "reproducibility/protocols/preprocessing_ab_20260828/targets_sum_scale1_softclip_atac256_cage64_chip608.txt"
+    contract = json.loads((ROOT / "reproducibility/protocols/subset_finetune_frozen_preprocessing/dataset_manifest.json").read_text())
     assert WORKFLOW.sha(parent) == contract["files"]["targets.txt"]
     data = tmp_path / "data"
     data.mkdir()

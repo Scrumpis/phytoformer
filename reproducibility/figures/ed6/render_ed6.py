@@ -13,8 +13,8 @@ REPO=next(p for p in Path(__file__).resolve().parents if (p/'plots/fig1_theme.R'
 def main(source,out):
     out.mkdir(parents=True,exist_ok=False)
     runs=json.loads((source/'replicates.json').read_text())
-    metrics=pd.read_csv(REPO/'analysis_records/20261022/h2az/cross_species_metrics.tsv',sep='\t')
-    enrichment=pd.read_csv(REPO/'analysis_records/20261022/h2az/chromatin_context_enrichment.tsv',sep='\t')
+    metrics=pd.read_csv(REPO/'reproducibility/records/20261022/h2az/cross_species_metrics.tsv',sep='\t')
+    enrichment=pd.read_csv(REPO/'reproducibility/records/20261022/h2az/chromatin_context_enrichment.tsv',sep='\t')
     loci=[pd.read_csv(source/r['locus'],sep='\t') for r in runs]
     primary=runs[0]['primary_mark_fraction']
     assert all(r['primary_mark_fraction']==primary for r in runs)

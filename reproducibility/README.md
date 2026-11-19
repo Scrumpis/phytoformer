@@ -15,21 +15,31 @@ references. No historical figure-revision chain or root compatibility aliases ar
   upstream initialization, ordered targets, splits, configuration and scientific environment.
   GPUs, substantial storage/time and external data are required. Training is unnecessary for saved-source rendering/evaluation.
 
+## Scientific material
+
+- `figures/`, `analyses/`, `data/` and [manifest.json](manifest.json): canonical manuscript
+  builders, calculations, numerical references and scientific authority.
+- [experiments/](experiments/): H2A.Z-only adaptations and full-176 seed repeats; inclusion here
+  does not automatically promote additional experiments to manuscript results.
+- [protocols/](protocols/README.md): training/evaluation protocols, validation and controls.
+- [records/20261022/](records/20261022/RECORD_MANIFEST.json): frozen reviewed supporting records.
+  Their original execution paths and hashes remain historical provenance, not current source paths.
+
 ## Find a figure
 
 | Figure | Numerical calculation / source | Canonical rendering input |
 |---|---|---|
-| 1 | [Human-to-plant correlations](../revalidation/regenerate_fig1_human_zero_shot.py); [fixed window selection](../revalidation/prepare_fig1_canonical_panels.py) | [fig1](figures/fig1): observed/null5313×176 correlations, maxima and fixed local signal |
-| 2 | [Strict checkpoint evaluation](../revalidation/evaluate_publication_checkpoint.py); [subset protocol](../revalidation/subset_finetune_frozen_preprocessing/workflow.py) and [linear probe](../revalidation/linear_probe_converged_final/workflow.py) | [fig2](figures/fig2): both176-track distributions,42 subset cells,14 summaries and measured/predicted local tracks |
+| 1 | [Human-to-plant correlations](protocols/regenerate_fig1_human_zero_shot.py); [fixed window selection](protocols/prepare_fig1_canonical_panels.py) | [fig1](figures/fig1): observed/null5313×176 correlations, maxima and fixed local signal |
+| 2 | [Strict checkpoint evaluation](protocols/evaluate_publication_checkpoint.py); [subset protocol](protocols/subset_finetune_frozen_preprocessing/workflow.py) and [linear probe](protocols/linear_probe_converged_final/workflow.py) | [fig2](figures/fig2): both176-track distributions,42 subset cells,14 summaries and measured/predicted local tracks |
 | 3a/b | Original September4-v2 BigWigs and [seven local correlation checks](analyses/fig3/local_correlations.py) | [fig3](figures/fig3): numerical heatmap plus saved violin/signal vector components |
 | 3c | [Primary annotation-aware regional AP](analyses/fig3c/recompute.py), [method](analyses/fig3c/README.md), [frozen per-channel reference](analyses/fig3c/reference/CHANNEL_AP.tsv) | Same [fig3 builder](figures/fig3/build.py); unrounded model/control AP |
 | ED1 | Architecture/preprocessing schematic | [ed1](figures/ed1/build_ed1.py) |
-| ED2–4 | [Donor-structure calculation](analyses/donor_structure.py), [reviewed source tables](../analysis_records/20261022/fig1) | [ed234](figures/ed234/figures.py) |
+| ED2–4 | [Donor-structure calculation](analyses/donor_structure.py), [reviewed source tables](records/20261022/fig1) | [ed234](figures/ed234/figures.py) |
 | ED5 | Scratch/fine-tuning paired176-track results | [ed5](figures/ed5/render.R); historical filename says ED2, current identity is ED5 |
-| ED6 | [Three H2A.Z-only adaptations](../research/experiments/h2az_only/README.md), [replicate summary](../research/experiments/h2az_only/summarize_replicates.py) | [ed6](figures/ed6/render_ed6.py), saved metrics, enrichment and three locus tables |
+| ED6 | [Three H2A.Z-only adaptations](experiments/h2az_only/README.md), [replicate summary](experiments/h2az_only/summarize_replicates.py) | [ed6](figures/ed6/render_ed6.py), saved metrics, enrichment and three locus tables |
 
-Fig3 is the November12 freeze; ED1/2/3/4/6 are the November14 freezes. All33 approved SVG/PDF/PNG
-reference files are unchanged under `figures/*/reference/`. Frozen `analysis_records/20261022` tables
+Fig3 is the November12 freeze; ED1/2/3/4/6 are the November14 freezes. The approved SVG/PDF/PNG
+reference files are retained under `figures/*/reference/`. Frozen `reproducibility/records/20261022` tables
 remain reviewed supporting records, not competing authority or automatic manuscript promotion.
 
 ## Verify and render saved sources
@@ -38,7 +48,7 @@ Native source/identity checks:
 
 ```bash
 python -B tools/validate_repository_structure.py
-python -B analysis_records/20261022/verify_record.py
+python -B reproducibility/records/20261022/verify_record.py
 ```
 
 In the verified model SIF:
@@ -108,11 +118,12 @@ and `--targets` enable the distinct raw-array correlation check; saved-source su
 ## Inference, preprocessing and training
 
 Use [prediction](../zero_shot/README.md), [fine-tuning](../finetune/README.md),
-[preprocessing](../preprocess/README.md) and the retained [scientific protocols](../revalidation/README.md).
+[preprocessing](../preprocess/README.md) and the retained [scientific protocols](protocols/README.md).
 [Data release identities](manifests/data_release.json) enumerate split TFRecords, target/split metadata,
 current and historical checkpoints and the upstream snapshot. The [access guide](../docs/DATA_DISTRIBUTION.md)
-records the unpublished acquisition contract; the private Zenodo record must be reconciled by its owner.
-No large payloads or newly published container images are supplied in Git.
+links the public v0.2.0 Arabidopsis checkpoint and processed dataset at
+[Zenodo](https://doi.org/10.5281/zenodo.20388787), alongside separately required archival inputs.
+Large payloads are not stored in Git; see the container guide for image publication status.
 
 Current inference uses corrected terminal alignment. To reproduce original Fig3a/b predictions,
 [the exact baseline inference source](analyses/fig3/inference_original_grid.py) is retained solely for
@@ -146,9 +157,10 @@ The three canonical supplementary tables are retained byte-for-byte in [data/tab
 their original generation source is identified in the manifest. They were checked for identity,
 not independently rebuilt from external inputs in this pass.
 
-Concrete remaining gaps: public immutable data/model URLs; self-contained locked figure environments;
-full raw-to-figure reproduction for Fig3 vector components; independent full model-level reruns;
-and author/provider redistribution confirmation. These do not change the frozen scientific results.
+The public Arabidopsis deposit covers the general-use checkpoint and processed training dataset;
+separately listed manuscript inputs still require their recorded sources. Remaining reproduction
+limitations include self-contained locked figure environments, full raw-to-figure reconstruction of
+Fig3 vector components, and independent full model-level reruns. These do not change scientific results.
 
 The [publication-readiness report](PUBLICATION_READINESS.md) classifies **demonstrated evidence** as
 A (full calculation/render reproduction within the stated input boundary), B (scientific calculation

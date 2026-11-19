@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from revalidation.validate_subset_dataset import (
+from reproducibility.protocols.validate_subset_dataset import (
     CANONICAL_ROOT,
     overlap_counts,
     resolve_indices,
@@ -46,7 +46,7 @@ class SubsetDatasetValidationTest(unittest.TestCase):
 
     def test_shared_runner_has_mandatory_canonical_preflight(self):
         runner = (
-            Path(__file__).resolve().parents[2] / "revalidation" / "run_subset_task.sh"
+            Path(__file__).resolve().parents[2] / "reproducibility" / "protocols" / "run_subset_task.sh"
         ).read_text()
         self.assertIn("validate_subset_dataset.py", runner)
         self.assertIn('--data-root "${DATA_ROOT}"', runner)
