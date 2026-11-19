@@ -80,14 +80,51 @@ class ContainerReleaseTests(unittest.TestCase):
 
     def test_new_tags_are_promoted_only_from_reviewed_digests(self):
         tags = {}; calls = []
-        def inspect(repo, ref): return ref if ref.startswith('sha256:') else tags.get(repo)
+        def inspect(repo, ref): return ref if ref.startswith('sha256:') else tags.get((repo, ref))
         def execute(command, check):
             self.assertEqual(command[:5], ['docker', 'buildx', 'imagetools', 'create', '--prefer-index=false'])
-            target = command[-2].removeprefix('docker.io/').rsplit(':', 1)[0]
-            tags[target] = command[-1].rsplit('@', 1)[1]; calls.append(command)
+            repository, tag = command[-2].removeprefix('docker.io/').rsplit(':', 1)
+            tags[repository, tag] = command[-1].rsplit('@', 1)[1]; calls.append(command)
         release.publish(release.plan(bindings(), 'v0.2.0'), 'v0.2.0', inspect=inspect, execute=execute)
-        self.assertEqual(len(calls), 3)
+        self.assertEqual(len(calls), 6)
         self.assertTrue(all(x == 'sha256:'+SHA for x in tags.values()))
+        self.assertTrue(all(c[-2].endswith(':v0.2.0') for c in calls[:3]))
+        self.assertTrue(all(c[-2].endswith(':latest') for c in calls[3:]))
+
+    def test_existing_version_is_untouched_while_latest_moves_to_the_same_digest(self):
+        tags = {(repo, tag): ('sha256:'+SHA if tag == 'v0.2.0' else 'sha256:'+OTHER)
+                for repo in release.TARGETS.values() for tag in ['v0.2.0', 'latest']}
+        commands = []
+        def inspect(repo, ref): return ref if ref.startswith('sha256:') else tags.get((repo, ref))
+        def execute(command, check):
+            repo, tag = command[-2].removeprefix('docker.io/').rsplit(':', 1)
+            self.assertEqual(tag, 'latest')
+            tags[repo, tag] = command[-1].rsplit('@', 1)[1]
+            commands.append(command)
+        release.publish(release.plan(bindings(), 'v0.2.0'), 'v0.2.0', inspect=inspect, execute=execute)
+        self.assertEqual(len(commands), 3)
+        self.assertTrue(all(value == 'sha256:'+SHA for value in tags.values()))
+
+    def test_latest_read_failure_prevents_every_registry_write(self):
+        def inspect(repo, ref):
+            if ref == 'latest': raise RuntimeError('Registry metadata read failed')
+            return ref if ref.startswith('sha256:') else None
+        execute = mock.Mock()
+        with self.assertRaisesRegex(RuntimeError, 'metadata read failed'):
+            release.publish(release.plan(bindings(), 'v0.2.0'), 'v0.2.0', inspect=inspect, execute=execute)
+        execute.assert_not_called()
+
+    def test_failed_version_promotion_never_updates_latest(self):
+        calls = []
+        def execute(command, check):
+            calls.append(command)
+            raise subprocess.CalledProcessError(1, command)
+        with self.assertRaises(subprocess.CalledProcessError):
+            release.publish(release.plan(bindings(), 'v0.2.0'), 'v0.2.0',
+                            inspect=lambda repo, ref: ref if ref.startswith('sha256:') else None,
+                            execute=execute)
+        self.assertTrue(calls[0][-2].endswith(':v0.2.0'))
+        self.assertFalse(any(c[-2].endswith(':latest') for c in calls))
 
     def test_missing_source_never_authorizes_a_target_write(self):
         execute = mock.Mock()

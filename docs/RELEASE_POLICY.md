@@ -62,13 +62,14 @@ manual dispatch. It validates reviewed image environments before publishing; man
 to validation without registry writes. It does not rebuild published release images. Fill each source with a validated immutable digest in the same Docker Hub repository.
 Reuse an existing identical version tag; conflicting version tags must never be overwritten.
 Before publication, configure required reviewers on `dockerhub-release`, restrict it to reviewed tags,
-set Docker Hub immutable version tags, and coordinate other publishers. An environment name alone
-does not enforce approval. Add `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` environment secrets only through
+make only version tags immutable (e.g. `^v[0-9]+\.[0-9]+\.[0-9]+$`), leave `latest` mutable,
+and coordinate other publishers. An environment name alone does not enforce approval. Add `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` environment secrets only through
 authorized account configuration. Set `PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION=v0.2.0` and
 `PHYTOFORMER_DOCKER_TAGS_IMMUTABLE=true` only after approval and protection setup.
 
 The helper checks all sources/targets before writing, rechecks each destination and verifies resulting
-digests. It promotes manifests without rebuilding packages or writing `latest` aliases. Registry
+digests. After all version tags verify, it sets each Docker Hub `latest` alias to the same reviewed
+digest without rebuilding packages. GitHub uses exact version tags only. Registry
 immutability closes the check/write race. Authentication/network failures must not be treated as missing
 tags. Stop on partial failure; inspect registry state before retrying, without automatic rollback/deletion.
 Validate real promotion behavior with separately approved candidates before the release operation.

@@ -58,8 +58,10 @@ Do not set these fields merely because a base tag was found or a recipe passed s
 The [release workflow](../.github/workflows/dockerhub-release.yml) runs on a published GitHub release
 or manual dispatch. Before registry writes it repeats source tests and validates the approved image
 environments. Publishing also requires a protected `dockerhub-release` environment, approved-version
-and immutable-tag opt-ins, and Docker Hub Secrets. It reuses identical existing tags, refuses conflicts,
-and captures actual image digests in its job summary. Ordinary pushes never publish images; no workflow
+and immutable-tag opt-ins, and Docker Hub Secrets. It reuses identical version tags, refuses version conflicts,
+then updates Docker Hub `latest` aliases to the same digests after all version tags verify. Only
+version tags should be immutable; `latest` must remain mutable. It captures actual image digests in its
+job summary. GitHub retains exact version tags only. Ordinary pushes never publish images; no workflow
 creates a tag or GitHub release. See the [release policy](../docs/RELEASE_POLICY.md).
 
 A container correction can use the next software patch version, e.g. v0.2.1, updating citation/release

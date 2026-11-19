@@ -1,7 +1,8 @@
 """Plan Docker Hub version bindings; publish only in an explicitly approved tag workflow.
 
 Planning is offline. Publishing promotes reviewed manifests without rebuilding images;
-existing equal tags are reused, and conflicting tags always fail. Registry-side tag
+existing equal version tags are reused, and conflicting versions always fail. Docker Hub
+latest aliases move only after all version tags verify. Registry-side version-tag
 immutability and coordinated publishers are required to close the check/write race.
 """
 import argparse
@@ -136,6 +137,7 @@ def publish(rows, version, inspect=manifest_digest, execute=subprocess.run):
             raise ValueError('Reviewed source manifest is absent or has unexpected identity')
         target_repository = row['target'].removeprefix('docker.io/').rsplit(':', 1)[0]
         action = promotion_action(source_digest, inspect(target_repository, version))
+        inspect(target_repository, 'latest')  # Fail on known alias read/auth errors before any write.
         actions.append((row, target_repository, source_digest, action))
     for row, repository, digest, action in actions:
         if action == 'create':
@@ -147,6 +149,17 @@ def publish(rows, version, inspect=manifest_digest, execute=subprocess.run):
         if inspect(repository, version) != digest:
             raise ValueError('Published/reused tag digest verification failed; stop without rollback or deletion')
         print(json.dumps({'image': row['target'], 'digest': digest, 'action': action}))
+    # Only Docker Hub aliases are mutable; every version must have verified first.
+    for row, repository, digest, _ in actions:
+        current = inspect(repository, 'latest')
+        action = 'reuse' if current == digest else ('create' if current is None else 'update')
+        alias = f'docker.io/{repository}:latest'
+        if current != digest:
+            execute(['docker', 'buildx', 'imagetools', 'create', '--prefer-index=false',
+                     '--tag', alias, row['source']], check=True)
+        if inspect(repository, 'latest') != digest:
+            raise ValueError('Latest alias digest verification failed; stop without rollback or deletion')
+        print(json.dumps({'image': alias, 'digest': digest, 'action': action}))
 
 
 def main():
