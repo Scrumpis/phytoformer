@@ -1,4 +1,6 @@
 import json
+import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -170,6 +172,12 @@ def make_top_runner_harness(tmp_path, preflight_fail=False):
         "subset_grid_lr1e-4_final_20260724",
         str(output_root),
     )
+    # Only the temporary launcher uses this interpreter; frozen HPC execution stays unchanged.
+    text, replacements = re.subn(
+        r'^PYTHON="[^"\n]+"$',
+        lambda _: 'PYTHON=' + shlex.quote(sys.executable), text, flags=re.MULTILINE,
+    )
+    assert replacements == 1, "Fixture must replace exactly one launcher interpreter"
     runner = root / "revalidation" / "launchers" / TOP_RUNNER.name
     runner.parent.mkdir(exist_ok=True)
     runner.write_text(text)

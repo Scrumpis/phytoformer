@@ -1,7 +1,9 @@
 """Synthetic temporary records test aggregation, never representing trained runs."""
 import json
+import os
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +19,8 @@ class ReplicateSummary(unittest.TestCase):
         with self.assertRaises(ValueError):
             common_population([frame, frame.iloc[::-1]])
 
+    # Explicit synthetic-test font already bundled with Matplotlib; no manuscript typography change.
+    @mock.patch.dict(os.environ, {"PHYTOFORMER_PLOT_FONT": "DejaVu Sans"})
     def test_synthetic_three_run_tables_and_vector_figure(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
