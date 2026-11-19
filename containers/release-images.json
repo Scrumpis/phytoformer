@@ -1,0 +1,30 @@
+{
+  "version": "v0.2.0",
+  "status": "Preparation only: no image identity or validation is invented",
+  "images": {
+    "preprocess": {
+      "target_repository": "scrumpis/basenji-preprocess",
+      "recipe": "preprocess/docker/basenji-preprocess/Dockerfile",
+      "source_ref": null,
+      "validated": false,
+      "validation_evidence": null,
+      "blocker": "Recover executed bwa-mem2 version and immutable base/dependency identities; build and validate before approving a digest."
+    },
+    "metadata": {
+      "target_repository": "scrumpis/geoquery",
+      "recipe": "preprocess/docker/geoquery/Dockerfile",
+      "source_ref": null,
+      "validated": false,
+      "validation_evidence": null,
+      "blocker": "Existing recipe is separate R/GEOquery acquisition environment; actual candidate digest/build/smoke evidence required."
+    },
+    "model": {
+      "target_repository": "scrumpis/enformer-pytorch",
+      "recipe": "zero_shot/docker/Dockerfile.release",
+      "source_ref": null,
+      "validated": false,
+      "validation_evidence": null,
+      "blocker": "No verified OCI counterpart of the c10042... SIF has been recovered; do not replace its scientific dependencies or pretend a new recipe is the frozen runtime."
+    }
+  }
+}

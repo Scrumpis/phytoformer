@@ -46,6 +46,9 @@ jobs:
           - image: preprocess
             context: preprocess/docker
             file: preprocess/docker/basenji-preprocess/Dockerfile
+          - image: metadata
+            context: preprocess/docker/geoquery
+            file: preprocess/docker/geoquery/Dockerfile
           - image: plots
             context: plots
             file: plots/Dockerfile
@@ -67,6 +70,9 @@ jobs:
             preprocess)
               docker run --rm --entrypoint python3 phytoformer-preprocess:candidate -c 'import tensorflow, pyBigWig, pysam; print("imports PASS")'
               docker run --rm --entrypoint python3 -v "$PWD:/repo:ro" phytoformer-preprocess:candidate /repo/preprocess/scripts/filter_metadata.py --help
+              ;;
+            metadata)
+              docker run --rm --entrypoint Rscript phytoformer-metadata:candidate -e 'stopifnot(requireNamespace("GEOquery", quietly=TRUE), requireNamespace("optparse", quietly=TRUE), requireNamespace("readr", quietly=TRUE))'
               ;;
             plots)
               docker run --rm --entrypoint Rscript phytoformer-plots:candidate -e 'stopifnot(requireNamespace("rtracklayer", quietly=TRUE), requireNamespace("Rsamtools", quietly=TRUE))'
