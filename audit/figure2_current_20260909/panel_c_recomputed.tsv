@@ -1,7 +1,0 @@
-assay	signal	bins	pearson_r	display	source_values_exact
-ATAC	zero_shot	119	0.07767034370140849	0.08	True
-ATAC	prediction	119	0.9603113683760416	0.96	True
-CAGE	zero_shot	119	0.1089352762214192	0.11	True
-CAGE	prediction	119	0.7392911714580332	0.74	True
-ChIP	zero_shot	119	0.19529603484113367	0.20	True
-ChIP	prediction	119	0.8312159637299039	0.83	True

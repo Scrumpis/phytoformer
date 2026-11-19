@@ -1,0 +1,518 @@
+{
+  "schema_version": 1,
+  "authority": "Current approved manuscript figures and numerical protocols; supersedes historical inventory manifests without changing their scientific claims",
+  "reference_integrity": "reproducibility/SHA256SUMS",
+  "levels": {
+    "A": "Render saved numerical/vector source data and verify reported statistics. Does not establish recomputed evaluation.",
+    "B": "Recompute evaluations from immutable predictions/experimental data.",
+    "C": "Repeat inference, preprocessing or training with exact external artifacts and compute."
+  },
+  "invariants": {
+    "input_bp": 196608,
+    "output_bp": 114688,
+    "bin_bp": 128,
+    "output_bins": 896,
+    "ordered_plant_tracks": 176,
+    "fig3_generations": "Original a/b versus corrected c; never interchange",
+    "regional_AP": "Experimental consensus peaks and annotation-defined regions, per-channel AP, equal BioProject groups; not genome-wide signal correlation",
+    "ED5": "Scratch-versus-fine-tuning figure; historical filename called it ED2"
+  },
+  "environments": {
+    "model": {
+      "sha256": "c10042e841c4025460f9546a1b7def87d50baaaf32637c504898898dc365ca0c",
+      "guide": "docs/CONTAINER_EXECUTION.md"
+    },
+    "plots": {
+      "sha256": "2d9c2eff3bcb67d2b361a0729e322d859b12bb30191b418d2ac6a90670122ebe",
+      "guide": "docs/CONTAINER_EXECUTION.md",
+      "additional_requirement": "Recorded R user library (R_LIBS), not a self-contained plots image"
+    },
+    "vector_export": {
+      "guide": "docs/CONTAINER_EXECUTION.md",
+      "requirement": "Documented native librsvg/Cairo export; library versions affect rasterization/PDF bytes"
+    }
+  },
+  "models": {
+    "general_use": {
+      "artifact": "models/athaliana/full176/model.pth",
+      "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+      "selection": "Seed42 full176, epoch66, stopped74; validation-selected"
+    },
+    "upstream": {
+      "identifier": "EleutherAI/enformer-official-rough",
+      "revision": "affe5713ae9017460706a44108289b13c5fee16c",
+      "weights_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+      "reported_license": "CC-BY-4.0",
+      "license_source": "https://huggingface.co/EleutherAI/enformer-official-rough/blob/affe5713ae9017460706a44108289b13c5fee16c/README.md"
+    },
+    "panel_mapping": {
+      "1": "upstream human head",
+      "2/3": "general_use plant176",
+      "2a/ED5 scratch": "models/manuscript/best_model.pth; selected candidate_B, SHA-256 in artifact inventory and selection record",
+      "ED6": "Three single-track checkpoints; configurations and per-run identities retained in reproducibility/experiments/h2az_only and reproducibility/records/20261022/h2az"
+    }
+  },
+  "figures": {
+    "fig1": {
+      "title": "Main Figure 1",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "fig1",
+        "environment": "plots",
+        "required_inputs": [
+          "reproducibility/figures/fig1/assemble_fig1_vector.R",
+          "reproducibility/figures/fig1/data/fig1_best_matches_by_plant_category.tsv",
+          "reproducibility/figures/fig1/data/fig1_pairwise_metrics.tsv",
+          "reproducibility/figures/fig1/data/fig1_shuffled_best_matches.tsv",
+          "reproducibility/figures/fig1/data/fig1_shuffled_pairwise_metrics.tsv",
+          "reproducibility/figures/fig1/data/fig1d_ranked_candidates.tsv",
+          "reproducibility/figures/fig1/data/fig1d_selection.tsv",
+          "reproducibility/figures/fig1/data/fig1d_track_values.tsv",
+          "reproducibility/figures/fig1/fig1a_overall_distribution_histogram.R",
+          "reproducibility/figures/fig1/fig1b_best_match_histogram.R",
+          "reproducibility/figures/fig1/fig1c_best_match_categories.R",
+          "reproducibility/figures/fig1/fig1d_genomic_tracks.R",
+          "reproducibility/figures/fig1/layout_reference_fig1c.R"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/fig1/reference/Fig1.pdf",
+        "reproducibility/figures/fig1/reference/Fig1.png",
+        "reproducibility/figures/fig1/reference/Fig1.svg"
+      ],
+      "numerical_producer": "reproducibility/protocols/regenerate_fig1_human_zero_shot.py",
+      "expected_statistics": {
+        "pairs": 935088,
+        "plant_tracks": 176,
+        "all_pair_median": 0.02485463731785468,
+        "shuffled_pair_median": -4.1616247800827535e-05,
+        "best_match_median": 0.19615490429706514,
+        "shuffled_best_match_median": 0.05306457051619304,
+        "local_window": "Chr1:16803840-16828840; human channel550; full selection table in data/fig1d_selection.tsv"
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py"
+      ],
+      "external_inputs": [
+        "reproducibility/manifests/data_release.json"
+      ]
+    },
+    "fig2": {
+      "title": "Main Figure 2",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "fig2",
+        "environment": "plots",
+        "required_inputs": [
+          "reproducibility/figures/fig2/assemble_fig2_vector.R",
+          "reproducibility/figures/fig2/data/fig2a_per_track_metrics.tsv",
+          "reproducibility/figures/fig2/data/fig2b_subset_aggregate_metrics.tsv",
+          "reproducibility/figures/fig2/data/fig2b_subset_cell_metrics.tsv",
+          "reproducibility/figures/fig2/data/fig2c_track_values.tsv",
+          "reproducibility/figures/fig2/data/paired_176_tracks.tsv"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/fig2/reference/Fig2.pdf",
+        "reproducibility/figures/fig2/reference/Fig2.png",
+        "reproducibility/figures/fig2/reference/Fig2.svg",
+        "reproducibility/figures/fig2/reference/Fig2c.pdf",
+        "reproducibility/figures/fig2/reference/Fig2c.png",
+        "reproducibility/figures/fig2/reference/Fig2c.svg"
+      ],
+      "numerical_producer": "reproducibility/protocols/evaluate_publication_checkpoint.py",
+      "expected_statistics": {
+        "n_tracks": 176,
+        "windows": 46,
+        "bins_per_window": 896,
+        "mean_pearson": 0.7372829224914312,
+        "median_pearson": 0.748722106218338,
+        "subset_cells": 42,
+        "subset_summaries": 14,
+        "replicate_subsets_per_cell": 3,
+        "unit": "Independently selected target subset; mean of replicate medians +/- SE; frozen cell/aggregate tables are the full numerical reference"
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py"
+      ],
+      "external_inputs": [
+        "reproducibility/manifests/data_release.json"
+      ]
+    },
+    "fig3": {
+      "title": "Main Figure 3",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "fig3",
+        "environment": "model",
+        "required_inputs": [
+          "reproducibility/figures/fig3/build.py",
+          "reproducibility/figures/fig3/data/PRIMARY.tsv",
+          "reproducibility/figures/fig3/data/SUMMARY.json",
+          "reproducibility/figures/fig3/data/heatmap_rows.tsv",
+          "reproducibility/figures/fig3/data/layout_ab.svg",
+          "reproducibility/figures/fig3/data/tissue_colors.json",
+          "reproducibility/figures/fig3/theme.py"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/fig3/reference/Fig3.pdf",
+        "reproducibility/figures/fig3/reference/Fig3.png",
+        "reproducibility/figures/fig3/reference/Fig3.svg",
+        "reproducibility/figures/fig3/reference/Fig3c.pdf",
+        "reproducibility/figures/fig3/reference/Fig3c.png",
+        "reproducibility/figures/fig3/reference/Fig3c.svg"
+      ],
+      "numerical_producer": "reproducibility/analyses/fig3c/recompute.py",
+      "expected_statistics": {
+        "heatmap_cells": 352,
+        "local_correlations": 7,
+        "primary_regional_AP": [
+          {
+            "mark": "H3K4me3",
+            "regions": "29994",
+            "positive": "18486",
+            "outputs": "17",
+            "groups": "15",
+            "model_AP": "0.8755603027409202",
+            "position_mean_AP": "0.6852512900863097",
+            "position_max_AP": "0.6382024323293348",
+            "selected_control": "position_mean",
+            "control_AP": "0.6852512900863097",
+            "prevalence": "0.6163232646529306",
+            "absolute_AP_gain": "0.19030901265461053",
+            "model_AUROC": "0.8560708473213479",
+            "control_AUROC": "0.599954228436396",
+            "group_AP_gain_min": "0.16316230221984673",
+            "group_AP_gain_max": "0.20370921531879937"
+          },
+          {
+            "mark": "H3K27me3",
+            "regions": "29987",
+            "positive": "6364",
+            "outputs": "32",
+            "groups": "28",
+            "model_AP": "0.6245541878340818",
+            "position_mean_AP": "0.178125829234941",
+            "position_max_AP": "0.21223173274991577",
+            "selected_control": "position_max",
+            "control_AP": "0.21223173274991577",
+            "prevalence": "0.21222529762897255",
+            "absolute_AP_gain": "0.412322455084166",
+            "model_AUROC": "0.8665683312852902",
+            "control_AUROC": "0.500019296676132",
+            "group_AP_gain_min": "0.30939229815881497",
+            "group_AP_gain_max": "0.4317043342698291"
+          }
+        ],
+        "full_numerical_references": [
+          "reproducibility/figures/fig3/data/heatmap_rows.tsv",
+          "reproducibility/analyses/fig3/local_correlations.tsv",
+          "reproducibility/analyses/fig3c/reference/CHANNEL_AP.tsv"
+        ]
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py",
+        "reproducibility/analyses/fig3/local_correlations.py"
+      ],
+      "prediction_generations": {
+        "3a/3b": "Original September 4 v2 grid; frozen implementation reproducibility/analyses/fig3/inference_original_grid.py",
+        "3c": "Corrected terminal grid; distinct inputs in reproducibility/data/fig3c_inputs.json"
+      },
+      "rendering_limit": "Heatmap fills and panel c are generated from numerical records; violin shapes and genomic signal curves in layout_ab.svg are frozen vector source components. Reassembly is not independent regeneration of those components.",
+      "external_inputs": [
+        "reproducibility/data/fig3ab_inputs.json",
+        "reproducibility/data/fig3c_inputs.json"
+      ],
+      "global_evaluation": {
+        "producer": "zero_shot/eval_zero_shot.py",
+        "recorded_launcher": "reproducibility/protocols/run_fig3_final_canonical_checkpoint.sh",
+        "arguments": [
+          "--whole-genome",
+          "--bin",
+          "128",
+          "--use-target-sumstat-from-list"
+        ],
+        "population": {
+          "scaffolds": 14,
+          "anchored_bins": 1546078,
+          "mode": "Whole shared genome, native128bp bins",
+          "observed_processing": "float16 base read -> float32 sum128 -> scale1 -> softclip192 -> extreme quantile cap0.9999999 -> float16; training-region-derived threshold",
+          "source_validation": "reproducibility/data/fig3/TARGET_VALIDATION.json",
+          "original_prediction_grid": true
+        },
+        "saved_metadata": [
+          {
+            "path": "reproducibility/data/fig3/targets.txt",
+            "sha256": "587e7f9d1695a3ccf08d62d8c83f54beb109700e876f702d4875d07d31d26654",
+            "bytes": 543
+          },
+          {
+            "path": "reproducibility/data/fig3/statistics.json",
+            "sha256": "431a1954f6420e50674fbc0a542fe93912568ae815fbfefc18c7af994da9a8a9",
+            "bytes": 209
+          },
+          {
+            "path": "reproducibility/data/fig3/sequences.bed",
+            "sha256": "0a1d413e55345fd52775574123cf9183d5f53253770696692af78c80af7b3154",
+            "bytes": 32110
+          },
+          {
+            "path": "reproducibility/data/fig3/TARGET_VALIDATION.json",
+            "sha256": "9a07f4f733d9325ae6015f20d73a9f59da6e581e6fa8469378974261822239d2",
+            "bytes": 1299
+          },
+          {
+            "path": "reproducibility/data/fig3/canonical_observed_targets.tsv",
+            "sha256": "25746ac257cc742ee5280585da056054b165c34d95733e1010e5700b2db40f28",
+            "bytes": 1604
+          },
+          {
+            "path": "reproducibility/data/fig3/pairwise_metrics.original.csv",
+            "sha256": "793597a2496be3e1594524af952455e85719e7f939d2806dbe52fda6d15dd878",
+            "bytes": 543505
+          }
+        ],
+        "grid_warning": "Recorded launcher must use the retained original-grid inference source for a/b, not the current corrected shared inference defaults",
+        "external_inputs": "reproducibility/data/fig3ab_inputs.json",
+        "validation_scope": "Frozen global metrics checked against display source; complete raw whole-genome reevaluation not rerun"
+      }
+    },
+    "ed1": {
+      "title": "Extended Data Figure 1",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "ed1",
+        "environment": "model",
+        "required_inputs": [
+          "reproducibility/figures/ed1/BASE_SOURCE.json",
+          "reproducibility/figures/ed1/build_ed1.py"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/ed1/reference/Extended_data_fig1.pdf",
+        "reproducibility/figures/ed1/reference/Extended_data_fig1.png",
+        "reproducibility/figures/ed1/reference/Extended_data_fig1.svg"
+      ],
+      "numerical_producer": null,
+      "expected_statistics": {},
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py"
+      ],
+      "numerical_scope": "Architecture/preprocessing schematic; no newly calculated experimental result"
+    },
+    "ed234": {
+      "title": "Extended Data Figures 2, 3 and 4",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "ed234",
+        "environment": "model",
+        "required_inputs": [
+          "reproducibility/figures/ed234/figures.py",
+          "reproducibility/figures/ed234/formatting.py",
+          "reproducibility/records/20261022/fig1/balanced_correspondence.tsv",
+          "reproducibility/records/20261022/fig1/balanced_transfer.tsv",
+          "reproducibility/records/20261022/fig1/human_class_counts.tsv",
+          "reproducibility/records/20261022/fig1/individual_donor_influence.tsv",
+          "reproducibility/records/20261022/fig1/plant_class_counts.tsv",
+          "reproducibility/records/20261022/fig1/topk_composition.tsv",
+          "reproducibility/records/20261022/fig1/transfer_matrices.tsv"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/ed234/reference/Extended_data_fig2.pdf",
+        "reproducibility/figures/ed234/reference/Extended_data_fig2.png",
+        "reproducibility/figures/ed234/reference/Extended_data_fig2.svg",
+        "reproducibility/figures/ed234/reference/Extended_data_fig3.pdf",
+        "reproducibility/figures/ed234/reference/Extended_data_fig3.png",
+        "reproducibility/figures/ed234/reference/Extended_data_fig3.svg",
+        "reproducibility/figures/ed234/reference/Extended_data_fig4.pdf",
+        "reproducibility/figures/ed234/reference/Extended_data_fig4.png",
+        "reproducibility/figures/ed234/reference/Extended_data_fig4.svg"
+      ],
+      "numerical_producer": "reproducibility/analyses/donor_structure.py",
+      "expected_statistics": {
+        "paired_candidate_draws": 1000,
+        "primary_K": 16,
+        "genomic_null_realizations": 1,
+        "human_donor_classes": 12,
+        "plant_outputs": 176,
+        "unit": "Candidate-subsampling ranges, not genomic confidence intervals",
+        "numerical_reference_directory": "reproducibility/records/20261022/fig1"
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py",
+        "reproducibility/analyses/donor_structure.py"
+      ]
+    },
+    "ed5": {
+      "title": "Extended Data Figure 5 (scratch comparison)",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "ed5",
+        "environment": "plots",
+        "required_inputs": [
+          "reproducibility/figures/ed5/render.R",
+          "reproducibility/figures/fig2/data/paired_176_tracks.tsv"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/ed5/reference/Extended_Data_scratch_vs_fine_tuning.pdf",
+        "reproducibility/figures/ed5/reference/Extended_Data_scratch_vs_fine_tuning.png",
+        "reproducibility/figures/ed5/reference/Extended_Data_scratch_vs_fine_tuning.svg"
+      ],
+      "numerical_producer": "reproducibility/validate_saved_results.py",
+      "expected_statistics": {
+        "n": 176,
+        "fine_tuning_mean": 0.7372829224914312,
+        "fine_tuning_median": 0.748722106218338,
+        "scratch_mean": 0.6225478738885034,
+        "scratch_median": 0.6453152596950531,
+        "mean_delta": 0.11473504860292781,
+        "median_delta": 0.08832001686096191,
+        "minimum_delta": 0.02609199285507202,
+        "maximum_delta": 0.37644249200820923,
+        "improved": 176,
+        "percent_improved": 100.0,
+        "scratch_min": 0.2763523757457733,
+        "scratch_max": 0.8021999597549438,
+        "assays": {
+          "ATAC": {
+            "n": 64,
+            "mean_delta": 0.10167290922254324
+          },
+          "CHIP": {
+            "n": 109,
+            "mean_delta": 0.12420287865017532
+          },
+          "CAGE": {
+            "n": 3,
+            "mean_delta": 0.04939619700113932
+          }
+        }
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py"
+      ],
+      "external_inputs": [
+        "reproducibility/manifests/data_release.json"
+      ],
+      "training_protocol": "reproducibility/protocols/scratch_control/trainer.py",
+      "selection_record": "reproducibility/protocols/scratch_control/selection.json"
+    },
+    "ed6": {
+      "title": "Extended Data Figure 6",
+      "render": {
+        "entrypoint": "reproducibility/render.py",
+        "arguments": "ed6",
+        "environment": "model",
+        "required_inputs": [
+          "reproducibility/figures/ed6/data/locus_0.tsv",
+          "reproducibility/figures/ed6/data/locus_1.tsv",
+          "reproducibility/figures/ed6/data/locus_2.tsv",
+          "reproducibility/figures/ed6/data/replicates.json",
+          "reproducibility/figures/ed6/render_ed6.py",
+          "reproducibility/records/20261022/h2az/cross_species_metrics.tsv",
+          "reproducibility/records/20261022/h2az/chromatin_context_enrichment.tsv"
+        ]
+      },
+      "approved_artifacts": [
+        "reproducibility/figures/ed6/reference/Extended_data_fig6.pdf",
+        "reproducibility/figures/ed6/reference/Extended_data_fig6.png",
+        "reproducibility/figures/ed6/reference/Extended_data_fig6.svg"
+      ],
+      "numerical_producer": "reproducibility/experiments/h2az_only/summarize_replicates.py",
+      "expected_statistics": {
+        "datasets": 3,
+        "source_indices": [
+          139,
+          38,
+          99
+        ],
+        "primary_mark_fraction": 0.1,
+        "matching": "promoter_distance_gc",
+        "meaning": "Cross-feature association; disjoint assay datasets, not seed replicates",
+        "numerical_reference_directory": "reproducibility/records/20261022/h2az"
+      },
+      "validation": [
+        "tools/validate_repository_structure.py",
+        "reproducibility/validate_saved_results.py"
+      ],
+      "external_inputs": [
+        "reproducibility/manifests/data_release.json"
+      ]
+    }
+  },
+  "reviewed_additional_analyses": {
+    "directory": "reproducibility/records/20261022",
+    "identity_manifest": "reproducibility/records/20261022/RECORD_MANIFEST.json",
+    "status": "Reviewed supporting analyses, not automatic replacement for manuscript-approved figures"
+  },
+  "external_artifacts": [
+    "reproducibility/manifests/data_release.json",
+    "reproducibility/data/fig3ab_inputs.json",
+    "reproducibility/data/fig3c_inputs.json"
+  ],
+  "validation_scope": "See reproducibility/README.md for executed results, numerical versus artwork equivalence, and unresolved external access",
+  "supplementary_tables": [
+    {
+      "path": "reproducibility/data/tables/Supplementary_Table_Alyrata_targets.tsv",
+      "sha256": "2cb675854cc133f53cbd5daa693f20dc217bad38c29b8e4ce193fad858152d6d",
+      "bytes": 1916,
+      "producer": "reproducibility/analyses/generate_supplementary_tables.original.py",
+      "status": "Frozen table identity; original generation protocol retained, not freshly recomputed"
+    },
+    {
+      "path": "reproducibility/data/tables/Supplementary_Table_At176_scratch_vs_pretrained.tsv",
+      "sha256": "f137980ff665961145c6d207b60e9430dc6e52e170f27247f67f29fa915253ef",
+      "bytes": 63337,
+      "producer": "reproducibility/analyses/generate_supplementary_tables.original.py",
+      "status": "Frozen table identity; original generation protocol retained, not freshly recomputed"
+    },
+    {
+      "path": "reproducibility/data/tables/Supplementary_Table_At_targets_176.tsv",
+      "sha256": "ac3f15f0505191a2f657ddd0c143e8d6125581df4159fce8f10b58dcc33f89a5",
+      "bytes": 32852,
+      "producer": "reproducibility/analyses/generate_supplementary_tables.original.py",
+      "status": "Frozen table identity; original generation protocol retained, not freshly recomputed"
+    }
+  ],
+  "shared_sources": [
+    "plots/fig1_theme.R",
+    "reproducibility/figures/export_svg.py",
+    "reproducibility/protocols/scratch_control/source_lock.json",
+    "reproducibility/protocols/scratch_control/selection.json"
+  ],
+  "producer_origins": {
+    "fig3_renderer": {
+      "original_sha256": "7c169b478b5c8017c1e42f12baba79b9b10d45a21d96e3582e33eda65cdbc129",
+      "changes": "Path/font inputs and direct current composition; approved SVG identity checked"
+    },
+    "fig3c_production_math": {
+      "original_common_sha256": "30f4b967c7ddef0caa1ef363524f6cbaee4d503ff6e8585b90da78a3bb7c0810",
+      "scope": "Three original function ASTs preserved; recovered from verified original source"
+    },
+    "fig3c_independent_math": {
+      "scope": "Thirteen original independent reconstruction function ASTs preserved; hashes bound by current SHA256SUMS; primary AP only"
+    }
+  },
+  "workflow_level_scope": "Existing levels A/B/C select workflow depth, not publication evidence grades; see publication_readiness.",
+  "publication_readiness": {
+    "report": "reproducibility/PUBLICATION_READINESS.md",
+    "date": "2026-11-17",
+    "basis": "Prior numerical/render receipts inspected; fresh identity, runtime and source checks distinguished in report. No model training or inference rerun.",
+    "evidence_grades": {
+      "A": "Calculation and rendering reproduced within stated input boundary",
+      "B": "Calculation reproduced; graphics differ for non-scientific reasons",
+      "C": "Artifact and provenance verified; not all calculations rerun",
+      "D": "Essential material missing"
+    },
+    "scope_warning": "Grades apply to each stated calculation boundary, not a claim of raw-read-to-trained-model reproduction."
+  }
+}

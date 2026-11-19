@@ -26,32 +26,54 @@ original import revision. That reference's root contains no separate NOTICE file
 
 Apache-2.0 and MIT notices are retained together. CC BY weight attribution is separate;
 no upstream author endorses this work. Existing code and artifact authorship is preserved.
-The owner must confirm authority over original contributions, institutional obligations and
-original figure/data assets; commit authorship alone cannot establish that authority.
+
+## Current Arabidopsis model/data deposit
+
+The original DeepMind TF-Hub model is covered by the published-model Apache-2.0 default, independently
+of the Apache code license; the EleutherAI port additionally declares CC BY 4.0. The permission chain,
+versioned evidence and redistribution notices are in [model provenance](MODEL_PROVENANCE.md).
+The dataset/model README includes the full Apache license, upstream credits, source/CC BY links and
+an explicit fine-tuning/output-head modification notice. A weight-license declaration does not license
+experimental observations or predictions as a class.
+
+The 176 dataset channels trace through curated replicate groups to 409 public SRA runs, 82 studies/
+BioProjects and 409 GSM samples. The [release manifest](../reproducibility/manifests/zenodo-v0.2.0.json)
+contains their per-target accession crosswalk. Their governing policies are
+[NCBI molecular-data usage](https://www.ncbi.nlm.nih.gov/home/about/policies/#molecular-data-usage) and [GEO's disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html):
+NCBI imposes no use/distribution restrictions, but does not transfer or guarantee third-party rights.
+The retained selected records identify Arabidopsis, public consent and no dbGaP accession; no additional
+restriction wording was found. This is repository-policy evidence, not an inference from downloadability
+or a blanket license to relicense third-party inputs. No separate permission from all 82 depositors is
+imposed by those policies. Encoded reference contexts come from NCBI RefSeq TAIR10.1.
+
+This conclusion concerns these eight identities only, not every external annotation, figure source or
+model in the broader manuscript inventory. JGI/Phytozome annotations, other manuscript assets and
+actual container images retain their separate distribution boundaries.
+
+CC BY 4.0 covers Phytoformer-controlled licensable contributions in the adapted checkpoint,
+processed Arabidopsis compilation and associated metadata. Upstream weights, underlying experimental
+datasets and other third-party rights retain their own terms. Apache-2.0 remains the software license.
 
 ## Figures, data and containers
 
 The [minimal distribution scope](PUBLIC_DISTRIBUTION.md) keeps raw reads, full genome/annotation
 downloads, processed TFRecords, checkpoints and built containers external. Use authoritative
 accessions/provider links and respect their terms. Retained figure/source tables are existing
-study outputs, not newly generated data or newly granted rights. Their ownership/redistribution
-authorization needs author confirmation; they are not silently relicensed under Apache-2.0.
+study outputs, not newly generated data or newly granted rights. Their component-specific terms remain separate from the Apache-2.0 software license.
 
-The two previously held historical PDFs were inspected at their actual embedded streams.
-All six fonts are small subsets of the preserved Arial originals; glyph outlines/metrics and
-hint programs match. The source fonts permit installable/editable document embedding and
-have no no-subsetting or bitmap-only flags. The earlier non-subset labels accompany
-incomplete PDF font names; the actual streams contain small subsets. The documents are retained unchanged;
-this conclusion concerns embedding, not ownership of the artwork or proof of licensed font
-acquisition. Authors must confirm licensed publication use. See Microsoft's
-[document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding).
+Earlier historical PDFs were inspected as permitted document font subsets, distinct from standalone
+font programs. Those superseded documents are now retained privately rather than distributed in the
+current source tree. Approved current artwork remains unchanged; licensed font use follows the documented font requirements. Microsoft's
+[document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)
+does not establish artwork ownership or font acquisition rights.
 
 No standalone proprietary font may be redistributed. Public plotting uses the existing open
 font configuration; exact manuscript typography needs the user's licensed installation.
 See [font requirements](MANUSCRIPT_REPRODUCTION.md#font-requirements). No artwork was changed.
-Original private font/history archives stay outside distribution. Old GitHub retained objects
-remain a separate server-access check before publication of an independent repository.
+Original private font/history archives stay outside distribution. The independent private repository transition and scoped old-object access checks are complete;
+see the [current distribution boundaries](PUBLIC_DISTRIBUTION.md). The original archive
+remains private; no blanket GitHub-wide cache purge is asserted.
 
 Source recipes are candidates, not certified distributed images. Any later container release
-requires its actual base/package license inventory and validation. Neither future weights/data
-nor unbuilt images are cleared or published by these software notices.
+requires its actual base/package license inventory and validation. Additional weights/data and unbuilt images are not cleared by software notices alone; the current
+Arabidopsis deposit has the component-specific terms above. No publication is authorized here.

@@ -1,0 +1,22 @@
+#!/usr/bin/bash --login
+#SBATCH --job-name=h2az_replicate_report
+#SBATCH --partition=general-short
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=12G
+#SBATCH --time=00:15:00
+#SBATCH --output=reproducibility/experiments/h2az_only/finalize-%j.out
+#SBATCH --error=reproducibility/experiments/h2az_only/finalize-%j.err
+set -euo pipefail
+repo="${PHYTOFORMER_REPO_ROOT:-${SLURM_SUBMIT_DIR:?Submit from the checkout root or set PHYTOFORMER_REPO_ROOT}}"
+py=/mnt/home/john7932/anaconda3/envs/enformer/bin/python
+out="${1:?Supply fresh aggregate output directory}"
+export MPLCONFIGDIR=/tmp/phytoformer-h2az-finalize-mpl
+export XDG_CACHE_HOME=/tmp/phytoformer-h2az-finalize-cache
+"$py" "$repo/reproducibility/experiments/h2az_only/summarize_replicates.py" \
+ --design "$repo/reproducibility/experiments/h2az_only/replicate_runs.json" --out "$out"
+"$py" "$repo/reproducibility/protocols/runtime_supplement_20261022/build_table.py" \
+ --out "$out/runtime_inventory"
+exec "$py" "$repo/reproducibility/protocols/runtime_supplement_20261022/render_table.py" \
+ --source "$out/runtime_inventory/fine_tuning_summary.tsv" --out "$out/runtime_table_artwork"

@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from revalidation.subset_targets_by_identifier import generate, make_ladders
-from revalidation.resolve_target_indices import resolve
+from reproducibility.protocols.subset_targets_by_identifier import generate, make_ladders
+from reproducibility.protocols.resolve_target_indices import resolve
 
 
 FIELDS = ["index", "genome", "identifier", "file", "clip", "scale", "sum_stat", "description"]

@@ -1,6 +1,0 @@
-assay	sum_stat	scale	clip	n_tracks
-ATAC	sum	1	64	10
-CAGE	sum	1	384	638
-CHIP	mean	2	32	3832
-CHIP	sum	1	64	159
-DNASE	mean	2	32	674

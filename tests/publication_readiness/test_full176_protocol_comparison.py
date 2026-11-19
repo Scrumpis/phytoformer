@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / "revalidation" / "full_176_protocol_comparison"
+WORKFLOW = ROOT / "reproducibility" / "protocols" / "full_176_protocol_comparison"
 TRAINER = ROOT / "finetune" / "finetune_enformer.py"
 LAUNCHER = WORKFLOW / "run_full176_matched_subset.sh"
 EVALUATOR = WORKFLOW / "evaluate_full176_matched_subset.sh"

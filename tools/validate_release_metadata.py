@@ -19,6 +19,22 @@ def validate(root):
                     if "uses" in step:
                         assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", step["uses"]), (
                             f"Unpinned action: {path}")
+        if path.name == "dockerhub-release.yml":
+            assert set(doc["on"]) == {"workflow_dispatch"}, "Only manual dispatch may publish"
+            assert doc["on"]["workflow_dispatch"]["inputs"]["publish"]["default"] == "false"
+            assert set(doc["jobs"]) == {"release"}, "Build/test/publish must share the same runner images"
+            steps = doc["jobs"]["release"]["steps"]
+            publication = next(i for i, step in enumerate(steps) if "--publish" in step.get("run", ""))
+            assert steps[publication]["if"] == "${{ inputs.publish }}"
+            for name in ["Validate model runtime and scientific CPU tests", "Validate preprocessing and metadata images"]:
+                assert next(i for i, step in enumerate(steps) if step.get("name") == name) < publication
+            for step in steps[:publication]:
+                assert "docker push" not in step.get("run", "")
+                assert "DOCKERHUB_TOKEN" not in step.get("env", {})
+        if path.name == "container-candidates.yml":
+            assert set(doc["on"]["workflow_dispatch"]["inputs"]) == {"build_model", "model_runtime_image", "build_plots"}
+        if path.name == "source-checks.yml":
+            assert "PHYTOFORMER_MODEL_CPU_CI" in doc["jobs"]["model-cpu"]["if"]
         checked.append(path.relative_to(root).as_posix())
     path = root / "CITATION.cff"
     cff = yaml.load(path.read_text(), Loader=yaml.BaseLoader)

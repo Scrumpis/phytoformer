@@ -1,4 +1,0 @@
-assay	current_sum_stat	recommended_sum_stat	current_scale	recommended_scale	confidence	rationale	requires_clip_reaudit
-ATAC	sum	sum	1	1	MODERATE	BigWig stores alignment-event density; bin sum is integrated event weight in 128 bp. Mean is equivalent up to /128 but changes Poisson target units.	no if unchanged; yes for any representation change
-CHIP	mean	sum	2	1	MODERATE	Same event-density BigWig generator as ATAC/CAGE; integrated event weight has a clearer count-like Poisson interpretation. No evidence supports x2. Mean remains mathematically defensible as average intensity but is arbitrary for these event tracks.	YES
-CAGE	sum	sum	1	1	HIGH	Sum represents total 5-prime initiation-associated alignment-event weight per 128-bp bin; mean only divides by bin width.	no if unchanged; yes for any representation change

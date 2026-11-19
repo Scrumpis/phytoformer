@@ -21,6 +21,20 @@ The verified enformer-pytorch license is in docs/licenses/enformer-pytorch-MIT.t
 
 Plant fine-tuning/output-head adaptation does not relicense upstream weights
 under this software license. No upstream endorsement is implied. Model, data,
-font and artwork rights are distinct; no additional rights in them are granted
-by this notice. See docs/LICENSING.md, docs/MODEL_PROVENANCE.md and
+font and artwork rights are distinct; the software license alone grants no
+additional rights in them. The scoped project grant below has separate terms. See docs/LICENSING.md, docs/MODEL_PROVENANCE.md and
 docs/PUBLIC_DISTRIBUTION.md for scope and attribution requirements.
+
+Original Enformer model redistribution follows TensorFlow Hub's published-model
+Apache-2.0 default (DeepMind enformer/1 has no license override), separately
+from its implementation's source license. The EleutherAI PyTorch port declares
+CC BY 4.0. Both sets of applicable notices must accompany adapted weight
+redistribution; the dataset/model README includes the Apache license copy.
+DeepMind's separately licensed prediction products do not license experimental
+TFRecord targets. See docs/MODEL_PROVENANCE.md for versioned permission evidence.
+
+Phytoformer-controlled licensable rights in the adapted athaliana_176.pth,
+processed Arabidopsis data compilation and associated metadata use CC BY 4.0.
+This grant is limited to rights controlled by the authorizing licensors; it does
+not relicense upstream weights, experimental datasets or other third-party rights.
+Phytoformer software remains Apache-2.0.

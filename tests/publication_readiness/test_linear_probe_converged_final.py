@@ -1,3 +1,4 @@
+import csv
 import importlib.util
 import json
 from types import SimpleNamespace
@@ -7,7 +8,8 @@ import numpy as np
 import pytest
 
 
-PATH = Path(__file__).parents[2] / "revalidation/linear_probe_converged_final/workflow.py"
+ROOT = Path(__file__).resolve().parents[2]
+PATH = ROOT / "reproducibility/protocols/linear_probe_converged_final/workflow.py"
 SPEC = importlib.util.spec_from_file_location("linear_probe_converged_final", PATH)
 WORKFLOW = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(WORKFLOW)
@@ -23,7 +25,20 @@ def test_global_protocol_is_frozen_and_validation_selected():
     assert "not used until protocol frozen" in contract["test_policy"]
 
 
-def test_grid_contains_exactly_seven_sizes_times_three_replicates():
+def test_grid_contains_exactly_seven_sizes_times_three_replicates(tmp_path, monkeypatch):
+    # Exercise original subset_info against retained frozen definitions, without HPC mounts.
+    parent = ROOT / "reproducibility/protocols/preprocessing_ab_20260828/targets_sum_scale1_softclip_atac256_cage64_chip608.txt"
+    contract = json.loads((ROOT / "reproducibility/protocols/subset_finetune_frozen_preprocessing/dataset_manifest.json").read_text())
+    assert WORKFLOW.sha(parent) == contract["files"]["targets.txt"]
+    data = tmp_path / "data"
+    data.mkdir()
+    (data / "targets.txt").write_bytes(parent.read_bytes())
+    monkeypatch.setattr(WORKFLOW, "REPO", ROOT)
+    monkeypatch.setattr(WORKFLOW, "DATA", data)
+    with parent.open(newline="") as handle:
+        parent_rows = list(csv.DictReader(handle, delimiter="\t"))
+    assert [int(row["index"]) for row in parent_rows] == list(range(176))
+    by_identifier = {row["identifier"]: row for row in parent_rows}
     assert len(WORKFLOW.SUBSETS) == 21
     assert len(set(WORKFLOW.SUBSETS)) == 21
     assert WORKFLOW.SUBSETS == [
@@ -36,6 +51,11 @@ def test_grid_contains_exactly_seven_sizes_times_three_replicates():
         per_assay = int(name.split("_")[2])
         assert len(rows) == len(indices) == 2 * per_assay
         assert assays.count("ATAC") == assays.count("CHIP") == per_assay
+        # Explicit parent channel labels are independent of subset_info's row-enumeration lookup.
+        assert indices == [int(by_identifier[row["identifier"]]["index"]) for row in rows]
+        assert len(set(indices)) == len(indices)
+        with _path.open(newline="") as handle:
+            assert rows == list(csv.DictReader(handle, delimiter="\t"))
 
 
 def test_rc_tta_bin_orientation_and_channel_selection():

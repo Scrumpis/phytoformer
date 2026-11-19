@@ -10,7 +10,7 @@ import numpy as np
 
 SCRIPT = (
     Path(__file__).parents[2]
-    / "revalidation"
+    / "reproducibility" / "protocols"
     / "evaluate_publication_checkpoint.py"
 )
 SPEC = importlib.util.spec_from_file_location("publication_evaluator", SCRIPT)
@@ -25,7 +25,7 @@ class PublicationEvaluatorTests(unittest.TestCase):
             repo = Path(tmp) / "mnt" / "gs21" / "phytoformer"
             selected = (
                 repo
-                / "revalidation"
+                / "reproducibility" / "protocols"
                 / "subset_finetune_frozen_preprocessing"
                 / "subsets"
                 / "tair10_targets_1_rep1.txt"
@@ -47,7 +47,7 @@ class PublicationEvaluatorTests(unittest.TestCase):
                 "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer"
             )
             actual_selected = actual_repo / (
-                "revalidation/subset_finetune_frozen_preprocessing/subsets/"
+                "reproducibility/protocols/subset_finetune_frozen_preprocessing/subsets/"
                 "tair10_targets_1_rep1.txt"
             )
             self.assertEqual(

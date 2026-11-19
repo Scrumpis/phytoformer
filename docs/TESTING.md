@@ -1,64 +1,79 @@
-# Testing without HPC datasets
+# Testing
 
-Core source checks use native Python3.11+, Bash and the standard library:
+## Source-only checks
+
+Native Python 3.11+, Bash and base R (for optional font configuration probes):
 
 ```bash
 python -B tools/check_release_source.py
 python -B tools/verify_release_artifacts.py --validate-manifest
 python -B -m unittest discover -s tests/release_checks -v
-python -B analysis_records/20261022/verify_record.py
+python -B -m unittest discover -s tests/integration -v
+python -B reproducibility/records/20261022/verify_record.py
 python -B tools/validate_repository_structure.py
 ```
 
-`tools/validate_release_metadata.py` additionally uses PyYAML6.0.2 from the existing environment
-(or the pinned source-only CI requirement) for YAML and bounded citation/action contracts.
-The source checker parses maintained Python, runs `bash -n` on stage/tool shell scripts, checks selected
-guide links and manifest JSON, and screens small current Git candidate files for specific credential
-signatures. It does not import scientific modules or claim a full history/security audit.
-Artifact tests detect same-size corruption, missing identities, path traversal, escaping symlinks and
-unknown-group empty selection. Mocked download tests check preflight blocking, corruption cleanup
-and refusal to overwrite an existing mismatched file. Manifest-schema success is distinct from available/verifiable data.
-The existing structural checker retains the full historical move policy and compatibility aliases.
-Use `--public-export` in the font-filtered export: only the two named historical artwork holds are
-permitted absent; scientific source hashes remain enforced.
-Its local-artifact option additionally requires ignored retained files, so it is not an ordinary PR check.
+`python -B tools/validate_release_metadata.py` additionally requires PyYAML (source CI pins6.0.2).
+It checks bounded YAML/action/CFF contracts, not full actionlint or CFF schema compliance.
+The source checker parses all current scientific/test/tool Python, checks Bash syntax, maintained
+links, reproducibility JSON and bounded current-file credential signatures. It is not a full-history
+secret audit. Structure validation checks the **current** dependency closure and SHA-256 identities,
+not discarded migration history. Missing or changed source/reference files fail closed.
 
-[Source workflow](../.github/workflows/source-checks.yml) is read-only, time-bounded, action-SHA-pinned,
-and uses no weights, private inputs or GPU. [Container candidates](../.github/workflows/container-candidates.yml)
-is manual and build-only: no registry credentials or pushes. Its model build is opt-in because of its
-large CUDA dependencies and runner disk requirements. The model wrapper requires a verified immutable
-OCI counterpart of the tested SIF and separates runtime, optional HDF5 analysis and test tools.
-Preprocess/plot floating dependencies can still reveal build failures; new builds remain candidates.
+Source tests cover corruption, unsafe paths, external symlinks, missing identities, unapproved
+downloads, source-export filtering, renderer collision/atomic-completion behavior and agent navigation.
+Font configuration probes use controlled base-R fixtures; they do not render scientific results.
 
-Scientific CPU tests must run in the identified model image, for example after a candidate build:
+## Scientific tests
+
+Use the [model environment](CONTAINER_EXECUTION.md). The frozen production SIF lacks pytest;
+[the separate test image](../containers/BUILDING.md) is a candidate, not a validated substitute.
+When that test image is available:
 
 ```bash
 docker run --rm --network none --entrypoint python \
+  -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 \
   -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate \
-  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only -m 'not hpc'
+  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
 ```
 
-This full-suite command remains unexecuted. Build its pinned test layer using
-[the container commands](release_preparation_20261114/CONTAINER_COMMANDS.md); the retained SIF lacks
-pytest and must remain unchanged. The user-run CPU/GPU HPC smoke profiles passed on Singularity CE
-4.1.2, including six geometry tests, terminal merge, metadata/evaluation and strict one-context H200
-inference. See [the evidence and portable handoff](release_preparation_20261114/HPC_VALIDATION.md).
-Those bounded passes resolve HPC startup; the Codex process restriction is environment-specific.
-They do not certify the full suite or pipeline. New local-development tests are not automatically
-public release inputs; the export explicitly selects the two passed smoke tests and merge helper.
+`tests/container/` adds a small standard-Enformer CPU forward fixture using the full sequence/bin
+geometry; it does not load or validate the manuscript checkpoint. The [container guide](../containers/README.md)
+explains the opt-in PR CPU job and its runner storage requirements.
 
-GPU and real-data tests are separate opt-in work: CUDA fixed-input smoke, compatible checkpoint loading,
-bounded BigWig inference/evaluation, dataset schema and full-context split checks, RC/cropping/bin
-orientation, and complete named-panel reproduction. Their hardware/data/runtime requirements are in
-[container execution](CONTAINER_EXECUTION.md) and [reproduction](../reproducibility/README.md).
-No CI job submits Slurm work or runs an unbounded genome/training task. A dedicated GPU runner workflow
-and full raw-preprocessing synthetic integration remain unimplemented pending runtime validation.
+The retained scientific tests cover split/input overlap, sequence encoding, terminal geometry and
+BigWig merging, nonfinite data, RC/TTA, target identity, activation, strict loading, accumulation,
+selection/retry/resume safeguards, metric definitions and regional AP controls. Current Fig3b fixtures
+exercise real BigWig display geometry; the separate numerical command verifies the seven actual local
+correlations. No test silently falls back to superseded artwork or predictions.
 
-Actual command outcomes, failures, skips and limits are in
-[the task test report](release_preparation_20261114/TEST_REPORT.md). CI configuration is not evidence
-that GitHub executed the workflow. Full actionlint/CFF schema/history-secret tools remain separate
-release checks; YAML parsing alone does not validate GitHub workflow semantics.
+The current CPU run used the exact SIF plus a **read-only test-tool layer** from existing audited tools:
+pytest7.4.0, pluggy1.2.0, iniconfig2.0.0, exceptiongroup1.1.1, py1.11.0 and tomli2.0.1.
+No scientific dependency was installed or replaced. This is separate from an unbuilt OCI test image;
+tomli2.0.1 here differs from that candidate's2.4.0 pin. See [actual reproduction outcomes](../reproducibility/README.md).
 
-The boundary/terminal correction, merger and permanent regression tests are approved in S commit
-`e1f0554`. The focused SIF suite passed 41 tests; earlier bounded HPC evidence remains preserved.
-This source approval does not validate a newly built OCI image or rerun frozen manuscript results.
+Source CI is [read-only, pinned and time-bounded](../.github/workflows/source-checks.yml).
+[Container builds](../.github/workflows/container-candidates.yml) are manual, with no publication.
+Local checks are not GitHub Actions runs. No workflow was triggered for this unpushed branch.
+HPC/GPU smoke evidence is reused separately: strict frozen-checkpoint one-context H200 inference
+passed previously; no new training, whole-genome inference or GPU work was run for this cleanup.
+
+`reproducibility/records/20261022/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT`
+additionally checks recorded execution-relative originals without restoring root aliases. The default
+command verifies current saved records only. Historical `original` fields remain unchanged.
+
+The simplification phase reported 265 scientific CPU tests, 38 source/release tests and 3 integration
+contracts passing, plus all 9 figures rendered in their mapped environments. Those scientific/rendering
+receipts were inspected, not rerun wholesale for the publication audit. The new metadata-only correction
+has 42 passing source/release tests (including 3 inventory and 1 authority-pointer regression), 3 passing integration contracts and
+85 passing active runtime identities/imports in the unchanged SIF. The [readiness report](../reproducibility/PUBLICATION_READINESS.md#8-changes-and-validation)
+separates freshly executed checks from prior scientific/H200 evidence.
+
+The model SIF’s missing-Liberation probe fails clearly; this is a public-preview plotting dependency,
+not a failed model calculation. The plots candidate installs it. Exact manuscript fonts remain external.
+No new image build, GPU test or GitHub Actions execution is claimed.
+
+The subsequent [reviewer handoff](../reproducibility/REVIEWER_ACCESS.md) adds 5 dataset-free safety tests
+(47 source/release tests total; 3 integration checks) and two actual real-sequence CPU forward runs.
+The clean recipient reproduced 157,696 values exactly in the same SIF with no development checkout/home
+mount. This does not rerun the 265 scientific tests, H200, manuscript-wide metrics or full training.

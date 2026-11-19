@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "unchanged_svg_elements": "Every element except assay markers and three axis-title groups is byte-identical",
-  "points": 176,
-  "legend_matches": true,
-  "input_and_statistics_byte_identical": true
-}

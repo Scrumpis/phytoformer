@@ -1,4 +1,0 @@
-name                                 type              encoding         emb sub uni object ID
------------------------------------- ----------------- ---------------- --- --- --- ---------
-GUABEL+餸                          TrueType          WinAnsi          yes yes yes      6  0
-EMKHIE+²鰸                         TrueType          WinAnsi          yes yes yes      7  0

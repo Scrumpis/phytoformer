@@ -1,6 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/provenance.py", line 106, in <module>
-    if __name__=='__main__':main()
-  File "/mnt/gs21/scratch/john7932/test_phytoformer/phytoformer/audit/fig3c_independent_publication_audit_20261110/code/provenance.py", line 35, in main
-    assert actual[p]['sha256']==entry['merged_sha256'];bwchecks.append(dict(channel=t['channel_index'],identifier=t['identifier'],**entry))
-TypeError: dict() got multiple values for keyword argument 'identifier'

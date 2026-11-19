@@ -51,7 +51,7 @@ class FinalReleaseTests(unittest.TestCase):
                 "zero_shot/eval_zero_shot.py", "zero_shot/run_zero_shot.py",
                 "tests/publication_readiness/test_zero_shot_boundary_geometry.py",
                 "tests/publication_readiness/test_merge_terminal_predictions.py",
-                "revalidation/merge_terminal_predictions.py",
+                "reproducibility/protocols/merge_terminal_predictions.py",
                 "preprocess/scripts/filter_metadata.py",
             ]
             for name in required:
@@ -114,15 +114,53 @@ class FinalReleaseTests(unittest.TestCase):
     def test_public_structure_mode_does_not_hide_missing_scientific_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "docs/reorganization").mkdir(parents=True)
-            (root / "docs/integration_audit").mkdir(parents=True)
-            name = "zero_shot/run_zero_shot.py"
-            (root / "docs/reorganization/moves.json").write_text(json.dumps([
-                {"old_path": "old.py", "new_path": name, "sha256": "0" * 64}]))
-            (root / "docs/integration_audit/artifact_policy.json").write_text(json.dumps([
-                {"path": name, "disposition": "distributed"}]))
+            (root / "reproducibility").mkdir()
+            (root / "reproducibility/manifest.json").write_text(json.dumps({
+                "schema_version":1,"reference_integrity":"reproducibility/SHA256SUMS",
+                "figures":{"fixture":{"approved_artifacts":["zero_shot/run_zero_shot.py"],
+                    "render":{"entrypoint":"zero_shot/run_zero_shot.py","required_inputs":["zero_shot/run_zero_shot.py"]}}},
+                "external_artifacts":[]}))
+            (root / "reproducibility/SHA256SUMS").write_text("0"*64+"  zero_shot/run_zero_shot.py\n")
             with self.assertRaisesRegex(AssertionError, "Missing required file"):
                 structure.validate(root=root, public_export=True)
+
+
+class RuntimeInventoryTests(unittest.TestCase):
+    def test_artifact_authority_pointers_resolve_current_manifest(self):
+        authority=json.loads((ROOT/'reproducibility/manifest.json').read_text())
+        inventory=json.loads((ROOT/'reproducibility/manifests/data_release.json').read_text())
+        pointers=[row['canonical_manifest_pointer'] for row in inventory['artifacts']
+                  if 'canonical_manifest_pointer' in row]
+        self.assertEqual(len(pointers),43)
+        for pointer in pointers:
+            value=authority
+            for token in pointer.lstrip('/').split('/'):
+                value=value[token.replace('~1','/').replace('~0','~')]
+            self.assertTrue(value)
+
+
+    def test_vendored_only_packages_are_not_global_requirements(self):
+        contract=json.loads((ROOT/'zero_shot/docker/frozen-runtime-packages.json').read_text())
+        self.assertEqual(len(contract['packages']),85)
+        self.assertEqual(len(contract['vendored_metadata']),10)
+        self.assertNotIn('tomli',contract['packages'])
+        self.assertNotIn('jaraco.context',contract['packages'])
+        self.assertEqual(contract['packages']['packaging'],'26.3')
+        self.assertEqual(contract['packages']['importlib_metadata'],'9.0.1')
+        self.assertTrue(all('/_vendor/' in v['location'] for v in contract['vendored_metadata']))
+        self.assertFalse(contract['inventory_correction']['environment_changed'])
+
+    def test_constraints_match_every_active_distribution(self):
+        contract=json.loads((ROOT/'zero_shot/docker/frozen-runtime-packages.json').read_text())
+        lines=(ROOT/'zero_shot/docker/constraints-frozen.txt').read_text().splitlines()
+        constraints=dict(line.split('==') for line in lines if line and not line.startswith('#'))
+        self.assertEqual(constraints,contract['packages'])
+
+    def test_unrelated_vendor_presence_never_masks_active_corruption(self):
+        self.assertEqual(runtime.check_versions({'numpy':'1.26.4'},{'setuptools-vendored-numpy':'1.26.4'}),
+                         ['numpy: expected 1.26.4, found missing'])
+        self.assertEqual(runtime.check_versions({'numpy':'1.26.4'},{'numpy':'2.0.0'}),
+                         ['numpy: expected 1.26.4, found 2.0.0'])
 
 
 if __name__ == "__main__":

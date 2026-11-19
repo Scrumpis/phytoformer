@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 
-PATH = Path(__file__).parents[2] / "revalidation/linear_probe_optimization_study/study.py"
+PATH = Path(__file__).parents[2] / "reproducibility/protocols/linear_probe_optimization_study/study.py"
 SPEC = importlib.util.spec_from_file_location("linear_probe_study", PATH)
 STUDY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(STUDY)

@@ -1,72 +1,83 @@
-"""Verify portable relocated files; optionally verify retained local artifacts too."""
+"""Validate the current reproducibility dependency closure and immutable reference identities.
+
+Source/identity validation only: this does not render figures or recompute metrics.
+External scientific inputs are declared and checked for valid identities, not treated
+as present. Use their numerical workflows to validate actual input files.
+"""
 import argparse
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+import re
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def relative(value):
+    path=PurePosixPath(value)
+    assert value and not path.is_absolute() and '..' not in path.parts and '\\' not in value, f'Unsafe path: {value}'
+    return path
 
 
 def digest(path):
-    h = hashlib.sha256()
-    with path.open('rb') as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b''):
-            h.update(chunk)
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(8<<20),b''):h.update(block)
     return h.hexdigest()
 
 
-def expected_content(root, row):
-    expected = row['sha256']
-    for manifest in ['docs/reorganization/content_changes.json', 'docs/integration_audit/changes.json']:
-        path = root / manifest
-        if not path.exists():
-            continue
-        for change in json.loads(path.read_text()):
-            if change['path'] != row['new_path']:
-                continue
-            assert change['before_sha256'] == expected, f'Broken repair chain: {row["new_path"]}'
-            assert digest(root/change['original_preserved']) == expected, change['original_preserved']
-            expected = change['after_sha256']
-    return expected
+def validate(root=ROOT, public_export=False):
+    root=Path(root).resolve()
+    manifest=root/'reproducibility/manifest.json'
+    assert manifest.is_file(), 'Missing current scientific manifest'
+    m=json.loads(manifest.read_text(),parse_constant=lambda x:(_ for _ in ()).throw(ValueError('Nonfinite JSON: '+x)))
+    assert m['schema_version']==1 and m['figures'], 'Empty/unsupported scientific manifest'
+    locks={}
+    for line in (root/relative(m['reference_integrity'])).read_text().splitlines():
+        checksum,name=line.split('  ',1);relative(name)
+        assert re.fullmatch('[0-9a-f]{64}',checksum) and name not in locks, f'Invalid/duplicate identity: {name}'
+        locks[name]=checksum
+    assert locks,'Empty reference/source identity contract'
+    for name,checksum in locks.items():
+        path=root/name
+        assert path.is_file() and not path.is_symlink(), f'Missing required file or unsafe symlink: {name}'
+        assert digest(path)==checksum, f'Changed content: {name}'
+    required=set()
+    for key,figure in m['figures'].items():
+        assert figure['approved_artifacts'] and figure['render']['required_inputs'],f'Empty figure closure: {key}'
+        required.update(figure['approved_artifacts']);required.update(figure['render']['required_inputs'])
+        required.add(figure['render']['entrypoint'])
+        if figure.get('numerical_producer'):required.add(figure['numerical_producer'])
+        if figure.get('global_evaluation'):
+            g=figure['global_evaluation'];required.update([g['producer'],g['recorded_launcher']])
+            required.update(row['path'] for row in g['saved_metadata'])
+        for name in figure.get('validation',[]):required.add(name)
+    required.update(m.get('shared_sources',[]))
+    for table in m.get('supplementary_tables',[]):required.update([table['path'],table['producer']])
+    for name in required:
+        relative(name)
+        assert (root/name).is_file(),f'Missing required file: {name}'
+        assert name in locks,f'Unbound required source/reference: {name}'
+    external=0
+    for name in m['external_artifacts']:
+        relative(name);doc=json.loads((root/name).read_text());records=doc['artifacts']
+        records=records.values() if isinstance(records,dict) else records
+        seen=set()
+        for record in records:
+            destination=record['destination'];relative(destination)
+            assert destination not in seen,f'Duplicate external destination: {destination}'
+            seen.add(destination)
+            sha=record.get('sha256');size=record.get('bytes')
+            assert sha is None or re.fullmatch('[0-9a-f]{64}',sha),destination
+            assert size is None or isinstance(size,int) and not isinstance(size,bool) and size>=0,destination
+            external+=1
+    result={'figures':len(m['figures']),'hashed_current_files':len(locks),'required_paths':len(required),'declared_external_artifacts':external,'scope':'Current dependency closure and identities; no scientific reproduction claimed'}
+    print('PASS:',json.dumps(result));return result
 
 
-def validate(include_local_artifacts=False, root=ROOT, public_export=False):
-    rows = json.loads((root/'docs/reorganization/moves.json').read_text())
-    policy = {r['path']: r['disposition'] for r in json.loads((root/'docs/integration_audit/artifact_policy.json').read_text())}
-    assert set(policy) == {r['new_path'] for r in rows}, 'Artifact policy does not cover every move'
-    approved_exclusions = {
-        'archive/deprecated/artwork/publication_figures_20261004_fig3a_metadata_heatmap_v1/Fig3_heatmap_candidate.pdf',
-        'audit/fig3c_annotation_enrichment_layout_20261110/attempts/initial_layout/figures/Fig3_A.pdf',
-    } if public_export else set()
-    checked = external = caches = excluded = 0
-    for row in rows:
-        target = root/row['new_path']
-        if row['new_path'] in approved_exclusions and not target.exists():
-            excluded += 1
-            continue
-        if target.suffix == '.pyc':
-            caches += 1
-            continue
-        if policy[row['new_path']] == 'local_external' and not include_local_artifacts:
-            external += 1
-            continue
-        assert target.is_file(), f'Missing required file: {target}'
-        assert digest(target) == expected_content(root, row), f'Changed content: {target}'
-        assert (root/row['old_path']).resolve() == target.resolve(), row['old_path']
-        checked += 1
-    for rel in ['finetune/finetune_enformer.py', 'zero_shot/run_zero_shot.py',
-                'revalidation/evaluate_publication_checkpoint.py',
-                'manuscript/figure3_candidate_v16/code/build.py',
-                'research/experiments/h2az_only/prepare.py']:
-        assert (root/rel).is_file(), rel
-    print(f'PASS: {checked} relocated files hashed; {external} declared local artifacts not requested; {caches} regenerable caches excluded')
-    if public_export:
-        print(f'Public export: {excluded} documented historical artwork holds excluded; source hashes remain enforced')
-
-
-if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--include-local-artifacts', action='store_true', help='Also hash retained ignored scientific artifacts/logs; requires full local worktree')
-    ap.add_argument('--public-export', action='store_true', help='Permit only the two documented historical PDF holds to be absent; all other source checks remain enforced')
-    args = ap.parse_args()
-    validate(args.include_local_artifacts, public_export=args.public_export)
+if __name__=='__main__':
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=ROOT)
+    p.add_argument('--public-export',action='store_true',help='Compatible source-only spelling; same strict contract')
+    a=p.parse_args()
+    try:validate(a.root,a.public_export)
+    except (AssertionError,ValueError,OSError,KeyError) as e:p.exit(1,str(e)+'\n')

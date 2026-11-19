@@ -1,32 +1,51 @@
-# Release policy and candidate notes
+# Releases
 
-This checkout is release preparation, not an asserted v0.1.0 release. Local tags were empty at inspection.
-The owner plans to open GitHub and the existing private data/model record at preprint submission.
-No source, image or data publication is automated by the prepared workflows.
+Use `dev → main → versioned release`. Integrate the temporary v0.2.0 preparation branch into `dev`,
+then `main`, preserving commits and checking source CI. Delete the temporary branch only after
+successful integration. Future preparation belongs on `dev`; no permanent release branch is needed.
+Keep `Scrumpis/phytoformer-private-archive` private and read-only.
 
-Use semantic versions for reviewed software interfaces. Record the source commit, exact commands,
-artifact manifest hashes and environment identities for every release. Corrected scientific results require
-a separate approval/provenance record even when the software change is small. A new image build is a
-release candidate until tested against the intended workflow; it is not the historical publication runtime.
+## Software and containers
 
-Candidate changes in this task: concise stage guides; current figure routing; source-only CI;
-artifact identity verification with corruption/path-boundary tests; container build-only workflow;
-owner-approved Apache2.0 and third-party boundaries; data/container plans; private submission snapshot.
-No scientific implementation, checkpoint, dataset, statistic or figure was changed.
+Tag the exact approved main-branch commit as `v0.2.0`; never move a published tag. The manual
+[Docker workflow](../.github/workflows/dockerhub-release.yml) builds, tests and publishes the three
+versioned Docker Hub images on one runner. It uses the existing pinned recipes, preserves tested
+images until all checks pass, and requires only the two Docker Hub repository Secrets described in
+[the container guide](../containers/README.md#publish-a-version). No private registry or approval
+variables are required. Ordinary pushes and GitHub release events cannot publish images.
 
-Before a public release, close the [release gate](release_preparation_20261114/PUBLIC_RELEASE_GATE.md):
-review Git history/private content and fonts, verify public data access and DOI type, build/test intended
-images, validate scientific tests inside them, review citation authors, and verify a clone with only public
-artifacts. Then the owner can approve a concrete release. This task creates no tags, commits or uploads.
+Docker Hub version tags must be immutable and `latest` mutable; the helper verifies registry policy,
+rejects conflicting existing versions, and records final manifest/configuration digests. Update
+`latest` only after all version tags verify. Registry failures can leave a partial set of validated
+images: inspect actual state and the job summary before retrying. Do not automatically delete, roll
+back, overwrite, or rebuild an existing published version to recover.
 
-[CITATION.cff](../CITATION.cff) uses a conservative collective software credit rather than assigning all
-manuscript authors to software authorship. Authors should approve named software contributors and paper
-citation metadata before release. The private DOI is not asserted as an independently verified software DOI.
+After the image workflow passes, publish the GitHub release for that exact tag and include its image
+digests. Repository visibility changes, releases and registry writes require project-owner authority;
+no workflow changes visibility or creates GitHub releases automatically. Before announcing the release,
+verify anonymous source, image and data access. Preserve original scientific artifacts and checkpoints.
 
-The existing canonical GitHub repository retains its development history after a verified,
-font-binary-only history update. `dev` is the development branch; `main` remains the default
-for validated releases. Both start at cleaned commit `13842b5`. The obsolete audit branch is retired.
-Do not merge old-history clones into either branch. Standalone font programs and the two artwork
-rights holds remain excluded from review exports. This does not establish that old GitHub objects
-or archives are inaccessible. The repository remains private pending the release gate.
-Supported HPC bounded validation passed; new release-image builds/tests remain pending.
+## Data and citation
+
+The public checkpoint/dataset record is [10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787).
+Its six files, extraction paths and scientific identities are documented in
+[installation](INSTALLATION.md#arabidopsis-model-and-dataset) and the
+[versioned deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json).
+The public checkpoint is `athaliana_176.pth`; internal compatibility paths remain unchanged.
+Software is Apache-2.0; project-controlled checkpoint/data contributions are scoped CC BY 4.0,
+with third-party conditions retained. See [licensing](LICENSING.md).
+
+The software DOI is separate from the data DOI. If using GitHub–Zenodo software archiving, enable it
+for **Scrumpis/phytoformer only**, after making that repository public and before publishing its first
+GitHub release. Keep the private archive integration off. A tag or draft release alone does not
+establish a software deposit. Verify the generated software version, creators, snapshot and DOI,
+then cross-link the two records without inventing a software DOI.
+
+`CITATION.cff` contains software metadata. Update the live default-branch README/CFF with the actual
+software, bioRxiv and journal identifiers when available; citation/link updates do not require a new
+scientific software release or moving the v0.2.0 tag. Version changes to software/containers require
+corresponding source/citation metadata updates and fresh appropriate validation.
+
+[Zenodo GitHub setup](https://help.zenodo.org/docs/github/enable-repository/),
+[CFF metadata](https://help.zenodo.org/docs/github/describe-software/citation-file/) and
+[Docker tag protection](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/).

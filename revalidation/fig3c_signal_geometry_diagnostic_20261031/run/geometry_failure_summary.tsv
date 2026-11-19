@@ -1,4 +1,0 @@
-budget	positive_overlap_edges	reciprocal50_edges	edges_fully_inside_reference	edges_fully_inside_reference_but_less_than_half_reference	unrestricted_prediction_precision	unrestricted_reference_recall	references_missed_even_with_unrestricted_matching
-q01	0	0	0	0	0.0	0.0	844
-q05	609	64	273	259	0.526498696785404	0.5710900473933649	362
-q10	890	238	271	222	0.47303128371089537	0.7571090047393365	205

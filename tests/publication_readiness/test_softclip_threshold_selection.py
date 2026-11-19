@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 import numpy as np
 
-SCRIPT=Path(__file__).resolve().parents[2]/"revalidation"/"determine_softclip_thresholds.py"
+SCRIPT=Path(__file__).resolve().parents[2]/ "reproducibility" / "protocols"/"determine_softclip_thresholds.py"
 spec=importlib.util.spec_from_file_location("softclip_selection",SCRIPT)
 m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 

@@ -1,5 +1,7 @@
 # Annotation-aware evaluation and signal retrieval
 
+[Project](../README.md) · [Installation](../docs/INSTALLATION.md) · [Manuscript reproduction](../reproducibility/README.md)
+
 Score predicted BigWigs against experimental signal or inspect candidate regulatory regions.
 These utilities are research methods, not a calibrated genome annotation service.
 
@@ -8,6 +10,8 @@ Optional gene annotations must use the same assembly and coordinates. Use the mo
 in [installation](../docs/INSTALLATION.md); scientific evaluation requires the recorded environment.
 
 `regulatory_retrieval_metrics.py` computes top-fraction bin overlap and enrichment.
+## Run
+
 From repository root, with `MODEL_SIF`, `INPUTS` and `OUTPUTS` set:
 
 ```bash

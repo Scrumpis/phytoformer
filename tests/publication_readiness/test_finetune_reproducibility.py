@@ -8,7 +8,7 @@ TRAINER = (
 )
 SLURM = (
     Path(__file__).resolve().parents[2]
-    / "revalidation"
+    / "reproducibility" / "protocols"
     / "slurm"
     / "finetune_full_176_no_overlap.sb"
 )

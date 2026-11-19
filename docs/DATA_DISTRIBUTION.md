@@ -1,78 +1,65 @@
-# Model and processed-data distribution plan
+# Models and processed data
 
-The owner confirms ownership of [Zenodo record20388787](https://doi.org/10.5281/zenodo.20388787),
-currently private, with access planned at preprint submission together with GitHub.
-The available browser could not inspect its files or API. This does not establish whether the identifier
-is a reserved draft, a published restricted version, or a concept/version DOI. Check owner-side metadata
-before creating any new record or changing the manuscript's citation. No upload was performed here.
+## Arabidopsis v0.2.0 deposit
 
-[The release artifact manifest](../reproducibility/manifests/data_release.json) lists65 exact destinations,
-byte counts, SHA-256 values, roles and identity-verification status. The fresh checks match the canonical
-full176 plant checkpoint and all seven TAIR10 dataset files. All65 selected artifact sizes and SHA-256 values now match fresh native file-verifier checks;
-no checkpoint was loaded and no model prediction was run. The complete historical candidate catalogue stays local.
+The model/data record is [Zenodo 10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787).
+Its versioned contents are defined by [zenodo-v0.2.0.json](../reproducibility/manifests/zenodo-v0.2.0.json),
+which is copied unchanged to the deposit as `ARTIFACTS.json`. Access conditions and component licenses
+are stated on the record. See [installation](INSTALLATION.md#arabidopsis-model-and-dataset) for the
+six download filenames, extraction, checksum verification and direct checkpoint inference command.
 
-| Download group | Current measured payload | Required companion inputs |
-|---|---|---|
-| Inference |3 files,1,127,981,669 bytes: full176 checkpoint, ordered TAIR10 targets, exact cleaned FASTA | Pinned upstream Enformer snapshot/config/weights; matching model image; choose your own genome for another species |
-| Retraining dataset |7 files,193,728,008 bytes | Upstream initialization, model runtime and exact fit/selection config; checkpoint is optional for fresh fitting |
-| Listed manuscript data/models |65 files,28,537,702,352 bytes (overlaps groups above) | Plot tables, corrected and historical predictions, original observed tracks, annotations/peaks/common masks, selected-run protocols and containers are additional dependencies |
-| Other history |747 checkpoint paths inventoried across the external workspace; not all belong to the manuscript | Keep local; use panel/run identity, not filename/date, before selecting archive members |
+- `athaliana_176.pth`: canonical seed 42 full-176 Arabidopsis fine-tuned checkpoint; 1,007,316,143 bytes.
+- `phytoformer-v0.2.0-athaliana-dataset.tar.gz`: 193,678,040 bytes; exactly seven files, with 193,728,008
+  uncompressed source bytes. It contains `targets.txt`, `statistics.json`, `sequences.bed` and four
+  TFRecord shards under `datasets/athaliana/`.
+- `README.md`, `ARTIFACTS.json`, `SHA256SUMS` and `SOURCE_SHA256SUMS`: usage, provenance and identities.
 
-The role `manuscript` in this manifest is a dependency inventory, **not a complete self-contained
-manuscript reproduction bundle**. The [coverage report](release_preparation_20261114/DEPENDENCY_COVERAGE.md)
-and root panel registry record additional prerequisites and historical-model distinctions.
-No A.lyrata-fine-tuned model is required for the main zero-shot transfer claim; do not deposit an unrelated
-recipient-trained checkpoint merely because an older availability statement mentioned one.
+The checkpoint is separate from the dataset archive. Its public filename is `athaliana_176.pth`;
+its existing logical compatibility path is `models/athaliana/full176/model.pth`. The manifest records
+both explicitly. Neither the weights nor the seven dataset files were changed by that naming decision.
+Inference accepts the public filename directly. Existing full-reproduction tools can use the explicit
+copy command in the installation guide; no implicit filename conversion is required.
 
-Proposed extraction layout under a user-selected `PHYTOFORMER_DATA` directory:
+The deposit covers the full-176 model and its TAIR10 dataset, not every model or input used by the paper.
+The underlying [Enformer initialization](MODEL_PROVENANCE.md#upstream-initialization), a verified
+execution environment and a FASTA for new inference are separate dependencies. Do not treat this
+bundle as all inputs for scratch/subset/H2A.Z comparisons or cross-species analyses.
 
-```text
-datasets/athaliana/{targets.txt,sequences.bed,statistics.json,tfrecords/}
-datasets/alyrata/{targets.txt,sequences.bed,statistics.json,tfrecords/}
-models/athaliana/full176/model.pth
-models/manuscript/<manifest-selected historical run paths>
-references/athaliana/GCF_000001735.4_TAIR10.1_genomic_clean.fa
-```
+Preserve ordered target bytes. Historical file-column BigWig paths are provenance; inference and
+processed TFRecord loading do not need those original mount paths. Track-consuming workflows require
+an explicit path overlay. Raw-read reproduction follows authoritative accessions and the recorded
+reference/preprocessing protocol; raw sequencing data are not duplicated in this deposit.
 
-Preserve original target files byte-for-byte; historical `filename` columns can contain site paths.
-Inference uses the ordered channel identities. If track-consuming stages need relocated BigWigs,
-create an explicit portable path overlay rather than editing the frozen target file or its checksum.
-Raw-read reproduction starts from SRA/GEO accessions and exact reference/preprocessing provenance;
-raw sequencing data need not be duplicated in the deposit. Source-specific redistribution rights,
-mutant/library exceptions, replicate membership and accession-to-target relationships still require review.
+## Full manuscript dependencies
 
-Recommended records: software source snapshots through GitHub+Zenodo, linked to a separate research
-model/data record (reuse20388787 if it already has that scope). Optional Hugging Face mirrors may improve
-convenience, but should match immutable deposit bytes and cite that version. Do not make a second DOI
-for the same content. Cite a version DOI for exact reproduction and record a concept DOI separately if
-one exists. Zenodo documents [DOI reservation and reuse](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
-and [versioning](https://help.zenodo.org/docs/deposit/manage-versions/).
+The frozen [65-artifact inventory](../reproducibility/manifests/data_release.json) retains exact
+internal destinations, sizes, hashes, scientific roles and historical access-review fields. It is a
+broader reproducibility snapshot, not the current Zenodo upload manifest. Its unchanged bytes are
+bound by the manuscript integrity contract. Use the eight-file manifest above for this release;
+do not interpret the larger inventory as an instruction to upload all 65 files.
 
-The listed core payload fits Zenodo's current standard50GB/100-file record limit; the full additional
-prediction/track package must be sized separately. See [official file limits](https://help.zenodo.org/docs/deposit/manage-files/).
-Keep already-compressed TFRecords and weights unchanged. Package metadata/many small files in a
-lossless tar archive only if helpful; record both per-file checksums and archive checksum. Archive sizes
-and compression ratios are **not measured**, because no large archive was built. Reserve at least the
-payload size for extracted files and another payload-sized space if retaining a downloaded archive;
-full manuscript inference/retraining needs more than these core files.
+[Original-grid Fig3a/b inputs](../reproducibility/data/fig3ab_inputs.json) and
+[corrected-grid Fig3c inputs](../reproducibility/data/fig3c_inputs.json) remain distinct. Additional
+observations, annotations, peaks, common masks and comparison checkpoints are identified by the
+[current manuscript manifest](../reproducibility/manifest.json) and [reproduction guide](../reproducibility/README.md).
+Their presence in an inventory is not evidence that an accessible deposit exists. Use provider
+accessions where redistribution is uncertain; never substitute an arbitrary checkpoint or prediction grid.
 
-A clean download destination contract is prepared, but URLs are intentionally null until the private
-record's exact file inventory is verified. Do not invent a public link or require users to guess directory
-moves. Once a reviewed archive is downloaded/extracted with the layout above, verify it with:
+After obtaining the relevant inputs in the documented internal layout, the existing verifier checks
+identities without loading checkpoint pickle contents or downloading anything:
 
 ```bash
-python -B tools/verify_release_artifacts.py --root "$PHYTOFORMER_DATA" --group inference
 python -B tools/verify_release_artifacts.py --root "$PHYTOFORMER_DATA" --group retraining
-# All listed dependencies, including manuscript-only models:
-python -B tools/verify_release_artifacts.py --root "$PHYTOFORMER_DATA"
+# Requires the additional reference FASTA listed by the broader inventory:
+python -B tools/verify_release_artifacts.py --root "$PHYTOFORMER_DATA" --group inference
 ```
 
-The verifier hashes bytes without loading checkpoint pickle contents, rejects escaping paths/symlinks,
-and fails on missing, size-mismatched, corrupted or unresolved artifacts. Verification mode performs no downloads. The optional `--download` mode checks all selected HTTPS
-URLs and identities before any network request, verifies each temporary file, and refuses to overwrite
-an existing mismatched file. Its transfer tests use mocked responses; no artifact download was run here.
-Actual file URLs remain blocked on inspection of the owner's private record. Once populated and reviewed,
-use `python -B tools/verify_release_artifacts.py --download --root "$PHYTOFORMER_DATA" --group inference`.
-With the current unresolved URLs it fails before network I/O; no manual directory rearrangement is needed
-when the selected individual files become available at the declared destinations. Archive extraction is
-not automated by this file downloader.
+The optional downloader accepts only reviewed HTTPS file URLs and verified sizes/hashes, rejects
+escaping paths and refuses to overwrite mismatched files. The broader inventory has no verified
+plant-deposit file URLs; use record-provided downloads and the extraction instructions instead of
+inventing URLs. This downloader does not extract archives.
+
+The software archive and research-data record are separate citations. Do not assign the data DOI to
+the software or create duplicate data records. Maintain version-specific identifiers and any concept
+DOI distinctly. [Licensing](LICENSING.md) describes attribution boundaries; owner-controlled release
+approvals and the GitHub-Zenodo procedure belong in the [maintainer release policy](RELEASE_POLICY.md).

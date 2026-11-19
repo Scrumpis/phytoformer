@@ -1,15 +1,17 @@
 import json
+import re
+import shlex
 import subprocess
 import sys
 from pathlib import Path
 
-from revalidation.finalize_subset_grid import expected_cells, finalize
+from reproducibility.protocols.finalize_subset_grid import expected_cells, finalize
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TOP_RUNNER = ROOT / "run_subset_grid_lr1e-4_final.sh"
-GRID = ROOT / "revalidation" / "run_subsets_no_overlap_sequential.sh"
-TASK = ROOT / "revalidation" / "run_subset_task.sh"
+TOP_RUNNER = ROOT / "reproducibility/protocols/launchers/run_subset_grid_lr1e-4_final.sh"
+GRID = ROOT / "reproducibility" / "protocols" / "run_subsets_no_overlap_sequential.sh"
+TASK = ROOT / "reproducibility" / "protocols" / "run_subset_task.sh"
 
 
 def write_pairs(path, values):
@@ -82,7 +84,7 @@ def complete_cell(root, spec):
 
 def run_task_plan(tmp_path, task_id, amp_mode=None):
     root = tmp_path / "task_repo"
-    (root / "revalidation").mkdir(parents=True)
+    (root / "reproducibility" / "protocols").mkdir(parents=True)
     (root / "finetune").mkdir()
     data_root = tmp_path / "data"
     subset_root = tmp_path / "subsets"
@@ -100,13 +102,13 @@ def run_task_plan(tmp_path, task_id, amp_mode=None):
     (subset_root / "tair10_targets_2_rep1.txt").write_text(
         "header\nrow1\nrow2\nrow3\nrow4\n"
     )
-    preflight = root / "revalidation" / "validate_subset_dataset.py"
+    preflight = root / "reproducibility" / "protocols" / "validate_subset_dataset.py"
     preflight.write_text("raise SystemExit(0)\n")
-    resolver = root / "revalidation" / "resolve_target_indices.py"
+    resolver = root / "reproducibility" / "protocols" / "resolve_target_indices.py"
     resolver.write_text("print('105,70,32,165')\n")
     for name in ("finetune_enformer.py", "eval_enformer.py"):
         (root / "finetune" / name).write_text("raise SystemExit(0)\n")
-    (root / "revalidation" / "evaluate_publication_checkpoint.py").write_text(
+    (root / "reproducibility" / "protocols" / "evaluate_publication_checkpoint.py").write_text(
         "raise SystemExit(0)\n"
     )
     text = TASK.read_text()
@@ -127,7 +129,7 @@ def run_task_plan(tmp_path, task_id, amp_mode=None):
         'CONDA_PYTHON="/mnt/home/john7932/anaconda3/envs/enformer/bin/python"',
         f'CONDA_PYTHON="{sys.executable}"',
     )
-    runner = root / "revalidation" / "run_subset_task.sh"
+    runner = root / "reproducibility" / "protocols" / "run_subset_task.sh"
     runner.write_text(text)
     runner.chmod(0o755)
     command = [
@@ -141,7 +143,7 @@ def run_task_plan(tmp_path, task_id, amp_mode=None):
 
 def make_top_runner_harness(tmp_path, preflight_fail=False):
     root = tmp_path / "repo"
-    (root / "revalidation").mkdir(parents=True)
+    (root / "reproducibility" / "protocols").mkdir(parents=True)
     output_root = tmp_path / "output"
     for task in range(21):
         sizes = (1, 2, 4, 8, 16, 32, 64)
@@ -170,10 +172,17 @@ def make_top_runner_harness(tmp_path, preflight_fail=False):
         "subset_grid_lr1e-4_final_20260724",
         str(output_root),
     )
-    runner = root / TOP_RUNNER.name
+    # Only the temporary launcher uses this interpreter; frozen HPC execution stays unchanged.
+    text, replacements = re.subn(
+        r'^PYTHON="[^"\n]+"$',
+        lambda _: 'PYTHON=' + shlex.quote(sys.executable), text, flags=re.MULTILINE,
+    )
+    assert replacements == 1, "Fixture must replace exactly one launcher interpreter"
+    runner = root / "reproducibility" / "protocols" / "launchers" / TOP_RUNNER.name
+    runner.parent.mkdir(exist_ok=True)
     runner.write_text(text)
     runner.chmod(0o755)
-    task_stub = root / "revalidation" / "run_subset_task.sh"
+    task_stub = root / "reproducibility" / "protocols" / "run_subset_task.sh"
     task_stub.write_text(
         "#!/usr/bin/env bash\n"
         "task=''; amp='fp16'; preflight=0\n"
@@ -197,14 +206,14 @@ def make_top_runner_harness(tmp_path, preflight_fail=False):
         "printf 'command=python finetune_enformer.py --amp-mode %s\\n' \"$amp\"\n"
     )
     task_stub.chmod(0o755)
-    launcher = root / "revalidation" / "run_subsets_no_overlap_sequential.sh"
+    launcher = root / "reproducibility" / "protocols" / "run_subsets_no_overlap_sequential.sh"
     launcher.write_text(
         "#!/usr/bin/env bash\n"
         "printf '%s\\n' \"$*\"\n"
         "exit 0\n"
     )
     launcher.chmod(0o755)
-    finalizer = root / "revalidation" / "finalize_subset_grid.py"
+    finalizer = root / "reproducibility" / "protocols" / "finalize_subset_grid.py"
     finalizer.write_text("raise SystemExit(0)\n")
     return runner, output_root
 

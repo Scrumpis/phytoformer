@@ -1,19 +1,23 @@
 """Tiny synthetic BigWig-to-figure pipeline; all outputs live in a temporary directory."""
 import json
+import os
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pyBigWig
 
-from experiments.h2az_only.analysis import analyse
-from experiments.h2az_only.prepare import sha
-from experiments.h2az_only.figure import style, figure
+from reproducibility.experiments.h2az_only.analysis import analyse
+from reproducibility.experiments.h2az_only.prepare import sha
+from reproducibility.experiments.h2az_only.figure import style, figure
 
 
 class AnalysisIntegration(unittest.TestCase):
+    # Explicit synthetic-test font already bundled with Matplotlib; no manuscript typography change.
+    @mock.patch.dict(os.environ, {"PHYTOFORMER_PLOT_FONT": "DejaVu Sans"})
     def test_mask_labels_matching_and_vector_figure_exchange(self):
         with tempfile.TemporaryDirectory() as tmp:
             run = Path(tmp)

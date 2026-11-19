@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from revalidation.finalize_frozen_subset_finetunes import aggregate
+from reproducibility.protocols.finalize_frozen_subset_finetunes import aggregate
 
 
 def row(size, replicate, median):

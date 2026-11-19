@@ -1,9 +1,0 @@
-# Extended Data Fig. 2 requested publication revision
-
-Only the assay colors, ATAC square markers (including legend), and three possessive axis titles changed. Every other SVG element is byte-identical to the September 10 parent, including the histogram, reference lines, numerical annotations, geometry and typography. The source table and statistics are byte-identical. Prior artwork and all main figures are preserved.
-
-Inputs and scientific provenance: source_data/paired_176_tracks.tsv, statistics.json, input_hashes.json and parent_AUDIT.md. All 176 tracks improve; mean delta remains 0.11473504860292781 (displayed 0.115). No scientific recalculation, training or inference.
-
-Executed: bash publication_figures_20261004_extended_data_fig2_polish_v1/code/render.sh (existing plotting SIF; sandbox extraction failed, approved retry passed); python3 code/preserve_geometry.py; env -u LD_LIBRARY_PATH /usr/bin/python3 code/export_formats.py; pdffonts; pdfimages -list; git diff --check. Paths in commands are relative to repository except abbreviated code commands, which are relative to this package. Geometry validation PASS; final PNG visually reviewed; PDF embeds Arial and contains no raster images. Export resolution: 450 dpi, 3242 × 1470 pixels; SVG/PDF dimensions 518.74 × 235.28 pt (183 × 83 mm rounded in SVG). SVG-based export uses existing system librsvg/Cairo, as the current main Figure 2 export workflow.
-
-The label-only ggplot render caused a 0.02-point layout shift. preserve_geometry.py edits the original SVG using the rendered label metrics and original title centers/baselines, preventing any panel movement. Final SVG is the authoritative artwork; render.sh includes this preservation step and final format export for reproducibility. Validation files record checks and export hashes.

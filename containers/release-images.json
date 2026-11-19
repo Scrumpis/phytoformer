@@ -1,0 +1,23 @@
+{
+  "version": "v0.2.0",
+  "images": {
+    "preprocess": {
+      "target_repository": "scrumpis/basenji-preprocess",
+      "recipe": "preprocess/docker/basenji-preprocess/Dockerfile",
+      "base_ref": "docker.io/scrumpis/basenji-preprocess@sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508",
+      "build_context": "."
+    },
+    "metadata": {
+      "target_repository": "scrumpis/geoquery",
+      "recipe": "preprocess/docker/geoquery/Dockerfile",
+      "base_ref": "docker.io/scrumpis/geoquery@sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a",
+      "build_context": "."
+    },
+    "model": {
+      "target_repository": "scrumpis/enformer-pytorch",
+      "recipe": "zero_shot/docker/Dockerfile.release",
+      "base_ref": "docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6",
+      "build_context": "."
+    }
+  }
+}

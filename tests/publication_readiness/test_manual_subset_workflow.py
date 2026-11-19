@@ -2,11 +2,11 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TASK_RUNNER = ROOT / "revalidation" / "run_subset_task.sh"
-GRID_LAUNCHER = ROOT / "revalidation" / "run_subsets_no_overlap_sequential.sh"
-RETRY_PROTOCOL = ROOT / "revalidation" / "numerical_retry_protocol.py"
-PILOT = ROOT / "revalidation" / "run_local_two_track_pilot.sh"
-AMP_DIAGNOSTIC = ROOT / "revalidation" / "run_amp_pilot_diagnostic.sh"
+TASK_RUNNER = ROOT / "reproducibility" / "protocols" / "run_subset_task.sh"
+GRID_LAUNCHER = ROOT / "reproducibility" / "protocols" / "run_subsets_no_overlap_sequential.sh"
+RETRY_PROTOCOL = ROOT / "reproducibility" / "protocols" / "numerical_retry_protocol.py"
+PILOT = ROOT / "reproducibility" / "protocols" / "run_local_two_track_pilot.sh"
+AMP_DIAGNOSTIC = ROOT / "reproducibility" / "protocols" / "run_amp_pilot_diagnostic.sh"
 TRAINER = ROOT / "finetune" / "finetune_enformer.py"
 
 

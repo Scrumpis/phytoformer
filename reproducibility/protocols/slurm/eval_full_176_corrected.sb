@@ -1,0 +1,40 @@
+#!/usr/bin/bash --login
+#SBATCH --job-name=phyto_reval_full176
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=20
+#SBATCH --gres=gpu:h200:1
+#SBATCH --mem=300G
+#SBATCH --time=02:00:00
+#SBATCH --output=reproducibility/protocols/logs/full176.%j.out
+#SBATCH --error=reproducibility/protocols/logs/full176.%j.err
+
+set -euo pipefail
+
+REPO_ROOT="${REPO_ROOT:-${PHYTOFORMER_REPO_ROOT:-${SLURM_SUBMIT_DIR:?Submit from the checkout root or set PHYTOFORMER_REPO_ROOT}}}"
+DATA_ROOT="${DATA_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets}"
+CHECKPOINT="${CHECKPOINT:-/mnt/gs21/scratch/john7932/enformer/athaliana/finetune/fine_tuned_enformer.pth}"
+REVALIDATION_ROOT="${REVALIDATION_ROOT:-/mnt/gs21/scratch/john7932/enformer/athaliana/revalidation/single_softplus}"
+RUN_DIR="${REVALIDATION_ROOT}/full_176_finetuned"
+EVAL_PY="${REPO_ROOT}/finetune/scripts/eval_enformer_v6_masked.py"
+TARGETS="${DATA_ROOT}/targets.txt"
+STATISTICS="${DATA_ROOT}/statistics.json"
+SEQUENCES="${DATA_ROOT}/sequences.bed"
+
+module purge
+module load Conda/3
+eval "$(conda shell.bash hook)"
+conda activate enformer
+
+mkdir -p "${RUN_DIR}" "${REPO_ROOT}/reproducibility/protocols/logs"
+ARGS=(--baseline finetuned --ckpt "${CHECKPOINT}" --num-tracks 176 --batch-size 2
+  --train-glob "${DATA_ROOT}/tfrecords/train-*.tfr"
+  --valid-glob "${DATA_ROOT}/tfrecords/valid-*.tfr"
+  --test-glob "${DATA_ROOT}/tfrecords/test-*.tfr"
+  --eval-split test --rc-tta --outdir "${RUN_DIR}"
+  --out-csv per_track_metrics.csv --summary-json summary.json)
+COMMAND_TEXT="python -u ${EVAL_PY} ${ARGS[*]}"
+source "${REPO_ROOT}/reproducibility/protocols/record_provenance.sh"
+record_pre_run_provenance "${REPO_ROOT}" "${CHECKPOINT}" "${TARGETS}" "${STATISTICS}" "${SEQUENCES}" "${EVAL_PY}"
+python -u "${EVAL_PY}" "${ARGS[@]}" 2>&1 | tee "${RUN_DIR}/evaluation.log"
+record_post_run_provenance

@@ -1,8 +1,0 @@
-{
-  "operation_location": "upstream bam_cov BigWig writing, before 128-bp sum; values below 0.003 are written as zero",
-  "canonical_plant_bin_fraction_zero": 0.02281453473496612,
-  "canonical_plant_bin_fraction_positive_below_0.003": 2.453813170525127e-05,
-  "human_prediction_fraction_below_0.003": 0.00750307077419385,
-  "presuppression_arrays_available": false,
-  "conclusion": "Direct before/after reconstruction is not possible from the retained averaged BigWigs because suppressed values were irreversibly written as zero. No exact-zero correlations or constant tracks are present, so suppression does not create an exact-zero Pearson pile-up; its contribution to peak width remains unquantified."
-}

@@ -9,13 +9,13 @@ import sys
 import pandas as pd
 import pytest
 
-from revalidation import run_retrieval_threshold_grid as grid
+from reproducibility.protocols import run_retrieval_threshold_grid as grid
 from annotation import regulatory_retrieval_metrics as retrieval
-from revalidation.select_fig3c_channels import select
+from reproducibility.protocols.select_fig3c_channels import select
 
 
 ROOT = Path(__file__).resolve().parents[2]
-LAUNCHER = ROOT / "revalidation/run_fig3_canonical_regeneration.sh"
+LAUNCHER = ROOT / "reproducibility/protocols/run_fig3_canonical_regeneration.sh"
 
 
 def _launcher_text():
@@ -62,7 +62,7 @@ def test_retrieval_grid_launches_by_absolute_path_without_pythonpath(tmp_path):
     env = os.environ.copy()
     env.pop("PYTHONPATH", None)
     result = subprocess.run(
-        [sys.executable, str(ROOT / "revalidation/run_retrieval_threshold_grid.py"), "--help"],
+        [sys.executable, str(ROOT / "reproducibility/protocols/run_retrieval_threshold_grid.py"), "--help"],
         cwd=tmp_path, env=env, text=True, capture_output=True,
     )
     assert result.returncode == 0, result.stderr

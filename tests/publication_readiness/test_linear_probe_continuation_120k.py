@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 
-PATH = Path(__file__).parents[2] / "revalidation/linear_probe_optimization_study/continuation_120k.py"
+PATH = Path(__file__).parents[2] / "reproducibility/protocols/linear_probe_optimization_study/continuation_120k.py"
 SPEC = importlib.util.spec_from_file_location("linear_probe_continuation_120k", PATH)
 CONTINUATION = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(CONTINUATION)

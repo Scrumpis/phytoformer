@@ -1,5 +1,0 @@
-partition	path	records	all_source_sequences_match	target_shape	target_values_finite
-train	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/train-0.tfr	256	True	896x176 float16	True
-train	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/train-1.tfr	217	True	896x176 float16	True
-valid	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/valid-0.tfr	46	True	896x176 float16	True
-test	/mnt/gs21/scratch/john7932/enformer/athaliana/preprocess/tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap/tfrecords/test-0.tfr	46	True	896x176 float16	True

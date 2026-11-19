@@ -1,10 +1,13 @@
 cff-version: 1.2.0
-message: "Cite the specific source commit and the verified model/data version used. Publication and release metadata remain pending author approval."
+message: "If you use Phytoformer, cite the software version and the model/data records used in your analysis."
 title: Phytoformer
+version: 0.2.0
 type: software
 authors:
-  - name: Phytoformer contributors
+  - family-names: Johnson
+    given-names: Nicholas A.
+    orcid: "https://orcid.org/0000-0001-7272-6474"
 repository-code: "https://github.com/Scrumpis/phytoformer"
 url: "https://github.com/Scrumpis/phytoformer"
 license: Apache-2.0
-abstract: "Stage-based computational workflows for adapting mammalian Enformer representations to plant regulatory signal prediction."
+abstract: "An Enformer-based computational framework for plant regulatory genomics, supporting transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions."

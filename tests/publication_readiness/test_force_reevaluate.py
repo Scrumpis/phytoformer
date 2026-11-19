@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-GRID = ROOT / "revalidation" / "run_subsets_no_overlap_sequential.sh"
+GRID = ROOT / "reproducibility" / "protocols" / "run_subsets_no_overlap_sequential.sh"
 
 
 def write_pairs(path, pairs):
@@ -74,10 +74,10 @@ def accepted_cell(output_root, task, *, seed=57, attempt_number=2,
 
 def harness(tmp_path):
     repo = tmp_path / "repo"
-    (repo / "revalidation").mkdir(parents=True)
-    runner = repo / "revalidation" / GRID.name
+    (repo / "reproducibility" / "protocols").mkdir(parents=True)
+    runner = repo / "reproducibility" / "protocols" / GRID.name
     shutil.copy2(GRID, runner)
-    task_runner = repo / "revalidation" / "run_subset_task.sh"
+    task_runner = repo / "reproducibility" / "protocols" / "run_subset_task.sh"
     task_runner.write_text(
         """#!/usr/bin/env bash
 set -euo pipefail
@@ -147,7 +147,7 @@ def snapshot(path):
 
 def test_normal_completed_evaluation_skip_contract_remains_present():
     """Protect normal resume behavior when --force-reevaluate is absent."""
-    source = (ROOT / "revalidation" / "run_subset_task.sh").read_text()
+    source = (ROOT / "reproducibility" / "protocols" / "run_subset_task.sh").read_text()
     assert "Verified completed task; skipping" in source
     assert 'if ((FORCE_REEVALUATE)); then' in GRID.read_text()
 

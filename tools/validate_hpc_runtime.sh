@@ -7,7 +7,7 @@ PHYTOFORMER_REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 for required_source in zero_shot/eval_zero_shot.py zero_shot/run_zero_shot.py \
   tests/publication_readiness/test_zero_shot_boundary_geometry.py \
   tests/publication_readiness/test_merge_terminal_predictions.py \
-  revalidation/merge_terminal_predictions.py preprocess/scripts/filter_metadata.py; do
+  reproducibility/protocols/merge_terminal_predictions.py preprocess/scripts/filter_metadata.py; do
   test -r "$PHYTOFORMER_REPO/$required_source" || { echo "Missing smoke prerequisite: $required_source" >&2; exit 2; }
 done
 : "${PHYTOFORMER_MODEL_SIF:?set the identified local SIF path}"

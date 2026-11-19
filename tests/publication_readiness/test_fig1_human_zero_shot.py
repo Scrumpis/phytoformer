@@ -8,19 +8,19 @@ from scipy.stats import pearsonr, spearmanr
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
-    "fig1_regeneration", ROOT / "revalidation" / "regenerate_fig1_human_zero_shot.py")
+    "fig1_regeneration", ROOT / "reproducibility" / "protocols" / "regenerate_fig1_human_zero_shot.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
 PANEL_SPEC = importlib.util.spec_from_file_location(
-    "fig1_panel_preparation", ROOT / "revalidation" / "prepare_fig1_canonical_panels.py")
+    "fig1_panel_preparation", ROOT / "reproducibility" / "protocols" / "prepare_fig1_canonical_panels.py")
 PANEL_MODULE = importlib.util.module_from_spec(PANEL_SPEC)
 PANEL_SPEC.loader.exec_module(PANEL_MODULE)
 
 
 def test_host_launcher_avoids_tensorflow_tfrecord_descriptor_collision():
     """Protects against loading duplicate TensorFlow/tfrecord protobuf definitions."""
-    launcher = (ROOT / "revalidation" / "run_fig1_human_zero_shot.sh").read_text()
-    requirements = (ROOT / "revalidation" / "fig1_runtime_requirements.txt").read_text()
+    launcher = (ROOT / "reproducibility" / "protocols" / "run_fig1_human_zero_shot.sh").read_text()
+    requirements = (ROOT / "reproducibility" / "protocols" / "fig1_runtime_requirements.txt").read_text()
     assert "protobuf==3.20.3" in requirements
     assert "a7ca6d488aa8ff7f329d4c545b2dbad8ac31464f1d8b1c87ad1346717731e4db" in requirements
     assert "--require-hashes" in launcher
@@ -34,7 +34,7 @@ def test_host_launcher_avoids_tensorflow_tfrecord_descriptor_collision():
 
 def test_runtime_compatibility_overlay_is_recorded_in_provenance_source():
     """Protects against silently changing the runtime used for canonical output."""
-    source = (ROOT / "revalidation" / "regenerate_fig1_human_zero_shot.py").read_text()
+    source = (ROOT / "reproducibility" / "protocols" / "regenerate_fig1_human_zero_shot.py").read_text()
     assert '"runtime_overlay"' in source
     assert '"requirements_sha256": sha256(runtime_requirements)' in source
     assert 'importlib.metadata.version("protobuf")' in source
@@ -87,7 +87,7 @@ def test_sequence_extraction_matches_basenji_boundary_padding():
 
 def test_launcher_resume_preserves_collision_protection():
     """A normal launch must remain collision-safe while resume requires an existing root."""
-    launcher = (ROOT / "revalidation" / "run_fig1_human_zero_shot.sh").read_text()
+    launcher = (ROOT / "reproducibility" / "protocols" / "run_fig1_human_zero_shot.sh").read_text()
     assert "--resume" in launcher
     assert "Resume root does not exist" in launcher
     assert "Refusing collision" in launcher
@@ -131,7 +131,7 @@ def test_canonical_figure_assembly_has_new_panel_order_and_no_legacy_inputs():
     """Protects against swapped b/c panels or reintroducing restricted-Chr4 inputs."""
     assembler = (ROOT / "plots" / "assemble_fig1_vector.R").read_text()
     panel_d = (ROOT / "plots" / "fig1d_genomic_tracks.R").read_text()
-    runner = (ROOT / "revalidation" / "run_fig1_canonical_figure.sh").read_text()
+    runner = (ROOT / "reproducibility" / "protocols" / "run_fig1_canonical_figure.sh").read_text()
     assert 'fig1b_best_match_histogram.R' in assembler
     assert 'fig1c_best_match_categories.R' in assembler
     assert '(pA|pB)/(pC|pD)' in assembler
@@ -148,7 +148,7 @@ def test_canonical_figure_assembly_has_new_panel_order_and_no_legacy_inputs():
 def test_panel_d_uses_exact_window_correlations_and_current_style():
     """Protects the shared-prediction, fixed-window, local-correlation contract."""
     panel_d = (ROOT / "plots" / "fig1d_genomic_tracks.R").read_text()
-    selector = (ROOT / "revalidation" / "prepare_fig1_canonical_panels.py").read_text()
+    selector = (ROOT / "reproducibility" / "protocols" / "prepare_fig1_canonical_panels.py").read_text()
     assert 'unique(meta$region_end)-unique(meta$region_start)!=25000' in panel_d
     assert "'Zero-shot %s'" in panel_d
     assert "'Observed %s'~~italic(r)" in panel_d

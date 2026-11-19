@@ -1,27 +1,23 @@
 # Contributing
 
-Use the stage directories for reusable code. Keep manuscript settings and provenance under
-`reproducibility/` and the existing hash-bound manuscript/revalidation packages. Extend shared helpers
-when the contract is truly shared; avoid additional wrappers that compete with an existing CLI.
-The repository currently uses direct scripts rather than a single installable package.
+Develop on `dev`; propose reviewed, tested changes to `main` for validated releases.
+Use the cleaned history and reviewed file transfers from older clones rather than merging their ancestors.
+Read [AGENTS](AGENTS.md), [the repository map](docs/REPOSITORY_MAP.md) and the owning stage README.
 
-Develop on `dev` and propose reviewed, tested changes to `main`. Keep `main` for validated
-release states. Start from the cleaned remote history; transfer reviewed patches from older clones
-instead of merging their ancestors. Do not force-push or publish without maintainer approval.
+Shared software lives in the stage directories. Current paper-specific settings and producers live
+under [reproducibility](reproducibility/README.md). Extend an existing calculation where its contract
+is shared; avoid competing wrappers. This is a direct-script repository, not a published pip package.
 
-Read [AGENTS.md](AGENTS.md), [repository map](docs/REPOSITORY_MAP.md), and the relevant stage guide.
-Preserve uncommitted work, historical artifacts and failed attempts. Do not modify frozen science as
-part of housekeeping. Changes to algorithms, splits, precision, channel order, CLI or output schemas
-need explicit scope, an independently stated invariant and a realistic deterministic regression test.
+Protect approved references, datasets and model weights. Scientific behavior changes need explicit
+scope, an independently stated invariant and a deterministic failure-mode test. Document coordinates,
+ordered targets, output schemas, missing values, precision and strict checkpoint compatibility.
+Use [the mapped scientific environment](docs/CONTAINER_EXECUTION.md) and report actual outcomes,
+external prerequisites and skips. [Source checks](docs/TESTING.md) run without weights or GPUs.
 
-Run [source checks](docs/TESTING.md) for documentation/tooling changes. Scientific tests belong in the
-identified workflow image; report the exact image and commands. GPU, dataset and runtime prerequisites
-are separate from ordinary pull-request checks. Never report skipped checks as passes.
+Keep scratch outputs/private task evidence outside Git; retain meaningful scientific decisions and
+regression tests. Historical preservation is provided privately, not by adding every development
+iteration to the active source tree. Never overwrite unrelated local work or canonical outputs.
 
-Document input/output schemas, coordinate conventions, missing-value behavior and strict model loading
-at extension boundaries. Model-specific geometry should be explicit, not hidden in generic path helpers.
-No additional model implementation or dependency change is needed for release organization.
-
-Original software is Apache-2.0. Preserve upstream notices and review [licensing boundaries](docs/LICENSING.md)
-before adding dependencies or distributable assets. Release/upload/push actions require maintainer approval;
-see [release policy](docs/RELEASE_POLICY.md).
+Original software is [Apache-2.0](LICENSE); preserve [NOTICE](NOTICE) and third-party headers.
+Artwork, datasets and models have separate [redistribution boundaries](docs/LICENSING.md).
+Pushes, publication, releases, uploads and remote settings require maintainer authorization.

@@ -3,15 +3,8 @@ name: phytoformer-audit
 description: Audit scientific correctness and provenance of a named Phytoformer result.
 ---
 
-Read AGENTS.md, PUBLICATION_STATUS.md, PUBLICATION_AUDIT.md and docs/PUBLICATION_READINESS.md.
-Read `docs/CONTAINER_EXECUTION.md` for the current verified image map and runtime boundaries.
-For canonical computations and tests, use the verified Apptainer/Singularity SIF on HPC or the
-corresponding Docker/OCI image on workstations. Do not silently substitute host Python/Conda; if the
-runtime or image is unavailable, record that boundary. Enformer-PyTorch verification is pending the
-maintainer's updated Dockerfile.
-Trace the named result through code and artifacts; older findings must be rechecked. Inspect input-context
-split overlap, coordinate/crop conventions, RC orientation, strict model loading, single Softplus, ordered
-tracks, finite/constant tracks, pooling and replication units. Use focused existing publication_readiness
-tests and small synthetic examples. Separate directly verified evidence, inference and inaccessible checks.
-Produce ranked scientific findings, evidence, realistic failure modes and minimum detecting tests.
-Audit-only work must not change production algorithms or original scientific outputs.
+Trace the claim through original observations, assembly, coordinates, preprocessing, splits, ordered targets, checkpoint, evaluation population and aggregation to statistics and artwork. Compare independent expected behavior. Identity checks do not establish scientific correctness.
+
+Use the exact workflow environment in docs/CONTAINER_EXECUTION.md; no silent host/Conda fallback or
+dependency changes. Source checks may use native Python as documented in docs/TESTING.md. Report exact
+commands, actual outcomes, skipped boundaries and missing external inputs.

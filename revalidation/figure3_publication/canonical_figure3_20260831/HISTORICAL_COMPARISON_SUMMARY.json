@@ -1,8 +1,0 @@
-{
-  "pair_count": 352,
-  "maximum_absolute_pearson_delta": 0.4263628780154913,
-  "pearson_delta_median": 0.06917637791878675,
-  "pairs_with_absolute_pearson_delta_over_0.01": 341,
-  "top_rank_changes": 1,
-  "retrieval_rows": 24
-}
