@@ -41,6 +41,36 @@ class ZenodoMetadataTests(unittest.TestCase):
             'bytes': 193678040,
             'sha256': 'd533f452c2aed3e4149fd5ce7d9a847ce674c3d84c70abdfb1a255e14fe0465b'})
 
+    def test_original_weight_terms_are_separate_from_the_port_declaration(self):
+        model = self.deposit['model']
+        self.assertEqual(model['original_weight_terms']['license'], 'Apache-2.0')
+        self.assertIn('8c36970fcd0b8caf17cb60c039d0fcba8020ce3c', model['original_weight_terms']['model_entry'])
+        self.assertIn('008b2116a3e6674dca5c988948982cdaa45517b2', model['original_weight_terms']['publication_policy'])
+        self.assertIn('CC BY 4.0', model['upstream_license'])
+        self.assertIn('athaliana_176.pth', model['modification_notice'])
+
+    def test_source_accessions_cover_all_targets_and_public_replicates(self):
+        sources = self.deposit['dataset_sources']['targets']
+        self.assertEqual(len(sources), 176)
+        self.assertEqual({r['target_index'] for r in sources}, set(range(176)))
+        self.assertEqual(len({x for r in sources for x in r['sra_runs']}), 409)
+        self.assertEqual(len({x for r in sources for x in r['sra_studies']}), 82)
+        self.assertEqual(len({x for r in sources for x in r['bioprojects']}), 82)
+        for r in sources:
+            self.assertEqual(len(r['sra_runs']), len(r['geo_samples']))
+            for key, pattern in [('sra_runs', r'SRR[0-9]+'), ('sra_studies', r'SRP[0-9]+'),
+                                 ('bioprojects', r'PRJNA[0-9]+'), ('geo_samples', r'GSM[0-9]+')]:
+                for accession in r[key]:
+                    self.assertRegex(accession, '^' + pattern + '$')
+
+    def test_project_grant_does_not_relicense_third_party_material(self):
+        grant = self.deposit['project_contributions_license']
+        self.assertEqual(grant['spdx'], 'CC-BY-4.0')
+        self.assertEqual(grant['url'], 'https://creativecommons.org/licenses/by/4.0/')
+        self.assertIn('does not relicense upstream weights', grant['scope'])
+        self.assertIn('without their authorization', grant['scope'])
+        self.assertIn('institutions, collaborators', grant['scope'])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -20,6 +20,8 @@ These are approval requirements, not archive metadata or evidence of completed a
   including institutional/contributor obligations, upstream attribution, provider terms and lawful font use.
   Apache-2.0 software licensing does not clear all model/data or figure rights.
 - Approve actual software/data creators, funding, component-specific licenses and citation metadata.
+  CC BY 4.0 is selected only for project-controlled licensable checkpoint adaptations, processed-data
+  compilation and metadata; software remains Apache-2.0. Selecting terms is not proof of authority.
   The collective `Phytoformer contributors` placeholder must be resolved before software publication.
 - Review historical disclosure and source/package exclusions. Preserve private backups and original science.
 - Supply usable, validated environments and actual immutable image identities. Existing recipes are
@@ -28,6 +30,27 @@ These are approval requirements, not archive metadata or evidence of completed a
   do not establish a new GitHub Actions, container-build or full-pipeline result.
 - Approve data publication, image publication, source tagging, GitHub release publication and visibility
   separately. Both repositories remain private until the relevant explicit authorization is given.
+
+Third-party permission evidence for the eight-file Arabidopsis deposit is documented in
+[licensing](LICENSING.md#current-arabidopsis-modeldata-deposit): original-weight Apache terms,
+CC BY port terms and NCBI molecular/GEO distribution policies. The deposit README carries the
+required model notices/license and the manifest identifies all source accessions. No additional
+provider-specific permission requirement was identified in the selected retained records. Do not
+confuse final owner authorization/license choices with an asserted third-party prohibition, or extend
+this conclusion to unrelated artwork, annotations or future images. Preserve these conditions when
+publishing; actual ownership of original contributions is not inferred from commit authorship.
+
+The remaining project-authority gate is concrete: the current manuscript identifies MSU resources,
+BASF sponsorship and FFAR/consortium support. Confirm the applicable employment and funding agreements
+with the PI and authorized MSU unit/office, including any sponsor/collaborator approval actually required.
+Do not infer a sponsor veto merely from funding or a separate copyright merely from coauthorship.
+[MSU's research-data policy](https://rio.msu.edu/research-data) gives the PI custodial responsibilities
+and defers to specific sponsor data agreements; stewardship alone is not a copyright determination.
+[MSU's open-source guidance](https://innovationcenter.msu.edu/wp-content/uploads/2025/01/faculty-patent-handbook_01-16-25.pdf)
+points developers to chair/dean authorization and consistency with sponsor obligations. If MSU owns
+copyright, apply [BOT 617 section VI](https://trustees.msu.edu/governance/policies/bot-617)'s external-licensing
+provisions. Retain actual approval/authority evidence privately; no agreement was supplied or inferred here.
+This gate is distinct from publishing clicks, GitHub history review, Docker validation and CI.
 
 ## Artifact and metadata contract
 

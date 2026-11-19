@@ -22,6 +22,30 @@ it does not publish a checkpoint or claim a license for the training datasets.
   Do not infer weight rights from either implementation's software license. The installed
   enformer-pytorch 0.8.10 package's MIT text was also verified in the frozen SIF.
 
+## Original-weight permission and port terms
+
+The [DeepMind TF-Hub entry](https://github.com/tensorflow/tfhub.dev/blob/8c36970fcd0b8caf17cb60c039d0fcba8020ce3c/assets/docs/deepmind/models/enformer/1.md) has no `license` override. The
+[official model-publication policy](https://github.com/tensorflow/docs/blob/008b2116a3e6674dca5c988948982cdaa45517b2/site/en/hub/writing_documentation.md) specifies Apache-2.0 as the default for published
+models. This is the evidence for original-weight redistribution/adaptation; the Apache source-code
+license alone would not establish it. The `fine-tunable: false` field describes the published
+SavedModel interface, not a separate no-derivatives license; the original Enformer repository also
+documents loading weights for fine-tuning.
+
+The pinned EleutherAI card declares CC BY 4.0 for its PyTorch port. Keep both the original Apache
+obligations and the port's attribution/source/license/change notice. The declaration is not itself
+proof of authority over all underlying material; the independently published TF-Hub terms supply
+that part of the permission chain. This does not warrant ownership of every contribution.
+Apache-2.0 section 4 and CC BY 4.0 section 3 permit redistribution/adaptation with their respective
+notice requirements. The six-file deposit README carries a full Apache license copy and the
+checkpoint modification/attribution notices; no seventh file is needed.
+
+DeepMind's CC BY statement for released prediction products is distinct from the weights and must
+not be applied automatically to Phytoformer predictions or experimental TFRecord targets.
+CC BY 4.0 is selected for licensable rights controlled by the authorizing licensors in Phytoformer's
+checkpoint adaptations, processed dataset compilation and metadata. This does not relicense third-party
+material. Institutional/sponsor authority for project contributions still requires confirmation under
+the [release gates](RELEASE_POLICY.md#internal-release-gates); selecting terms does not establish ownership.
+
 ## Plant adaptation
 
 The recommended general-use checkpoint is the validation-selected seed42 full176 model

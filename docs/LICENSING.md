@@ -29,6 +29,42 @@ no upstream author endorses this work. Existing code and artifact authorship is 
 The owner must confirm authority over original contributions, institutional obligations and
 original figure/data assets; commit authorship alone cannot establish that authority.
 
+## Current Arabidopsis model/data deposit
+
+The original DeepMind TF-Hub model is covered by the published-model Apache-2.0 default, independently
+of the Apache code license; the EleutherAI port additionally declares CC BY 4.0. The permission chain,
+versioned evidence and redistribution notices are in [model provenance](MODEL_PROVENANCE.md).
+The dataset/model README includes the full Apache license, upstream credits, source/CC BY links and
+an explicit fine-tuning/output-head modification notice. A weight-license declaration does not license
+experimental observations or predictions as a class.
+
+The 176 dataset channels trace through curated replicate groups to 409 public SRA runs, 82 studies/
+BioProjects and 409 GSM samples. The [release manifest](../reproducibility/manifests/zenodo-v0.2.0.json)
+contains their per-target accession crosswalk. Their governing policies are
+[NCBI molecular-data usage](https://www.ncbi.nlm.nih.gov/home/about/policies/#molecular-data-usage) and [GEO's disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html):
+NCBI imposes no use/distribution restrictions, but does not transfer or guarantee third-party rights.
+The retained selected records identify Arabidopsis, public consent and no dbGaP accession; no additional
+restriction wording was found. This is repository-policy evidence, not an inference from downloadability
+or a blanket license to relicense third-party inputs. No separate permission from all 82 depositors is
+imposed by those policies. Encoded reference contexts come from NCBI RefSeq TAIR10.1.
+
+This conclusion concerns these eight identities only, not every external annotation, figure source or
+model in the broader manuscript inventory. JGI/Phytozome annotations, other manuscript assets and
+actual container images retain their separate distribution boundaries. Owner authority over original
+additions, final license selection and publication authorization remain separate from third-party terms.
+
+CC BY 4.0 is the selected grant for Phytoformer-controlled licensable contributions in the adapted
+checkpoint, processed Arabidopsis compilation and associated metadata. It excludes upstream weights,
+underlying datasets and rights of institutions/collaborators that have not authorized the grant.
+Apache-2.0 remains the software license.
+
+[MSU BOT 617](https://trustees.msu.edu/governance/policies/bot-617) distinguishes student-owned academic
+works from employee-created University-owned works and preserves sponsor-contract constraints;
+external licensing of University-owned works has separate author-agreement/authorization provisions.
+Student ownership of a dissertation does not automatically determine ownership of research software,
+data compilations or weights. The applicable employment/sponsorship terms must be established before
+an unconditional project grant; neither Git authorship nor manuscript coauthorship proves ownership.
+
 ## Figures, data and containers
 
 The [minimal distribution scope](PUBLIC_DISTRIBUTION.md) keeps raw reads, full genome/annotation
@@ -52,5 +88,5 @@ see the [current distribution boundaries](PUBLIC_DISTRIBUTION.md). The original 
 remains private; no blanket GitHub-wide cache purge is asserted.
 
 Source recipes are candidates, not certified distributed images. Any later container release
-requires its actual base/package license inventory and validation. Neither future weights/data
-nor unbuilt images are cleared or published by these software notices.
+requires its actual base/package license inventory and validation. Additional weights/data and unbuilt images are not cleared by software notices alone; the current
+Arabidopsis deposit has the component-specific terms above. No publication is authorized here.
