@@ -21,7 +21,7 @@ singularity exec --nv --cleanenv \
   "${MODEL_SIF:?set the identified model SIF}" \
   python zero_shot/run_zero_shot.py \
   --targets /inputs/targets.txt --fasta /inputs/reference.fa \
-  --checkpoint /inputs/model.pth --base-model /inputs/base_model \
+  --checkpoint /inputs/athaliana_176.pth --base-model /inputs/base_model \
   --outdir /outputs/predictions --batch-windows 1
 ```
 

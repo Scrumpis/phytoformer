@@ -1,8 +1,9 @@
 # Model provenance and distribution terms
 
-The [artifact manifest](../reproducibility/manifests/data_release.json) binds exact files,
-roles, sizes and checksums. The [data distribution guide](DATA_DISTRIBUTION.md) describes
-the proposed layout and unresolved download contract. This document records attribution;
+The [v0.2.0 deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json) binds the public
+checkpoint and dataset identities. The broader [frozen artifact inventory](../reproducibility/manifests/data_release.json)
+retains historical/internal reproduction paths. The [data distribution guide](DATA_DISTRIBUTION.md)
+describes access and verification. This document records attribution;
 it does not publish a checkpoint or claim a license for the training datasets.
 
 ## Upstream initialization
@@ -25,7 +26,8 @@ it does not publish a checkpoint or claim a license for the training datasets.
 
 The recommended general-use checkpoint is the validation-selected seed42 full176 model
 (epoch66/stopped74; HeadAdapterWrapper176), initialized from the snapshot above and fine-tuned
-on plant data with a plant output head. Its immutable manifest identity is:
+on plant data with a plant output head. The public v0.2.0 filename is `athaliana_176.pth`; see the
+[deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json). Its retained internal compatibility identity is:
 
 ```text
 models/athaliana/full176/model.pth
@@ -35,29 +37,24 @@ sha256 52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4
 Describe this fine-tuning and head adaptation when distributing the weights; do not present
 the plant checkpoint as an unmodified upstream model or relicense it solely under Apache-2.0.
 Retain CC BY attribution/source/license and change notices for the upstream material.
-The owner must approve the adaptation's license statement and confirm rights in the contributed
-head/training material before deposition. No endorsement by upstream authors is implied.
+Component licenses and provider terms apply separately to the adapted weights, head and training material.
+The [internal release gates](RELEASE_POLICY.md#internal-release-gates) require explicit redistribution authorization. No endorsement by upstream authors is implied.
 
 Historical checkpoints selected by manuscript panels remain separate dependencies; the
 general-use checkpoint does not replace them. Frozen Fig.3a/b original predictions and corrected
 Fig.3c predictions retain separate grids and executed-source identities. A new source commit is
 not a regeneration or retrospective reclassification of those results.
 
-## Required release-side metadata
+## Distribution and citation
 
-1. Retain the verified pinned model-card attribution; verify downloadable weight/config identities when distributing artifacts.
-2. Approve attribution parties, adaptation license/change notice and data redistribution terms.
-3. Confirm version-specific model/data files and checksums in the existing owner-controlled
-   private Zenodo record `10.5281/zenodo.20388787`; establish draft/concept/version relationships
-   before assigning any new record. Populate verified download URLs, not guessed links.
-4. For a later image release, bind the runtime to a verified immutable OCI digest and retain dependency notices.
-5. State limitations, assembly/ordered targets, training/validation/test provenance and intended
-   use in the deposit; cite the exact software and artifact version used.
+The model/data record is https://doi.org/10.5281/zenodo.20388787. Use its component-specific licenses
+and the exact artifact version/identities; cite software separately. The source distribution contains
+no checkpoint or processed training payloads. Preserve upstream source/license/adaptation notices,
+assembly, target ordering and training/split provenance with any weight distribution.
 
-The initial source distribution includes no checkpoint or processed training-dataset payloads;
-existing numerical reproduction records remain included. Link to the authoritative
-upstream model/provider accessions; the owner-controlled plant-data deposit remains separate.
-No model weights or datasets were downloaded, changed or uploaded in preparing these notices.
+[Installation](INSTALLATION.md#arabidopsis-model-and-dataset) gives the public filename, checksum
+and direct inference command. [Release policy](RELEASE_POLICY.md) owns author approvals and registry
+publication steps; those workflow states do not belong in permanent artifact metadata.
 
 ## Architecture, initialization and scientific contribution
 

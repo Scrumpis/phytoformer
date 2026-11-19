@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the specific source commit and the verified model/data version used. Publication and release metadata remain pending author approval."
+message: "If you use Phytoformer, cite the software version and the model/data records used in your analysis."
 title: Phytoformer
 version: 0.2.0
 type: software

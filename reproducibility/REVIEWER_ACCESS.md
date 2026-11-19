@@ -1,5 +1,10 @@
 # Controlled reviewer access and manuscript corrections
 
+For the v0.2.0 deposit filenames and current access instructions, use the
+[installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset).
+The public checkpoint is `athaliana_176.pth`; historical/internal checkpoint names below remain
+execution provenance. Dated access observations below do not establish current public availability.
+
 Prepared 2026-11-17 from scientific source `0112087`, following the completed
 [publication assessment](PUBLICATION_READINESS.md). No scientific implementation, checkpoint,
 accepted figure, original reference result or manuscript was changed. This is the bounded reviewer

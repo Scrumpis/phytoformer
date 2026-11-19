@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "title": "Phytoformer v0.2.0: canonical Arabidopsis thaliana checkpoint and processed regulatory genomics dataset",
+  "version": "0.2.0",
+  "data_record_identifier": "10.5281/zenodo.20388787",
+  "software_release": "v0.2.0",
+  "assembly": "GCF_000001735.4 TAIR10.1",
+  "dataset_id": "dataset_403c3e65774b1253",
+  "model": {
+    "selection": "seed42; minimum finite validation loss; selected epoch66; stopped74",
+    "implementation": "enformer-pytorch 0.8.10 Enformer; HeadAdapterWrapper post_transformer_embed=False; Linear3072->176 plus Softplus",
+    "upstream": "EleutherAI/enformer-official-rough",
+    "upstream_revision": "affe5713ae9017460706a44108289b13c5fee16c",
+    "upstream_weight_sha256": "99b09d602e195d89c7d4debe144bb2f43907ba0d74006e97098e99d9171c439c",
+    "upstream_license": "CC BY 4.0, separate from Apache-2.0 software"
+  },
+  "geometry": {
+    "input_bp": 196608,
+    "output_bins": 896,
+    "bin_bp": 128,
+    "crop_each_side_bp": 40960
+  },
+  "splits": {
+    "train": 473,
+    "valid": 46,
+    "test": 46
+  },
+  "preprocessing": {
+    "sum_stat": "sum",
+    "scale": 1,
+    "clip_soft": {
+      "ATAC": 256,
+      "CHIP": 608,
+      "CAGE": 64
+    },
+    "additional_policy": "Recorded extreme clipping/float16 target serialization; no preprocessing regenerated for this archive"
+  },
+  "files": [
+    {
+      "path": "datasets/athaliana/sequences.bed",
+      "bytes": 15792,
+      "sha256": "ddacc644a52006574df2d0182c13079e28d15b76b5721b9b37151c816fd682a0"
+    },
+    {
+      "path": "datasets/athaliana/statistics.json",
+      "bytes": 211,
+      "sha256": "d56584cf1c28dff4ac283c20a056d86e2c666d40443b6dfcabadf6e5722b09f5"
+    },
+    {
+      "path": "datasets/athaliana/targets.txt",
+      "bytes": 29817,
+      "sha256": "90b6a1ed0bf5535ffcdfba3b38299222928d980fca66f48c6764ff4e90d6649d"
+    },
+    {
+      "path": "datasets/athaliana/tfrecords/test-0.tfr",
+      "bytes": 15752611,
+      "sha256": "04f30a43dad957dff541cb68055a4a637db653c5f70bfd9d96e4edf6d8f7bfc0"
+    },
+    {
+      "path": "datasets/athaliana/tfrecords/train-0.tfr",
+      "bytes": 87777113,
+      "sha256": "71940734112e766331da17cfb9e92b01ee493d4eec81ec8c4bc97c30640509b1"
+    },
+    {
+      "path": "datasets/athaliana/tfrecords/train-1.tfr",
+      "bytes": 74415781,
+      "sha256": "8c4cab4fbd7551a31cd06a62fa0e6e639e50ccc5a863b469cf03c17eb211977e"
+    },
+    {
+      "path": "datasets/athaliana/tfrecords/valid-0.tfr",
+      "bytes": 15736683,
+      "sha256": "66eb87b0e11cb93822b2c70931a5af2bd65fa52b3a084cd0b8fdc443363c1600"
+    },
+    {
+      "path": "models/athaliana/full176/model.pth",
+      "bytes": 1007316143,
+      "sha256": "52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4",
+      "archive_filename": "athaliana_176.pth"
+    }
+  ],
+  "dataset_archive": {
+    "filename": "phytoformer-v0.2.0-athaliana-dataset.tar.gz",
+    "bytes": 193678040,
+    "sha256": "d533f452c2aed3e4149fd5ce7d9a847ce674c3d84c70abdfb1a255e14fe0465b"
+  }
+}

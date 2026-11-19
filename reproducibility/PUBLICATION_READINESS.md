@@ -1,5 +1,10 @@
 # Phytoformer publication readiness
 
+For the v0.2.0 deposit filenames and current access instructions, use the
+[installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset).
+The public checkpoint is `athaliana_176.pth`; historical/internal checkpoint names below remain
+execution provenance. Dated access observations below do not establish current public availability.
+
 Assessed 2026-11-17 on `simplify/manuscript-repro`, scientific baseline `c38ba62` after `c428365`.
 This is the current milestone assessment; [manifest.json](manifest.json) remains the scientific authority.
 No manuscript, scientific implementation, accepted artwork, model or input dataset was changed.

@@ -26,8 +26,10 @@ cd phytoformer
 
 Scientific scripts run in the recorded Singularity/Apptainer or Docker environment for their stage.
 The [installation guide](docs/INSTALLATION.md) explains runtime selection and input/output mounts.
-Public plant model/data downloads and verified versioned images are still being prepared;
-[model and data access](docs/DATA_DISTRIBUTION.md) describes the current artifact inventory.
+The v0.2.0 [Arabidopsis model/data record](https://doi.org/10.5281/zenodo.20388787) identifies
+`athaliana_176.pth`, the ordered 176-target definitions and processed train/validation/test TFRecords.
+See [model/data installation](docs/INSTALLATION.md#arabidopsis-model-and-dataset) for filenames,
+checksums and extraction instructions. Record access and a compatible runtime are required.
 
 ## Quick start
 

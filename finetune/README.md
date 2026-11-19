@@ -39,7 +39,8 @@ seed, precision, base-model revision, target order and image identity alongside 
 the paper's strict evaluator is `revalidation/evaluate_publication_checkpoint.py`.
 
 The manuscript uses distinct full-model, scratch, subset fine-tuning and converged probe protocols.
-Their optimizer/precision/selection settings are not interchangeable. The recommended plant model is
+Their optimizer/precision/selection settings are not interchangeable. The public v0.2.0 checkpoint is
+`athaliana_176.pth`. The recommended plant model is
 full176 seed42, validation-selected epoch66/stopped74, SHA-256
 `52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4`.
 See [reproduction](../reproducibility/README.md) and [artifact distribution](../docs/DATA_DISTRIBUTION.md).
