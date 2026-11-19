@@ -66,7 +66,7 @@ class ModelRunnerStorageTests(unittest.TestCase):
     def test_every_model_build_workflow_prepares_storage_first(self):
         for name, build in [('container-candidates.yml', 'Build frozen-runtime'),
                             ('source-checks.yml', 'Build test layer'),
-                            ('dockerhub-release.yml', 'Validate approved image environments')]:
+                            ('dockerhub-release.yml', 'Build model runtime and test images')]:
             text = (ROOT / '.github/workflows' / name).read_text()
             self.assertEqual(text.count('run: bash .github/scripts/prepare-model-runner.sh'), 1)
             self.assertLess(text.index('run: bash .github/scripts/prepare-model-runner.sh'), text.index(build))

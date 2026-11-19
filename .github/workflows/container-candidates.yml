@@ -1,16 +1,8 @@
-name: Container candidates (validate; optional private preservation)
+name: Container candidates (build only)
 
 on:
   workflow_dispatch:
     inputs:
-      expected_sha:
-        description: 'Optional exact reviewed source SHA; defaults to the selected run commit'
-        type: string
-        required: false
-      preserve_candidates:
-        description: 'Upload passed candidates to the approved PRIVATE staging repository'
-        type: boolean
-        default: false
       build_model:
         description: 'Also build the large model image (requires adequate runner storage)'
         type: boolean
@@ -33,19 +25,10 @@ jobs:
     if: ${{ inputs.build_model }}
     runs-on: ${{ vars.PHYTOFORMER_MODEL_CPU_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 90
-    environment: dockerhub-release
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check exact candidate source and optional upload authorization
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
-          PRESERVE: ${{ inputs.preserve_candidates }}
-          APPROVED_SHA: ${{ vars.PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA }}
-        run: |
-          python3 -B tools/prepare_container_release.py --check-source --expected-sha "$EXPECTED_SHA"
-          if [ "$PRESERVE" = true ]; then test "$APPROVED_SHA" = "$EXPECTED_SHA"; fi
       - name: Prepare Docker storage for the model image
         env:
           PHYTOFORMER_RUNNER_ENVIRONMENT: ${{ runner.environment }}
@@ -60,27 +43,11 @@ jobs:
         run: |
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/zero_shot/run_zero_shot.py --help
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/finetune/finetune_enformer.py --help
-      - name: CPU inference fixture in the exact production candidate
-        run: docker run --rm --network none --entrypoint python -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 -v "$PWD:/repo:ro" -w /repo phytoformer-model-runtime:candidate -B -m unittest discover -s tests/container -v
       - name: Scientific CPU contracts in the candidate runtime
         run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
-      - name: Preserve tested image in verified private staging
-        if: ${{ inputs.preserve_candidates }}
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
-          ROLE: model
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          PHYTOFORMER_DOCKER_STAGING_REPOSITORY: ${{ vars.PHYTOFORMER_DOCKER_STAGING_REPOSITORY }}
-          PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA: ${{ vars.PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA }}
-        run: |
-          test -n "$DOCKERHUB_USERNAME" && test -n "$DOCKERHUB_TOKEN"
-          printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
-          python3 -B tools/prepare_container_release.py --preserve-candidate "$ROLE" --expected-sha "$EXPECTED_SHA"
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    environment: dockerhub-release
     strategy:
       fail-fast: false
       matrix:
@@ -95,27 +62,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check exact candidate source and optional upload authorization
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
-          PRESERVE: ${{ inputs.preserve_candidates }}
-          APPROVED_SHA: ${{ vars.PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA }}
-        run: |
-          python3 -B tools/prepare_container_release.py --check-source --expected-sha "$EXPECTED_SHA"
-          if [ "$PRESERVE" = true ]; then test "$APPROVED_SHA" = "$EXPECTED_SHA"; fi
       - name: Build candidate without registry login or push
         env:
           IMAGE: ${{ matrix.image }}
           CONTEXT: ${{ matrix.context }}
           RECIPE: ${{ matrix.file }}
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
         run: |
           case "$IMAGE" in
             preprocess) ARGUMENT=PREPROCESS_RUNTIME_IMAGE; ROLE=preprocess ;;
             metadata) ARGUMENT=GEOQUERY_RUNTIME_IMAGE; ROLE=metadata ;;
           esac
           BASE=$(python3 -B tools/prepare_container_release.py --base-ref "$ROLE")
-          docker build --platform linux/amd64 --label "org.opencontainers.image.revision=$EXPECTED_SHA" --build-arg "$ARGUMENT=$BASE" --tag "phytoformer-${IMAGE}:candidate" --file "$RECIPE" "$CONTEXT"
+          docker build --platform linux/amd64 --build-arg "$ARGUMENT=$BASE" --tag "phytoformer-${IMAGE}:candidate" --file "$RECIPE" "$CONTEXT"
       - name: Candidate environment sanity
         env:
           IMAGE: ${{ matrix.image }}
@@ -130,19 +88,6 @@ jobs:
               ;;
           esac
 
-      - name: Preserve tested image in verified private staging
-        if: ${{ inputs.preserve_candidates }}
-        env:
-          EXPECTED_SHA: ${{ inputs.expected_sha || github.sha }}
-          ROLE: ${{ matrix.image }}
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          PHYTOFORMER_DOCKER_STAGING_REPOSITORY: ${{ vars.PHYTOFORMER_DOCKER_STAGING_REPOSITORY }}
-          PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA: ${{ vars.PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA }}
-        run: |
-          test -n "$DOCKERHUB_USERNAME" && test -n "$DOCKERHUB_TOKEN"
-          printf '%s' "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
-          python3 -B tools/prepare_container_release.py --preserve-candidate "$ROLE" --expected-sha "$EXPECTED_SHA"
   plots:
     if: ${{ inputs.build_plots }}
     runs-on: ubuntu-24.04

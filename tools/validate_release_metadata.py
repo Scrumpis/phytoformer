@@ -20,24 +20,19 @@ def validate(root):
                         assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", step["uses"]), (
                             f"Unpinned action: {path}")
         if path.name == "dockerhub-release.yml":
-            assert set(doc["on"]) == {"workflow_dispatch"}, "Pushes and release events must not publish images"
+            assert set(doc["on"]) == {"workflow_dispatch"}, "Only manual dispatch may publish"
             assert doc["on"]["workflow_dispatch"]["inputs"]["publish"]["default"] == "false"
-            release_commands = "\n".join(step.get("run", "") for job in doc["jobs"].values() for step in job.get("steps", []))
-            assert "docker build" not in release_commands and "build_model_candidate.sh" not in release_commands, "Promotion must not rebuild images"
-            publication = doc["jobs"]["publish"]
-            assert publication["needs"] == "preflight" and publication["environment"] == "dockerhub-release"
-            assert publication["if"] == "${{ inputs.publish }}"
-            final_env = publication["steps"][-1]["env"]
-            for gate in ["PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION", "PHYTOFORMER_DOCKER_RELEASE_APPROVED_SHA", "PHYTOFORMER_DOCKER_TAGS_IMMUTABLE"]:
-                assert gate in final_env, "Missing helper publication opt-in"
+            assert set(doc["jobs"]) == {"release"}, "Build/test/publish must share the same runner images"
+            steps = doc["jobs"]["release"]["steps"]
+            publication = next(i for i, step in enumerate(steps) if "--publish" in step.get("run", ""))
+            assert steps[publication]["if"] == "${{ inputs.publish }}"
+            for name in ["Validate model runtime and scientific CPU tests", "Validate preprocessing and metadata images"]:
+                assert next(i for i, step in enumerate(steps) if step.get("name") == name) < publication
+            for step in steps[:publication]:
+                assert "docker push" not in step.get("run", "")
+                assert "DOCKERHUB_TOKEN" not in step.get("env", {})
         if path.name == "container-candidates.yml":
-            assert doc["on"]["workflow_dispatch"]["inputs"]["preserve_candidates"]["default"] == "false"
-            for key in ["model", "build"]:
-                job = doc["jobs"][key]
-                assert job["environment"] == "dockerhub-release"
-                preservation = job["steps"][-1]
-                assert preservation["if"] == "${{ inputs.preserve_candidates }}"
-                assert "--preserve-candidate" in preservation["run"]
+            assert set(doc["on"]["workflow_dispatch"]["inputs"]) == {"build_model", "model_runtime_image", "build_plots"}
         if path.name == "source-checks.yml":
             assert "PHYTOFORMER_MODEL_CPU_CI" in doc["jobs"]["model-cpu"]["if"]
         checked.append(path.relative_to(root).as_posix())

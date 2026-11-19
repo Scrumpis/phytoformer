@@ -1,8 +1,8 @@
 # Scientific execution environments
 
 Use the exact workflow SIF, or its independently verified immutable OCI counterpart.
-Existing Docker Hub candidate bases are now pinned by digest in the release map. Their new
-build/runtime validation and v0.2.0 publication remain unexecuted; recipes remain candidates;
+Docker Hub bases are pinned by digest in the release configuration. Hosted builds and bounded
+scientific CPU tests have passed; final registry identities are recorded by the manual publication workflow;
 see [build commands](../containers/BUILDING.md) and [data/model access](DATA_DISTRIBUTION.md).
 Never silently replace a publication runtime with host Python/Conda or upgrade its scientific packages.
 
@@ -51,5 +51,6 @@ Matplotlib font explicitly. No font substitution or historical image modificatio
 The corrected release-runtime check passes85 active distribution identities in this unchanged SIF.
 The10 former mismatches were setuptools vendored metadata, recorded separately rather than installed
 as global packages. See [the inventory correction](../containers/BUILDING.md).
-The SIF origin tag and registry digest are now identified in the release map; whole-image equivalence
-and newly built image validation still require the documented Docker checks.
+The SIF origin tag and base registry digest are identified in the release configuration. Historical
+SIF bytes and newly built Docker images remain separate identities; publication checks do not imply
+whole-image byte equivalence or a complete manuscript/GPU training reproduction.

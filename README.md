@@ -26,10 +26,12 @@ cd phytoformer
 
 Scientific scripts run in the recorded Singularity/Apptainer or Docker environment for their stage.
 The [installation guide](docs/INSTALLATION.md) explains runtime selection and input/output mounts.
-The v0.2.0 [Arabidopsis model/data record](https://doi.org/10.5281/zenodo.20388787) identifies
+The public v0.2.0 [Arabidopsis model/data record](https://doi.org/10.5281/zenodo.20388787) identifies
 `athaliana_176.pth`, the ordered 176-target definitions and processed train/validation/test TFRecords.
 See [model/data installation](docs/INSTALLATION.md#arabidopsis-model-and-dataset) for filenames,
-checksums and extraction instructions. Record access and a compatible runtime are required.
+checksums and extraction instructions. Download the [checkpoint](https://zenodo.org/api/records/20388787/files/athaliana_176.pth/content)
+and [processed dataset](https://zenodo.org/api/records/20388787/files/phytoformer-v0.2.0-athaliana-dataset.tar.gz/content)
+from that record.
 
 [Docker images and usage](containers/README.md): `scrumpis/enformer-pytorch:v0.2.0` for prediction/training,
 `scrumpis/basenji-preprocess:v0.2.0` for raw-data processing, and optional `scrumpis/geoquery:v0.2.0`
@@ -38,8 +40,8 @@ for metadata acquisition. The container guide identifies release validation and 
 ## Quick start
 
 With a genome and compatible checkpoint, start at [prediction](zero_shot/README.md);
-preprocessing is not required. Once the versioned model image is available, inspect the interface
-without loading weights or requiring a GPU:
+preprocessing is not required. Inspect the versioned model interface without loading weights
+or requiring a GPU:
 
 ```bash
 docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
@@ -68,8 +70,7 @@ figure, its scientific authority, source tables, generating code and external in
 saved-record verification, figure rendering, evaluation, inference and preprocessing/training.
 The guide provides one current builder per figure, retained numerical sources and independent regional
 evaluation, with clear boundaries between saved-source rendering and raw-input recomputation.
-See the [publication-readiness assessment](reproducibility/PUBLICATION_READINESS.md) for current access
-requirements and the scope of demonstrated reproduction.
+Each figure entry documents its required inputs, demonstrated reproduction and remaining external dependencies.
 
 ## Documentation and development
 
@@ -79,7 +80,9 @@ and [the task guide](docs/AGENT_GUIDE.md) for code ownership, scientific safegua
 
 ## Citation and license
 
-Use [CITATION.cff](CITATION.cff) for current software citation metadata; the manuscript citation will
-be added when available. Record the software commit and model/data version used in your analysis.
+Use [CITATION.cff](CITATION.cff) for software citation metadata and cite the
+[checkpoint/dataset DOI](https://doi.org/10.5281/zenodo.20388787) separately. Record the software version
+and model/data identities used in your analysis. Publication links are maintained on the live default
+branch; adding bioRxiv or journal DOIs does not require a new software release.
 Original Phytoformer software is [Apache-2.0](LICENSE). [NOTICE](NOTICE) and
 [licensing boundaries](docs/LICENSING.md) describe third-party code, model and asset terms.

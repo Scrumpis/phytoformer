@@ -16,16 +16,16 @@ For scientific execution, choose the provenance-matched image from
 training/inference use Enformer/PyTorch; figure rendering has additional R/Python/font requirements.
 Use site-provided Singularity/Apptainer on HPC or Docker with a verified corresponding OCI image.
 The identified model/metadata SIFs passed bounded CPU/GPU smoke checks on supported HPC;
-see the dated evidence in the execution guide. A public, immutable image acquisition
-contract is not yet verified. Stop at that boundary if you do not have the documented runtime.
-Do not solve it by installing an unrelated host environment.
+see the execution guide for historical runtime identities. For a release, record the Docker manifest
+digest from the successful publication workflow/GitHub release alongside your software version.
+Do not substitute an unrelated host environment for a provenance-matched scientific runtime.
 
 ## Docker on a workstation
 
 The [container guide](../containers/README.md) lists the three v0.2.0 image targets and their validation
-status. Use the published `scrumpis/enformer-pytorch:v0.2.0` for inference/fine-tuning once available;
+usage. Use `scrumpis/enformer-pytorch:v0.2.0` for inference/fine-tuning;
 preprocessing and optional GEO metadata acquisition have separate images. Linux amd64 is the supported
-candidate platform; Apple Silicon/ARM64 execution is unverified. Docker needs no local Python environment.
+platform; Apple Silicon/ARM64 execution is unverified. Docker needs no local Python environment.
 
 ```bash
 export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch:v0.2.0
@@ -73,7 +73,7 @@ singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
 ```
 
 This exercises CLI startup/imports, not inference, and needs no checkpoint/data/GPU. The local release
-review executes this command in the identified SIF; no public image download is asserted. Actual
+review executed this command in the identified SIF. Docker publication is checked by its release workflow. Actual
 prediction inputs and commands are in [zero_shot](../zero_shot/README.md). The
 [source testing guide](TESTING.md) covers the separate dataset-free maintenance checks.
 
@@ -81,15 +81,25 @@ prediction inputs and commands are in [zero_shot](../zero_shot/README.md). The
 ## Arabidopsis model and dataset
 
 The v0.2.0 model/data record is [Zenodo 10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787).
-Access conditions and component licenses are stated on the record. Download these six files from that record:
+The record is openly accessible; component licenses are stated on it. Download these six files:
 
 - `athaliana_176.pth`: the full-176 fine-tuned Arabidopsis checkpoint.
 - `phytoformer-v0.2.0-athaliana-dataset.tar.gz`: targets, statistics, splits and four TFRecord shards.
 - `ARTIFACTS.json`, `README.md`, `SHA256SUMS` and `SOURCE_SHA256SUMS`.
 
+The following retrieves the record's actual files. Run from a new download directory outside the Git
+checkout (the deposit also contains its own `README.md`):
+
+```bash
+ZENODO_FILES=https://zenodo.org/api/records/20388787/files
+for FILE in athaliana_176.pth phytoformer-v0.2.0-athaliana-dataset.tar.gz ARTIFACTS.json README.md SHA256SUMS SOURCE_SHA256SUMS; do
+  curl --fail --location --output "$FILE" "$ZENODO_FILES/$FILE/content" || break
+done
+sha256sum -c SHA256SUMS
+```
+
 [The versioned deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json) records the scientific
-identities and public-to-internal filename mapping. Direct file URLs must come from the actual record;
-no guessed download endpoint is required. The checkpoint is 1,007,316,143 bytes, SHA-256:
+identities and public-to-internal filename mapping. The download URLs above are the file links returned by the public record API. The checkpoint is 1,007,316,143 bytes, SHA-256:
 
 ```text
 52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4
