@@ -285,6 +285,6 @@
     "spdx": "CC-BY-4.0",
     "name": "Creative Commons Attribution 4.0 International",
     "url": "https://creativecommons.org/licenses/by/4.0/",
-    "scope": "Only licensable rights controlled by the authorizing licensors in the athaliana_176.pth adaptations and the processed Arabidopsis dataset compilation and associated metadata. This grant does not relicense upstream weights, underlying experimental datasets or rights held by institutions, collaborators or other parties without their authorization."
+    "scope": "Only licensable rights controlled by the authorizing licensors in the athaliana_176.pth adaptations and the processed Arabidopsis dataset compilation and associated metadata. This grant does not relicense upstream weights, underlying experimental datasets or any other third-party rights."
   }
 }

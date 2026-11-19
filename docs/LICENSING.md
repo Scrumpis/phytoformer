@@ -26,8 +26,6 @@ original import revision. That reference's root contains no separate NOTICE file
 
 Apache-2.0 and MIT notices are retained together. CC BY weight attribution is separate;
 no upstream author endorses this work. Existing code and artifact authorship is preserved.
-The owner must confirm authority over original contributions, institutional obligations and
-original figure/data assets; commit authorship alone cannot establish that authority.
 
 ## Current Arabidopsis model/data deposit
 
@@ -50,33 +48,22 @@ imposed by those policies. Encoded reference contexts come from NCBI RefSeq TAIR
 
 This conclusion concerns these eight identities only, not every external annotation, figure source or
 model in the broader manuscript inventory. JGI/Phytozome annotations, other manuscript assets and
-actual container images retain their separate distribution boundaries. Owner authority over original
-additions, final license selection and publication authorization remain separate from third-party terms.
+actual container images retain their separate distribution boundaries.
 
-CC BY 4.0 is the selected grant for Phytoformer-controlled licensable contributions in the adapted
-checkpoint, processed Arabidopsis compilation and associated metadata. It excludes upstream weights,
-underlying datasets and rights of institutions/collaborators that have not authorized the grant.
-Apache-2.0 remains the software license.
-
-[MSU BOT 617](https://trustees.msu.edu/governance/policies/bot-617) distinguishes student-owned academic
-works from employee-created University-owned works and preserves sponsor-contract constraints;
-external licensing of University-owned works has separate author-agreement/authorization provisions.
-Student ownership of a dissertation does not automatically determine ownership of research software,
-data compilations or weights. The applicable employment/sponsorship terms must be established before
-an unconditional project grant; neither Git authorship nor manuscript coauthorship proves ownership.
+CC BY 4.0 covers Phytoformer-controlled licensable contributions in the adapted checkpoint,
+processed Arabidopsis compilation and associated metadata. Upstream weights, underlying experimental
+datasets and other third-party rights retain their own terms. Apache-2.0 remains the software license.
 
 ## Figures, data and containers
 
 The [minimal distribution scope](PUBLIC_DISTRIBUTION.md) keeps raw reads, full genome/annotation
 downloads, processed TFRecords, checkpoints and built containers external. Use authoritative
 accessions/provider links and respect their terms. Retained figure/source tables are existing
-study outputs, not newly generated data or newly granted rights. Their ownership/redistribution
-authorization needs author confirmation; they are not silently relicensed under Apache-2.0.
+study outputs, not newly generated data or newly granted rights. Their component-specific terms remain separate from the Apache-2.0 software license.
 
 Earlier historical PDFs were inspected as permitted document font subsets, distinct from standalone
 font programs. Those superseded documents are now retained privately rather than distributed in the
-current source tree. Approved current artwork remains unchanged and still requires author confirmation
-of original asset rights and lawful licensed font use. Microsoft's
+current source tree. Approved current artwork remains unchanged; licensed font use follows the documented font requirements. Microsoft's
 [document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)
 does not establish artwork ownership or font acquisition rights.
 

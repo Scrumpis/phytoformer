@@ -36,6 +36,5 @@ TFRecord targets. See docs/MODEL_PROVENANCE.md for versioned permission evidence
 Phytoformer-controlled licensable rights in the adapted athaliana_176.pth,
 processed Arabidopsis data compilation and associated metadata use CC BY 4.0.
 This grant is limited to rights controlled by the authorizing licensors; it does
-not relicense upstream weights, experimental datasets or unapproved institutional/
-collaborator rights. Phytoformer software remains Apache-2.0. Institutional and
-sponsor authority must be confirmed before publication; see docs/RELEASE_POLICY.md.
+not relicense upstream weights, experimental datasets or other third-party rights.
+Phytoformer software remains Apache-2.0.

@@ -41,10 +41,9 @@ checkpoint modification/attribution notices; no seventh file is needed.
 
 DeepMind's CC BY statement for released prediction products is distinct from the weights and must
 not be applied automatically to Phytoformer predictions or experimental TFRecord targets.
-CC BY 4.0 is selected for licensable rights controlled by the authorizing licensors in Phytoformer's
-checkpoint adaptations, processed dataset compilation and metadata. This does not relicense third-party
-material. Institutional/sponsor authority for project contributions still requires confirmation under
-the [release gates](RELEASE_POLICY.md#internal-release-gates); selecting terms does not establish ownership.
+CC BY 4.0 covers licensable rights controlled by the authorizing licensors in Phytoformer's
+checkpoint adaptations, processed dataset compilation and metadata. Upstream weights, underlying
+experimental datasets and other third-party material retain their own terms.
 
 ## Plant adaptation
 
@@ -62,7 +61,7 @@ Describe this fine-tuning and head adaptation when distributing the weights; do 
 the plant checkpoint as an unmodified upstream model or relicense it solely under Apache-2.0.
 Retain CC BY attribution/source/license and change notices for the upstream material.
 Component licenses and provider terms apply separately to the adapted weights, head and training material.
-The [internal release gates](RELEASE_POLICY.md#internal-release-gates) require explicit redistribution authorization. No endorsement by upstream authors is implied.
+No endorsement by upstream authors is implied.
 
 Historical checkpoints selected by manuscript panels remain separate dependencies; the
 general-use checkpoint does not replace them. Frozen Fig.3a/b original predictions and corrected

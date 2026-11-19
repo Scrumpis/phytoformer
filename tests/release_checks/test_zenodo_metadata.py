@@ -68,8 +68,8 @@ class ZenodoMetadataTests(unittest.TestCase):
         self.assertEqual(grant['spdx'], 'CC-BY-4.0')
         self.assertEqual(grant['url'], 'https://creativecommons.org/licenses/by/4.0/')
         self.assertIn('does not relicense upstream weights', grant['scope'])
-        self.assertIn('without their authorization', grant['scope'])
-        self.assertIn('institutions, collaborators', grant['scope'])
+        self.assertIn('Only licensable rights controlled by the authorizing licensors', grant['scope'])
+        self.assertIn('other third-party rights', grant['scope'])
 
 
 if __name__ == '__main__':
