@@ -1,81 +1,63 @@
-# Container build and release plan
+# Docker environments
 
-Recipes stay in their existing working build contexts. This directory supplies one release map;
-the model release wrapper is distinct from the preserved historical rebuild recipe.
-The [current scientific manifest](../reproducibility/manifest.json) maps validated figure/model
-runtimes. [Container execution](../docs/CONTAINER_EXECUTION.md) records preprocessing identities.
-Immutable source OCI digests remain unrecovered; no arbitrary rebuild is claimed to match a SIF.
+Public release targets use the existing Docker Hub repositories and the software version:
 
-| Image role | Canonical recipe | Build context | Evidence / blocker |
-|---|---|---|---|
-| Preprocess | `preprocess/docker/basenji-preprocess/Dockerfile` | `preprocess/docker` | Includes sibling `basenji_minimal/`; building from the recipe directory alone misses COPY inputs. Missing bwa-mem2; floating scientific dependencies; two historical SIF hashes |
-| Model | `zero_shot/docker/Dockerfile.release` | `zero_shot/docker` | Requires verified immutable OCI counterpart of HPC-tested SIF; runtime preserves all 85 active versions; optional HDF5/test layers. Original Dockerfile unchanged; new build pending |
-| Plots | `plots/Dockerfile` | `plots` | Historical R4.3.3/Bioconductor smoke; packages/base not locked to immutable build artifacts; mixed Python/R figure chain |
-| Metadata acquisition | `preprocess/docker/geoquery/Dockerfile` | `preprocess/docker/geoquery` | Existing separate R/GEOquery tool; preserve while acquisition dependencies are reconciled; no automatic extra GHCR image |
+| Image | Purpose | Needed for ordinary prediction? |
+|---|---|---|
+| `scrumpis/enformer-pytorch:v0.2.0` | Plant inference, fine-tuning and Python evaluation | Yes |
+| `scrumpis/basenji-preprocess:v0.2.0` | Raw-read processing and TFRecord construction | No, when data are already processed |
+| `scrumpis/geoquery:v0.2.0` | Optional GEO metadata acquisition | No |
 
-Proposed names follow the actual Git remote owner, lowercased for OCI:
-`ghcr.io/scrumpis/phytoformer-preprocess`, `ghcr.io/scrumpis/phytoformer-model`,
-`ghcr.io/scrumpis/phytoformer-plots`. These are proposed release names, not claims that images exist.
-Use semantic version tags plus recorded immutable digests, with source commit, recipe hash, dependency
-inventory and validation report. Historical SIFs and new builds are separate artifact identities.
-Do not repoint a historical tag and call it the publication environment.
+[release-images.json](release-images.json) records immutable candidate bases and separately approved
+release sources. A candidate base is not proof of a validated release. No v0.2.0 image has been
+published or certified by this configuration. All recovered bases are Linux amd64; ARM64/Apple Silicon
+execution has not been tested. The model base is approximately 8 GB compressed; provide adequate disk
+(at least 30 GiB free is recommended for model build/test work) and CPU memory.
 
-[Manual candidate CI](../.github/workflows/container-candidates.yml) builds locally without credentials,
-registry write permission or push. Preprocessing/plot images build by explicit workflow dispatch;
-the large model build is an additional opt-in. No workflow was triggered here.
-Model CPU pytest uses the test target, not the frozen production SIF or ordinary PR checks. The unchanged
-historical SIF passed bounded CPU/H200 checks on supported HPC; candidate builds still need validation.
-Preprocess/plot floating upstream dependencies can still break their candidate builds.
+The existing recipes preserve their pinned runtime packages. They copy the local licensed Basenji
+sources and the already maintained reader patch, verify its identity, and include software notices.
+There is no mutable Basenji fork checkout. The original model Dockerfile is a historical rebuild
+reference; use `Dockerfile.release` through the commands below. Built runtimes and the original SIFs
+remain separate identities until tested. The optional `plots/Dockerfile` serves figure-preview work;
+it is not one of the three Docker Hub release roles or a certified replacement for manuscript R environments.
 
-Local candidate commands, **prepared and unexecuted here**:
+## Build and test without publishing
+
+From repository root, with Docker and Python 3 available:
 
 ```bash
-docker build -t phytoformer-preprocess:candidate -f preprocess/docker/basenji-preprocess/Dockerfile preprocess/docker
-MODEL_RUNTIME_IMAGE='image@sha256:<verified-64-hex-digest>' bash containers/build_model_candidate.sh test
-docker build -t phytoformer-plots:candidate -f plots/Dockerfile plots
+bash containers/build_model_candidate.sh test
+docker run --rm --network none --entrypoint python -e CUDA_VISIBLE_DEVICES= \
+  -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 -v "$PWD:/repo:ro" -w /repo \
+  phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider \
+  tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
 ```
 
-A publishing workflow is deliberately not enabled. Its approved future form should depend on successful
-build/CPU checks, an explicit protected release environment, minimal `packages: write` permission,
-version-tag validation, manifest-list/digest capture and container license/provenance review. Publish
-separate image roles; avoid automatic publication on every push. Add registry cache only once its
-location and permissions are approved. A source tag alone must not publish images in this preparation.
+The small-capacity inference fixture uses the standard Enformer library and production sequence/bin
+geometry. It does not replace loading the real checkpoint or validating manuscript results. The
+[installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset) documents real-checkpoint use.
+Full build commands and runtime boundaries are in [BUILDING.md](BUILDING.md).
 
-After a verified image has been published, workstations and HPC should use the **same OCI identity**.
-The following require `MODEL_IMAGE` to contain the reviewed full `ghcr.io/...@sha256:...` reference:
+## GitHub Actions and versioned publication
 
-```bash
-docker run --rm --gpus all --network none --entrypoint python \
-  -v "$PWD:/repo:ro" -w /repo "${MODEL_IMAGE:?set a verified immutable OCI reference}" \
-  zero_shot/run_zero_shot.py --help
+Ordinary PRs/pushes run source/release and portable integration checks. To enable the model CPU job,
+set `PHYTOFORMER_MODEL_CPU_CI=true` and, when needed, `PHYTOFORMER_MODEL_CPU_RUNNER` to a suitable runner
+label. Without that opt-in the job is explicitly skipped; no scientific CI pass is implied.
+The [candidate workflow](../.github/workflows/container-candidates.yml) manually builds preprocessing
+and metadata images, plus model/plots when selected. It has no login or image push.
 
-apptainer pull model.sif "docker://${MODEL_IMAGE:?set a verified immutable OCI reference}"
-sha256sum model.sif
-apptainer exec --nv --cleanenv --bind "$PWD:/repo:ro" --pwd /repo model.sif \
-  python zero_shot/run_zero_shot.py --help
-```
+After candidate validation, an independently authorized registry staging step must make reviewed
+candidate manifests available by digest in the corresponding existing Docker Hub repositories.
+Record those identities and actual validation evidence as `source_ref`/`validated` in the release map.
+Do not set these fields merely because a base tag was found or a recipe passed static checks.
 
-Record the locally produced SIF hash as well as the source OCI digest; conversion metadata can produce
-a different SIF file even for the same OCI source. Extend mounts explicitly for read-only data and a new
-writable output directory. Preprocessing/plots use the same pattern without GPU flags.
-No OCI pull/conversion/build or GPU command was run in this task.
-Detailed runtime/analysis/test targets, dependency roles and exact verification commands are in
-[build and verification commands](BUILDING.md). PyYAML 6.0.3 is
-a frozen production dependency; h5py is optional for the core model path, required by HDF5 workflows;
-pytest is test-only. Source CI's separate PyYAML 6.0.2 pin is not the scientific runtime.
+The [release workflow](../.github/workflows/dockerhub-release.yml) runs on a published GitHub release
+or manual dispatch. Before registry writes it repeats source tests and validates the approved image
+environments. Publishing also requires a protected `dockerhub-release` environment, approved-version
+and immutable-tag opt-ins, and Docker Hub Secrets. It reuses identical existing tags, refuses conflicts,
+and captures actual image digests in its job summary. Ordinary pushes never publish images; no workflow
+creates a tag or GitHub release. See the [release policy](../docs/RELEASE_POLICY.md).
 
-See [execution evidence](../docs/CONTAINER_EXECUTION.md), [testing](../docs/TESTING.md), and
-[release gate](../docs/PUBLIC_DISTRIBUTION.md).
-
-## Active inventory correction
-
-The former static inventory contained **93 entries**, not the 98 stated in older reports. Ten mismatches
-came from setuptools’ vendored dist-info: eight packages were not independently installed; packaging
-and importlib_metadata had different active versions. The corrected contract checks **85 active
-packages** and retains all 10 vendor records separately with their metadata paths and original versions.
-The paired constraints now describe the active environment. No package was installed, removed or upgraded.
-
-A fresh `check_release_runtime.py --imports` passes all 85 identities in the unchanged c10042… SIF
-with user-site packages disabled and no test overlay. Three regression tests protect active/vendor
-separation and fail-closed version checks. This resolves the inventory defect, **not** the missing
-OCI digest, unexecuted build, whole-image equivalence or full training validation.
+A container correction can use the next software patch version, e.g. v0.2.1, updating citation/release
+metadata and image bindings while leaving scientific code and artifacts unchanged. Never replace the
+old image tag or repoint its recorded digest. Use one semantic version scheme, not separate image counters.

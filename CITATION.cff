@@ -4,7 +4,9 @@ title: Phytoformer
 version: 0.2.0
 type: software
 authors:
-  - name: Phytoformer contributors
+  - family-names: Johnson
+    given-names: Nicholas A.
+    orcid: "https://orcid.org/0000-0001-7272-6474"
 repository-code: "https://github.com/Scrumpis/phytoformer"
 url: "https://github.com/Scrumpis/phytoformer"
 license: Apache-2.0

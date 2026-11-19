@@ -19,6 +19,16 @@ def validate(root):
                     if "uses" in step:
                         assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", step["uses"]), (
                             f"Unpinned action: {path}")
+        if path.name == "dockerhub-release.yml":
+            assert set(doc["on"]) == {"release", "workflow_dispatch"}, "Ordinary pushes must not publish images"
+            assert doc["on"]["release"]["types"] == ["published"]
+            assert doc["on"]["workflow_dispatch"]["inputs"]["publish"]["default"] == "false"
+            publication = doc["jobs"]["publish"]
+            assert publication["needs"] == "preflight" and publication["environment"] == "dockerhub-release"
+            for gate in ["PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION", "PHYTOFORMER_DOCKER_TAGS_IMMUTABLE"]:
+                assert gate in publication["if"], "Missing publication opt-in"
+        if path.name == "source-checks.yml":
+            assert "PHYTOFORMER_MODEL_CPU_CI" in doc["jobs"]["model-cpu"]["if"]
         checked.append(path.relative_to(root).as_posix())
     path = root / "CITATION.cff"
     cff = yaml.load(path.read_text(), Loader=yaml.BaseLoader)

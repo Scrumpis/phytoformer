@@ -1,79 +1,70 @@
-# Release-candidate container commands
+# Build and verify container candidates
 
-The unchanged historical SIF has passed bounded CPU/H200 checks. A new image is a separate candidate.
-The original `zero_shot/docker/Dockerfile` remains a rebuild reference, not an exact description of that
-SIF. Its missing pytest/h5py and PyYAML mismatch are reconciled by separating dependency roles:
+The [release map](release-images.json) pins existing Docker Hub bases by digest. The model SIF records
+`scrumpis/enformer-pytorch:0.2` as its origin; that tag's recovered digest is a candidate, not proof of
+whole-image/SIF equivalence. New runtime recipes do not install or upgrade scientific packages.
+The model build checks all 85 active package versions against the existing frozen contract.
 
-| Layer | Dependencies and verification |
-|---|---|
-| runtime | Immutable verified OCI counterpart of c10042…; no package installation; required 85 active package versions checked, including PyYAML 6.0.3 |
-| analysis | Optional h5py 3.12.1, installed without changing dependencies; needed for HDF5 preprocessing/audits, not the successful core model path |
-| test | pytest 7.4.0 and explicit test dependencies, reusing frozen versions where already present; production versions checked again |
-
-No numerical package is upgraded. The validated SIF is not changed. Frozen metadata is an expected
-version contract, not proof that an arbitrary OCI base equals the historical SIF. Supply its verified
-immutable source reference; there is deliberately no floating default. No build was run here.
+All three release recipes use repository root as the build context. The root `.dockerignore` sends
+only required recipes, maintained source/patch inputs and license notices; data, weights, fonts,
+scientific artwork and private evidence are excluded.
 
 ```bash
-export MODEL_RUNTIME_IMAGE='docker.io/scrumpis/enformer-pytorch@sha256:<verified-64-hex-digest>'
+# Model runtime; optional HDF5 and test tooling are separate targets.
 bash containers/build_model_candidate.sh runtime
 bash containers/build_model_candidate.sh test
 
-docker run --rm --network none --entrypoint python \
-  phytoformer-model-runtime:candidate -B /opt/phytoformer/check_release_runtime.py \
-  --expected /opt/phytoformer/frozen-runtime-packages.json --imports
+# Preprocessing: the local float32 clipping reader and GZIP writer are verified at build time.
+PREPROCESS_BASE=$(python3 -B tools/prepare_container_release.py --base-ref preprocess)
+docker build --platform linux/amd64 --build-arg "PREPROCESS_RUNTIME_IMAGE=$PREPROCESS_BASE" \
+  -f preprocess/docker/basenji-preprocess/Dockerfile -t phytoformer-preprocess:candidate .
 
-docker run --rm --network none --entrypoint python \
-  -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate \
-  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only -m 'not hpc'
+# Optional GEO metadata acquisition.
+GEOQUERY_BASE=$(python3 -B tools/prepare_container_release.py --base-ref metadata)
+docker build --platform linux/amd64 --build-arg "GEOQUERY_RUNTIME_IMAGE=$GEOQUERY_BASE" \
+  -f preprocess/docker/geoquery/Dockerfile -t phytoformer-metadata:candidate .
 ```
 
-Replace the placeholder with the actual digest before executing. Docker/Podman are unavailable here,
-and the matching OCI digest has not been recovered. The helper rejects a floating tag before any build.
-The optional CI model job requires this input and builds runtime/test targets without registry credentials
-or push. A test-image pass remains pending; the completed historical HPC profile is not repeated.
+Preprocessing checks the executed TensorFlow 2.19.0 / NumPy 2.1.3 environment and bwa-mem2 2.2.1, recovered
+from the unchanged manuscript preprocessing SIF. The patched reader is copied directly from
+`preprocess/scripts/basenji_data_read.py`, not duplicated or fetched from a fork. Its SHA-256 and the
+existing GZIP writer's SHA-256 must match before a build succeeds. Scientific files remain unchanged.
 
-For preprocessing/plots, existing build contexts remain unchanged. These recipes are still candidates
-with floating upstream packages and unresolved full-pipeline locks; no new validated image is asserted:
+The model runtime uses the 85 active versions in `zero_shot/docker/frozen-runtime-packages.json`.
+Its analysis target adds only h5py 3.12.1; the test target adds pinned pytest tools without dependency
+upgrades. Both recheck the frozen runtime. Source CI's PyYAML 6.0.2 and production PyYAML 6.0.3 remain
+separate. The 10 earlier inventory discrepancies were vendored metadata, not missing global packages.
+
+CLI checks use source mounted read-only and do not download models:
 
 ```bash
-docker build -t phytoformer-preprocess:candidate -f preprocess/docker/basenji-preprocess/Dockerfile preprocess/docker
-docker build -t phytoformer-plots:candidate -f plots/Dockerfile plots
-# Explicit unresolved preprocessing prerequisite:
-docker run --rm --entrypoint bash phytoformer-preprocess:candidate -lc 'command -v bwa-mem2'
+docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
+  phytoformer-model-runtime:candidate -B zero_shot/run_zero_shot.py --help
+docker run --rm --network none --entrypoint python3 -v "$PWD:/repo:ro" \
+  phytoformer-preprocess:candidate /repo/preprocess/scripts/filter_metadata.py --help
 ```
 
-The current recipe lacks bwa-mem2. Recover the executed aligner/version before changing that environment.
-The plots candidate installs Liberation Sans for the separate public plotting entry point; frozen builders
-retain external licensed fonts. No TTF/OTF program is sent in that build context. GEOquery remains an
-optional acquisition auxiliary; do not silently unify distinct R/Bioconductor versions.
-
-After approved OCI publication, convert the same immutable identity for HPC rather than inventing a new recipe:
+Docker build/runtime validation must run on a Docker-capable host or in the manual candidate workflow.
+Local SIF results do not certify these Docker builds. Source-only checks can run without Docker:
 
 ```bash
-: "${PHYTOFORMER_MODEL_OCI:?set reviewed image@sha256:digest}"
+python3 -B tools/prepare_container_release.py --validate-configuration
+python3 -B -m unittest discover -s tests/release_checks -v
+```
+
+After an image is published and verified, Docker and Apptainer can use the same immutable OCI identity:
+
+```bash
+: "${PHYTOFORMER_MODEL_OCI:?set the reviewed docker.io/image@sha256:digest}"
 : "${PHYTOFORMER_NEW_SIF:?set a new output filename}"
 test ! -e "$PHYTOFORMER_NEW_SIF"
 apptainer pull "$PHYTOFORMER_NEW_SIF" "docker://$PHYTOFORMER_MODEL_OCI"
 sha256sum "$PHYTOFORMER_NEW_SIF"
-apptainer inspect --json "$PHYTOFORMER_NEW_SIF"
-apptainer exec --cleanenv "$PHYTOFORMER_NEW_SIF" python -B /opt/phytoformer/check_release_runtime.py \
-  --expected /opt/phytoformer/frozen-runtime-packages.json --imports
+apptainer exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo "$PHYTOFORMER_NEW_SIF" \
+  python -B zero_shot/run_zero_shot.py --help
 ```
 
-These future commands are not uploads or authorization to publish. Store source commit/dirty-file review,
-OCI digest, SIF hash, package/license inventory and test receipts. A converted SIF may have different bytes;
-the old profile's checksum must not be silently repointed at it.
-
-## Active inventory correction
-
-The former static inventory contained **93 entries**, not the 98 stated in older reports. Ten mismatches
-came from setuptools’ vendored dist-info: eight packages were not independently installed; packaging
-and importlib_metadata had different active versions. The corrected contract checks **85 active
-packages** and retains all 10 vendor records separately with their metadata paths and original versions.
-The paired constraints now describe the active environment. No package was installed, removed or upgraded.
-
-A fresh `check_release_runtime.py --imports` passes all 85 identities in the unchanged c10042… SIF
-with user-site packages disabled and no test overlay. Three regression tests protect active/vendor
-separation and fail-closed version checks. This resolves the inventory defect, **not** the missing
-OCI digest, unexecuted build, whole-image equivalence or full training validation.
+Add `--nv` for Apptainer GPU use or `--gpus all` for Docker GPU use, with the documented host drivers.
+A converted SIF can have different bytes from the historical SIF; record its hash and source OCI digest
+separately. Never replace the recorded publication SIF identity. The manuscript R/font environment has
+additional requirements described in [container execution](../docs/CONTAINER_EXECUTION.md).

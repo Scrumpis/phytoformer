@@ -3,6 +3,10 @@ import copy
 import importlib.util
 import io
 import json
+import hashlib
+import os
+import subprocess
+import sys
 from pathlib import Path
 import tempfile
 import unittest
@@ -113,6 +117,60 @@ class ContainerReleaseTests(unittest.TestCase):
                 release.citation_ready(path, 'v0.2.0')
             path.write_text('version: 0.2.0\nauthors:\n  - family-names: Fixture\n    given-names: Example\n')
             release.citation_ready(path, 'v0.2.0')
+
+    def test_recovered_bases_are_immutable_and_have_complete_build_contexts(self):
+        document = json.loads((ROOT/'containers/release-images.json').read_text())
+        self.assertEqual(release.validate_configuration(document), document['version'])
+        for role in release.TARGETS:
+            self.assertRegex(release.candidate_base(document, role), r'^docker\.io/scrumpis/.+@sha256:[0-9a-f]{64}$')
+        for value in ['docker.io/scrumpis/enformer-pytorch:latest', 'docker.io/other/model@sha256:'+SHA]:
+            document['images']['model']['base_ref'] = value
+            with self.assertRaises(ValueError):
+                release.candidate_base(document, 'model')
+
+    def test_preprocess_build_applies_the_executed_local_reader_and_gzip_writer(self):
+        recipe = (ROOT/'preprocess/docker/basenji-preprocess/Dockerfile').read_text()
+        reader = ROOT/'preprocess/scripts/basenji_data_read.py'
+        writer = ROOT/'preprocess/docker/basenji_minimal/basenji_data_write.py'
+        self.assertEqual(hashlib.sha256(reader.read_bytes()).hexdigest(), '13a5cb28a3a301bcaf15fd6578734ad34832d8991ee08550e925bacbfbd10982')
+        self.assertEqual(hashlib.sha256(writer.read_bytes()).hexdigest(), 'd6c6ec3583526d1df7e1078ecd5ba68fc77ecc7501655a9cf8652292efec60bc')
+        self.assertLess(recipe.index('COPY preprocess/docker/basenji_minimal/'), recipe.index('COPY preprocess/scripts/basenji_data_read.py'))
+        self.assertIn('13a5cb28a3a301bcaf15fd6578734ad34832d8991ee08550e925bacbfbd10982', recipe)
+        self.assertNotIn('git clone', recipe)
+        self.assertNotIn('pip install', recipe)
+
+    def test_model_builder_uses_root_context_and_never_pushes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            binary = Path(folder)/'docker'
+            binary.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            binary.chmod(0o755)
+            env = dict(os.environ, PATH=folder+os.pathsep+os.environ['PATH'])
+            env.pop('MODEL_RUNTIME_IMAGE', None)
+            result = subprocess.run(['bash', str(ROOT/'containers/build_model_candidate.sh'), 'test'],
+                                    env=env, capture_output=True, text=True, check=True)
+            args = result.stdout.splitlines()
+            self.assertEqual(args[0], 'build')
+            self.assertEqual(args[-1], str(ROOT))
+            self.assertIn('MODEL_RUNTIME_IMAGE='+release.candidate_base(json.loads((ROOT/'containers/release-images.json').read_text()), 'model'), args)
+            self.assertNotIn('push', args)
+
+    def test_inspection_flags_cannot_turn_into_publication(self):
+        result = subprocess.run([sys.executable, '-B', str(ROOT/'tools/prepare_container_release.py'),
+                                 '--publish', '--base-ref', 'model'], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('Inspection flags cannot', result.stderr)
+
+    def test_container_fixes_can_use_the_next_semantic_patch(self):
+        document = bindings(); document['version'] = 'v0.2.1'
+        rows = release.plan(document, 'v0.2.1')
+        self.assertTrue(all(row['target'].endswith(':v0.2.1') for row in rows))
+
+    def test_build_context_omits_research_payloads_and_keeps_required_notices(self):
+        ignore = (ROOT/'.dockerignore').read_text().splitlines()
+        self.assertIn('**', ignore)
+        for name in ['!LICENSE', '!NOTICE', '!docs/licenses/enformer-pytorch-MIT.txt', '!preprocess/scripts/basenji_data_read.py']:
+            self.assertIn(name, ignore)
+        self.assertFalse(any(line.startswith('!') and any(word in line for word in ['.pth', '.tfr', '.ttf', 'archive/', 'PRIVATE_QC']) for line in ignore))
 
 
 if __name__ == '__main__':

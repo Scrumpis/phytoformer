@@ -19,8 +19,8 @@ These are approval requirements, not archive metadata or evidence of completed a
 - Preserve third-party licenses, attribution, provider terms and licensed-font requirements.
   Project-controlled software uses Apache-2.0; project-controlled checkpoint adaptations,
   processed-data compilation and metadata use CC BY 4.0. Neither grant relicenses third-party material.
-- Finalize actual software/data creators, funding and citation metadata.
-  The collective `Phytoformer contributors` placeholder must be resolved before software publication.
+- Keep software/data creators, funding and citation metadata accurate. `CITATION.cff` records the
+  approved software creator; add a software DOI only after the archival release actually assigns it.
 - Review historical disclosure and source/package exclusions. Preserve private backups and original science.
 - Supply usable, validated environments and actual immutable image identities. Existing recipes are
   candidates; rebuilding one does not establish equivalence with a frozen SIF.
@@ -57,8 +57,9 @@ is required; it would override CFF metadata in Zenodo's integration.
 `scrumpis/enformer-pytorch:v0.2.0`. Unresolved identities/validation fields are intentional fail-closed
 release gates. Recover the exact scientific runtime and preprocessing prerequisites before approval.
 
-The [manual workflow](../.github/workflows/dockerhub-release.yml) defaults to offline checks and
-performs no build. Fill each source with a validated immutable digest in the same Docker Hub repository.
+The [release workflow](../.github/workflows/dockerhub-release.yml) runs on a published release or
+manual dispatch. It validates reviewed image environments before publishing; manual dispatch defaults
+to validation without registry writes. It does not rebuild published release images. Fill each source with a validated immutable digest in the same Docker Hub repository.
 Reuse an existing identical version tag; conflicting version tags must never be overwritten.
 Before publication, configure required reviewers on `dockerhub-release`, restrict it to reviewed tags,
 set Docker Hub immutable version tags, and coordinate other publishers. An environment name alone
@@ -71,6 +72,10 @@ digests. It promotes manifests without rebuilding packages or writing `latest` a
 immutability closes the check/write race. Authentication/network failures must not be treated as missing
 tags. Stop on partial failure; inspect registry state before retrying, without automatic rollback/deletion.
 Validate real promotion behavior with separately approved candidates before the release operation.
+Published-release events still require the approved-version variable, immutable-tag acknowledgement
+and protected-environment approval. Ordinary branch pushes never publish images. Actual resulting
+digests are captured in the publishing job summary. A container-only fix can use the next semantic
+patch version with unchanged scientific code; keep citation/release metadata and image tags aligned.
 
 See [immutable tags](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/)
 and [manifest promotion](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/).

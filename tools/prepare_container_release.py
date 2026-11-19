@@ -49,6 +49,33 @@ def plan(document, version):
     return rows
 
 
+def candidate_base(document, role):
+    row = document['images'][role]
+    match = SOURCE.fullmatch(row.get('base_ref') or '')
+    if not match or match.group(1) != TARGETS[role]:
+        raise ValueError('Candidate base must be immutable and in the reviewed Docker Hub repository')
+    return row['base_ref']
+
+
+def validate_configuration(document, root=ROOT):
+    if not re.fullmatch(r'v\d+\.\d+\.\d+', document.get('version', '')):
+        raise ValueError('Expected semantic release version')
+    if set(document.get('images', {})) != set(TARGETS):
+        raise ValueError('Exactly the three manuscript image roles are required')
+    cff = re.search(r'^version:\s*([^\s]+)', (root/'CITATION.cff').read_text(), re.MULTILINE)
+    if not cff or document['version'] != 'v'+cff.group(1):
+        raise ValueError('Image version must match CITATION.cff')
+    for role, target in TARGETS.items():
+        row = document['images'][role]
+        if row.get('target_repository') != target or row.get('build_context') != '.':
+            raise ValueError('Unexpected repository or build context')
+        recipe = Path(row['recipe'])
+        if recipe.is_absolute() or '..' in recipe.parts or not (root/recipe).is_file():
+            raise ValueError('Missing or unsafe recipe path')
+        candidate_base(document, role)
+    return document['version']
+
+
 def citation_ready(path, version):
     text = Path(path).read_text()
     match = re.search(r'^version:\s*[\"\']?([^\"\'\s]+)', text, re.MULTILINE)
@@ -126,12 +153,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bindings', type=Path, default=ROOT/'containers/release-images.json')
     parser.add_argument('--version', default='v0.2.0')
+    parser.add_argument('--base-ref', choices=list(TARGETS), help='Print a reviewed candidate base without publication or network access')
+    parser.add_argument('--validate-configuration', action='store_true', help='Validate offline container configuration without requiring release approval')
+    parser.add_argument('--source-ref', choices=list(TARGETS), help='Print an approved release source digest after strict preflight')
     parser.add_argument('--publish', action='store_true')
     parser.add_argument('--expected-sha')
     args = parser.parse_args()
     try:
         document = json.loads(args.bindings.read_text())
+        if args.publish and (args.base_ref or args.validate_configuration or args.source_ref):
+            raise ValueError('Inspection flags cannot be combined with publication')
+        if args.base_ref:
+            print(candidate_base(document, args.base_ref)); return
+        if args.validate_configuration:
+            print('PASS: offline container configuration '+validate_configuration(document)); return
         rows = plan(document, args.version)
+        if args.source_ref:
+            print(next(row['source'] for row in rows if row['role'] == args.source_ref)); return
         citation_ready(ROOT/'CITATION.cff', args.version)
         if args.publish:
             publication_guard(args.version, args.expected_sha, os.environ)

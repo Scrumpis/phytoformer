@@ -8,9 +8,14 @@ on:
         type: boolean
         default: false
       model_runtime_image:
-        description: 'Verified OCI counterpart of the HPC-tested runtime, as image@sha256:digest'
+        description: 'Optional immutable model base override; defaults to reviewed candidate binding'
         type: string
         required: false
+
+      build_plots:
+        description: 'Also build the optional figure-preview environment'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -18,7 +23,7 @@ permissions:
 jobs:
   model:
     if: ${{ inputs.build_model }}
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.PHYTOFORMER_MODEL_CPU_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -35,7 +40,7 @@ jobs:
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/zero_shot/run_zero_shot.py --help
           docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" phytoformer-model-runtime:candidate /repo/finetune/finetune_enformer.py --help
       - name: Scientific CPU contracts in the candidate runtime
-        run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility -m 'not hpc'
+        run: docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -44,14 +49,11 @@ jobs:
       matrix:
         include:
           - image: preprocess
-            context: preprocess/docker
+            context: .
             file: preprocess/docker/basenji-preprocess/Dockerfile
           - image: metadata
-            context: preprocess/docker/geoquery
+            context: .
             file: preprocess/docker/geoquery/Dockerfile
-          - image: plots
-            context: plots
-            file: plots/Dockerfile
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -61,7 +63,13 @@ jobs:
           IMAGE: ${{ matrix.image }}
           CONTEXT: ${{ matrix.context }}
           RECIPE: ${{ matrix.file }}
-        run: docker build --tag "phytoformer-${IMAGE}:candidate" --file "$RECIPE" "$CONTEXT"
+        run: |
+          case "$IMAGE" in
+            preprocess) ARGUMENT=PREPROCESS_RUNTIME_IMAGE; ROLE=preprocess ;;
+            metadata) ARGUMENT=GEOQUERY_RUNTIME_IMAGE; ROLE=metadata ;;
+          esac
+          BASE=$(python3 -B tools/prepare_container_release.py --base-ref "$ROLE")
+          docker build --platform linux/amd64 --build-arg "$ARGUMENT=$BASE" --tag "phytoformer-${IMAGE}:candidate" --file "$RECIPE" "$CONTEXT"
       - name: Candidate environment sanity
         env:
           IMAGE: ${{ matrix.image }}
@@ -72,9 +80,19 @@ jobs:
               docker run --rm --entrypoint python3 -v "$PWD:/repo:ro" phytoformer-preprocess:candidate /repo/preprocess/scripts/filter_metadata.py --help
               ;;
             metadata)
-              docker run --rm --entrypoint Rscript phytoformer-metadata:candidate -e 'stopifnot(requireNamespace("GEOquery", quietly=TRUE), requireNamespace("optparse", quietly=TRUE), requireNamespace("readr", quietly=TRUE))'
-              ;;
-            plots)
-              docker run --rm --entrypoint Rscript phytoformer-plots:candidate -e 'stopifnot(requireNamespace("rtracklayer", quietly=TRUE), requireNamespace("Rsamtools", quietly=TRUE))'
+              docker run --rm --network none --entrypoint Rscript -v "$PWD:/repo:ro" phytoformer-metadata:candidate /repo/preprocess/scripts/GEO_metadata.R --help
               ;;
           esac
+
+  plots:
+    if: ${{ inputs.build_plots }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build optional preview environment without publication
+        run: |
+          docker build --platform linux/amd64 --tag phytoformer-plots:candidate -f plots/Dockerfile plots
+          docker run --rm --entrypoint Rscript phytoformer-plots:candidate -e 'stopifnot(requireNamespace("rtracklayer", quietly=TRUE), requireNamespace("Rsamtools", quietly=TRUE))'

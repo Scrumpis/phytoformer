@@ -31,16 +31,19 @@ The v0.2.0 [Arabidopsis model/data record](https://doi.org/10.5281/zenodo.203887
 See [model/data installation](docs/INSTALLATION.md#arabidopsis-model-and-dataset) for filenames,
 checksums and extraction instructions. Record access and a compatible runtime are required.
 
+[Docker images and usage](containers/README.md): `scrumpis/enformer-pytorch:v0.2.0` for prediction/training,
+`scrumpis/basenji-preprocess:v0.2.0` for raw-data processing, and optional `scrumpis/geoquery:v0.2.0`
+for metadata acquisition. The container guide identifies release validation and platform support.
+
 ## Quick start
 
 With a genome and compatible checkpoint, start at [prediction](zero_shot/README.md);
-preprocessing is not required. To inspect the interface without loading weights or requiring a GPU,
-set `MODEL_SIF` to the identified model environment:
+preprocessing is not required. Once the versioned model image is available, inspect the interface
+without loading weights or requiring a GPU:
 
 ```bash
-export MODEL_SIF=/path/to/verified-model.sif
-singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
-  "$MODEL_SIF" python zero_shot/run_zero_shot.py --help
+docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
+  scrumpis/enformer-pytorch:v0.2.0 -B zero_shot/run_zero_shot.py --help
 ```
 
 This checks CLI startup; it is not an inference demonstration. The prediction guide gives the

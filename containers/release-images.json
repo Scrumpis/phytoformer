@@ -1,6 +1,6 @@
 {
   "version": "v0.2.0",
-  "status": "Preparation only: no image identity or validation is invented",
+  "status": "Candidate bases are identified; only actual validated release digests may be promoted.",
   "images": {
     "preprocess": {
       "target_repository": "scrumpis/basenji-preprocess",
@@ -8,7 +8,9 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "Recover executed bwa-mem2 version and immutable base/dependency identities; build and validate before approving a digest."
+      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "base_ref": "docker.io/scrumpis/basenji-preprocess@sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508",
+      "build_context": "."
     },
     "metadata": {
       "target_repository": "scrumpis/geoquery",
@@ -16,7 +18,9 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "Existing recipe is separate R/GEOquery acquisition environment; actual candidate digest/build/smoke evidence required."
+      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "base_ref": "docker.io/scrumpis/geoquery@sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a",
+      "build_context": "."
     },
     "model": {
       "target_repository": "scrumpis/enformer-pytorch",
@@ -24,7 +28,9 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "No verified OCI counterpart of the c10042... SIF has been recovered; do not replace its scientific dependencies or pretend a new recipe is the frozen runtime."
+      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "base_ref": "docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6",
+      "build_context": "."
     }
   }
 }

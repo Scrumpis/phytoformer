@@ -20,6 +20,24 @@ see the dated evidence in the execution guide. A public, immutable image acquisi
 contract is not yet verified. Stop at that boundary if you do not have the documented runtime.
 Do not solve it by installing an unrelated host environment.
 
+## Docker on a workstation
+
+The [container guide](../containers/README.md) lists the three v0.2.0 image targets and their validation
+status. Use the published `scrumpis/enformer-pytorch:v0.2.0` for inference/fine-tuning once available;
+preprocessing and optional GEO metadata acquisition have separate images. Linux amd64 is the supported
+candidate platform; Apple Silicon/ARM64 execution is unverified. Docker needs no local Python environment.
+
+```bash
+export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch:v0.2.0
+docker pull --platform linux/amd64 "$PHYTOFORMER_MODEL_IMAGE"
+docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
+  "$PHYTOFORMER_MODEL_IMAGE" -B zero_shot/run_zero_shot.py --help
+```
+
+Prefer the verified immutable digest recorded for a release when repeating an experiment. A tag alone
+is not evidence of a validated image. For candidate builds see [BUILDING.md](../containers/BUILDING.md).
+For HPC execution, use the separately identified SIF below or a validated OCI-to-SIF conversion.
+
 Set paths for your installation, outside the Git checkout:
 
 ```bash
@@ -90,7 +108,11 @@ export CHECKPOINT_DIR="$PWD"
 Inference accepts `athaliana_176.pth` directly; it has no required basename. For a bounded CPU run,
 provide a 196,608-bp FASTA context named `example.fa`, the complete pinned upstream snapshot
 ([identities](MODEL_PROVENANCE.md)), and the verified model environment. Set `GENOMES` to the FASTA's
-parent, `BASE_MODEL` to that snapshot and `RUN_OUTPUT` to a fresh writable directory. From the checkout:
+parent, `BASE_MODEL` to that snapshot and `RUN_OUTPUT` to a fresh writable directory.
+The upstream snapshot consists of [config.json](https://huggingface.co/EleutherAI/enformer-official-rough/resolve/affe5713ae9017460706a44108289b13c5fee16c/config.json)
+and [pytorch_model.bin](https://huggingface.co/EleutherAI/enformer-official-rough/resolve/affe5713ae9017460706a44108289b13c5fee16c/pytorch_model.bin);
+download both into `BASE_MODEL` and verify the identities in the provenance guide. These are separate
+from the Arabidopsis checkpoint. From the checkout:
 
 ```bash
 singularity exec --containall --cleanenv --no-home \
@@ -101,6 +123,25 @@ singularity exec --containall --cleanenv --no-home \
   --checkpoint /checkpoints/athaliana_176.pth --base-model /base \
   --outdir /outputs/predictions --device cpu --dtype fp32 --batch-windows 1
 ```
+
+With Docker and the same `PHYTOFORMER_DATA`, `CHECKPOINT_DIR`, `GENOMES`, `BASE_MODEL` and
+fresh `RUN_OUTPUT` directories, the equivalent CPU command is:
+
+```bash
+docker run --rm --platform linux/amd64 --network none --entrypoint python \
+  --user "$(id -u):$(id -g)" -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
+  -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2 \
+  -v "$PWD:/repo:ro" -v "$PHYTOFORMER_DATA:/data:ro" -v "$CHECKPOINT_DIR:/checkpoints:ro" \
+  -v "$GENOMES:/genomes:ro" -v "$BASE_MODEL:/base:ro" -v "$RUN_OUTPUT:/outputs" -w /repo \
+  "$PHYTOFORMER_MODEL_IMAGE" -B zero_shot/run_zero_shot.py \
+  --targets /data/datasets/athaliana/targets.txt --fasta /genomes/example.fa \
+  --checkpoint /checkpoints/athaliana_176.pth --base-model /base \
+  --outdir /outputs/predictions --device cpu --dtype fp32 --batch-windows 1
+```
+
+GPU inference additionally needs NVIDIA Container Toolkit/compatible drivers and `--gpus all`; select
+device/precision using the prediction CLI. The CPU example needs no GPU. These commands use the same
+maintained inference implementation; Docker image execution must pass the release validation separately.
 
 The input and coordinate conventions are documented in [prediction](../zero_shot/README.md).
 This command uses the maintained interface; your own FASTA is not the previously validated reviewer sequence.

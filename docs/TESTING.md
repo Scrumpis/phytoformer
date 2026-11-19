@@ -32,9 +32,14 @@ When that test image is available:
 
 ```bash
 docker run --rm --network none --entrypoint python \
+  -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 \
   -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate \
-  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility -m 'not hpc'
+  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
 ```
+
+`tests/container/` adds a small standard-Enformer CPU forward fixture using the full sequence/bin
+geometry; it does not load or validate the manuscript checkpoint. The [container guide](../containers/README.md)
+explains the opt-in PR CPU job and its runner storage requirements.
 
 The retained scientific tests cover split/input overlap, sequence encoding, terminal geometry and
 BigWig merging, nonfinite data, RC/TTA, target identity, activation, strict loading, accumulation,
