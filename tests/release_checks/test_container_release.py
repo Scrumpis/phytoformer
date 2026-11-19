@@ -24,7 +24,7 @@ OTHER = 'b'*64
 def bindings():
     return {'version': 'v0.2.0', 'images': {
         role: {'target_repository': repo, 'source_ref': f'docker.io/{repo}@sha256:{SHA}',
-               'validated': True, 'validation_evidence': 'fixture: actual image tests reviewed'}
+               'validated': True, 'validation_evidence': 'fixture: actual image tests reviewed', 'source_commit': 'c'*40}
         for role, repo in release.TARGETS.items()}}
 
 
@@ -56,6 +56,7 @@ class ContainerReleaseTests(unittest.TestCase):
     def test_publishing_requires_approved_repository_tag_and_immutability(self):
         env = {'GITHUB_REPOSITORY': 'Scrumpis/phytoformer', 'GITHUB_REF': 'refs/tags/v0.2.0',
                'PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION': 'v0.2.0',
+               'PHYTOFORMER_DOCKER_RELEASE_APPROVED_SHA': 'a'*40,
                'PHYTOFORMER_DOCKER_TAGS_IMMUTABLE': 'true'}
         release.publication_guard('v0.2.0', 'a'*40, env)
         for key in env:
@@ -201,6 +202,153 @@ class ContainerReleaseTests(unittest.TestCase):
         document = bindings(); document['version'] = 'v0.2.1'
         rows = release.plan(document, 'v0.2.1')
         self.assertTrue(all(row['target'].endswith(':v0.2.1') for row in rows))
+
+    def test_only_explicit_staging_repository_and_exact_source_commit_are_accepted(self):
+        document = bindings(); document['staging_repository'] = 'scrumpis/private-fixture'
+        for row in document['images'].values():
+            row['source_ref'] = 'docker.io/scrumpis/private-fixture@sha256:'+SHA
+        self.assertEqual(len(release.plan(document, 'v0.2.0')), 3)
+        document['staging_repository'] = 'scrumpis/other-fixture'
+        with self.assertRaisesRegex(ValueError, 'approved Docker Hub staging'):
+            release.plan(document, 'v0.2.0')
+        document = bindings(); document['images']['model']['source_commit'] = None
+        with self.assertRaisesRegex(ValueError, 'source_commit'):
+            release.plan(document, 'v0.2.0')
+
+    def candidate_environment(self):
+        return {'GITHUB_REPOSITORY': 'Scrumpis/phytoformer', 'GITHUB_SHA': 'c'*40,
+                'GITHUB_RUN_ID': '123', 'GITHUB_RUN_ATTEMPT': '1',
+                'PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA': 'c'*40,
+                'PHYTOFORMER_DOCKER_STAGING_REPOSITORY': 'scrumpis/private-fixture'}
+
+    def local_candidate(self):
+        return {'Id': 'sha256:'+OTHER, 'Os': 'linux', 'Architecture': 'amd64',
+                'Config': {'Labels': {'org.opencontainers.image.revision': 'c'*40}}}
+
+    def test_preserve_uploads_the_tested_local_config_without_building(self):
+        execute = mock.Mock()
+        payload = json.dumps({'config': {'digest': 'sha256:'+OTHER}}).encode()
+        with mock.patch.dict(os.environ, self.candidate_environment(), clear=True), \
+             mock.patch.object(release, 'source_guard'), mock.patch.object(release, 'private_staging'), \
+             mock.patch.object(release.subprocess, 'check_output', return_value=json.dumps(self.local_candidate())), \
+             mock.patch.object(release.subprocess, 'run', execute), \
+             mock.patch.object(release, 'manifest_digest', side_effect=[None, 'sha256:'+SHA]), \
+             mock.patch.object(release, 'registry_manifest', return_value=('sha256:'+SHA, payload)):
+            record = release.preserve_candidate('model', 'c'*40)
+        self.assertEqual(record['source_ref'], 'docker.io/scrumpis/private-fixture@sha256:'+SHA)
+        self.assertEqual(record['source_commit'], 'c'*40)
+        self.assertEqual(record['image_config_digest'], 'sha256:'+OTHER)
+        self.assertTrue(record['validated'])
+        self.assertEqual([call.args[0][1] for call in execute.call_args_list], ['tag', 'push'])
+        self.assertIn('candidate-model-'+('c'*40)+'-123-1', execute.call_args_list[0].args[0][-1])
+
+    def test_preserve_requires_explicit_commit_approval_and_private_destination(self):
+        env = self.candidate_environment(); env['PHYTOFORMER_DOCKER_CANDIDATE_APPROVED_SHA'] = 'd'*40
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(release, 'source_guard'), \
+             mock.patch.object(release.subprocess, 'run') as execute:
+            with self.assertRaisesRegex(ValueError, 'owner-approved'):
+                release.preserve_candidate('model', 'c'*40)
+            execute.assert_not_called()
+        for visibility in [False, None]:
+            auth = mock.MagicMock(); auth.__enter__.return_value = io.BytesIO(b'{"access_token":"fixture"}')
+            metadata = mock.MagicMock(); metadata.__enter__.return_value = io.BytesIO(json.dumps(
+                {'namespace': 'scrumpis', 'name': 'private-fixture', 'is_private': visibility}).encode())
+            with mock.patch.dict(os.environ, {'DOCKERHUB_USERNAME':'fixture','DOCKERHUB_TOKEN':'fixture'}, clear=True), \
+                 mock.patch.object(release.urllib.request, 'urlopen', side_effect=[auth, metadata]):
+                with self.assertRaisesRegex(ValueError, 'not verified private'):
+                    release.private_staging('scrumpis/private-fixture')
+
+    def test_private_repository_metadata_must_match_the_selected_destination(self):
+        auth = mock.MagicMock(); auth.__enter__.return_value = io.BytesIO(b'{"access_token":"fixture"}')
+        metadata = mock.MagicMock(); metadata.__enter__.return_value = io.BytesIO(
+            b'{"namespace":"scrumpis","name":"private-fixture","is_private":true}')
+        with mock.patch.dict(os.environ, {'DOCKERHUB_USERNAME':'fixture','DOCKERHUB_TOKEN':'fixture'}, clear=True), \
+             mock.patch.object(release.urllib.request, 'urlopen', side_effect=[auth, metadata]) as request:
+            release.private_staging('scrumpis/private-fixture')
+            self.assertEqual(request.call_args_list[-1].args[0].get_method(), 'GET')
+
+    def test_preserve_rejects_existing_candidate_tag_and_wrong_image_identity(self):
+        with mock.patch.dict(os.environ, self.candidate_environment(), clear=True), \
+             mock.patch.object(release, 'source_guard'), mock.patch.object(release, 'private_staging'), \
+             mock.patch.object(release.subprocess, 'check_output', return_value=json.dumps(self.local_candidate())), \
+             mock.patch.object(release.subprocess, 'run') as execute, \
+             mock.patch.object(release, 'manifest_digest', return_value='sha256:'+SHA):
+            with self.assertRaisesRegex(ValueError, 'already exists'):
+                release.preserve_candidate('model', 'c'*40)
+            execute.assert_not_called()
+        local = self.local_candidate(); local['Config']['Labels']['org.opencontainers.image.revision'] = 'd'*40
+        with mock.patch.dict(os.environ, self.candidate_environment(), clear=True), \
+             mock.patch.object(release, 'source_guard'), mock.patch.object(release, 'private_staging'), \
+             mock.patch.object(release.subprocess, 'check_output', return_value=json.dumps(local)), \
+             mock.patch.object(release.subprocess, 'run') as execute:
+            with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+                release.preserve_candidate('model', 'c'*40)
+            execute.assert_not_called()
+
+    def test_preserve_does_not_approve_changed_registry_config(self):
+        with mock.patch.dict(os.environ, self.candidate_environment(), clear=True), \
+             mock.patch.object(release, 'source_guard'), mock.patch.object(release, 'private_staging'), \
+             mock.patch.object(release.subprocess, 'check_output', return_value=json.dumps(self.local_candidate())), \
+             mock.patch.object(release.subprocess, 'run'), \
+             mock.patch.object(release, 'manifest_digest', side_effect=[None, 'sha256:'+SHA]), \
+             mock.patch.object(release, 'registry_manifest', return_value=('sha256:'+SHA, b'{"config":{"digest":"wrong"}}')):
+            with self.assertRaisesRegex(ValueError, 'differs from the tested'):
+                release.preserve_candidate('model', 'c'*40)
+
+    def test_release_must_preserve_validated_source_bytes_except_digest_bindings(self):
+        rows = release.plan(bindings(), 'v0.2.0')
+        with mock.patch.object(release.subprocess, 'run') as command, \
+             mock.patch.object(release.subprocess, 'check_output', return_value=''):
+            release.source_payload_guard(rows)
+            self.assertEqual(command.call_args.args[0][:3], ['git', 'merge-base', '--is-ancestor'])
+        with mock.patch.object(release.subprocess, 'run'), \
+             mock.patch.object(release.subprocess, 'check_output', return_value='zero_shot/run_zero_shot.py\n'):
+            with self.assertRaisesRegex(ValueError, 'differs from validated candidate'):
+                release.source_payload_guard(rows)
+
+    def test_real_git_source_check_allows_only_the_reviewed_binding_update(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            def git(*args):
+                return subprocess.check_output(['git', '-c', 'user.name=Fixture',
+                    '-c', 'user.email=fixture@example.invalid', '-c', 'commit.gpgsign=false',
+                    '-c', 'core.hooksPath=/dev/null', *args], cwd=path, text=True).strip()
+            git('init', '-q', '--initial-branch=main')
+            (path/'containers').mkdir()
+            (path/'containers/release-images.json').write_text('{}\n')
+            (path/'source.py').write_text('original = True\n')
+            git('add', '--', 'containers/release-images.json', 'source.py')
+            git('commit', '-q', '-m', 'fixture source')
+            source = git('rev-parse', 'HEAD')
+            (path/'containers/release-images.json').write_text('{"verified_binding": true}\n')
+            git('add', '--', 'containers/release-images.json')
+            git('commit', '-q', '-m', 'fixture bindings')
+            with mock.patch.object(release, 'ROOT', path):
+                release.source_guard(git('rev-parse', 'HEAD'))
+                release.source_payload_guard([{'source_commit': source}])
+                (path/'untracked.txt').write_text('fixture\n')
+                with self.assertRaisesRegex(ValueError, 'clean checkout'):
+                    release.source_guard(git('rev-parse', 'HEAD'))
+                (path/'untracked.txt').unlink()
+                (path/'source.py').write_text('original = False\n')
+                git('add', '--', 'source.py')
+                git('commit', '-q', '-m', 'fixture source change')
+                with self.assertRaisesRegex(ValueError, 'differs from validated candidate'):
+                    release.source_payload_guard([{'source_commit': source}])
+
+    def test_registry_manifest_body_must_match_its_header_digest(self):
+        payload = b'{"config":{"digest":"fixture"}}'
+        checksum = 'sha256:'+hashlib.sha256(payload).hexdigest()
+        for raw in [payload, payload+b'altered']:
+            auth = mock.MagicMock(); auth.__enter__.return_value = io.BytesIO(b'{"token":"fixture"}')
+            response = mock.MagicMock(); response.__enter__.return_value.headers = {'Docker-Content-Digest':checksum}
+            response.__enter__.return_value.read.return_value = raw
+            with mock.patch.object(release.urllib.request, 'urlopen', side_effect=[auth, response]):
+                if raw == payload:
+                    self.assertEqual(release.registry_manifest('scrumpis/private-fixture', checksum, body=True), (checksum, payload))
+                else:
+                    with self.assertRaisesRegex(ValueError, 'bytes do not match'):
+                        release.registry_manifest('scrumpis/private-fixture', checksum, body=True)
 
     def test_build_context_omits_research_payloads_and_keeps_required_notices(self):
         ignore = (ROOT/'.dockerignore').read_text().splitlines()

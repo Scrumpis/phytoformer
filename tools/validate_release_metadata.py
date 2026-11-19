@@ -20,13 +20,24 @@ def validate(root):
                         assert re.fullmatch(r"[^@]+@[0-9a-f]{40}", step["uses"]), (
                             f"Unpinned action: {path}")
         if path.name == "dockerhub-release.yml":
-            assert set(doc["on"]) == {"release", "workflow_dispatch"}, "Ordinary pushes must not publish images"
-            assert doc["on"]["release"]["types"] == ["published"]
+            assert set(doc["on"]) == {"workflow_dispatch"}, "Pushes and release events must not publish images"
             assert doc["on"]["workflow_dispatch"]["inputs"]["publish"]["default"] == "false"
+            release_commands = "\n".join(step.get("run", "") for job in doc["jobs"].values() for step in job.get("steps", []))
+            assert "docker build" not in release_commands and "build_model_candidate.sh" not in release_commands, "Promotion must not rebuild images"
             publication = doc["jobs"]["publish"]
             assert publication["needs"] == "preflight" and publication["environment"] == "dockerhub-release"
-            for gate in ["PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION", "PHYTOFORMER_DOCKER_TAGS_IMMUTABLE"]:
-                assert gate in publication["if"], "Missing publication opt-in"
+            assert publication["if"] == "${{ inputs.publish }}"
+            final_env = publication["steps"][-1]["env"]
+            for gate in ["PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION", "PHYTOFORMER_DOCKER_RELEASE_APPROVED_SHA", "PHYTOFORMER_DOCKER_TAGS_IMMUTABLE"]:
+                assert gate in final_env, "Missing helper publication opt-in"
+        if path.name == "container-candidates.yml":
+            assert doc["on"]["workflow_dispatch"]["inputs"]["preserve_candidates"]["default"] == "false"
+            for key in ["model", "build"]:
+                job = doc["jobs"][key]
+                assert job["environment"] == "dockerhub-release"
+                preservation = job["steps"][-1]
+                assert preservation["if"] == "${{ inputs.preserve_candidates }}"
+                assert "--preserve-candidate" in preservation["run"]
         if path.name == "source-checks.yml":
             assert "PHYTOFORMER_MODEL_CPU_CI" in doc["jobs"]["model-cpu"]["if"]
         checked.append(path.relative_to(root).as_posix())

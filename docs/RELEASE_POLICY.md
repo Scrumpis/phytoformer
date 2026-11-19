@@ -57,46 +57,59 @@ is required; it would override CFF metadata in Zenodo's integration.
 `scrumpis/enformer-pytorch:v0.2.0`. Unresolved identities/validation fields are intentional fail-closed
 release gates. Recover the exact scientific runtime and preprocessing prerequisites before approval.
 
-The [release workflow](../.github/workflows/dockerhub-release.yml) runs on a published release or
-manual dispatch. It validates reviewed image environments before publishing; manual dispatch defaults
-to validation without registry writes. It does not rebuild published release images. Fill each source with a validated immutable digest in the same Docker Hub repository.
-Reuse an existing identical version tag; conflicting version tags must never be overwritten.
-Before publication, configure required reviewers on `dockerhub-release`, restrict it to reviewed tags,
-make only version tags immutable (e.g. `^v[0-9]+\.[0-9]+\.[0-9]+$`), leave `latest` mutable,
-and coordinate other publishers. An environment name alone does not enforce approval. Add `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` environment secrets only through
-authorized account configuration. Set `PHYTOFORMER_DOCKER_RELEASE_APPROVED_VERSION=v0.2.0` and
-`PHYTOFORMER_DOCKER_TAGS_IMMUTABLE=true` only after approval and protection setup.
+The [candidate workflow](../.github/workflows/container-candidates.yml) defaults to build/test only.
+Its optional preservation mode requires an owner-approved source SHA and the protected
+existing `dockerhub-release` environment. The owner selects one existing private Docker Hub repository;
+privacy is checked before upload. Unique candidate tags preserve tested images by manifest digest,
+without rebuilding. The [container guide](../containers/README.md#preserve-validated-candidates-then-promote)
+lists the exact secrets, variables and protection settings. A successful runner-local build alone does
+not supply a retained registry identity.
 
-The helper checks all sources/targets before writing, rechecks each destination and verifies resulting
-digests. After all version tags verify, it sets each Docker Hub `latest` alias to the same reviewed
-digest without rebuilding packages. GitHub uses exact version tags only. Registry
-immutability closes the check/write race. Authentication/network failures must not be treated as missing
-tags. Stop on partial failure; inspect registry state before retrying, without automatic rollback/deletion.
-Validate real promotion behavior with separately approved candidates before the release operation.
-Published-release events still require the approved-version variable, immutable-tag acknowledgement
-and protected-environment approval. Ordinary branch pushes never publish images. Actual resulting
-digests are captured in the publishing job summary. A container-only fix can use the next semantic
-patch version with unchanged scientific code; keep citation/release metadata and image tags aligned.
+Review the whole persistent run, copy the three verified records and staging repository into the
+release map, and commit the bindings. The final tagged tree must preserve the validated source bytes
+except that map. Merge commits preserve provenance; changes to any other source require revalidation.
+
+The [release workflow](../.github/workflows/dockerhub-release.yml) is manual only. Neither a branch
+push nor publishing a GitHub release triggers image publication. It requires explicit `publish=true`,
+the exact owner-approved version/SHA, the reviewed tag, registry version-tag protection and the
+shared protected `dockerhub-release` environment. Preflight pulls/tests the recorded digests without building.
+Promotion copies those exact manifests within Docker Hub; identical tags are reused and conflicting
+version tags fail. It verifies every resulting version digest before updating mutable `latest` aliases.
+GitHub retains exact version tags only. Never make `latest` immutable.
+
+Registry immutability is an owner configuration, not an automatic Docker Hub guarantee. The helper
+checks all sources/targets before writes and rechecks destinations, but client checks alone cannot
+close concurrent-writer races. Coordinate publishers and protect version/candidate tags. On partial
+failure, inspect actual registry state before retrying; there is no automatic rollback or deletion.
 
 See [immutable tags](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/)
 and [manifest promotion](https://docs.docker.com/reference/cli/docker/buildx/imagetools/create/).
 
 ## Release sequence
 
-1. Resolve the gates above; verify the six data deliverables in the existing Zenodo draft.
-2. After approval, integrate source privately, run actual hosted CI and review the exact main commit.
-3. Build/test or reuse approved images and record immutable digests and actual validation evidence.
-4. After tag authorization, confirm `v0.2.0` is absent locally/remotely, create it on the reviewed main
-   SHA and push only that tag. Never move a released tag. Dispatch image publication separately on
-   that reviewed tag with its exact 40-character SHA and `publish=true` only after approval.
-5. After separate authorization, expose only the intended resources/software repository. Keep the
-   historical archive private. The existing model/data record and software archive remain separate.
-6. Before publishing the first GitHub release, enable production Zenodo integration for
-   **Scrumpis/phytoformer only**, leaving the historical archive OFF. GitHub documents public repository
-   access for this integration. A tag push or draft release alone is not a verified software deposit.
-7. Publish the GitHub release only after approval; wait for Zenodo processing and inspect its version,
-   creators, source snapshot and actual software DOI. Cross-link the software and data records. Record
-   version and concept DOIs separately; update default-branch citation metadata without moving the tag.
+Use `dev → main → versioned release`; no permanent release-preparation branch is required.
+Integrate the current temporary release branch into `dev` with one normal merge PR after checking its
+live head; do not squash/rebase away the validated source history. Retire that branch only after
+integration approval. Subsequent preparation happens on `dev` and follows the normal main review.
+
+1. Run source CI and container validation on the exact reviewed source commit.
+2. After explicit registry-upload authorization, preserve the tested candidates privately; review actual
+   manifest/config identities and commit the approved release bindings. Do not rebuild to promote.
+3. Integrate the validated work into `dev`, then `main`, preserving history and running source CI on
+   the final main commit. Candidate-source byte checks permit only the binding-file change.
+4. After separate tag/release authorization, verify `v0.2.0` is absent and create it on that approved main
+   commit. Never move a released tag. Publish the GitHub release only after explicit approval.
+5. Dispatch Docker promotion on that exact tag with its reviewed SHA and `publish=true`, after protected
+   environment approval. Verify version and `latest` registry digests against the approved candidates.
+6. After separate authorization, publish the prepared checkpoint/dataset record at
+   `10.5281/zenodo.20388787`; no new data licensing audit or duplicate DOI is needed.
+7. Verify actual public artifact downloads, image digests, README references and software/data citations.
+   Repository visibility is a separate owner decision; keep the historical archive private.
+
+Before the first public GitHub release, enable production Zenodo integration for **Scrumpis/phytoformer
+only**, leaving the historical archive OFF. Inspect the generated software DOI, creators, version and
+source snapshot; cross-link the separate data DOI. Update default-branch citation metadata afterward
+without moving the tag. A tag push or draft release alone is not a verified software deposit.
 
 [Enable GitHub archiving](https://help.zenodo.org/docs/github/enable-repository/),
 [CFF metadata](https://help.zenodo.org/docs/github/describe-software/citation-file/) and

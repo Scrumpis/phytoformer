@@ -10,5 +10,6 @@ command -v docker >/dev/null || { echo 'Docker is required; no host-environment 
 PHYTOFORMER_TARGET=${1:-runtime}
 case "$PHYTOFORMER_TARGET" in runtime|analysis|test) ;; *) echo 'Target must be runtime, analysis or test' >&2; exit 2;; esac
 docker build --platform linux/amd64 --file "$PHYTOFORMER_ROOT/zero_shot/docker/Dockerfile.release" \
+  --label "org.opencontainers.image.revision=$(git -C "$PHYTOFORMER_ROOT" rev-parse HEAD)" \
   --build-arg "MODEL_RUNTIME_IMAGE=$MODEL_RUNTIME_IMAGE" --target "$PHYTOFORMER_TARGET" \
   --tag "phytoformer-model-${PHYTOFORMER_TARGET}:candidate" "$PHYTOFORMER_ROOT"

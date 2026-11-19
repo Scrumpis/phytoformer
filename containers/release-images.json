@@ -8,9 +8,10 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "blocker": "Preserve a passed exact-source build in verified private staging and approve its actual registry digest before promotion.",
       "base_ref": "docker.io/scrumpis/basenji-preprocess@sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508",
-      "build_context": "."
+      "build_context": ".",
+      "source_commit": null
     },
     "metadata": {
       "target_repository": "scrumpis/geoquery",
@@ -18,9 +19,10 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "blocker": "Preserve a passed exact-source build in verified private staging and approve its actual registry digest before promotion.",
       "base_ref": "docker.io/scrumpis/geoquery@sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a",
-      "build_context": "."
+      "build_context": ".",
+      "source_commit": null
     },
     "model": {
       "target_repository": "scrumpis/enformer-pytorch",
@@ -28,9 +30,11 @@
       "source_ref": null,
       "validated": false,
       "validation_evidence": null,
-      "blocker": "Immutable candidate base recovered; Docker build/runtime validation and approved release source_ref are required.",
+      "blocker": "Preserve a passed exact-source build in verified private staging and approve its actual registry digest before promotion.",
       "base_ref": "docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6",
-      "build_context": "."
+      "build_context": ".",
+      "source_commit": null
     }
-  }
+  },
+  "staging_repository": null
 }
