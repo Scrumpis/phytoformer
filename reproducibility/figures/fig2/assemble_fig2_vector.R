@@ -154,7 +154,7 @@ make_fig2b <- function(path) {
                        expand = expansion(mult = c(0.02, 0.03))) +
     guides(colour = "none") +
     labs(x = "Number of tracks",
-         y = expression("Median Pearson's "*italic(r)*" (mean ± SE)")) +
+         y = expression("Median Pearson's "*italic(r)~"(mean ± SE)")) +
     theme_fig1() +
     theme(
       plot.margin = margin(5, 5, 4, 6, unit = "pt")

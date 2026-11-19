@@ -145,8 +145,10 @@ checkpoint selection and preprocessing identities are scientific requirements.
   bins include the final single bp. This is not whole-genome correlation re-evaluation.
 - All nine main/Extended Data figures rendered from current packages in their mapped environments.
   Fig1/2/3/ED1/ED5 and standalone2c/3c SVGs match approved bytes. Fig1/3/ED1/ED2/ED3/ED4/ED6 PNGs
-  match approved bytes. Fig2/ED5 SVGs match while PNG rasterization differs; PDF exports differ in
-  metadata/runtime. ED2/3/4/6 SVG timestamps/IDs may differ despite identical PNG pixels.
+  match approved bytes. Current Fig2 exports include an explicit space after italic *r* in panel b;
+  only that title changes in the SVG. Native PNG/PDF export versions can affect rasterization/metadata.
+  ED5 SVGs match while PNG rasterization differs; PDF exports differ in metadata/runtime.
+  ED2/3/4/6 SVG timestamps/IDs may differ despite identical PNG pixels.
 - Fig3a violin shapes and3b signal curves are retained frozen vector components. Composition
   success is **not** independent regeneration of those components from raw scientific values.
 - Prior strict checkpoint/H200 smoke evidence is reused. No training, full raw preprocessing,
