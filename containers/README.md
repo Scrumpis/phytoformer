@@ -12,7 +12,7 @@ Public release targets use the existing Docker Hub repositories and the software
 release sources. A candidate base is not proof of a validated release. No v0.2.0 image has been
 published or certified by this configuration. All recovered bases are Linux amd64; ARM64/Apple Silicon
 execution has not been tested. The model base is approximately 8 GB compressed; provide adequate disk
-(at least 30 GiB free is recommended for model build/test work) and CPU memory.
+(at least 30 GiB free and 200,000 free inodes before pulling/building) and CPU memory.
 
 The existing recipes preserve their pinned runtime packages. They copy the local licensed Basenji
 sources and the already maintained reader patch, verify its identity, and include software notices.
@@ -43,6 +43,10 @@ Full build commands and runtime boundaries are in [BUILDING.md](BUILDING.md).
 Ordinary PRs/pushes run source/release and portable integration checks. To enable the model CPU job,
 set `PHYTOFORMER_MODEL_CPU_CI=true` and, when needed, `PHYTOFORMER_MODEL_CPU_RUNNER` to a suitable runner
 label. Without that opt-in the job is explicitly skipped; no scientific CI pass is implied.
+Model jobs log Docker storage and remove unused .NET, Android and Haskell SDKs plus unused Docker
+images/cache only on disposable GitHub-hosted Ubuntu 24 runners. Local/self-hosted runners are checked
+without cleanup. Insufficient capacity fails before the pull; use the existing runner-label setting
+for a larger machine. Capacity checks do not establish that a build has passed.
 The [candidate workflow](../.github/workflows/container-candidates.yml) manually builds preprocessing
 and metadata images, plus model/plots when selected. It has no login or image push.
 

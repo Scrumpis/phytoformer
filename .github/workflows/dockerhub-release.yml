@@ -65,6 +65,10 @@ jobs:
         env:
           VERSION: ${{ inputs.version || github.event.release.tag_name }}
         run: python -B tools/prepare_container_release.py --version "$VERSION"
+      - name: Prepare Docker storage for the model image
+        env:
+          PHYTOFORMER_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: bash .github/scripts/prepare-model-runner.sh
       - name: Validate approved image environments before any registry write
         env:
           VERSION: ${{ inputs.version || github.event.release.tag_name }}
