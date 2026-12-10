@@ -1,5 +1,8 @@
 # Reproduce the manuscript
 
+Companion workflows for [*Mammalian gene regulatory information transfers to plants through deep learning*
+(bioRxiv, version 1)](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1).
+
 [manifest.json](manifest.json) maps each figure to its generating code, required inputs, expected
 statistics and model identities. [SHA256SUMS](SHA256SUMS) verifies the maintained sources and canonical
 outputs. These records describe the current workflow; Git preserves implementation history.

@@ -41,10 +41,15 @@ GitHub release. Keep the private archive integration off. A tag or draft release
 establish a software deposit. Verify the generated software version, creators, snapshot and DOI,
 then cross-link the two records without inventing a software DOI.
 
-`CITATION.cff` contains software metadata. Update the live default-branch README/CFF with the actual
-software, bioRxiv and journal identifiers when available; citation/link updates do not require a new
-scientific software release or moving the v0.2.0 tag. Version changes to software/containers require
-corresponding source/citation metadata updates and fresh appropriate validation.
+The manuscript is the [bioRxiv version 1 preprint](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1),
+posted December 10, 2026, DOI `10.64898/2026.12.09.772491`. Its DOI is separate from both software
+and model/data identifiers. `CITATION.cff` retains software metadata at the top level and records the
+manuscript and model/data deposit as separate typed references.
+
+After software archival, add the assigned software DOI to the live README/CFF. Add any subsequent
+journal identifier when available; citation/link updates do not require a new scientific software
+release or moving the v0.2.0 tag. Version changes to software/containers require corresponding
+source/citation metadata updates and fresh appropriate validation.
 
 [Zenodo GitHub setup](https://help.zenodo.org/docs/vcs/enable-repository/),
 [CFF metadata](https://help.zenodo.org/docs/vcs/describe-software/citation-file/) and
