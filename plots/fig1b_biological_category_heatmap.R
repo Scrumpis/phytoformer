@@ -240,7 +240,7 @@ p_heat <- ggplot(
     mid = "white",
     high = "#B40426",
     midpoint = 0,
-    name = "Mean\nPearson R",
+    name = expression(atop("Mean", "Pearson " * italic(r))),
     na.value = "gray90"
   ) +
   labs(

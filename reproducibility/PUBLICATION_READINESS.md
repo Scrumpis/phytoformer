@@ -1,5 +1,9 @@
 # Phytoformer publication readiness
 
+The manuscript was submitted to bioRxiv on December 9, 2026. Source and model/data are public;
+the [release checklist](../docs/RELEASE_CHECKLIST.md) supersedes the dated access/release observations
+below. Scientific authority remains [manifest.json](manifest.json).
+
 For the v0.2.0 deposit filenames and current access instructions, use the
 [installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset).
 The public checkpoint is `athaliana_176.pth`; historical/internal checkpoint names below remain

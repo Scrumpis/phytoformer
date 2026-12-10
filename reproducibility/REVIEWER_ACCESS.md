@@ -1,5 +1,8 @@
 # Controlled reviewer access and manuscript corrections
 
+For the December 9 public-access verification and remaining v0.2.0 release steps, use the
+[release checklist](../docs/RELEASE_CHECKLIST.md). The November observations below are historical.
+
 For the v0.2.0 deposit filenames and current access instructions, use the
 [installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset).
 The public checkpoint is `athaliana_176.pth`; historical/internal checkpoint names below remain

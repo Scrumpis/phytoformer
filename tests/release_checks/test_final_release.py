@@ -26,6 +26,42 @@ source_check = module("release_source_check", ROOT / "tools/check_release_source
 
 
 class FinalReleaseTests(unittest.TestCase):
+    def test_source_ci_rejects_force_added_and_renamed_font_programs(self):
+        for name, payload in [("forced.TTF", b"fixture"), ("renamed.bin", b"OTTO"),
+                              ("large.bin", b"\x00\x01\x00\x00" + b"x" * 2_000_001)]:
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                (root / name).write_bytes(payload)
+                with mock.patch.object(source_check.subprocess, "run", return_value=
+                                       subprocess.CompletedProcess([], 0, (name + "\0").encode())):
+                    report = source_check.check(root)
+                self.assertIn(f"Standalone font program in distribution: {name}", report["errors"])
+
+    def test_source_ci_rejects_tracked_local_configuration_without_reading_it(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            name = ".aws/credentials"
+            # Missing file is intentional: reject the selected path before opening it.
+            with mock.patch.object(source_check.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 0, (name + "\0").encode())):
+                report = source_check.check(root)
+            self.assertIn(f"Local credential/configuration directory in distribution: {name}",
+                          report["errors"])
+
+    def test_source_ci_rejects_external_and_broken_distribution_symlinks(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "source"
+            root.mkdir()
+            external = Path(directory) / "outside.txt"
+            external.write_text("fixture")
+            (root / "external").symlink_to(external)
+            (root / "broken").symlink_to(root / "missing")
+            with mock.patch.object(source_check.subprocess, "run", return_value=
+                                   subprocess.CompletedProcess([], 0, b"external\0broken\0")):
+                report = source_check.check(root)
+            for name in ["external", "broken"]:
+                self.assertIn(f"Broken or external distribution symlink: {name}", report["errors"])
+
     def test_standalone_export_screen_checks_unlisted_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

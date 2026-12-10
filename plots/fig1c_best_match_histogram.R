@@ -192,7 +192,7 @@ p_best_hist <- ggplot(best_matches_by_target, aes(x = pearson)) +
     size = ANNOTATION_SIZE
   ) +
   labs(
-    x = "Pearson's R",
+    x = expression("Pearson's " * italic(r)),
     y = "Best-Match Comparisons"
   ) +
   theme_fig1()

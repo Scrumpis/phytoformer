@@ -2,6 +2,11 @@
 
 Use Linux amd64 images matching the software version:
 
+The following are the intended release tags. On December 9, 2026, their registry manifests
+returned 404; the pinned historical bases remain public. All three candidate builds and the
+model scientific CPU suite passed on November 19. Owner-approved publication is still required;
+see the [release checklist](../docs/RELEASE_CHECKLIST.md). These tags become usable after that step.
+
 | Image | Purpose |
 |---|---|
 | `scrumpis/enformer-pytorch:v0.2.0` | Inference, fine-tuning and Python evaluation |

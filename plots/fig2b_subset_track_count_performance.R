@@ -108,7 +108,7 @@ p_subset <- ggplot(
   ) +
   labs(
     x = "Track Count",
-    y = "Mean replicate-median Pearson's R ± SE"
+    y = expression("Mean replicate-median Pearson's " * italic(r) * " ± SE")
   ) +
   theme_fig1() +
   theme(

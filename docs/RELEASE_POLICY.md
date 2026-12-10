@@ -1,9 +1,14 @@
 # Releases
 
-Use `dev → main → versioned release`. Integrate the temporary v0.2.0 preparation branch into `dev`,
-then `main`, preserving commits and checking source CI. Delete the temporary branch only after
-successful integration. Future preparation belongs on `dev`; no permanent release branch is needed.
+Use `dev → main → versioned release`. The November 19 preparation was integrated through
+PR #1: main `8c3447b28e6fc0255f447f1063caf7e338626853` has the same tree as
+dev `a8e30132db24bce6007d45b166f17f3f0fd5bcf0`. Do not repeat that integration.
+Future preparation belongs on `dev`; no permanent release branch is needed.
 Keep `Scrumpis/phytoformer-private-archive` private and read-only.
+
+The [release checklist](RELEASE_CHECKLIST.md) records the December 9 public-access verification,
+completed CI evidence and remaining owner settings/approvals. Obtain owner approval before merging
+new changes into main, creating the tag or publishing versioned artifacts.
 
 ## Software and containers
 
@@ -46,6 +51,6 @@ software, bioRxiv and journal identifiers when available; citation/link updates 
 scientific software release or moving the v0.2.0 tag. Version changes to software/containers require
 corresponding source/citation metadata updates and fresh appropriate validation.
 
-[Zenodo GitHub setup](https://help.zenodo.org/docs/github/enable-repository/),
-[CFF metadata](https://help.zenodo.org/docs/github/describe-software/citation-file/) and
+[Zenodo GitHub setup](https://help.zenodo.org/docs/vcs/enable-repository/),
+[CFF metadata](https://help.zenodo.org/docs/vcs/describe-software/citation-file/) and
 [Docker tag protection](https://docs.docker.com/docker-hub/repos/manage/hub-images/immutable-tags/).

@@ -1,5 +1,10 @@
 # Plotting
 
+Pearson correlation symbols use italic *r*. Current manuscript PNG/PDF/SVG outputs and the
+presentation-only finalizer are documented in the [typography correction](../reproducibility/figures/typography_20261209/README.md).
+Run sealed Python evaluation/experiment producers through `plots/run_python_plot.py` when generating
+new plots; it styles text at export without changing the sealed source or numerical calculations.
+
 [Project](../README.md) · [Installation](../docs/INSTALLATION.md) · [Manuscript reproduction](../reproducibility/README.md)
 
 Use the public wrapper for new correlation histograms or subset-size comparisons. It reuses existing

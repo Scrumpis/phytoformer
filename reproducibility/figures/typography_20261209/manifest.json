@@ -1,0 +1,589 @@
+{
+  "scope": "Typography-only presentation derivatives. Canonical scientific manifest, source/data and historical reference seals remain unchanged.",
+  "source_commit": "8c3447b28e6fc0255f447f1063caf7e338626853",
+  "italic_policy": "Explicit regular-Arial glyph outlines slanted12degrees before shared SVG/PDF/PNG export; no italic-face fallback.",
+  "files": [
+    {
+      "path": "fig1/Fig1.svg",
+      "bytes": 278596,
+      "sha256": "98560b14a3f4368b63ec7760978663128d83e39fe677a3660fcdd26744b34a54"
+    },
+    {
+      "path": "fig1/Fig1.pdf",
+      "bytes": 107486,
+      "sha256": "c752d660baf34afed64024d8154e51609b2dba2eb9aafa173f57b1edeb0a2390"
+    },
+    {
+      "path": "fig1/Fig1.png",
+      "bytes": 354147,
+      "sha256": "80a29bf197462accd57e57b96d345635b94cf6198dbfd222c75a7358be3d7029"
+    },
+    {
+      "path": "fig1/panels/Fig1a.svg",
+      "bytes": 51179,
+      "sha256": "3b668c118dbf712ee064f65863bf235c937645e742cbea640f93e7ec1bdba18d"
+    },
+    {
+      "path": "fig1/panels/Fig1a.pdf",
+      "bytes": 18920,
+      "sha256": "ffce22cd03a837b5975c5fba3526e7fa1c0978f948874054529073c65f9186e9"
+    },
+    {
+      "path": "fig1/panels/Fig1a.png",
+      "bytes": 59911,
+      "sha256": "5575ad03f415349bc3502361e5a1ea80435862fb29ce93bd5f083a4779b25722"
+    },
+    {
+      "path": "fig1/panels/Fig1b.svg",
+      "bytes": 23459,
+      "sha256": "d7ceb272eddfa6b67137a7a8a5267375947163b1c48bd5c4a03cce4e7617bfd2"
+    },
+    {
+      "path": "fig1/panels/Fig1b.pdf",
+      "bytes": 17053,
+      "sha256": "bb9388b8316ef2a41d032d4256f6ada2d0b29138fd9ef3b756a6e574ce62b45b"
+    },
+    {
+      "path": "fig1/panels/Fig1b.png",
+      "bytes": 58305,
+      "sha256": "0711e3d70af708cb2a46dd327e2a8409666bd0609538bae13ef98930a0fcec80"
+    },
+    {
+      "path": "fig1/panels/Fig1c.svg",
+      "bytes": 166133,
+      "sha256": "4507b6b25837eb414149cabc2ecaa3a95a765771bde4eddb4acefbc44c883d44"
+    },
+    {
+      "path": "fig1/panels/Fig1c.pdf",
+      "bytes": 82756,
+      "sha256": "559e7eec57ba91513b321f1f1f02896af5189841cfbfa172e1681fcbc113fab3"
+    },
+    {
+      "path": "fig1/panels/Fig1c.png",
+      "bytes": 175762,
+      "sha256": "f0da3f58cb5c40ee8142c4f72757137d9e5bf9610ae39c076e71583ba0cb8268"
+    },
+    {
+      "path": "fig1/panels/Fig1d.svg",
+      "bytes": 28975,
+      "sha256": "0633265472d4ecc41383cebe7d9e23c8acd570ae967f4e50d7fe20915c7f44b9"
+    },
+    {
+      "path": "fig1/panels/Fig1d.pdf",
+      "bytes": 24232,
+      "sha256": "83add04f7a415a4a1c360990c18dec77a8173f58d0121f9e9716f44f21dee1ea"
+    },
+    {
+      "path": "fig1/panels/Fig1d.png",
+      "bytes": 82185,
+      "sha256": "22c122b2cff6055310ff58ec487086e40b1b3646e230f449858e6369ed278029"
+    },
+    {
+      "path": "fig2/Fig2.svg",
+      "bytes": 74311,
+      "sha256": "9d055bb0964cb340782c4ca68a9de4e312141153a57bd19abe9a2ad7aed73f45"
+    },
+    {
+      "path": "fig2/Fig2.pdf",
+      "bytes": 41640,
+      "sha256": "0d6636adc07bb803c7a0287c2ecd37c1a3cb94d57add1f8f745549b2d9a95d68"
+    },
+    {
+      "path": "fig2/Fig2.png",
+      "bytes": 223269,
+      "sha256": "882b909aa4e99accc5452c28dc386de4e4e89cb569f2fca1fe4756a40025b673"
+    },
+    {
+      "path": "fig2/Fig2c.svg",
+      "bytes": 44106,
+      "sha256": "f859c95f524032a919b853177dd8ec15fc5bc6413dbeaf469eadcea2f05780b7"
+    },
+    {
+      "path": "fig2/Fig2c.pdf",
+      "bytes": 26856,
+      "sha256": "82fdb893c02fb0157b630c0745a84f7c2be421bc8bb61381ed7e5ebf81513549"
+    },
+    {
+      "path": "fig2/Fig2c.png",
+      "bytes": 93890,
+      "sha256": "8f7bfc1e155888a9e77d6d83c67a04304d2fc733aebe85f1b1c7915caec6bc82"
+    },
+    {
+      "path": "fig2/panels/Fig2a.svg",
+      "bytes": 15161,
+      "sha256": "ceb7c73b56a55c2020f6ef5de7548bef0587a8995b1cff7c69deb2ca566b2441"
+    },
+    {
+      "path": "fig2/panels/Fig2a.pdf",
+      "bytes": 18016,
+      "sha256": "3bb102fa3a0bc5e4583a206cc05e45c9a3957454b05fa68ee2893f957dcfd30b"
+    },
+    {
+      "path": "fig2/panels/Fig2a.png",
+      "bytes": 51069,
+      "sha256": "fc2eb0e1cd3f3f4be3ad46c75921f5c1e6515da33c85b3d6dc46a6bb86b09a3e"
+    },
+    {
+      "path": "fig2/panels/Fig2b.svg",
+      "bytes": 13613,
+      "sha256": "959042c732dc07033fe1faa8fc8bc20b4ca0b24ce40dd739ce6f2767926e804d"
+    },
+    {
+      "path": "fig2/panels/Fig2b.pdf",
+      "bytes": 19975,
+      "sha256": "762cf520d92a1fba23b9188f8a817bbce0ac04ef92b692e3548719e54720f5b3"
+    },
+    {
+      "path": "fig2/panels/Fig2b.png",
+      "bytes": 70032,
+      "sha256": "7e98fc07864f0a479584f7d82fcfb1bac3e0287ef2d2271406a175b79d1adab1"
+    },
+    {
+      "path": "fig2/panels/Fig2c.svg",
+      "bytes": 44106,
+      "sha256": "30c5f028dfb4f64298fdfd5b4f8297d32286b525b461cff43d4f64583496d040"
+    },
+    {
+      "path": "fig2/panels/Fig2c.pdf",
+      "bytes": 26970,
+      "sha256": "d0b6c14df5548a2f93dff0ef5741cd157551e5490455e8162a3dfa7a921e2066"
+    },
+    {
+      "path": "fig2/panels/Fig2c.png",
+      "bytes": 94028,
+      "sha256": "a1afc43c2678c6224498172636b1c514d3a8d745ba86926e91d73817c8f78eaa"
+    },
+    {
+      "path": "fig3/Fig3.svg",
+      "bytes": 913978,
+      "sha256": "d56f3ba34c6d910c6b6c02d96b8e6d0c4d2dd0f81f645b3969057aff0c3ba844"
+    },
+    {
+      "path": "fig3/Fig3.pdf",
+      "bytes": 97361,
+      "sha256": "cf579e9b7ab1182460dad96428fa1e7a95f850f0553cb2c8f92e3e06c55a409f"
+    },
+    {
+      "path": "fig3/Fig3.png",
+      "bytes": 513862,
+      "sha256": "fca078a79c4f60de6fdbcb373ec25dedd5a3fb5df9d90331f51b6f60bf2d356a"
+    },
+    {
+      "path": "ed5/Extended_Data_scratch_vs_fine_tuning.svg",
+      "bytes": 37055,
+      "sha256": "8331d6a7623120e355b8c2904b811a59182eca99cb9b8eb7bbfcc4fc5dcdbbcc"
+    },
+    {
+      "path": "ed5/Extended_Data_scratch_vs_fine_tuning.pdf",
+      "bytes": 41916,
+      "sha256": "7dbfb68ccd1817ee8a99877d1351c3274881bc1039632b2dc0527c46a94b2e63"
+    },
+    {
+      "path": "ed5/Extended_Data_scratch_vs_fine_tuning.png",
+      "bytes": 137280,
+      "sha256": "14aa300b07cac0403a46cdd1ffe4fac1065ba9739b60760abb282804aef84390"
+    }
+  ],
+  "figures": {
+    "fig1": {
+      "Fig1.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "77117dc267f9ed1c5d7f7e58be305f391594ae118e362c00ab14b942fd57713a",
+        "non_text_sha256_after": "77117dc267f9ed1c5d7f7e58be305f391594ae118e362c00ab14b942fd57713a",
+        "source_sha256": "00551680ea22497cdfa7460d82947b9e63af42c6bca0623618b8ca812eb9c2ed",
+        "outputs": {
+          "Fig1.svg": "98560b14a3f4368b63ec7760978663128d83e39fe677a3660fcdd26744b34a54",
+          "Fig1.pdf": "c752d660baf34afed64024d8154e51609b2dba2eb9aafa173f57b1edeb0a2390",
+          "Fig1.png": "80a29bf197462accd57e57b96d345635b94cf6198dbfd222c75a7358be3d7029"
+        }
+      },
+      "panels/Fig1a.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "b620d21bfc7c8323f28ae0d21b9c9cf87ef0d68ec8b68a3c744324985cec0b92",
+        "non_text_sha256_after": "b620d21bfc7c8323f28ae0d21b9c9cf87ef0d68ec8b68a3c744324985cec0b92",
+        "source_sha256": "869a820267325d9a149b24889f3a59d73443abf869a519339ec92165a200ea55",
+        "outputs": {
+          "Fig1a.svg": "3b668c118dbf712ee064f65863bf235c937645e742cbea640f93e7ec1bdba18d",
+          "Fig1a.pdf": "ffce22cd03a837b5975c5fba3526e7fa1c0978f948874054529073c65f9186e9",
+          "Fig1a.png": "5575ad03f415349bc3502361e5a1ea80435862fb29ce93bd5f083a4779b25722"
+        }
+      },
+      "panels/Fig1b.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "61639e907f5eef6163df3f63b1372c39014d608fa595ccad6fb50962aa3afc53",
+        "non_text_sha256_after": "61639e907f5eef6163df3f63b1372c39014d608fa595ccad6fb50962aa3afc53",
+        "source_sha256": "47d4385b11425d28ed0c158d8516e3fb1defeeccac908deedec4e73420001214",
+        "outputs": {
+          "Fig1b.svg": "d7ceb272eddfa6b67137a7a8a5267375947163b1c48bd5c4a03cce4e7617bfd2",
+          "Fig1b.pdf": "bb9388b8316ef2a41d032d4256f6ada2d0b29138fd9ef3b756a6e574ce62b45b",
+          "Fig1b.png": "0711e3d70af708cb2a46dd327e2a8409666bd0609538bae13ef98930a0fcec80"
+        }
+      },
+      "panels/Fig1c.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "dc0a45beb79392b58904ed96bfead91ab42293c865d38594f25382d103bedffb",
+        "non_text_sha256_after": "dc0a45beb79392b58904ed96bfead91ab42293c865d38594f25382d103bedffb",
+        "source_sha256": "1323262a686e74f95f175e781577dbeb1bbd9ff73974ea42dd43dc1d42ba8150",
+        "outputs": {
+          "Fig1c.svg": "4507b6b25837eb414149cabc2ecaa3a95a765771bde4eddb4acefbc44c883d44",
+          "Fig1c.pdf": "559e7eec57ba91513b321f1f1f02896af5189841cfbfa172e1681fcbc113fab3",
+          "Fig1c.png": "f0da3f58cb5c40ee8142c4f72757137d9e5bf9610ae39c076e71583ba0cb8268"
+        }
+      },
+      "panels/Fig1d.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "c07248b27c5f750b6321ad4fe3f1a56bf81ef3f8998b625f7d0ac24e0adc8a20",
+        "non_text_sha256_after": "c07248b27c5f750b6321ad4fe3f1a56bf81ef3f8998b625f7d0ac24e0adc8a20",
+        "source_sha256": "ca356408d3ce00c5d9dbae2d8b470af2ba77e5fddad4e9c66d4a4fb7858c440e",
+        "outputs": {
+          "Fig1d.svg": "0633265472d4ecc41383cebe7d9e23c8acd570ae967f4e50d7fe20915c7f44b9",
+          "Fig1d.pdf": "83add04f7a415a4a1c360990c18dec77a8173f58d0121f9e9716f44f21dee1ea",
+          "Fig1d.png": "22c122b2cff6055310ff58ec487086e40b1b3646e230f449858e6369ed278029"
+        }
+      }
+    },
+    "fig2": {
+      "Fig2.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "4d8d60fff85476f623a6dfb97ac878fcff465c2b71af44f5eeb0768e46a07576",
+        "non_text_sha256_after": "4d8d60fff85476f623a6dfb97ac878fcff465c2b71af44f5eeb0768e46a07576",
+        "source_sha256": "6926890889c69bbddf1e4933dfb590a89851a6d4f5253864836dc70fbfcae6af",
+        "outputs": {
+          "Fig2.svg": "9d055bb0964cb340782c4ca68a9de4e312141153a57bd19abe9a2ad7aed73f45",
+          "Fig2.pdf": "0d6636adc07bb803c7a0287c2ecd37c1a3cb94d57add1f8f745549b2d9a95d68",
+          "Fig2.png": "882b909aa4e99accc5452c28dc386de4e4e89cb569f2fca1fe4756a40025b673"
+        }
+      },
+      "Fig2c.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "2c4e5233bd3e7ace88eed9c25e7a4cd1e65ce85f63a24c2ff88a9ae9775c7245",
+        "non_text_sha256_after": "2c4e5233bd3e7ace88eed9c25e7a4cd1e65ce85f63a24c2ff88a9ae9775c7245",
+        "source_sha256": "94fd382ea24835c55788b8faaaf5764b75bd67a4b98413bd63065297acc5134f",
+        "outputs": {
+          "Fig2c.svg": "f859c95f524032a919b853177dd8ec15fc5bc6413dbeaf469eadcea2f05780b7",
+          "Fig2c.pdf": "82fdb893c02fb0157b630c0745a84f7c2be421bc8bb61381ed7e5ebf81513549",
+          "Fig2c.png": "8f7bfc1e155888a9e77d6d83c67a04304d2fc733aebe85f1b1c7915caec6bc82"
+        }
+      },
+      "panels/Fig2a.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "083a62c9ac9c2e01b5fb5fc8f63e2c027be72b9e5e423b5acab4f7d25fc9716c",
+        "non_text_sha256_after": "083a62c9ac9c2e01b5fb5fc8f63e2c027be72b9e5e423b5acab4f7d25fc9716c",
+        "source_sha256": "1523d9fdb168caf45c136b97d03687e342e0a4bb3d198540e1f8960166161ad6",
+        "outputs": {
+          "Fig2a.svg": "ceb7c73b56a55c2020f6ef5de7548bef0587a8995b1cff7c69deb2ca566b2441",
+          "Fig2a.pdf": "3bb102fa3a0bc5e4583a206cc05e45c9a3957454b05fa68ee2893f957dcfd30b",
+          "Fig2a.png": "fc2eb0e1cd3f3f4be3ad46c75921f5c1e6515da33c85b3d6dc46a6bb86b09a3e"
+        }
+      },
+      "panels/Fig2b.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "742222043d83041f9b70b29914ed7c92aa57bd29118aaa7b8de2c224028a2ca6",
+        "non_text_sha256_after": "742222043d83041f9b70b29914ed7c92aa57bd29118aaa7b8de2c224028a2ca6",
+        "source_sha256": "4fa6fa0ba7decf7ff6eba4d823f61ef030ceaae994bf6bb820946c9fb54f4568",
+        "outputs": {
+          "Fig2b.svg": "959042c732dc07033fe1faa8fc8bc20b4ca0b24ce40dd739ce6f2767926e804d",
+          "Fig2b.pdf": "762cf520d92a1fba23b9188f8a817bbce0ac04ef92b692e3548719e54720f5b3",
+          "Fig2b.png": "7e98fc07864f0a479584f7d82fcfb1bac3e0287ef2d2271406a175b79d1adab1"
+        }
+      },
+      "panels/Fig2c.svg": {
+        "changes": [
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "2c4e5233bd3e7ace88eed9c25e7a4cd1e65ce85f63a24c2ff88a9ae9775c7245",
+        "non_text_sha256_after": "2c4e5233bd3e7ace88eed9c25e7a4cd1e65ce85f63a24c2ff88a9ae9775c7245",
+        "source_sha256": "54cdff7fe978cf64e7f88f9b9c9d228c524524d7fb81cb5563c7275a69cfac75",
+        "outputs": {
+          "Fig2c.svg": "30c5f028dfb4f64298fdfd5b4f8297d32286b525b461cff43d4f64583496d040",
+          "Fig2c.pdf": "d0b6c14df5548a2f93dff0ef5741cd157551e5490455e8162a3dfa7a921e2066",
+          "Fig2c.png": "a1afc43c2678c6224498172636b1c514d3a8d745ba86926e91d73817c8f78eaa"
+        }
+      }
+    },
+    "fig3": {
+      "Fig3.svg": {
+        "changes": [
+          {
+            "label": "Pearson\u2019s r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "66f22d37be278d64b0ab7fd225da11539b454d4febe287a81d68d51ea4b90ae6",
+        "non_text_sha256_after": "66f22d37be278d64b0ab7fd225da11539b454d4febe287a81d68d51ea4b90ae6",
+        "source_sha256": "6c95c854da410e91bcfcc378720fa483f750381ece7f9c3756216966113c94e0",
+        "outputs": {
+          "Fig3.svg": "d56f3ba34c6d910c6b6c02d96b8e6d0c4d2dd0f81f645b3969057aff0c3ba844",
+          "Fig3.pdf": "cf579e9b7ab1182460dad96428fa1e7a95f850f0553cb2c8f92e3e06c55a409f",
+          "Fig3.png": "fca078a79c4f60de6fdbcb373ec25dedd5a3fb5df9d90331f51b6f60bf2d356a"
+        }
+      }
+    },
+    "ed5": {
+      "Extended_Data_scratch_vs_fine_tuning.svg": {
+        "changes": [
+          {
+            "label": "mean \u0394r = 0.115",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "mean \u0394r = 0.115",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          },
+          {
+            "label": "r",
+            "symbols": 1,
+            "representation": "Arial outline, explicit 12-degree oblique"
+          }
+        ],
+        "non_text_sha256_before": "aaa260e850dc7c6505b961a587a616b1e00db6f68872017c65790ae88259db54",
+        "non_text_sha256_after": "aaa260e850dc7c6505b961a587a616b1e00db6f68872017c65790ae88259db54",
+        "source_sha256": "68cfeeeeebb6fbc2a0a93fe3c2e60f50c2872720ea9b16233d02970c3680c20f",
+        "outputs": {
+          "Extended_Data_scratch_vs_fine_tuning.svg": "8331d6a7623120e355b8c2904b811a59182eca99cb9b8eb7bbfcc4fc5dcdbbcc",
+          "Extended_Data_scratch_vs_fine_tuning.pdf": "7dbfb68ccd1817ee8a99877d1351c3274881bc1039632b2dc0527c46a94b2e63",
+          "Extended_Data_scratch_vs_fine_tuning.png": "14aa300b07cac0403a46cdd1ffe4fac1065ba9739b60760abb282804aef84390"
+        }
+      }
+    }
+  },
+  "unchanged_figures": [
+    "ED1",
+    "ED2",
+    "ED3",
+    "ED4",
+    "ED6",
+    "standalone Fig3c"
+  ]
+}
