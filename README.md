@@ -10,6 +10,11 @@ The study evaluates mammalian-to-plant transfer, adaptation to 176 *Arabidopsis 
 tracks, and transfer to *A. lyrata*. The documented workflows and scientific evidence cover these
 species and assay settings.
 
+The manuscript was submitted to bioRxiv on 9 December 2026. Source and the model/data deposit are
+public; the v0.2.0 software tag and three versioned container images await publication approval.
+See the [release checklist](docs/RELEASE_CHECKLIST.md) for verified status. The preprint identifier
+will be linked when available.
+
 ## What you can do
 
 - **Predict genomic signal tracks** from a reference genome and compatible model, with per-track BigWig output.

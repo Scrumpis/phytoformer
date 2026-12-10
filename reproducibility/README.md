@@ -1,5 +1,9 @@
 # Reproduce the Phytoformer manuscript
 
+**December 9 typography correction:** use the [corrected Pearson-label images](figures/typography_20261209/README.md)
+for current manuscript assembly. All PNG/PDF/SVG derivatives share visibly italic r glyphs; historical
+references and every sealed source remain unchanged. Follow the linked finalization step after rendering.
+
 Start here for the current main and Extended Data figures. [manifest.json](manifest.json) is the
 single current scientific authority: producers, expected numerical results, approved artwork,
 model identities, inputs and validations. [SHA256SUMS](SHA256SUMS) binds current sources and immutable

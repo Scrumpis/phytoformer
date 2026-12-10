@@ -78,7 +78,7 @@ p_track_hist <- ggplot(plot_df, aes(x = pearson_r)) +
     size = ANNOTATION_SIZE
   ) +
   labs(
-    x = "Pearson's R",
+    x = expression("Pearson's " * italic(r)),
     y = "Tracks"
   ) +
   theme_fig1()

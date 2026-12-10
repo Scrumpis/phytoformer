@@ -10,7 +10,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "plots", "containers", "tools", "tests", "reproducibility")
 DOCS = ("README.md", "AGENTS.md", "docs/AGENT_GUIDE.md", "plots/README.md", "CONTRIBUTING.md", "docs/INSTALLATION.md", "docs/TESTING.md",
-        "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/DATA_DISTRIBUTION.md",
+        "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/RELEASE_CHECKLIST.md", "docs/DATA_DISTRIBUTION.md",
         "docs/MANUSCRIPT_REPRODUCTION.md", "docs/REPOSITORY_MAP.md",
         "docs/PUBLIC_DISTRIBUTION.md", "reproducibility/README.md", "containers/README.md",
         "preprocess/README.md", "zero_shot/README.md", "finetune/README.md", "annotation/README.md")
@@ -72,7 +72,24 @@ def check(root, export_tree=False):
             names = set(result.stdout.decode().split("\0")) - {""}
     for name in names:
         path = root / name
-        if not path.is_file() or path.is_symlink() or path.stat().st_size > 2_000_000:
+        if any(part in {".aws", ".codex", ".agents", ".venv"} for part in Path(name).parts):
+            errors.append(f"Local credential/configuration directory in distribution: {name}")
+            continue
+        if path.is_symlink():
+            if not path.exists() or not path.resolve().is_relative_to(root.resolve()):
+                errors.append(f"Broken or external distribution symlink: {name}")
+            continue
+        if not path.is_file():
+            continue
+        # Git ignores and export-ignore can be bypassed by force-add or a source clone.
+        # Inspect magic bytes before the text-size limit, including renamed font files.
+        with path.open("rb") as handle:
+            signature = handle.read(4)
+        if (path.suffix.lower() in {".ttf", ".otf", ".woff", ".woff2"} or
+                signature in {b"\x00\x01\x00\x00", b"OTTO", b"ttcf", b"wOFF", b"wOF2"}):
+            errors.append(f"Standalone font program in distribution: {name}")
+            continue
+        if path.stat().st_size > 2_000_000:
             continue
         data = path.read_bytes()
         if b"\0" in data[:8192]:
