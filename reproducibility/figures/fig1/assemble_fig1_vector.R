@@ -24,34 +24,12 @@ save_vector_figure(pA,"Fig1a",panel_dir,89,58)
 save_vector_figure(pB,"Fig1b",panel_dir,89,58)
 save_vector_figure(pC,"Fig1c",panel_dir,89,86,preview_png=TRUE)
 save_vector_figure(pD,"Fig1d",panel_dir,89,86)
-new_panel_c<-pC
-# Retain the parent's gtable geometry; replace only the panel-c cell contents.
-old_env<-new.env(parent=globalenv())
-source(file.path(script_dir,'layout_reference_fig1c.R'),local=old_env)
-file.copy(file.path(outdir,'density_qc.tsv'),file.path(outdir,'horizontal_density_qc.tsv'),overwrite=TRUE)
-pC<-old_env$make_fig1c(file.path(source_dir,'fig1_best_matches_by_plant_category.tsv'))
-file.copy(file.path(outdir,'horizontal_density_qc.tsv'),file.path(outdir,'density_qc.tsv'),overwrite=TRUE)
 pA<-pA+nature_panel_tag_theme();pB<-pB+nature_panel_tag_theme()
 pC<-pC+nature_panel_tag_theme();pD<-wrap_elements(full=pD)+nature_panel_tag_theme()
 figure<-(pA|pB)/(pC|pD)+plot_layout(widths=c(1,1),heights=c(.68,1))+
   plot_annotation(tag_levels="a")&
   theme(plot.tag=element_text(family=FONT_FAMILY,face="bold",size=LARGE_TEXT_SIZE),
         plot.margin=margin(7,5,4,7,unit="pt"),plot.background=element_rect(fill="white",color=NA))
-# Build geometry on each actual output device so font metrics match the parent.
-drawDetails.panel_c_replacement<-function(x,recording){
-figure<-patchwork::patchworkGrob(x$figure)
-lower_index<-which(figure$layout$name=='patchwork-table-2')
-stopifnot(length(lower_index)==1)
-lower<-figure$grobs[[lower_index]]
-cell<-lower$layout[lower$layout$name=='background-1',]
-stopifnot(nrow(cell)==1)
-remove<-which(grepl('-1$',lower$layout$name) & lower$layout$name!='tag-1')
-for(i in remove)lower$grobs[[i]]<-grid::nullGrob()
-lower<-gtable::gtable_add_grob(lower,ggplotGrob(x$new_panel_c),t=cell$t,l=cell$l,b=cell$b,r=cell$r,z=0,clip='off',name='horizontal-panel-c')
-figure$grobs[[lower_index]]<-lower
-grid::grid.draw(figure)
-}
-figure<-grid::grob(figure=figure,new_panel_c=new_panel_c,cl='panel_c_replacement')
 save_vector_figure(figure,"Fig1",outdir,NATURE_DOUBLE_COLUMN_MM,158,
                    preview_png=TRUE,main_figure=TRUE)
-message("Wrote candidate Figure 1 PDF, SVG, and PNG to ",outdir)
+message("Wrote canonical Figure 1 vector source to ",outdir)

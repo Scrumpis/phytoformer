@@ -11,12 +11,15 @@ The [current scientific manifest](reproducibility/manifest.json) is the sole man
   `reproducibility/protocols/evaluate_publication_checkpoint.py`.
 - Preprocessing: `preprocess/scripts/` and licensed `preprocess/docker/basenji_minimal/`.
 - Reusable annotation metrics: `annotation/`; manuscript regional AP: `reproducibility/analyses/fig3c/`.
-- Current manuscript builders and immutable references: `reproducibility/figures/`.
-  Reviewed supporting records: `reproducibility/records/20261022/`; additional `reproducibility/experiments/` work is not automatic paper approval.
+- Current manuscript builders and canonical outputs: `reproducibility/figures/`.
+  Reviewed supporting records: `reproducibility/results/`; additional `reproducibility/experiments/` work is not automatic paper approval.
 
 ## Scientific rules
 
-Never overwrite canonical references, weights or datasets. Render/recompute into new external directories.
+Preserve weights, datasets, numerical results and scientific methodology. Render into new external
+directories for comparison. For an authorized correction, update the maintained producer in place,
+regenerate its canonical outputs and refresh the existing checksum contract after reviewing the diff.
+Do not create parallel implementations or require historical correction steps.
 Keep original Fig3a/b and corrected Fig3c prediction grids distinct. ED5 is the scratch comparison.
 Preserve full-context split separation, coordinate/crop/RC conventions, ordered channels, strict checkpoint
 loading, the intended single output activation, precision and explicit missing/nonfinite treatment.
@@ -35,7 +38,10 @@ Run `python -B tools/check_release_source.py`, `python -B tools/validate_reposit
 and the relevant [scientific tests](docs/TESTING.md). Identity verification is not scientific reproduction.
 Report actual commands, outcomes, skipped boundaries and external inputs.
 
-Keep scratch/debugging outputs and private records outside tracked source. Record enduring scientific
+Keep scratch/debugging outputs, audits, release notes in progress and agent activity outside tracked
+source. Do not add dated correction directories, snapshots, journals or redundant manifests. Use Git
+history for development provenance. Retain necessary experimental provenance and independent validation.
+Record enduring scientific
 decisions in the owning guide, not chronological agent journals. Preserve unrelated working changes.
 No push, publication, history changes or external settings without authorization.
 Detailed task routing and five explicitly loadable skills are in [the agent guide](docs/AGENT_GUIDE.md).

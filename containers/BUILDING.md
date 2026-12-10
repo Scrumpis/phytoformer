@@ -68,3 +68,18 @@ Add `--nv` for Apptainer GPU use or `--gpus all` for Docker GPU use, with the do
 A converted SIF can have different bytes from the historical SIF; record its hash and source OCI digest
 separately. Never replace the recorded publication SIF identity. The manuscript R/font environment has
 additional requirements described in [container execution](../docs/CONTAINER_EXECUTION.md).
+
+## Manuscript plotting
+
+Build with the restricted plotting context:
+
+```bash
+docker build --platform linux/amd64 -t phytoformer-plots:candidate -f plots/Dockerfile plots
+```
+
+The recipe reuses the published plots base by digest and installs only the four source/hash-pinned
+versions already used by the manuscript. It does not upgrade the base R/Bioconductor packages.
+The optional candidate-workflow plots job checks exact versions and genomic-package imports.
+Exact artwork still needs external licensed Arial; the [reproduction guide](../reproducibility/README.md)
+also documents a fresh-library build in the historical SIF. A SIF/library pass is distinct from
+validation of a newly built Docker image. No new plots image is published by these commands.

@@ -68,7 +68,7 @@ def figure(run):
         xx = np.arange(2) + (j - .5) * .28
         a.bar(xx, sub.pearson, width=.26, color=colors[j], label=model)
         a.vlines(xx, sub.pearson_low, sub.pearson_high, color="black", lw=.5)
-    a.set(xticks=[0, 1], xticklabels=["H3K4me3", "H3K27me3"], ylabel="Pearson r (cross-feature)", title="Cross-species association")
+    a.set(xticks=[0, 1], xticklabels=["H3K4me3", "H3K27me3"], ylabel="Pearson $r$ (cross-feature)", title="Cross-species association")
     a.tick_params(axis="x", rotation=30)
     a.axhline(0, color="black", lw=.4)
     a.legend(frameon=False, fontsize=5, loc="upper left", bbox_to_anchor=(-.2, -.32))

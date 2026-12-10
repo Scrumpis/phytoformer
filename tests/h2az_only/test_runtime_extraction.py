@@ -1,6 +1,6 @@
 """Timing evidence must not mix hours/minutes, local/UTC or incomplete runs."""
 import unittest
-from reproducibility.protocols.runtime_supplement_20261022.build_table import duration, elapsed_value
+from reproducibility.protocols.runtime.build_table import duration, elapsed_value
 
 
 class TimingContract(unittest.TestCase):
@@ -18,7 +18,7 @@ class TimingContract(unittest.TestCase):
             duration('2026-08-28T13:16:18Z', '2026-08-28T08:25:02-04:00')
 
     def test_repository_relocation_does_not_relocate_external_run_roots(self):
-        from reproducibility.protocols.runtime_supplement_20261022 import build_table as runtime
+        from reproducibility.protocols.runtime import build_table as runtime
         from reproducibility.experiments.full176_seed_repeats import workflow
         assert runtime.SUBSETS == runtime.ATH / 'revalidation/subset_frozen_preprocessing'
         assert runtime.PROBES == runtime.ATH / 'revalidation/linear_probe_converged_final'

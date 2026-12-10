@@ -1,93 +1,110 @@
+<div align="center">
+
 # Phytoformer
 
-Phytoformer is an Enformer-based computational framework for plant regulatory genomics. It supports
-transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions across plant species.
-The neural-network architecture comes from [Enformer](https://doi.org/10.1038/s41592-021-01252-x),
-using Phil Wang’s [enformer-pytorch](https://github.com/lucidrains/enformer-pytorch) implementation.
-Phytoformer supplies plant data preparation, model adaptation, inference and manuscript evaluation workflows.
+**A species-agnostic framework for sequence-based regulatory genomics**
 
-The study evaluates mammalian-to-plant transfer, adaptation to 176 *Arabidopsis thaliana* regulatory
-tracks, and transfer to *A. lyrata*. The documented workflows and scientific evidence cover these
-species and assay settings.
+[![CI](https://github.com/Scrumpis/phytoformer/actions/workflows/source-checks.yml/badge.svg?branch=main)](https://github.com/Scrumpis/phytoformer/actions/workflows/source-checks.yml) [![Model and data DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20388787.svg)](https://doi.org/10.5281/zenodo.20388787) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-315c88.svg)](LICENSE) [![Releases](https://img.shields.io/badge/Releases-GitHub-526173.svg)](https://github.com/Scrumpis/phytoformer/releases)
 
-The manuscript was submitted to bioRxiv on 9 December 2026. Source and the model/data deposit are
-public; the v0.2.0 software tag and three versioned container images await publication approval.
-See the [release checklist](docs/RELEASE_CHECKLIST.md) for verified status. The preprint identifier
-will be linked when available.
+**[Quick start](#quick-start)** · **[Installation](docs/INSTALLATION.md)** · **[Workflows](#workflows)** · **[Reproduce the manuscript](reproducibility/README.md)**
 
-## What you can do
+</div>
 
-- **Predict genomic signal tracks** from a reference genome and compatible model, with per-track BigWig output.
-- **Fine-tune on plant data** using processed TFRecords, ordered assay targets and held-out splits.
-- **Evaluate cross-species transfer** against experimental signal and annotation-aware regions.
-- **Reproduce manuscript analyses** using recorded model/data identities, numerical results and figure sources.
+Turn genomic sequences into regulatory signal tracks. Phytoformer connects functional-genomics data
+preparation, pretrained model inference, fine-tuning and quantitative evaluation around
+[Enformer](https://doi.org/10.1038/s41592-021-01252-x). Start with the inputs you already have:
+a compatible checkpoint and reference genome are enough for prediction.
 
-## Installation
+The framework accepts genomes and assay targets from different species. Our study demonstrates
+mammalian-to-plant transfer, adaptation to **176 Arabidopsis regulatory tracks**, and application to
+*A. lyrata*. These are the experimentally demonstrated applications of the species-agnostic workflow.
+
+![Phytoformer workflow: enter with a genome and checkpoint for prediction, or prepare experimental data and fine-tune before prediction.](docs/assets/workflow.svg)
+
+## Quick start
+
+Run **real pretrained inference on CPU** for one supplied genomic window. This example uses two
+human DNase outputs on a plant sequence: no training and no manuscript dataset required.
 
 ```bash
 git clone https://github.com/Scrumpis/phytoformer.git
 cd phytoformer
+export DEMO="$PWD/../phytoformer-demo"
+export IMAGE='scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6'
+mkdir -p "$DEMO"
+python3 examples/zero_shot/example.py --download-model "$DEMO/model"
+docker run --rm --network none --entrypoint python \
+  -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2 \
+  -v "$PWD:/work:ro" -v "$DEMO:/data" -w /work "$IMAGE" \
+  -B zero_shot/run_zero_shot.py --use-base-enformer --base-head human \
+  --base-model /data/model --targets examples/zero_shot/targets.tsv \
+  --fasta examples/zero_shot/sequence.fa --outdir /data/predictions \
+  --device cpu --dtype fp32 --batch-windows 1
 ```
 
-Scientific scripts run in the recorded Singularity/Apptainer or Docker environment for their stage.
-The [installation guide](docs/INSTALLATION.md) explains runtime selection and input/output mounts.
-The public v0.2.0 [Arabidopsis model/data record](https://doi.org/10.5281/zenodo.20388787) identifies
-`athaliana_176.pth`, the ordered 176-target definitions and processed train/validation/test TFRecords.
-See [model/data installation](docs/INSTALLATION.md#arabidopsis-model-and-dataset) for filenames,
-checksums and extraction instructions. Download the [checkpoint](https://zenodo.org/api/records/20388787/files/athaliana_176.pth/content)
-and [processed dataset](https://zenodo.org/api/records/20388787/files/phytoformer-v0.2.0-athaliana-dataset.tar.gz/content)
-from that record.
-
-[Docker images and usage](containers/README.md): `scrumpis/enformer-pytorch:v0.2.0` for prediction/training,
-`scrumpis/basenji-preprocess:v0.2.0` for raw-data processing, and optional `scrumpis/geoquery:v0.2.0`
-for metadata acquisition. The container guide identifies release validation and platform support.
-
-## Quick start
-
-With a genome and compatible checkpoint, start at [prediction](zero_shot/README.md);
-preprocessing is not required. Inspect the versioned model interface without loading weights
-or requiring a GPU:
-
-```bash
-docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
-  scrumpis/enformer-pytorch:v0.2.0 -B zero_shot/run_zero_shot.py --help
-```
-
-This checks CLI startup; it is not an inference demonstration. The prediction guide gives the
-command and required FASTA, checkpoint, upstream snapshot and target order. With your own processed
-TFRecords, go directly to [fine-tuning](finetune/README.md).
+The result is **two BigWig tracks, each with 896 predictions at 128-bp resolution**, plus
+`preds_list.tsv`. The first run downloads about 1 GB of pretrained weights and the runtime image;
+several GB of RAM are needed. The [complete example](examples/zero_shot/README.md) includes output
+verification, the sequence's genomic coordinates, Apptainer/Singularity commands and an optional GPU route.
 
 ## Workflows
 
-- [Prediction and zero-shot evaluation](zero_shot/README.md)
-- [Plant fine-tuning and held-out evaluation](finetune/README.md)
-- [Preprocessing accessions and signal tracks](preprocess/README.md)
-- [Annotation-aware evaluation and retrieval](annotation/README.md)
-- [Plotting](plots/README.md)
+| Your starting point | What Phytoformer does | Guide |
+|---|---|---|
+| Genome + compatible checkpoint | Zero-shot or adapted-model prediction → genomic signal tracks | [Prediction](zero_shot/README.md) |
+| Public accessions, reads or experimental tracks | Metadata curation, alignment, coverage processing and model-ready TFRecords | [Data preparation](preprocess/README.md) |
+| TFRecords + ordered targets | Fine-tune a pretrained model; select and evaluate on held-out splits | [Fine-tuning](finetune/README.md) |
+| Predictions + observations or annotations | Correlation, signal calibration and regulatory-region evaluation | [Evaluation](annotation/README.md) |
+| Manuscript inputs and saved results | Regenerate numerical summaries and current main/Extended Data figures | [Reproducibility](reproducibility/README.md) |
 
-Each stage documents inputs, entry points, outputs and prerequisites. You can enter at the stage
-your data support instead of following the entire pipeline.
+## Models and data
 
-## Manuscript reproducibility
+The [Arabidopsis model/data deposit](https://doi.org/10.5281/zenodo.20388787) provides:
 
-[Start with the reproduction guide](reproducibility/README.md) to locate each main/Extended Data
-figure, its scientific authority, source tables, generating code and external inputs. It distinguishes
-saved-record verification, figure rendering, evaluation, inference and preprocessing/training.
-The guide provides one current builder per figure, retained numerical sources and independent regional
-evaluation, with clear boundaries between saved-source rendering and raw-input recomputation.
-Each figure entry documents its required inputs, demonstrated reproduction and remaining external dependencies.
+- [**Full 176-track checkpoint**](https://zenodo.org/api/records/20388787/files/athaliana_176.pth/content):
+  `athaliana_176.pth`, for prediction with the Arabidopsis output head.
+- [**Processed training dataset**](https://zenodo.org/api/records/20388787/files/phytoformer-v0.2.0-athaliana-dataset.tar.gz/content):
+  ordered targets, genomic splits and train/validation/test TFRecords.
 
-## Documentation and development
+[Model/data installation](docs/DATA_DISTRIBUTION.md) gives checksums, extraction instructions and
+required companion inputs. The zero-shot example uses the separate public
+[EleutherAI Enformer initialization](https://huggingface.co/EleutherAI/enformer-official-rough).
 
-The [repository map](docs/REPOSITORY_MAP.md) separates maintained software, manuscript records and
-supporting records. See [contributing](CONTRIBUTING.md) and [testing](docs/TESTING.md) for development,
-and [the task guide](docs/AGENT_GUIDE.md) for code ownership, scientific safeguards and repository skills.
+## Containers
 
-## Citation and license
+Install only the environments your task needs. Images are Linux amd64; Docker and
+Apptainer/Singularity use the same registry sources.
 
-Use [CITATION.cff](CITATION.cff) for software citation metadata and cite the
-[checkpoint/dataset DOI](https://doi.org/10.5281/zenodo.20388787) separately. Record the software version
-and model/data identities used in your analysis. Publication links are maintained on the live default
-branch; adding bioRxiv or journal DOIs does not require a new software release.
-Original Phytoformer software is [Apache-2.0](LICENSE). [NOTICE](NOTICE) and
-[licensing boundaries](docs/LICENSING.md) describe third-party code, model and asset terms.
+| Container | Use it for | Published image |
+|---|---|---|
+| [enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | Prediction, fine-tuning, evaluation and Python figures | `scrumpis/enformer-pytorch:0.2` |
+| [basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | Read alignment, signal tracks and TFRecord generation | `scrumpis/basenji-preprocess` — use its recorded digest |
+| [geoquery](https://hub.docker.com/r/scrumpis/geoquery) | Optional GEO metadata retrieval | `scrumpis/geoquery:1.0` |
+| [phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | R manuscript figures and genomic-track plotting | `scrumpis/phytoformer-plots:0.0.1` |
+
+[Container guide](containers/README.md): immutable image references, HPC mounts, build recipes,
+and the font/R-library requirements for manuscript plotting. Prediction does not require the
+preprocessing, metadata or R plotting images.
+
+## Reproduce the manuscript
+
+The [reproduction guide](reproducibility/README.md) identifies the inputs, generating code,
+commands and expected results for every main and Extended Data figure. Maintained sources and
+canonical outputs live together under `reproducibility/figures/`; model/data identities and independent
+numerical validations accompany the scientific protocols.
+
+## Citation and acknowledgments
+
+Cite the software version using [CITATION.cff](CITATION.cff), and cite the
+[model/data DOI](https://doi.org/10.5281/zenodo.20388787) separately when using those artifacts.
+Software releases are archived through the Zenodo GitHub integration; their software DOI is distinct
+from the model/data DOI.
+
+Phytoformer builds on [Enformer](https://doi.org/10.1038/s41592-021-01252-x) by Avsec and colleagues,
+Phil Wang's [enformer-pytorch](https://github.com/lucidrains/enformer-pytorch), the
+[EleutherAI weight port](https://huggingface.co/EleutherAI/enformer-official-rough), and
+[Calico's Basenji](https://github.com/calico/basenji) preprocessing tools.
+Original software is [Apache-2.0](LICENSE); component-specific attribution and model/data terms are
+in [NOTICE](NOTICE) and [licensing](docs/LICENSING.md).
+
+[Contributing](CONTRIBUTING.md) · [Testing](docs/TESTING.md) · [Repository map](docs/REPOSITORY_MAP.md)

@@ -347,7 +347,7 @@ def save_scatter_with_fit(x: np.ndarray, y: np.ndarray, title: str, out_png: str
     xline = np.linspace(xs.min(), xs.max(), 200)
     plt.plot(xline, slope * xline + intercept, linewidth=2)
     plt.xlabel("Predicted (raw)"); plt.ylabel("Observed (target)")
-    plt.title(f"{title}\nr={corr:.3f}, slope={slope:.3f}, intercept={intercept:.3f}")
+    plt.title(f"{title}\n$r$={corr:.3f}, slope={slope:.3f}, intercept={intercept:.3f}")
     plt.tight_layout(); plt.savefig(out_png, dpi=300); plt.savefig(out_png.replace(".png",".pdf")); plt.close()
 
 def save_calibration_curve(pred: np.ndarray, target: np.ndarray, out_png: str, bins: int = 50):

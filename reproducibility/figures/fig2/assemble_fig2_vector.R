@@ -227,7 +227,7 @@ make_fig2c <- function(path) {
     trace = factor(c("Zero-shot", "Fine-tuned", "Observed"),
                    levels = levels(x$trace)),
     x = display_start, y = 0.5,
-    label = c("Zero-shot", "Fine-tuned", "Observed")
+    label = c("Zero-shot", "Fine-tuned", "Measured")
   )
   obs <- x %>% filter(trace == "Observed") %>% select(assay, start, obs = score)
   correlations <- x %>% filter(trace != "Observed") %>%

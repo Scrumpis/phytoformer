@@ -6,7 +6,7 @@ from matplotlib import font_manager
 
 def family():
     directory=os.environ.get('PHYTOFORMER_ARIAL_DIR')
-    selected=os.environ.get('PHYTOFORMER_PLOT_FONT', 'Arial' if directory else 'Liberation Sans')
+    selected=os.environ.get('PHYTOFORMER_PLOT_FONT', 'Arial' if directory else 'DejaVu Sans')
     if selected=='Arial' and directory:
         for name in ['arial.ttf','ArialBold.ttf']:
             path=Path(directory)/name

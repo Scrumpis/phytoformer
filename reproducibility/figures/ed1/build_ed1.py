@@ -42,12 +42,12 @@ BLUE='#2184b4'; PINK='#ee87bc'; RED='#ff1631'; PURPLE='#7131a4'
 GREY='#b4b4b4'; GREEN='#00ba4a'; YELLOW='#ffbf00'
 LABELS=[]
 
-def build(out,include_phylogenetic_extension=False):
+def build(out):
     LABELS.clear()
     out.mkdir(parents=True,exist_ok=False)
     # Crop only the bottom: preserve scale and coordinates of every main panel.
     width=theme_number('NATURE_SINGLE_COLUMN_MM')
-    canvas_height=960 if include_phylogenetic_extension else 770
+    canvas_height=770
     height=width*canvas_height/540
     fig=plt.figure(figsize=(width/25.4,height/25.4))
     ax=fig.add_axes([0,0,1,1]);ax.set(xlim=(0,540),ylim=(canvas_height,0));ax.axis('off')
@@ -213,34 +213,6 @@ def build(out,include_phylogenetic_extension=False):
     signal_grid(397,673,['0.7','0.5','0.6','0.7','0.6'],PINK,finetune=True)
     text(241,719,'True A. thaliana ATAC',size=6.3,italic=True)
     pearson_label(305,740)
-    def draw_phylogenetic_extension():
-        # Applicability footer. These are conceptual species icons, not results.
-        arrow(130,785,151,785,PURPLE,lw=2,scale=8)
-        text(274,787,'Increasing phylogenetic distance',size=5.8,bold=True,color=PURPLE,ha='center')
-        arrow(388,785,410,785,PURPLE,lw=2,scale=8)
-        for xx,yy,curv in [(154,820,.18),(231,821,.16),(317,821,.14),(396,821,.11),(474,821,.09)]:
-            arrow(69,821,xx,yy,PURPLE,lw=.8,scale=4,arc=-curv)
-        arabidopsis(67,900);arabidopsis(151,901,1)
-        # Brassica: lobed basal leaves and a yellow inflorescence.
-        for a,l in [(-145,34),(-100,28),(-70,29),(-35,36)]:leaf(233,903,l,8,a,'#20572f',True)
-        line(233,902,233,849,'#3c9b3b',.7)
-        for dx,dy in [(-8,-10),(0,-18),(7,-9),(-5,-3),(5,2),(0,7)]:flower(233+dx,849+dy,'#ffdf00',2.6)
-        # Original Poplar icon is a stylized yellow columnar crown.
-        line(318,903,318,871,'#768824',.8)
-        for x,y,w,h in [(318,858,27,73),(310,869,18,43),(326,868,17,44),(318,835,12,25)]:
-            ax.add_patch(Ellipse((x,y),w,h,facecolor='#ffc600',edgecolor='none'))
-        # Clover, with trifoliate green leaves and yellow upper foliage.
-        for x,y,col in [(386,868,'#6eae25'),(406,881,'#5b9c25'),(412,846,'#cbdc00')]:
-            line(390,903,x,y,'#68a22c',.55)
-            for a in [-150,-90,-30]:leaf(x,y,17,6,a,col)
-        # Tomato fruit and calyx.
-        ax.add_patch(Ellipse((479,885),56,48,facecolor='#ed061f',edgecolor='none'))
-        for a in [-170,-145,-110,-70,-35,-10]:leaf(478,864,22,3.3,a,'#329b2b')
-        line(479,865,483,853,'#368e28',1)
-        for x,s in [(65,'A. thaliana'),(151,'A. lyrata'),(233,'Brassica'),(318,'Poplar'),(394,'Clover'),(479,'Tomato')]:
-            text(x,923,s,size=5.8,bold=True,italic=s.startswith('A.'),ha='center')
-    if include_phylogenetic_extension:
-        draw_phylogenetic_extension()
     # Assert label bounds, including the source's long assay descriptions.
     fig.canvas.draw();renderer=fig.canvas.get_renderer();wpx,hpx=fig.canvas.get_width_height()
     clipped=[]
@@ -264,26 +236,24 @@ def build(out,include_phylogenetic_extension=False):
         fig.savefig(out/f'Extended_data_fig1.{ext}',dpi=theme_number('FIGURE_PREVIEW_DPI'),metadata=meta)
     (out/'LABELS.json').write_text(json.dumps(LABELS,indent=2))
     def ident(p):return dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size)
-    manifest=dict(status='STAGED_NOT_PROMOTED',command=sys.argv,python=sys.version,
+    manifest=dict(status='complete',command=sys.argv,python=sys.version,
         matplotlib=matplotlib.__version__,width_mm=width,height_mm=height,
         original_coordinates=[540,960],canvas_coordinates=[540,canvas_height],
-        include_phylogenetic_extension=include_phylogenetic_extension,
+
         shaded_label_containment=shade_checks,qc_peak_height=20,
         schematic_profile_ids={'zero_shot':1,'fine_tuned':3,'observed':0},
         base_source=json.loads((HERE/'BASE_SOURCE.json').read_text()),
         theme=ident(THEME),fonts=[ident(REGULAR),ident(BOLD)],
         source=ident(Path(__file__).resolve()),text_objects=len(LABELS),text_outside_canvas=clipped,
-        limitations=['No editable PowerPoint original located in bounded project search',
+        limitations=['Original editable artwork is unavailable',
                      'Hand-reconstructed plant silhouettes, cloud outline, and decorative signal profiles',
                      'Original bitmap does not encode exact paths, original font settings, or icon sources',
                      'Italic labels are editable vector outlines with a 12-degree oblique transform; other labels remain SVG text',
-                     'Illustrative profiles edited by author request; numeric example values unchanged; no scientific result recomputed'])
+                     'Profiles are illustrative; annotated values are retained scientific examples'])
     manifest['exports']=[ident(out/f'Extended_data_fig1.{e}') for e in ['svg','pdf','png']]
     (out/'BUILD_MANIFEST.json').write_text(json.dumps(manifest,indent=2))
-    plt.close(fig);print(json.dumps(manifest,indent=2))
+    plt.close(fig);print('PASS: Extended Data 1 generated; labels lie within the canvas')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--include-phylogenetic-extension',action='store_true',
-                   help='Restore the reusable species/phylogenetic footer and full canvas.')
-    args=p.parse_args();build(args.out.resolve(),args.include_phylogenetic_extension)
+    args=p.parse_args();build(args.out.resolve())

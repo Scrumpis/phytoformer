@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "authority": "Current approved manuscript figures and numerical protocols; supersedes historical inventory manifests without changing their scientific claims",
+  "authority": "Current manuscript inputs, generators, expected scientific results and canonical outputs",
   "reference_integrity": "reproducibility/SHA256SUMS",
   "levels": {
     "A": "Render saved numerical/vector source data and verify reported statistics. Does not establish recomputed evaluation.",
@@ -49,7 +49,7 @@
       "1": "upstream human head",
       "2/3": "general_use plant176",
       "2a/ED5 scratch": "models/manuscript/best_model.pth; selected candidate_B, SHA-256 in artifact inventory and selection record",
-      "ED6": "Three single-track checkpoints; configurations and per-run identities retained in reproducibility/experiments/h2az_only and reproducibility/records/20261022/h2az"
+      "ED6": "Three single-track checkpoints; configurations and per-run identities retained in reproducibility/experiments/h2az_only and reproducibility/results/h2az"
     }
   },
   "figures": {
@@ -71,8 +71,7 @@
           "reproducibility/figures/fig1/fig1a_overall_distribution_histogram.R",
           "reproducibility/figures/fig1/fig1b_best_match_histogram.R",
           "reproducibility/figures/fig1/fig1c_best_match_categories.R",
-          "reproducibility/figures/fig1/fig1d_genomic_tracks.R",
-          "reproducibility/figures/fig1/layout_reference_fig1c.R"
+          "reproducibility/figures/fig1/fig1d_genomic_tracks.R"
         ]
       },
       "approved_artifacts": [
@@ -313,14 +312,14 @@
         "environment": "model",
         "required_inputs": [
           "reproducibility/figures/ed234/figures.py",
-          "reproducibility/figures/ed234/formatting.py",
-          "reproducibility/records/20261022/fig1/balanced_correspondence.tsv",
-          "reproducibility/records/20261022/fig1/balanced_transfer.tsv",
-          "reproducibility/records/20261022/fig1/human_class_counts.tsv",
-          "reproducibility/records/20261022/fig1/individual_donor_influence.tsv",
-          "reproducibility/records/20261022/fig1/plant_class_counts.tsv",
-          "reproducibility/records/20261022/fig1/topk_composition.tsv",
-          "reproducibility/records/20261022/fig1/transfer_matrices.tsv"
+          "reproducibility/figures/matplotlib_style.py",
+          "reproducibility/results/fig1/balanced_correspondence.tsv",
+          "reproducibility/results/fig1/balanced_transfer.tsv",
+          "reproducibility/results/fig1/human_class_counts.tsv",
+          "reproducibility/results/fig1/individual_donor_influence.tsv",
+          "reproducibility/results/fig1/plant_class_counts.tsv",
+          "reproducibility/results/fig1/topk_composition.tsv",
+          "reproducibility/results/fig1/transfer_matrices.tsv"
         ]
       },
       "approved_artifacts": [
@@ -342,7 +341,7 @@
         "human_donor_classes": 12,
         "plant_outputs": 176,
         "unit": "Candidate-subsampling ranges, not genomic confidence intervals",
-        "numerical_reference_directory": "reproducibility/records/20261022/fig1"
+        "numerical_reference_directory": "reproducibility/results/fig1"
       },
       "validation": [
         "tools/validate_repository_structure.py",
@@ -418,8 +417,8 @@
           "reproducibility/figures/ed6/data/locus_2.tsv",
           "reproducibility/figures/ed6/data/replicates.json",
           "reproducibility/figures/ed6/render_ed6.py",
-          "reproducibility/records/20261022/h2az/cross_species_metrics.tsv",
-          "reproducibility/records/20261022/h2az/chromatin_context_enrichment.tsv"
+          "reproducibility/results/h2az/cross_species_metrics.tsv",
+          "reproducibility/results/h2az/chromatin_context_enrichment.tsv"
         ]
       },
       "approved_artifacts": [
@@ -438,7 +437,7 @@
         "primary_mark_fraction": 0.1,
         "matching": "promoter_distance_gc",
         "meaning": "Cross-feature association; disjoint assay datasets, not seed replicates",
-        "numerical_reference_directory": "reproducibility/records/20261022/h2az"
+        "numerical_reference_directory": "reproducibility/results/h2az"
       },
       "validation": [
         "tools/validate_repository_structure.py",
@@ -450,8 +449,8 @@
     }
   },
   "reviewed_additional_analyses": {
-    "directory": "reproducibility/records/20261022",
-    "identity_manifest": "reproducibility/records/20261022/RECORD_MANIFEST.json",
+    "directory": "reproducibility/results",
+    "identity_manifest": "reproducibility/results/RECORD_MANIFEST.json",
     "status": "Reviewed supporting analyses, not automatic replacement for manuscript-approved figures"
   },
   "external_artifacts": [
@@ -459,7 +458,7 @@
     "reproducibility/data/fig3ab_inputs.json",
     "reproducibility/data/fig3c_inputs.json"
   ],
-  "validation_scope": "See reproducibility/README.md for executed results, numerical versus artwork equivalence, and unresolved external access",
+  "validation_scope": "Reproduction guide distinguishes saved-result checks, raw-input evaluation, rendering and model-level reruns.",
   "supplementary_tables": [
     {
       "path": "reproducibility/data/tables/Supplementary_Table_Alyrata_targets.tsv",
@@ -487,7 +486,11 @@
     "plots/fig1_theme.R",
     "reproducibility/figures/export_svg.py",
     "reproducibility/protocols/scratch_control/source_lock.json",
-    "reproducibility/protocols/scratch_control/selection.json"
+    "reproducibility/protocols/scratch_control/selection.json",
+    "reproducibility/render.py",
+    "reproducibility/figures/matplotlib_style.py",
+    "plots/install_library.R",
+    "plots/requirements.tsv"
   ],
   "producer_origins": {
     "fig3_renderer": {
@@ -502,17 +505,5 @@
       "scope": "Thirteen original independent reconstruction function ASTs preserved; hashes bound by current SHA256SUMS; primary AP only"
     }
   },
-  "workflow_level_scope": "Existing levels A/B/C select workflow depth, not publication evidence grades; see publication_readiness.",
-  "publication_readiness": {
-    "report": "reproducibility/PUBLICATION_READINESS.md",
-    "date": "2026-11-17",
-    "basis": "Prior numerical/render receipts inspected; fresh identity, runtime and source checks distinguished in report. No model training or inference rerun.",
-    "evidence_grades": {
-      "A": "Calculation and rendering reproduced within stated input boundary",
-      "B": "Calculation reproduced; graphics differ for non-scientific reasons",
-      "C": "Artifact and provenance verified; not all calculations rerun",
-      "D": "Essential material missing"
-    },
-    "scope_warning": "Grades apply to each stated calculation boundary, not a claim of raw-read-to-trained-model reproduction."
-  }
+  "workflow_level_scope": "A/B/C select rendering, numerical evaluation and model-level reproduction respectively."
 }

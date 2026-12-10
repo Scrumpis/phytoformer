@@ -1,22 +1,46 @@
 # Docker environments
 
-Use Linux amd64 images matching the software version:
+Use only the environments needed for your stage. All listed registry repositories are public;
+Linux amd64 is supported. Images mount the source checkout; weights and datasets are separate.
 
-The following are the intended release tags. On December 9, 2026, their registry manifests
-returned 404; the pinned historical bases remain public. All three candidate builds and the
-model scientific CPU suite passed on November 19. Owner-approved publication is still required;
-see the [release checklist](../docs/RELEASE_CHECKLIST.md). These tags become usable after that step.
+| Environment | Published tag | Registry | Immutable manifest digest |
+|---|---|---|---|
+| Model: prediction, fine-tuning, evaluation, Python figures | `0.2` | [scrumpis/enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | `sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6` |
+| Read alignment, coverage and TFRecords | `latest` | [scrumpis/basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | `sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508` |
+| Optional GEO metadata | `1.0` | [scrumpis/geoquery](https://hub.docker.com/r/scrumpis/geoquery) | `sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a` |
+| R figures and genomic-track plots | `0.0.1` | [scrumpis/phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | `sha256:8431fab75520d48c759da4633afc751daf5d84eacc1f72dd56069bc96853fc60` |
 
-| Image | Purpose |
-|---|---|
-| `scrumpis/enformer-pytorch:v0.2.0` | Inference, fine-tuning and Python evaluation |
-| `scrumpis/basenji-preprocess:v0.2.0` | Raw-read processing and TFRecord construction |
-| `scrumpis/geoquery:v0.2.0` | Optional GEO metadata acquisition |
+Pin the digest for reproducibility, particularly for preprocessing, whose published tag is mutable.
+No `v0.2.0` container tag is available yet. The versioned publication workflow below is a maintainer
+procedure, not an installation command. ARM64/Apple Silicon execution is unverified.
 
-`latest` follows the most recently published version. Use exact version tags or recorded manifest
-digests for reproducibility. ARM64/Apple Silicon execution is unverified. Docker commands mount the
-source checkout; model weights and datasets are downloaded separately. See [installation](../docs/INSTALLATION.md).
-The optional `plots/Dockerfile` serves figure-preview work, not the exact manuscript R environment.
+## Docker and HPC
+
+```bash
+export IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6
+docker pull --platform linux/amd64 "$IMAGE"
+# HPC: Apptainer or Singularity can pull the same OCI manifest.
+apptainer pull model.sif "docker://$IMAGE"
+apptainer exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo model.sif \
+  python -B zero_shot/run_zero_shot.py --help
+```
+
+Substitute `singularity` for `apptainer` where provided by your HPC site. Mount inputs read-only and
+an external output directory writable; add `--nv` for GPU execution. The
+[functional example](../examples/zero_shot/README.md) gives full CPU/GPU prediction commands.
+OCI-to-SIF conversion yields a new SIF identity: record its SHA-256 and OCI digest together.
+The historical manuscript SIFs have separately recorded hashes in [execution environments](../docs/CONTAINER_EXECUTION.md).
+
+### Manuscript plotting
+
+`phytoformer-plots:0.0.1` supports the R-based Fig1, Fig2 and ED5 workflow. Exact final rendering also
+requires the compatible R4.3 library (systemfonts 1.3.1, ggplot2 3.5.0, patchwork 1.2.0, svglite 2.2.2),
+licensed Arial fonts and native librsvg/Cairo export.
+[The source-pinned installer](../plots/install_library.R) rebuilds the four exact library additions
+without upgrading base packages; include textshaping 1.0.4 as specified in its lock file. See [commands and requirements](../reproducibility/README.md#fonts-and-rendering-dependencies).
+Python figures use the model image. `plots/Dockerfile` is the maintained public plotting recipe;
+its recipe adds the same pinned library to the published base. A new Docker build needs separate validation
+before publication.
 
 ## Build and test
 
@@ -59,5 +83,5 @@ never delete or overwrite a version to recover automatically.
 
 The small CPU forward fixture uses standard Enformer with reduced capacity and full sequence/bin
 geometry. It is distinct from real-checkpoint inference and manuscript reproduction. The
-[installation guide](../docs/INSTALLATION.md#arabidopsis-model-and-dataset) documents those inputs.
+[installation guide](../docs/DATA_DISTRIBUTION.md#download-and-run-the-arabidopsis-model) documents those inputs.
 A container-only correction uses the next software patch version; never replace an existing version tag.

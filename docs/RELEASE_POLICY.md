@@ -1,14 +1,9 @@
 # Releases
 
-Use `dev → main → versioned release`. The November 19 preparation was integrated through
-PR #1: main `8c3447b28e6fc0255f447f1063caf7e338626853` has the same tree as
-dev `a8e30132db24bce6007d45b166f17f3f0fd5bcf0`. Do not repeat that integration.
-Future preparation belongs on `dev`; no permanent release branch is needed.
-Keep `Scrumpis/phytoformer-private-archive` private and read-only.
-
-The [release checklist](RELEASE_CHECKLIST.md) records the December 9 public-access verification,
-completed CI evidence and remaining owner settings/approvals. Obtain owner approval before merging
-new changes into main, creating the tag or publishing versioned artifacts.
+Use `dev → main → versioned release`. Prepare and test changes on dev; obtain project-owner approval
+before merging new changes into main, creating a version tag or publishing versioned artifacts.
+Use Git commits, pull requests and release notes for development history. Keep temporary release
+checklists, validation receipts and account-setting records outside tracked source.
 
 ## Software and containers
 
@@ -34,7 +29,7 @@ verify anonymous source, image and data access. Preserve original scientific art
 
 The public checkpoint/dataset record is [10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787).
 Its six files, extraction paths and scientific identities are documented in
-[installation](INSTALLATION.md#arabidopsis-model-and-dataset) and the
+[installation](DATA_DISTRIBUTION.md#download-and-run-the-arabidopsis-model) and the
 [versioned deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json).
 The public checkpoint is `athaliana_176.pth`; internal compatibility paths remain unchanged.
 Software is Apache-2.0; project-controlled checkpoint/data contributions are scoped CC BY 4.0,

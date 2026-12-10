@@ -52,7 +52,7 @@ class ReproducibilityLayoutTests(unittest.TestCase):
         for name in ('analysis_records', 'research', 'revalidation'):
             self.assertFalse((ROOT / name).exists(), name)
             self.assertFalse((ROOT / name).is_symlink(), name)
-        for name in ('records/20261022', 'experiments/h2az_only',
+        for name in ('results', 'experiments/h2az_only',
                      'experiments/full176_seed_repeats', 'protocols',
                      'analyses', 'figures', 'data', 'manifests'):
             path = ROOT / 'reproducibility' / name
@@ -64,7 +64,7 @@ class ReproducibilityLayoutTests(unittest.TestCase):
         import sys
         with tempfile.TemporaryDirectory() as temp:
             result = subprocess.run(
-                [sys.executable, '-B', str(ROOT / 'reproducibility/records/20261022/verify_record.py')],
+                [sys.executable, '-B', str(ROOT / 'reproducibility/results/verify_record.py')],
                 cwd=temp, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn('72 reviewed result/provenance files', result.stdout)

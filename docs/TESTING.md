@@ -1,87 +1,50 @@
 # Testing
 
-## Source-only checks
+## Source checks
 
-Native Python 3.11+, Bash and base R (for optional font configuration probes):
-
-```bash
-python -B tools/check_release_source.py
-python -B tools/verify_release_artifacts.py --validate-manifest
-python -B -m unittest discover -s tests/release_checks -v
-python -B -m unittest discover -s tests/integration -v
-python -B reproducibility/records/20261022/verify_record.py
-python -B tools/validate_repository_structure.py
-```
-
-`python -B tools/validate_release_metadata.py` additionally requires PyYAML (source CI pins6.0.2).
-It checks bounded YAML/action/CFF contracts, not full actionlint or CFF schema compliance.
-The source checker parses all current scientific/test/tool Python, checks Bash syntax, maintained
-links, reproducibility JSON and bounded current-file credential signatures. It also rejects selected
-local credential directories, standalone font programs even when renamed or over the text-size limit,
-and broken/external distribution symlinks. It is not a full-history secret audit.
-Structure validation checks the **current** dependency closure and SHA-256 identities,
-not discarded migration history. Missing or changed source/reference files fail closed.
-
-Source tests cover corruption, unsafe paths, external symlinks, missing identities, unapproved
-downloads, source-export filtering, renderer collision/atomic-completion behavior and agent navigation.
-Font configuration probes use controlled base-R fixtures; they do not render scientific results.
-
-## Scientific tests
-
-Use the [model environment](CONTAINER_EXECUTION.md). The frozen production SIF lacks pytest;
-[the separate test image](../containers/BUILDING.md) passed the November 19 hosted candidate run.
-To test a locally built candidate without publishing:
+Native Python 3.11+ and Bash:
 
 ```bash
-docker run --rm --network none --entrypoint python \
-  -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 \
-  -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate \
-  -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
+python3 -B tools/check_release_source.py
+python3 -B tools/verify_release_artifacts.py --validate-manifest
+python3 -B -m unittest discover -s tests/release_checks -v
+python3 -B -m unittest discover -s tests/integration -v
+python3 -B reproducibility/results/verify_record.py
+python3 -B tools/validate_repository_structure.py
 ```
 
-`tests/container/` adds a small standard-Enformer CPU forward fixture using the full sequence/bin
-geometry; it does not load or validate the manuscript checkpoint. The [container guide](../containers/README.md)
-explains the opt-in PR CPU job and its runner storage requirements.
+`tools/validate_release_metadata.py` additionally needs PyYAML (source CI pins 6.0.2).
+Source checks cover syntax, maintained links, scientific identities, metadata and bounded credential
+signatures. Distribution guards reject credential directories, external/broken symlinks and standalone
+font programs, including renamed files. They do not replace a full-history secret review.
+The scientific checksum contract describes the current files and must be deliberately refreshed after
+authorized canonical maintenance. It does not prohibit ordinary software or typography corrections.
 
-The retained scientific tests cover split/input overlap, sequence encoding, terminal geometry and
-BigWig merging, nonfinite data, RC/TTA, target identity, activation, strict loading, accumulation,
-selection/retry/resume safeguards, metric definitions and regional AP controls. Current Fig3b fixtures
-exercise real BigWig display geometry; the separate numerical command verifies the seven actual local
-correlations. No test silently falls back to superseded artwork or predictions.
+## Scientific and integration tests
 
-The current CPU run used the exact SIF plus a **read-only test-tool layer** from existing audited tools:
-pytest7.4.0, pluggy1.2.0, iniconfig2.0.0, exceptiongroup1.1.1, py1.11.0 and tomli2.0.1.
-No scientific dependency was installed or replaced. This historical local run is separate from the OCI test image;
-tomli2.0.1 here differs from that candidate's2.4.0 pin. See [actual reproduction outcomes](../reproducibility/README.md).
+Use the [model environment](CONTAINER_EXECUTION.md) or the [test image](../containers/BUILDING.md):
 
-Source CI is [read-only, pinned and time-bounded](../.github/workflows/source-checks.yml).
-[Container builds](../.github/workflows/container-candidates.yml) are manual, with no publication.
-Local checks are distinct from GitHub Actions runs. Main source CI passed on November 19
-([run 44481170814](https://github.com/Scrumpis/phytoformer/actions/runs/44481170814)); its optional
-model-CPU job was skipped. The separate candidate build
-([run 44479760471](https://github.com/Scrumpis/phytoformer/actions/runs/44479760471)) passed the model,
-preprocessing and metadata builds, CLI/import checks and **247 scientific CPU tests**. Its plots job
-was skipped. These were build-only checks; no versioned images were published.
-HPC/GPU smoke evidence is reused separately: strict frozen-checkpoint one-context H200 inference
-passed previously; no new training, whole-genome inference or GPU work was run for this cleanup.
+```bash
+docker run --rm --network none --entrypoint python   -e CUDA_VISIBLE_DEVICES= -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2   -v "$PWD:/repo:ro" -w /repo phytoformer-model-test:candidate   -B -m pytest -p no:cacheprovider tests/publication_readiness tests/h2az_only tests/reproducibility tests/container -m 'not hpc'
+```
 
-`reproducibility/records/20261022/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT`
-additionally checks recorded execution-relative originals without restoring root aliases. The default
-command verifies current saved records only. Historical `original` fields remain unchanged.
+The production model SIF lacks pytest. An existing read-only test-tool layer can supply pytest 7.4.0,
+pluggy 1.2.0, iniconfig 2.0.0, exceptiongroup 1.1.1, py 1.11.0 and tomli 2.0.1 without replacing scientific
+packages. HDF5 tests additionally need their documented h5py environment; mark missing boundaries explicitly.
+The maintained suite tests coordinates/cropping/RC/TTA, full-context split overlap, strict loading,
+activation/target order, nonfinite handling, accumulation/resume/selection and regional AP controls.
 
-The simplification phase reported 265 scientific CPU tests, 38 source/release tests and 3 integration
-contracts passing, plus all 9 figures rendered in their mapped environments. Those scientific/rendering
-receipts were inspected, not rerun wholesale for the publication audit. The new metadata-only correction
-has 42 passing source/release tests (including 3 inventory and 1 authority-pointer regression), 3 passing integration contracts and
-85 passing active runtime identities/imports in the unchanged SIF. The [readiness report](../reproducibility/PUBLICATION_READINESS.md#8-changes-and-validation)
-separates freshly executed checks from prior scientific/H200 evidence.
+`tests/container/` uses a synthetic reduced-capacity standard Enformer with full input/bin geometry.
+It is a lightweight CPU functional test, distinct from a genuine pretrained checkpoint. The
+[zero-shot example](../examples/zero_shot/README.md) executes the latter and verifies two 896-bin BigWigs.
+It downloads about 1 GB, so ordinary PR source CI does not download the full checkpoint.
 
-The model SIF’s missing-Liberation probe fails clearly; this is a public-preview plotting dependency,
-not a failed model calculation. The plots candidate installs it. Exact manuscript fonts remain external.
-Those local audit outcomes are historical; the subsequent hosted build results are recorded above.
-No new GPU run is needed to refresh documentation.
+[Source CI](../.github/workflows/source-checks.yml) is read-only and time-bounded. Set repository variable
+`PHYTOFORMER_MODEL_CPU_CI=true` to enable its optional Docker CPU integration job. The
+[candidate workflow](../.github/workflows/container-candidates.yml) builds and tests without publication.
+Local execution, hosted CI, real-checkpoint CPU inference, GPU validation and full manuscript reproduction
+are distinct checks; none implies that all the others ran.
 
-The subsequent [reviewer handoff](../reproducibility/REVIEWER_ACCESS.md) adds 5 dataset-free safety tests
-(47 source/release tests total; 3 integration checks) and two actual real-sequence CPU forward runs.
-The clean recipient reproduced 157,696 values exactly in the same SIF with no development checkout/home
-mount. This does not rerun the 265 scientific tests, H200, manuscript-wide metrics or full training.
+Figure generation and saved-result commands are in the [reproduction guide](../reproducibility/README.md).
+`reproducibility/results/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT` additionally
+checks recorded original execution paths without restoring historical root aliases.

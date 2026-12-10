@@ -2,7 +2,7 @@
 
 This namespace contains the three single-track adaptation/analysis protocols supporting ED6.
 It is not a replacement for the full176 model. Reviewed metrics are retained under
-`reproducibility/records/20261022/h2az/`; the current final renderer is
+`reproducibility/results/h2az/`; the current final renderer is
 `reproducibility/figures/ed6/render_ed6.py`. Generated runs stay outside tracked source.
 The methods below describe their original frozen execution, including original prediction geometry;
 do not substitute new inference defaults for the recorded runs. No new experiment is launched.

@@ -33,7 +33,7 @@ class ZenodoMetadataTests(unittest.TestCase):
         self.assertEqual(model['sha256'], '52a66b1b345a053a0d07afbe738689a587d37f7a728e83d0b9274f84cd9eecb4')
         for name in ['README.md', 'docs/INSTALLATION.md', 'docs/DATA_DISTRIBUTION.md', 'zero_shot/README.md']:
             self.assertIn('athaliana_176.pth', (ROOT / name).read_text())
-        self.assertIn('--checkpoint /checkpoints/athaliana_176.pth', (ROOT / 'docs/INSTALLATION.md').read_text())
+        self.assertIn('--checkpoint /checkpoints/athaliana_176.pth', (ROOT / 'docs/DATA_DISTRIBUTION.md').read_text())
 
     def test_dataset_archive_identity_is_unchanged(self):
         self.assertEqual(self.deposit['dataset_archive'], {

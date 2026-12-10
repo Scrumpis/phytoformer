@@ -10,4 +10,4 @@ authors:
 repository-code: "https://github.com/Scrumpis/phytoformer"
 url: "https://github.com/Scrumpis/phytoformer"
 license: Apache-2.0
-abstract: "An Enformer-based computational framework for plant regulatory genomics, supporting transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions."
+abstract: "A species-agnostic Enformer-based framework for regulatory genomics, supporting transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions."

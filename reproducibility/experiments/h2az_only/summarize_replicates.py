@@ -114,7 +114,7 @@ def main(design, out):
             a.plot([x, x], [ref, y], color=colors[i], lw=.5)
             a.scatter([x], [y], color=colors[i], s=16, label=f'Track {i+1}' if j == 0 else None)
             a.scatter([x], [ref], edgecolor=colors[i], facecolor='white', s=16, zorder=3)
-    a.set(xticks=[0, 1], xticklabels=['H3K4me3', 'H3K27me3'], ylabel='Pearson r (cross-feature)', title='Three single-track adaptations')
+    a.set(xticks=[0, 1], xticklabels=['H3K4me3', 'H3K27me3'], ylabel='Pearson $r$ (cross-feature)', title='Three single-track adaptations')
     a.tick_params(axis='x', rotation=25); a.axhline(0, color='black', lw=.4)
     a.legend(frameon=False, fontsize=5)
     cats = ['H3K4me3 only', 'H3K27me3 only', 'Both']

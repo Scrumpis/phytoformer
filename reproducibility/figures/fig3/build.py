@@ -183,18 +183,17 @@ def main(out):
             a=(247,247,244);b=(217,140,134) if v<0 else (114,183,173)
             node.set('fill','#'+''.join(f'{round(x+abs(v)/limit*(y-x)):02X}' for x,y in zip(a,b)))
         elif node.get('class')=='tissue-cell':node.set('fill',colors[rows[node.get('data-track-index')]['tissue_context']])
-    for kind in ['refined']:
-        drawing=Drawing(kind);drawing.refine()
-        # Native-size standalone is exactly the full composition's c footprint.
-        write(drawing.root,out/'Fig3c.svg')
-        full=copy.deepcopy(base);g=add(full,'g',id='revised_panel_c',transform='translate(354 140)')
-        for child in drawing.root:g.append(copy.deepcopy(child))
-        write(full,out/'Fig3.svg')
-        (out/f'TEXT_{kind}.json').write_text(json.dumps(drawing.bounds,indent=2)+'\n')
-        (out/f'PLOTTED_VALUES_{kind}.json').write_text(json.dumps(drawing.values,indent=2)+'\n')
-        (out/f'SCHEMATIC_{kind}.json').write_text(json.dumps(dict(conceptual=True,coordinate_unit='arbitrary illustrative bp',
-            coordinate_span=[0,12000],gene=[3500,10500],TSS=3500,strand='+',H3K4me3=[1500,5500],H3K27me3=[3500,10500],contexts=drawing.contexts),indent=2)+'\n')
-    print('PASS top Average precision title added; all other artwork preserved')
+    drawing=Drawing('current');drawing.refine()
+    # Native-size standalone is exactly the full composition's c footprint.
+    write(drawing.root,out/'Fig3c.svg')
+    full=copy.deepcopy(base);g=add(full,'g',id='revised_panel_c',transform='translate(354 140)')
+    for child in drawing.root:g.append(copy.deepcopy(child))
+    write(full,out/'Fig3.svg')
+    (out/'text_bounds.json').write_text(json.dumps(drawing.bounds,indent=2)+'\n')
+    (out/'plotted_values.json').write_text(json.dumps(drawing.values,indent=2)+'\n')
+    (out/'schematic.json').write_text(json.dumps(dict(conceptual=True,coordinate_unit='arbitrary illustrative bp',
+        coordinate_span=[0,12000],gene=[3500,10500],TSS=3500,strand='+',H3K4me3=[1500,5500],H3K27me3=[3500,10500],contexts=drawing.contexts),indent=2)+'\n')
+    print('PASS: Figure 3 composition and standalone panel c generated')
 
 if __name__=='__main__':
     import argparse

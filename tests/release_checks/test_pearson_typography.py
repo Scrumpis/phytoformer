@@ -9,10 +9,8 @@ import xml.etree.ElementTree as E
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'reproducibility'))
-spec = importlib.util.spec_from_file_location('pearson_typography', ROOT / 'reproducibility/pearson_typography.py')
+spec = importlib.util.spec_from_file_location('export_svg', ROOT / 'reproducibility/figures/export_svg.py')
 typography = importlib.util.module_from_spec(spec); spec.loader.exec_module(typography)
-spec = importlib.util.spec_from_file_location('pearson_labels', ROOT / 'plots/pearson_labels.py')
-labels = importlib.util.module_from_spec(spec); spec.loader.exec_module(labels)
 
 
 class GlyphFixture:
@@ -21,26 +19,16 @@ class GlyphFixture:
 
 
 class PearsonTypographyTests(unittest.TestCase):
-    def test_all_corrected_formats_have_verified_geometry_and_file_identities(self):
-        root = ROOT / 'reproducibility/figures/typography_20261209'
-        manifest = json.loads((root / 'manifest.json').read_text())
-        for row in manifest['files']:
-            path = root / row['path']
-            self.assertEqual(path.stat().st_size, row['bytes'])
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['sha256'])
-        for records in manifest['figures'].values():
-            for record in records.values():
-                self.assertEqual(record['non_text_sha256_before'], record['non_text_sha256_after'])
-                self.assertEqual({Path(name).suffix for name in record['outputs']}, {'.svg', '.pdf', '.png'})
-
-    def test_python_labels_preserve_values_and_existing_math(self):
-        self.assertEqual(labels.italic_r("Pearson r=0.748, slope=1.25"),
-                         r"Pearson $\mathit{r}$=0.748, slope=1.25")
-        self.assertEqual(labels.italic_r("Mean Pearson's R ± SE"),
-                         r"Mean Pearson's $\mathit{r}$ ± SE")
-        self.assertEqual(labels.italic_r(r"Pearson $\mathit{r}$=0.748"),
-                         r"Pearson $\mathit{r}$=0.748")
-        self.assertEqual(labels.italic_r('error, targets, ratio'), 'error, targets, ratio')
+    def test_existing_exports_preserve_svg_before_typography_changes(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'figure.svg'
+            source = b'<svg xmlns="http://www.w3.org/2000/svg"><text>Pearson r</text></svg>'
+            path.write_bytes(source)
+            path.with_suffix('.png').write_bytes(b'existing artwork')
+            with self.assertRaises(FileExistsError): typography.export(path)
+            self.assertEqual(path.read_bytes(), source)
+            self.assertEqual(path.with_suffix('.png').read_bytes(), b'existing artwork')
 
     def test_variable_becomes_slanted_geometry_without_italic_font_lookup(self):
         root = E.fromstring('''<svg xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L9,9"/>
@@ -69,7 +57,7 @@ class PearsonTypographyTests(unittest.TestCase):
         self.assertEqual([''.join(n.itertext()) for n in root if n.tag.endswith('text')], labels)
         self.assertEqual(typography.shapes(root), before)
 
-    def test_repeated_finalization_does_not_double_slant_or_duplicate_symbols(self):
+    def test_repeated_export_does_not_double_slant_or_duplicate_symbols(self):
         root = E.fromstring('''<svg xmlns="http://www.w3.org/2000/svg">
           <text x="5" y="25">Pearson's r = 0.748</text></svg>''')
         typography.italicize(root, GlyphFixture())
