@@ -1,6 +1,7 @@
 """Offline plotting-publication failure tests; no Docker, registry writes or scientific changes."""
-from contextlib import ExitStack, redirect_stdout
+from contextlib import ExitStack, redirect_stdout, redirect_stderr
 import copy
+import hashlib
 import json
 import io
 import os
@@ -9,6 +10,8 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import urllib.error
+import urllib.request
 from unittest import mock
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -33,6 +36,44 @@ class PlottingReleaseTests(unittest.TestCase):
 
     def check_receipt(self,receipt):
         plots.receipt_check(receipt,DIGEST,self.doc,self.cfg,self.image)
+
+    def test_config_blob_authentication_stays_at_registry_and_bytes_still_verify(self):
+        payload=json.dumps({'os':'linux','architecture':'amd64','config':{'Labels':{
+            'org.opencontainers.image.revision':self.cfg['source_commit'],
+            'org.opencontainers.image.version':'0.2.0',
+            'org.opencontainers.image.base.digest':self.cfg['base_ref'].rsplit('@',1)[1]}}}).encode()
+        config='sha256:'+hashlib.sha256(payload).hexdigest()
+        manifest=json.dumps({'config':{'digest':config}}).encode()
+        def opened(request,**kwargs):
+            if isinstance(request,str):return io.BytesIO(b'{"token":"registry-fixture"}')
+            self.assertEqual(request.host,'registry-1.docker.io')
+            self.assertEqual(request.get_header('Authorization'),'Bearer registry-fixture')
+            redirected=urllib.request.HTTPRedirectHandler().redirect_request(
+                request,None,307,'Temporary Redirect',{},'https://cdn.example.invalid/config?signature=fixture')
+            if redirected.has_header('Authorization'):
+                raise urllib.error.HTTPError(redirected.full_url,400,'Multiple authentication mechanisms',{},None)
+            return io.BytesIO(body)
+        for body in [payload,payload+b'corrupted']:
+            with mock.patch.object(plots.registry,'registry_manifest',return_value=(DIGEST,manifest)), \
+                 mock.patch.object(plots.urllib.request,'urlopen',side_effect=opened):
+                if body==payload:
+                    self.assertEqual(plots.registry_config(DIGEST,self.cfg,'v0.2.0')['config_digest'],config)
+                else:
+                    with self.assertRaisesRegex(ValueError,'configuration bytes differ'):
+                        plots.registry_config(DIGEST,self.cfg,'v0.2.0')
+
+    def test_http_diagnostic_identifies_host_without_disclosing_signed_url(self):
+        error=urllib.error.HTTPError('https://cdn.example.invalid/config?signature=secret',400,'Bad Request',{},None)
+        stderr=io.StringIO()
+        with mock.patch.object(sys,'argv',['plotting_release.py','build','--source','fixture','--out','fixture']), \
+             mock.patch.object(plots,'settings',return_value=(self.doc,self.cfg)), \
+             mock.patch.object(plots,'build',side_effect=error),redirect_stderr(stderr):
+            with self.assertRaises(SystemExit) as stopped:plots.main()
+        self.assertEqual(stopped.exception.code,2)
+        self.assertIn('HTTP 400 from cdn.example.invalid',stderr.getvalue())
+        self.assertIn('preserve any uploaded candidate',stderr.getvalue())
+        self.assertNotIn('signature',stderr.getvalue())
+        self.assertNotIn('secret',stderr.getvalue())
 
     def test_receipt_binds_exact_source_tag_image_config_and_fonts(self):
         self.check_receipt(self.receipt)
