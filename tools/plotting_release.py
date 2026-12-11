@@ -10,6 +10,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -105,7 +106,9 @@ def registry_config(digest, cfg, version):
     if not registry.DIGEST.fullmatch(config): raise ValueError('Expected a single-platform image manifest')
     params=urllib.parse.urlencode({'service':'registry.docker.io','scope':'repository:'+REPOSITORY+':pull'})
     with urllib.request.urlopen('https://auth.docker.io/token?'+params,timeout=30) as response: token=json.load(response)['token']
-    req=urllib.request.Request('https://registry-1.docker.io/v2/'+REPOSITORY+'/blobs/'+config,headers={'Authorization':'Bearer '+token})
+    req=urllib.request.Request('https://registry-1.docker.io/v2/'+REPOSITORY+'/blobs/'+config)
+    # Blob storage redirects use signed URLs; registry credentials must not follow them.
+    req.add_unredirected_header('Authorization','Bearer '+token)
     with urllib.request.urlopen(req,timeout=60) as response: body=response.read()
     if 'sha256:'+hashlib.sha256(body).hexdigest()!=config: raise ValueError('Image configuration bytes differ')
     image=json.loads(body); labels=image.get('config',{}).get('Labels',{})
@@ -268,6 +271,10 @@ def main():
     args=parser.parse_args()
     try:
         doc,cfg=settings();{'build':build,'validate':validate,'promote':promote}[args.command](args,doc,cfg)
+    except urllib.error.HTTPError as error:
+        host=urllib.parse.urlsplit(error.url).hostname or 'unknown host'
+        parser.exit(2,f'Plotting registry verification blocked: HTTP {error.code} from {host}; '
+                      'preserve any uploaded candidate and retry verification by digest.\n')
     except (OSError,ValueError,KeyError,RuntimeError,subprocess.SubprocessError) as error:
         parser.exit(2,'Plotting release blocked: '+str(error)+'\n')
 
