@@ -16,8 +16,8 @@ For scientific execution, choose the provenance-matched image from
 training/inference use Enformer/PyTorch; figure rendering has additional R/Python/font requirements.
 Use site-provided Singularity/Apptainer on HPC or Docker with a verified corresponding OCI image.
 The identified model/metadata SIFs passed bounded CPU/GPU smoke checks on supported HPC;
-see the execution guide for historical runtime identities. For a release, record the Docker manifest
-digest from the successful publication workflow/GitHub release alongside your software version.
+see the execution guide for historical runtime identities. All four `v0.2.0` images are public; their
+verified manifest/configuration digests are in the container guide and release metadata.
 Do not substitute an unrelated host environment for a provenance-matched scientific runtime.
 
 ## Docker on a workstation
@@ -35,7 +35,18 @@ docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
 
 Prefer the verified immutable digest recorded for a release when repeating an experiment. A tag alone
 is not evidence of a validated image. For candidate builds see [BUILDING.md](../containers/BUILDING.md).
-For HPC execution, use the separately identified SIF below or a validated OCI-to-SIF conversion.
+For HPC execution, pull the same immutable model image into a new SIF and record its local identity:
+
+```bash
+export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810
+export MODEL_SIF=/path/to/new-enformer-v0.2.0.sif
+apptainer pull "$MODEL_SIF" "docker://$PHYTOFORMER_MODEL_IMAGE"
+sha256sum "$MODEL_SIF"
+```
+
+Use `singularity` instead of `apptainer` where provided. For R manuscript figures, use the separate
+[plotting image and external-font commands](../reproducibility/README.md#run-the-maintained-builders);
+its pinned R additions are already installed.
 
 Set paths for your installation, outside the Git checkout:
 
@@ -77,9 +88,8 @@ singularity exec --cleanenv --bind "$PWD:/repo:ro" --pwd /repo \
   "$MODEL_SIF" python zero_shot/run_zero_shot.py --help
 ```
 
-This exercises CLI startup/imports, not inference, and needs no checkpoint/data/GPU. The local release
-review executed this command in the identified SIF. Docker publication is checked by its release workflow. Actual
-prediction inputs and commands are in [zero_shot](../zero_shot/README.md). The
+This exercises CLI startup/imports and needs no checkpoint/data/GPU. For actual inference, use the
+[functional example](../examples/zero_shot/README.md) or [prediction guide](../zero_shot/README.md). The
 [source testing guide](TESTING.md) covers the separate dataset-free maintenance checks.
 
 

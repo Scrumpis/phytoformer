@@ -1,10 +1,12 @@
 # Scientific execution environments
 
 Use the exact workflow SIF, or its independently verified immutable OCI counterpart.
-Docker Hub bases are pinned by digest in the release configuration. Hosted builds and bounded
-scientific CPU tests have passed; final registry identities are recorded by the manual publication workflow;
-see [build commands](../containers/BUILDING.md) and [data/model access](DATA_DISTRIBUTION.md).
+All four `v0.2.0` OCI images are public and pinned by manifest/configuration digest in the
+[release configuration](../containers/release-images.json). Hosted builds and bounded scientific CPU
+tests have passed. See [build commands](../containers/BUILDING.md) and [data/model access](DATA_DISTRIBUTION.md).
 Never silently replace a publication runtime with host Python/Conda or upgrade its scientific packages.
+
+## Historical analysis SIFs
 
 | Workflow | Recorded SIF SHA-256 | Verification boundary |
 |---|---|---|
@@ -13,16 +15,39 @@ Never silently replace a publication runtime with host Python/Conda or upgrade i
 | Coverage/target construction | `00f9543d5b1cd3df0529c6f7db3982a942dc972ec372f50b98063ed7f9058e3b` | Executed identity; fresh whole-pipeline run not performed |
 | R figures | `2d9c2eff3bcb67d2b361a0729e322d859b12bb30191b418d2ac6a90670122ebe` | Fresh hash checked; Fig1/2/ED5 rendered using recorded additional R library |
 
-The R SIF supplies ggplot2 3.5.0; final artwork also needs systemfonts 1.3.1, textshaping 1.0.4,
-patchwork 1.2.0 and svglite 2.2.2. The [checksum-pinned installer](../plots/install_library.R)
-rebuilds exactly these additions from public source into a fresh external library. See the
-[reproduction commands](../reproducibility/README.md#fonts-and-rendering-dependencies).
-Set `R_LIBS` to that library; `R_LIBS_USER` alone can select the older base packages.
-The existing runtime is preserved. Licensed manuscript fonts are separate external inputs.
+## Published model image
+
+The public model digest has passed a fresh anonymous OCI pull and Singularity conversion on MSU
+HPCC, all 85 frozen package/import checks, real pretrained CPU inference (two ordered 896-bin tracks),
+and strict-load inference with the public full-176 checkpoint (176 ordered 896-bin tracks). All four
+Python figure groups and saved-result consistency checks passed; their seven canonical PNGs were
+byte-identical to the references. Together with the plotting validation below, every maintained
+manuscript figure group has been rendered in its published environment.
+
+The validated model SIF SHA-256 is
+`9573897ceaffe44a7832e75659e25dcf962c90cd360ea02a4879999d293f9e37`; another OCI conversion can
+produce different SIF bytes. This bounded inference/rendering validation does not rerun training,
+raw-read preprocessing or raw-input manuscript evaluations. Those protocols retain their own input
+and execution contracts.
+
+## Published plotting image
+
+The public plotting image contains ggplot2 3.5.0 and the exact manuscript additions: systemfonts 1.3.1,
+textshaping 1.0.4, patchwork 1.2.0 and svglite 2.2.2. Its OCI digest was converted to SIF and validated
+on MSU HPCC against the maintained Fig1/Fig2/ED5 workflows. All 33 SVG/PDF/PNG outputs passed, and
+Fig1/Fig2/Fig2c/ED5 PNGs were byte-identical to canonical references. The validated SIF SHA-256 is
+`026d03122f8dc4066899e78ddf1696a6fcb7781268ab22e9af7ce36dff98ac15`; the OCI/configuration and
+receipt identities are in the release configuration. Another conversion can have different SIF bytes.
+
+No external R library is needed for that public image. The historical R SIF above instead needs the
+same four additions from the [checksum-pinned installer](../plots/install_library.R), with `R_LIBS`
+pointing to the rebuilt library. The [reproduction guide](../reproducibility/README.md#run-the-maintained-builders)
+distinguishes both execution routes. Licensed fonts remain separate external inputs in both cases.
 
 ## Bounded invocation
 
-Verify `sha256sum "$MODEL_SIF"` or `"$PLOTS_SIF"` against the table. Mount source/data/font inputs
+Verify historical SIF hashes against the table, or record a public-image conversion’s OCI digest and
+local SIF SHA-256 separately. Mount source/data/font inputs
 read-only and only the fresh output parent writable. The model runtime uses Python3.10 with NumPy1.26.4;
 its production PyYAML6.0.3 differs from source CI's6.0.2. pytest is test-only and h5py is an optional
 HDF5 analysis dependency, absent from the unchanged production SIF.
@@ -30,7 +55,8 @@ HDF5 analysis dependency, absent from the unchanged production SIF.
 Read-only test-tool layering and its scope are described in [testing](TESTING.md).
 Published OCI identities and Docker/Apptainer commands are in the [container guide](../containers/README.md).
 A locally converted OCI image has a different SIF hash; record both identities and validate that runtime
-separately. The manuscript dispatcher intentionally requires the recorded scientific SIF.
+separately. The dispatcher’s outer `--image` option requires the recorded historical SIF; execute the same
+maintained dispatcher inside a verified public image as shown in the reproduction guide.
 
 ## Native vector export
 

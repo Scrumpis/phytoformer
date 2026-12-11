@@ -4,6 +4,14 @@ Start with the relevant stage README and [repository map](docs/REPOSITORY_MAP.md
 The [current scientific manifest](reproducibility/manifest.json) is the sole manuscript authority;
 [reproduction](reproducibility/README.md) distinguishes rendering, evaluation and model reruns.
 
+Phytoformer is a species-agnostic regulatory-genomics framework; the manuscript demonstrates plant
+applications. For a first functional run, follow the [pretrained inference example](examples/zero_shot/README.md)
+and its output verifier. Choose only the published environment needed for the task from the
+[container guide](containers/README.md); image digests and source bindings are in
+[release-images.json](containers/release-images.json). Model/data acquisition and checksum contracts
+are in [data distribution](docs/DATA_DISTRIBUTION.md). A genome and compatible checkpoint are sufficient
+for prediction; training-data preprocessing is a separate entry point.
+
 ## Code ownership
 
 - Prediction: `zero_shot/run_zero_shot.py`; evaluation: `zero_shot/eval_zero_shot.py`.

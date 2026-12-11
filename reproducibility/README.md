@@ -26,21 +26,56 @@ in [results](results/RECORD_MANIFEST.json); [protocols](protocols/README.md) and
 
 ## Run the maintained builders
 
-Select the exact [documented environment](../docs/CONTAINER_EXECUTION.md). R figures (`fig1`, `fig2`,
-`ed5`) use `PLOTS_SIF`; Python figures (`fig3`, `ed1`, `ed234`, `ed6`) use `MODEL_SIF`.
-Set `FONTS` to the licensed font directory and `R_LIBRARY` to the compatible R library below.
-`OUTPUTS` must be an existing writable directory outside the checkout; each destination must be new.
+Use the published `v0.2.0` environments in the [container guide](../containers/README.md). R figures
+(`fig1`, `fig2`, `ed5`) need only the plotting image; Python figures (`fig3`, `ed1`, `ed234`, `ed6`)
+need only the model image. Both use the same maintained dispatcher. No training or inference is
+performed when rendering saved manuscript inputs.
+
+Set `FONTS` to the externally licensed Arial directory, `OUTPUTS` to an existing writable directory
+outside the checkout, and `PLOTS_SIF` to a new SIF filename. For example, reproduce Fig1 on HPC:
 
 ```bash
-python3 -B reproducibility/render.py fig1 --image "$PLOTS_SIF"   --r-library "$R_LIBRARY" --font-dir "$FONTS" --out "$OUTPUTS/fig1"
-python3 -B reproducibility/render.py ed234 --image "$MODEL_SIF"   --font-dir "$FONTS" --out "$OUTPUTS/ed234"
+export PLOTS_OCI=docker.io/scrumpis/phytoformer-plots@sha256:ce9c79afc061aa95535baab6d2e2047b8be69a2abeb6cabc9c8b9dc492bf0b10
+apptainer pull "$PLOTS_SIF" "docker://$PLOTS_OCI"
+sha256sum "$PLOTS_SIF"
+apptainer exec --containall --cleanenv --no-home \
+  --bind "$PWD:/repo:ro,$OUTPUTS:/outputs,$FONTS:/fonts:ro" --pwd /repo \
+  "$PLOTS_SIF" python3 -B reproducibility/render.py \
+  fig1 --out /outputs/fig1 --font-dir /fonts --svg-only
+python3 -B reproducibility/figures/export_svg.py \
+  --folder "$OUTPUTS/fig1" --font-dir "$FONTS"
 ```
 
-The dispatcher verifies the SIF identity, mounts inputs read-only, runs the current producer and exports
-all three formats. Pearson labels use italic *r* in the canonical workflow, including PNGs.
-`render.json` is an external run-completion receipt. Existing destinations are never overwritten.
-For intentional artwork maintenance, compare a fresh render and replace the reviewed canonical outputs,
-then update the existing checksum contract; no dated correction directory is required.
+The plotting image includes the pinned R library; do not install another library or mount host R
+packages. Repeat with `fig2` or `ed5` and a new destination, adding `--pixel-fit-white` to their native
+export command. Docker can run the identical producer with read-only inputs:
+
+```bash
+docker run --rm --platform linux/amd64 --network none --entrypoint python3 \
+  -v "$PWD:/repo:ro" -v "$OUTPUTS:/outputs" -v "$FONTS:/fonts:ro" -w /repo \
+  "$PLOTS_OCI" -B reproducibility/render.py fig1 \
+  --out /outputs/fig1 --font-dir /fonts --svg-only
+```
+
+Use a fresh destination for each example. Run the same native export command afterward.
+For Python figures, pull the model digest from the container guide into `MODEL_SIF` and run, for example:
+
+```bash
+apptainer exec --containall --cleanenv --no-home \
+  --bind "$PWD:/repo:ro,$OUTPUTS:/outputs,$FONTS:/fonts:ro" --pwd /repo \
+  "$MODEL_SIF" python -B reproducibility/render.py \
+  ed234 --out /outputs/ed234 --font-dir /fonts
+```
+
+ED1/ED2–4/ED6 produce all formats directly. Fig3 uses the model image with `--svg-only`, followed by
+the same native SVG export command without `--pixel-fit-white`. Substitute `singularity` for
+`apptainer` where provided by your site. Record the OCI digest and converted SIF SHA-256 separately;
+SIF conversion can produce different bytes across installations.
+
+Pearson labels use italic *r* in every format, including PNG. `render.json` is an external completion
+receipt; existing destinations are never overwritten. For authorized artwork maintenance, compare
+fresh renders before replacing reviewed canonical outputs and refreshing the existing checksum
+contract. No historical correction steps are required.
 
 ### Fonts and rendering dependencies
 
@@ -49,9 +84,24 @@ Exact manuscript artwork uses externally licensed Arial regular (`arial.ttf`, SH
 (`ArialBold.ttf`, SHA-256 `d72db21f9242aedd6b917d8549ad5921766b24d5f8d0becfda2ff4c620b3c2e0`).
 Font binaries are not distributed. Supply them under your own license.
 
-The recorded R4.3 runtime supplies ggplot2 3.5.0. Four additions are pinned by source URL and SHA-256
-in [plots/requirements.tsv](../plots/requirements.tsv): systemfonts 1.3.1, textshaping 1.0.4,
-svglite 2.2.2 and patchwork 1.2.0. Rebuild them into a fresh external library in the plots SIF:
+The published R4.3 environment includes ggplot2 3.5.0, systemfonts 1.3.1, textshaping 1.0.4,
+svglite 2.2.2 and patchwork 1.2.0, together with the existing genomic packages. Their sources and
+SHA-256 identities are pinned in [plots/requirements.tsv](../plots/requirements.tsv), and the maintained
+[Dockerfile](../plots/Dockerfile) installs them without upgrading the base scientific packages.
+Native librsvg/Cairo supplies SVG→PDF/450-dpi PNG export. This rendering-only host step needs those
+system libraries and the licensed fonts, rather than a host scientific Python/R environment. Library
+versions can alter rasterization or PDF metadata without changing plotted values.
+
+### Historical analysis SIFs
+
+The dispatcher also supports the separately recorded original SIFs in
+[execution environments](../docs/CONTAINER_EXECUTION.md). Its outer `--image` convenience option
+intentionally verifies those historical SIF hashes; use the explicit inside-container commands above
+for converted public images. This preserves original image identities without conflating them with
+new conversions.
+
+The historical plotting SIF needs the four pinned R additions in an external library. Existing users
+of that SIF can rebuild the exact library into a fresh output directory, without upgrading base packages:
 
 ```bash
 mkdir -p "$OUTPUTS/r-build-tmp"
@@ -60,35 +110,14 @@ singularity exec --containall --cleanenv --no-home \
   --bind "$PWD:/repo:ro,$OUTPUTS:/outputs" "$PLOTS_SIF" \
   Rscript /repo/plots/install_library.R /outputs/r-library
 export R_LIBRARY="$OUTPUTS/r-library"
+python3 -B reproducibility/render.py fig1 --image "$PLOTS_SIF" \
+  --r-library "$R_LIBRARY" --font-dir "$FONTS" --out "$OUTPUTS/fig1"
 ```
 
-The installer checks source hashes and installed versions, leaves base packages unchanged and refuses
-a nonempty destination. An optional second argument supplies a directory of verified source tarballs
-for offline builds. The [plotting Dockerfile](../plots/Dockerfile) uses the same installer and pinned
-public base; it is a build recipe, not a newly published image. Licensed fonts remain external.
-Native librsvg/Cairo provide the documented SVG→PDF/450-dpi PNG export stage; library versions can
-change rasterization or PDF metadata without changing plotted values.
-
-### Public OCI images and converted SIFs
-
-The `--image` convenience command verifies the exact historical SIF hash. For an independently
-converted SIF from the [public OCI digest](../containers/README.md), record its new SHA-256 and use
-the same builder explicitly inside that image. For R figures, supply the verified library above:
-
-```bash
-singularity exec --containall --cleanenv --no-home --env R_LIBS=/r-library \
-  --bind "$PWD:/repo:ro,$OUTPUTS:/outputs,$FONTS:/fonts:ro,$R_LIBRARY:/r-library:ro" \
-  --pwd /repo "$PLOTS_SIF" python3 -B reproducibility/render.py \
-  fig1 --out /outputs/fig1 --font-dir /fonts --svg-only
-python3 -B reproducibility/figures/export_svg.py \
-  --folder "$OUTPUTS/fig1" --font-dir "$FONTS"
-```
-
-Use `--pixel-fit-white` for Fig2/ED5 export. Fig3 uses the model image followed by the same native
-export. ED1/ED2–4/ED6 use the model image and export all formats directly; omit `--svg-only`.
-This separates computational rendering and native vector export; both call the maintained producers.
-Use `apptainer` in place of `singularity` on sites that provide it. A newly converted image's execution
-must be validated separately from the recorded SIF; a matching origin digest is not whole-SIF byte identity.
+Here `PLOTS_SIF` must be the recorded historical SIF, not the public `v0.2.0` image. The installer
+checks source hashes and installed versions, refuses a nonempty destination, and supports verified
+source tarballs as an optional second argument for offline builds. Both environment routes call the
+same maintained figure producers; neither replays old figure revisions.
 
 ## Verify saved results
 

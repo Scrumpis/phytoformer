@@ -83,6 +83,7 @@ With Docker and the same `PHYTOFORMER_DATA`, `CHECKPOINT_DIR`, `GENOMES`, `BASE_
 fresh `RUN_OUTPUT` directories, the equivalent CPU command is:
 
 ```bash
+export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810
 docker run --rm --platform linux/amd64 --network none --entrypoint python \
   --user "$(id -u):$(id -g)" -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 \
   -e OMP_NUM_THREADS=2 -e MKL_NUM_THREADS=2 -e OPENBLAS_NUM_THREADS=2 \
@@ -96,7 +97,7 @@ docker run --rm --platform linux/amd64 --network none --entrypoint python \
 
 GPU inference additionally needs NVIDIA Container Toolkit/compatible drivers and `--gpus all`; select
 device/precision using the prediction CLI. The CPU example needs no GPU. These commands use the same
-maintained inference implementation; Docker image execution must pass the release validation separately.
+maintained inference implementation and the published, tested model image.
 
 The input and coordinate conventions are documented in [prediction](../zero_shot/README.md).
 This command uses the maintained interface; your own FASTA is not the previously validated reviewer sequence.

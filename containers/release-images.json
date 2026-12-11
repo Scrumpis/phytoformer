@@ -8,7 +8,8 @@
       "build_context": ".",
       "published_digest": "sha256:a7a129ba96b411fb1f198a724436b6d50b8d9091db00793549b3091658a46da5",
       "published_config_digest": "sha256:5c669d753e55cfdd58d58c6efcc616950f6d071a40dae579d91fdc603f5b3088",
-      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b",
+      "publication_workflow_run": 48696166333
     },
     "metadata": {
       "target_repository": "scrumpis/geoquery",
@@ -17,7 +18,8 @@
       "build_context": ".",
       "published_digest": "sha256:a27d1cba14c637d9d64c9e26f5c1f5cf17491491e655c24184e6234cdf9105a8",
       "published_config_digest": "sha256:fd59ce48e68679ac25f33f016aff992b1082926f1c51b4a3228d930e9c9d9d83",
-      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b",
+      "publication_workflow_run": 48696166333
     },
     "model": {
       "target_repository": "scrumpis/enformer-pytorch",
@@ -26,7 +28,9 @@
       "build_context": ".",
       "published_digest": "sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810",
       "published_config_digest": "sha256:8c52c3355b23d2b4ae2ec0369c94f9ffa294425e5f0fdebfb6e43ba26b1613f2",
-      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b",
+      "publication_workflow_run": 48696166333,
+      "validated_sif_sha256": "9573897ceaffe44a7832e75659e25dcf962c90cd360ea02a4879999d293f9e37"
     }
   },
   "supplemental_images": {
@@ -37,7 +41,12 @@
       "base_ref": "docker.io/scrumpis/phytoformer-plots@sha256:8431fab75520d48c759da4633afc751daf5d84eacc1f72dd56069bc96853fc60",
       "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b",
       "source_tag_object": "9b4b4deb0c2f9692692efbd0f3604bdc2605040a",
-      "published_digest": null
+      "published_digest": "sha256:ce9c79afc061aa95535baab6d2e2047b8be69a2abeb6cabc9c8b9dc492bf0b10",
+      "published_config_digest": "sha256:0be65c651e1ac9144bfc9a97b04a07877b8d399dfe1eabce6baaf32d8ba89213",
+      "validated_sif_sha256": "026d03122f8dc4066899e78ddf1696a6fcb7781268ab22e9af7ce36dff98ac15",
+      "validation_receipt_sha256": "9ba17d418a2d30d064727963d2108a934e19c79cc278161ee19897d2cc236bb6",
+      "validation_sha256": "cd3c91b6b790b896f15551ffa4467209d994ab7528df41686630db641762442b",
+      "publication_workflow_run": 48706668360
     }
   }
 }

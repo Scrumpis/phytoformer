@@ -1,11 +1,12 @@
 # Build and verify container candidates
 
-The [release map](release-images.json) pins existing Docker Hub bases by digest. The model SIF records
-`scrumpis/enformer-pytorch:0.2` as its origin; that tag's recovered digest is a candidate, not proof of
-whole-image/SIF equivalence. New runtime recipes do not install or upgrade scientific packages.
+The [release map](release-images.json) records all four published `v0.2.0` identities and pins their
+build bases by digest. Installation uses those public images; the commands below are for future
+intentional builds. Historical SIF origin tags remain separate provenance and do not establish
+whole-image equivalence. Runtime recipes do not install or upgrade scientific packages.
 The model build checks all 85 active package versions against the existing frozen contract.
 
-All three release recipes use repository root as the build context. The root `.dockerignore` sends
+The three computational recipes use repository root as the build context. The root `.dockerignore` sends
 only required recipes, maintained source/patch inputs and license notices; data, weights, fonts,
 scientific artwork and private evidence are excluded.
 
@@ -33,7 +34,7 @@ existing GZIP writer's SHA-256 must match before a build succeeds. Scientific fi
 The model runtime uses the 85 active versions in `zero_shot/docker/frozen-runtime-packages.json`.
 Its analysis target adds only h5py 3.12.1; the test target adds pinned pytest tools without dependency
 upgrades. Both recheck the frozen runtime. Source CI's PyYAML 6.0.2 and production PyYAML 6.0.3 remain
-separate. The 10 earlier inventory discrepancies were vendored metadata, not missing global packages.
+separate. Vendored metadata is recorded separately from installed scientific distributions.
 
 CLI checks use source mounted read-only and do not download models:
 
@@ -80,15 +81,13 @@ docker build --platform linux/amd64 -t phytoformer-plots:candidate -f plots/Dock
 The recipe reuses the published plots base by digest and installs only the four source/hash-pinned
 versions already used by the manuscript. It does not upgrade the base R/Bioconductor packages.
 The optional candidate-workflow plots job checks exact versions and genomic-package imports.
-Exact artwork still needs external licensed Arial; the [reproduction guide](../reproducibility/README.md)
-also documents a fresh-library build in the historical SIF. A SIF/library pass is distinct from
-validation of a newly built Docker image. No new plots image is published by these commands.
+The published `v0.2.0` plotting image already contains these additions and has passed exact-image
+HPCC rendering with external licensed Arial. Users should pull its
+[immutable release digest](README.md), rather than rebuild or mount an extra R library.
+The historical SIF/library route remains documented for original analysis environments.
 
-
-For independent plotting publication from the approved tag, use the
-[plotting-only workflow and HPCC validation](README.md#publish-the-plotting-environment-independently).
-Its build uses this exact Dockerfile and restricted context; HPCC validates the resulting OCI digest,
-not the historical SIF. Licensed fonts are mounted externally. The R additions are baked into that
-candidate, so do not mount the historical external R library when validating it. Native SVG export
-remains the explicitly documented HPCC Cairo/librsvg stage. Publishing promotes the validated manifest
-without another build; the three computational images and the existing Git tag remain unchanged.
+For future approved plotting builds, use the
+[plotting-only workflow and HPCC validation](README.md#publish-a-version). It uses this same Dockerfile
+and restricted context; HPCC validates the resulting OCI digest with external licensed fonts and native
+Cairo/librsvg export. Publication promotes the validated manifest without another build and leaves the
+computational images and the approved source tag untouched.
