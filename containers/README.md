@@ -5,19 +5,20 @@ Linux amd64 is supported. Images mount the source checkout; weights and datasets
 
 | Environment | Published tag | Registry | Immutable manifest digest |
 |---|---|---|---|
-| Model: prediction, fine-tuning, evaluation, Python figures | `0.2` | [scrumpis/enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | `sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6` |
-| Read alignment, coverage and TFRecords | `latest` | [scrumpis/basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | `sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508` |
-| Optional GEO metadata | `1.0` | [scrumpis/geoquery](https://hub.docker.com/r/scrumpis/geoquery) | `sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a` |
+| Model: prediction, fine-tuning, evaluation, Python figures | `v0.2.0` | [scrumpis/enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | `sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810` |
+| Read alignment, coverage and TFRecords | `v0.2.0` | [scrumpis/basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | `sha256:a7a129ba96b411fb1f198a724436b6d50b8d9091db00793549b3091658a46da5` |
+| Optional GEO metadata | `v0.2.0` | [scrumpis/geoquery](https://hub.docker.com/r/scrumpis/geoquery) | `sha256:a27d1cba14c637d9d64c9e26f5c1f5cf17491491e655c24184e6234cdf9105a8` |
 | R figures and genomic-track plots | `0.0.1` | [scrumpis/phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | `sha256:8431fab75520d48c759da4633afc751daf5d84eacc1f72dd56069bc96853fc60` |
 
-Pin the digest for reproducibility, particularly for preprocessing, whose published tag is mutable.
-No `v0.2.0` container tag is available yet. The versioned publication workflow below is a maintainer
-procedure, not an installation command. ARM64/Apple Silicon execution is unverified.
+The three computational environments are published at `v0.2.0`; their `latest` tags currently resolve
+to the same digests. The plotting `v0.2.0` image is pending the independent validation/publication
+procedure below; `0.0.1` is its available historical base. Pin digests for reproducibility.
+ARM64/Apple Silicon execution is unverified.
 
 ## Docker and HPC
 
 ```bash
-export IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6
+export IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810
 docker pull --platform linux/amd64 "$IMAGE"
 # HPC: Apptainer or Singularity can pull the same OCI manifest.
 apptainer pull model.sif "docker://$IMAGE"
@@ -60,7 +61,8 @@ large image archives or transfer them between jobs.
 The manual [Docker Hub release workflow](../.github/workflows/dockerhub-release.yml) builds all three
 images from the exact reviewed commit, runs source/integration checks, runtime/CLI smoke tests and the
 scientific CPU suite, then publishes only if **all** checks pass. `publish=false` builds/tests only.
-No private staging repository, candidate registry or digest-binding approval step is needed.
+This initial three-image publication has completed for `v0.2.0`; do not rerun it to add plotting.
+The independent plotting procedure below leaves those images untouched.
 
 1. Configure repository Secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` with write access to the
    three existing repositories. Do not put credentials in Git.
@@ -84,4 +86,45 @@ never delete or overwrite a version to recover automatically.
 The small CPU forward fixture uses standard Enformer with reduced capacity and full sequence/bin
 geometry. It is distinct from real-checkpoint inference and manuscript reproduction. The
 [installation guide](../docs/DATA_DISTRIBUTION.md#download-and-run-the-arabidopsis-model) documents those inputs.
-A container-only correction uses the next software patch version; never replace an existing version tag.
+A correction to an already-published image requires the next software patch version. First publication
+of the missing plotting environment from the unchanged approved source is described below.
+
+### Publish the plotting environment independently
+
+The manual [plotting workflow](../.github/workflows/plotting-release.yml) runs on `main` and checks out
+unchanged `v0.2.0` image source separately from the maintained publication helper. It never builds or
+writes the other three repositories; their six version/latest references are checked before and after.
+Use the same Docker Hub Secrets, with write access to **scrumpis/phytoformer-plots**, and keep its
+version tags immutable and `latest` mutable.
+
+1. Dispatch **Plotting image → stage=build** on `main`. This builds only `plots/Dockerfile`, checks the
+   baked-in package versions and absence of Arial, and publishes a uniquely named unversioned
+   `candidate-…` tag in the existing public plotting repository. The job summary records its digest.
+2. On HPCC, use that **digest**, a clean checkout of `v0.2.0`, and the original external licensed fonts:
+
+   ```bash
+   python3 -B tools/plotting_release.py validate \
+     --source /path/to/clean-v0.2.0-checkout \
+     --digest sha256:REPLACE_WITH_CANDIDATE_DIGEST \
+     --font-dir /path/to/licensed-arial --out /path/to/new-external-validation-directory
+   ```
+
+   Run the helper from the maintained `main` checkout. It pulls the exact OCI digest into a new SIF,
+   records its SHA-256, verifies the seven R package versions and both font hashes, and runs the
+   approved Fig1/Fig2/ED5 producers with source/fonts mounted read-only. No host R library is mounted.
+   The documented native HPCC Cairo/librsvg step exports all 33 SVG/PDF/PNG figure/panel files at
+   450 dpi. Scientific geometry, labels and their positions are compared with canonical references.
+   `validation.json` stays outside Git; it contains identities and checks, never font programs.
+3. After a successful HPCC run, dispatch **stage=publish** on `main` with `candidate_digest` and the
+   complete `validation.json` as `validation_receipt`. The helper checks the receipt's source/tag,
+   image/configuration, fonts and full-format output identities. It promotes the **same manifest** to
+   `v0.2.0` and then `latest`, without rebuilding, and verifies both digests. Conflicting immutable
+   tags stop publication. The job summary records the final identity.
+4. Record that plotting digest alongside the three published digests in this table,
+   [release-images.json](release-images.json) and the GitHub release notes. Only then advertise all
+   four `v0.2.0` tags as available.
+
+The plotting recipe, pinned sources and scientific inputs are unchanged from the existing release tag.
+This first publication needs no new software version or moved Git tag. A necessary recipe/dependency
+correction would require a separate version decision before publication. Proprietary fonts remain
+external. Python manuscript figures continue to use the already-published model image.

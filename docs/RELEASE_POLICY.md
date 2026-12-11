@@ -30,8 +30,15 @@ rejects conflicting existing versions, and records final manifest/configuration 
 images: inspect actual state and the job summary before retrying. Do not automatically delete, roll
 back, overwrite, or rebuild an existing published version to recover.
 
-After the image workflow passes, publish the GitHub release for that exact tag and include its image
-digests. Repository visibility changes, releases and registry writes require project-owner authority;
+The initial three computational `v0.2.0` images are published. The missing plotting environment may be
+published independently from the **unchanged existing tag** using the manual
+[plotting workflow](../.github/workflows/plotting-release.yml) and the exact-image HPCC validation
+[procedure](../containers/README.md#publish-the-plotting-environment-independently). This adds its first
+version tag without rebuilding the other images or moving the Git tag; it is not an image correction.
+Changing a published image's recipe, dependencies or scientific implementation requires a new version.
+
+After all four environments pass their required validation/publication, publish the GitHub release for
+that exact tag and include all four image digests. Repository visibility changes, releases and registry writes require project-owner authority;
 no workflow changes visibility or creates GitHub releases automatically. Before announcing the release,
 verify anonymous source, image and data access. Preserve original scientific artifacts and checkpoints.
 
