@@ -138,18 +138,7 @@ save_vector_figure <- function(plot, filename_base, outdir = ".",
     width = width_mm, height = height_mm, units = "mm",
     device = svglite::svglite, bg = "white"
   )
-  ggplot2::ggsave(
-    file.path(outdir, paste0(filename_base, ".pdf")), plot,
-    width = width_mm, height = height_mm, units = "mm",
-    device = grDevices::cairo_pdf, bg = "white"
-  )
-  if (preview_png) {
-    ggplot2::ggsave(
-      file.path(outdir, paste0(filename_base, ".png")), plot,
-      width = width_mm, height = height_mm, units = "mm",
-      dpi = FIGURE_PREVIEW_DPI, bg = "white"
-    )
-  }
+  # The canonical render entry point exports this SVG to PDF/PNG with shared typography.
   invisible(plot)
 }
 

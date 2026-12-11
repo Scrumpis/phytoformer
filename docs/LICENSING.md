@@ -56,24 +56,17 @@ datasets and other third-party rights retain their own terms. Apache-2.0 remains
 
 ## Figures, data and containers
 
-The [minimal distribution scope](PUBLIC_DISTRIBUTION.md) keeps raw reads, full genome/annotation
+The [minimal distribution scope](DATA_DISTRIBUTION.md) keeps raw reads, full genome/annotation
 downloads, processed TFRecords, checkpoints and built containers external. Use authoritative
 accessions/provider links and respect their terms. Retained figure/source tables are existing
 study outputs, not newly generated data or newly granted rights. Their component-specific terms remain separate from the Apache-2.0 software license.
 
-Earlier historical PDFs were inspected as permitted document font subsets, distinct from standalone
-font programs. Those superseded documents are now retained privately rather than distributed in the
-current source tree. Approved current artwork remains unchanged; licensed font use follows the documented font requirements. Microsoft's
-[document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)
-does not establish artwork ownership or font acquisition rights.
+Manuscript PDFs may contain permitted document font subsets, which are distinct from standalone font
+programs. Microsoft's [document-embedding guidance](https://learn.microsoft.com/en-us/typography/fonts/font-faq#document-embedding)
+does not grant artwork ownership or font acquisition rights. No standalone proprietary font is
+redistributed. Supply exact manuscript fonts under your own license; see
+[font requirements](../reproducibility/README.md#fonts-and-rendering-dependencies).
 
-No standalone proprietary font may be redistributed. Public plotting uses the existing open
-font configuration; exact manuscript typography needs the user's licensed installation.
-See [font requirements](MANUSCRIPT_REPRODUCTION.md#font-requirements). No artwork was changed.
-Original private font/history archives stay outside distribution. The independent private repository transition and scoped old-object access checks are complete;
-see the [current distribution boundaries](PUBLIC_DISTRIBUTION.md). The original archive
-remains private; no blanket GitHub-wide cache purge is asserted.
-
-Source recipes are candidates, not certified distributed images. Any later container release
-requires its actual base/package license inventory and validation. Additional weights/data and unbuilt images are not cleared by software notices alone; the current
-Arabidopsis deposit has the component-specific terms above. No publication is authorized here.
+Published images and source recipes are listed in the [container guide](../containers/README.md).
+Any new build requires its own package/license inventory and validation. Software notices do not
+relicense third-party datasets or pretrained weights.

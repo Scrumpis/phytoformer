@@ -1,6 +1,0 @@
-# Test/skill-validation tools used by the integration audit.
-# Add to an isolated development environment containing the scientific runtime;
-# do not modify shared HPC environments or the frozen publication SIF in place.
-# Versions below were actually available during the source-only test run.
-pytest==7.4.0
-PyYAML==6.0.2

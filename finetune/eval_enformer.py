@@ -243,7 +243,7 @@ def save_scatter_with_fit(x: np.ndarray, y: np.ndarray, title: str, out_png: str
     plt.plot(xline, slope * xline + intercept, linewidth=2)
     plt.xlabel("Predicted")
     plt.ylabel("Observed (targets)")
-    plt.title(f"{title}\nPearson r={corr:.3f}, slope={slope:.3f}, intercept={intercept:.3f}")
+    plt.title(f"{title}\nPearson $r$={corr:.3f}, slope={slope:.3f}, intercept={intercept:.3f}")
     plt.tight_layout()
     plt.savefig(out_png, dpi=300)
     plt.savefig(out_png.replace(".png", ".pdf"))
@@ -1027,7 +1027,7 @@ def main():
     print(f"[INFO] Plot pairs saved -> {pairs_npz} (size={X.size})")
 
     # ---- Plots ----
-    save_hist(pearson, "Per-track Pearson r", "r", os.path.join(args.outdir, "pearson_hist.png"))
+    save_hist(pearson, "Per-track Pearson $r$", "$r$", os.path.join(args.outdir, "pearson_hist.png"))
     if X.size > 0:
         save_scatter_with_fit(X, Y, f"Pred vs Target (flattened, split={args.eval_split}, baseline={args.baseline})",
                               os.path.join(args.outdir, "scatter_global.png"),

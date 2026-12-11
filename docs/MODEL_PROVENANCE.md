@@ -75,7 +75,7 @@ and the exact artifact version/identities; cite software separately. The source 
 no checkpoint or processed training payloads. Preserve upstream source/license/adaptation notices,
 assembly, target ordering and training/split provenance with any weight distribution.
 
-[Installation](INSTALLATION.md#arabidopsis-model-and-dataset) gives the public filename, checksum
+[Installation](DATA_DISTRIBUTION.md#download-and-run-the-arabidopsis-model) gives the public filename, checksum
 and direct inference command. [Release policy](RELEASE_POLICY.md) owns author approvals and registry
 publication steps; those workflow states do not belong in permanent artifact metadata.
 
@@ -102,15 +102,13 @@ split protection, ordered target construction, controlled pretrained/scratch/sub
 coordinate-safe inference, region/annotation-aware evaluation and portable provenance-bound reproduction.
 Custom scripts are implementations; they are not each claimed as novel methods. Empirical results concern
 predictive associations and the tested transfer setting, not causal regulatory mechanisms or universal
-plant/assay generalization. The [readiness report](../reproducibility/PUBLICATION_READINESS.md#2-scientific-identity-and-contributions)
-separates architectural, methodological, software and empirical contributions.
+plant/assay generalization. The manuscript presents the empirical results; the framework also supplies the workflows used to reproduce them.
 
 ## Verified upstream acquisition identity
 
 At revision `affe5713ae9017460706a44108289b13c5fee16c`, the public Hugging Face metadata matches
 `pytorch_model.bin` (1,005,149,571 bytes, SHA-256 above) and `config.json` (439 bytes,
 SHA-256 `ad7a0e07b2fe40fd4c93a8528416406b4429f303946f5a93209ef26f160a034f`).
-Both local files were freshly hashed on 2026-11-17; no weights were downloaded or loaded for that check.
 The [existing artifact inventory](../reproducibility/manifests/data_release.json) records their
-revision-pinned source URLs separately from the 65 owner-controlled payloads. Obtaining the plant model
-still requires owner-provided access; the upstream model alone does not reproduce the plant checkpoint.
+revision-pinned source URLs separately from the 65 owner-controlled payloads. The plant checkpoint is publicly available from the
+[model/data DOI](https://doi.org/10.5281/zenodo.20388787); the upstream model alone does not reproduce it.

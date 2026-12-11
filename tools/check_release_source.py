@@ -8,11 +8,11 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = ("preprocess", "zero_shot", "finetune", "annotation", "plots", "containers", "tools", "tests", "reproducibility")
+SOURCE_DIRS = ("docs/assets", "preprocess", "zero_shot", "finetune", "annotation", "examples", "plots", "containers", "tools", "tests", "reproducibility")
 DOCS = ("README.md", "AGENTS.md", "docs/AGENT_GUIDE.md", "plots/README.md", "CONTRIBUTING.md", "docs/INSTALLATION.md", "docs/TESTING.md",
-        "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/RELEASE_CHECKLIST.md", "docs/DATA_DISTRIBUTION.md",
-        "docs/MANUSCRIPT_REPRODUCTION.md", "docs/REPOSITORY_MAP.md",
-        "docs/PUBLIC_DISTRIBUTION.md", "reproducibility/README.md", "containers/README.md",
+        "docs/LICENSING.md", "docs/RELEASE_POLICY.md", "docs/DATA_DISTRIBUTION.md",
+        "docs/REPOSITORY_MAP.md",
+         "reproducibility/README.md", "containers/README.md",
         "preprocess/README.md", "zero_shot/README.md", "finetune/README.md", "annotation/README.md")
 SECRET = re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}"
                     rb"|gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{70,}")
@@ -57,9 +57,6 @@ def check(root, export_tree=False):
             errors.append(f"JSON: {path.relative_to(root)}: {exc}")
     # Review current distributed candidates, including preserved historical files.
     if export_tree:
-        if not (root / "PUBLIC_EXPORT_REVIEW.json").is_file():
-            errors.append("--export-tree requires a prepared review-export receipt")
-            return {"counts": counts, "errors": errors}
         names = [p.relative_to(root).as_posix() for p in root.rglob("*")
                  if p.is_file() and ".git" not in p.relative_to(root).parts]
     else:
@@ -106,7 +103,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--report", type=Path)
-    parser.add_argument("--export-tree", action="store_true", help="Check a prepared standalone review tree without Git metadata")
+    parser.add_argument("--export-tree", action="store_true", help="Check an extracted source tree without Git metadata")
     args = parser.parse_args()
     report = check(args.root.resolve(), export_tree=args.export_tree)
     if args.report:

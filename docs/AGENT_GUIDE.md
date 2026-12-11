@@ -17,6 +17,9 @@ ordered targets and full input-context split separation. For evaluation, name th
 mask, aggregation and uncertainty unit. For model extensions, separate architecture construction,
 checkpoint mapping and dataset/output-head assumptions without changing established interfaces.
 
-Current figures are immutable references. Use `reproducibility/render.py` for fresh rendering and
+Use `reproducibility/render.py` for fresh rendering and
 `reproducibility/analyses/` for numerical work. Do not follow historical figure revision chains.
-Transient debugging belongs outside Git. Preserve enduring decisions and meaningful regression tests.
+Authorized presentation corrections belong in the current producer, followed by regenerated canonical
+outputs and updated checksums. Preserve scientific data, values and methods. Do not create overlays,
+dated audit directories or tracked agent journals; use Git history. Transient debugging and release
+preparation records belong outside Git. Preserve enduring decisions and meaningful regression tests.

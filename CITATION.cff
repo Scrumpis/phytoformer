@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Phytoformer, cite the software version and the model/data records used in your analysis."
+message: "If you use Phytoformer, cite the manuscript and software version, and the model/data records used in your analysis."
 title: Phytoformer
 version: 0.2.0
 type: software
@@ -10,4 +10,42 @@ authors:
 repository-code: "https://github.com/Scrumpis/phytoformer"
 url: "https://github.com/Scrumpis/phytoformer"
 license: Apache-2.0
-abstract: "An Enformer-based computational framework for plant regulatory genomics, supporting transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions."
+abstract: "A species-agnostic Enformer-based framework for regulatory genomics, supporting transfer learning, fine-tuning and evaluation of sequence-based regulatory predictions."
+references:
+  - type: article
+    title: "Mammalian gene regulatory information transfers to plants through deep learning"
+    authors:
+      - family-names: Johnson
+        given-names: Nicholas A.
+        orcid: "https://orcid.org/0000-0001-7272-6474"
+      - family-names: Bernhofer
+        given-names: Michael
+      - family-names: Islamovic
+        given-names: Emir
+      - family-names: VanBuren
+        given-names: Robert
+      - family-names: Conner
+        given-names: Jeffrey K.
+      - family-names: Jiang
+        given-names: Ning
+      - family-names: Murphy
+        given-names: Brent P.
+      - family-names: Patterson
+        given-names: Eric L.
+    journal: bioRxiv
+    year: 2026
+    date-published: "2026-12-10"
+    version: "1"
+    doi: "10.64898/2026.12.09.772491"
+    url: "https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1"
+    notes: "Manuscript preprint; separate from the Phytoformer software archive."
+  - type: data
+    title: "Mammalian gene regulatory information transfers to plants through deep learning"
+    authors:
+      - family-names: Johnson
+        given-names: Nicholas
+        orcid: "https://orcid.org/0000-0001-7272-6474"
+    year: 2026
+    doi: "10.5281/zenodo.20388787"
+    url: "https://zenodo.org/records/20388787"
+    notes: "Model/data deposit: full-176 Arabidopsis checkpoint and processed training dataset; separate from the manuscript and software archives."

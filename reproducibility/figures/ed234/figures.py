@@ -12,7 +12,8 @@ import sys
 ROOT = next(p for p in Path(__file__).resolve().parents if (p/'plots/fig1_theme.R').is_file())
 sys.path.insert(0,str(ROOT/'reproducibility/analyses'))
 from donor_structure import ORDER, DONORS, sha
-from formatting import export
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from matplotlib_style import export
 
 SHORT=['Active\nhistone','H2A.Z','H3.3','Access.','Repressive\nhistone','CAGE','Chromatin\nregulators','Archit.','Transcription\nmachinery','RNA\nprocessing','Other\nprotein ChIP','Unclassified\nChIP']
 def main():
@@ -29,16 +30,16 @@ def main():
     fig,axes=plt.subplots(2,1,figsize=(7.2,5.6),layout='constrained')
     # Shared correlation units and fixed positive scales; differences include
     # negatives on a symmetric scale, never independently normalized per cell.
-    for ax,field,title in zip(axes,['observed_median','paired_delta_median'],['a  Observed within-donor-class maximum Pearson r','b  Paired observed minus shuffled maximum r']):
+    for ax,field,title in zip(axes,['observed_median','paired_delta_median'],['a','b']):
         x=matrix(field)
         lim=max(abs(x.min()),abs(x.max()))
         im=ax.pcolormesh(np.arange(13)-.5,np.arange(7)-.5,x,cmap='YlGnBu' if field=='observed_median' else 'RdBu_r',vmin=min(0,x.min()) if field=='observed_median' else -lim,vmax=lim,shading='flat',rasterized=False)
         ax.set_ylim(5.5,-.5)
         ax.set_xticks(range(12),[f'{s}\n(n={hc[c]})' for s,c in zip(SHORT,DONORS)],fontsize=5.5)
-        ax.set_yticks(range(6),[f'{c} (n={pc[c]})' for c in ORDER]);ax.set_title(title,loc='left')
+        ax.set_yticks(range(6),[f'{c} (n={pc[c]})' for c in ORDER]);ax.set_title(title,loc='left',fontweight='bold')
         for j in range(6):
             for k in range(12): ax.text(k,j,f'{x[j,k]:.2f}',ha='center',va='center',fontsize=5.7,color='white' if x[j,k]>.70*lim else 'black')
-        cb=fig.colorbar(im,ax=ax,fraction=.025,pad=.012,label='Pearson r' if field=='observed_median' else 'Δr')
+        cb=fig.colorbar(im,ax=ax,fraction=.025,pad=.012,label='Pearson $r$' if field=='observed_median' else 'Δr')
         cb.solids.set_rasterized(False)
     fig.supxlabel('Human donor class; cells summarize plant targets. One genomic shuffle; no significance tests.',fontsize=6)
     save(fig,'Figure_S1_transfer_matrices')
@@ -67,15 +68,15 @@ def main():
             v=comp[(comp.source==tag)&(comp.top_k==1)&(comp.human_class==c)].set_index('plant_class').reindex(ORDER).fraction.to_numpy()
             ax.bar(loc+offset,v,.34,bottom=baseline,color=color,label=c if tag=='observed' else None);baseline+=v
     ax.set(ylim=(0,1),ylabel='Fraction of winning outputs');ax.set_xticks(loc,ORDER,fontsize=6)
-    ax.set_title('a  Global winner composition: observed (left) and shuffled (right)',loc='left')
+    ax.set_title('a',loc='left',fontweight='bold')
     ax.legend(ncol=4,loc='upper center',bbox_to_anchor=(.5,-.12),frameon=False,fontsize=5.8,columnspacing=.9,handlelength=1)
     ax=fig.add_subplot(gs[1,0]);v=infl.head(8).iloc[::-1]
     ax.barh(range(len(v)),v.observed_wins,color=[colors[DONORS.index(c)] for c in v['class']])
-    ax.set_yticks(range(len(v)),v.identifier+' '+v.exact_target,fontsize=5.8);ax.set_xlabel('Plant targets selecting this output');ax.set_title('b  Most frequent individual winners',loc='left')
+    ax.set_yticks(range(len(v)),v.identifier+' '+v.exact_target,fontsize=5.8);ax.set_xlabel('Plant targets selecting this output');ax.set_title('b',loc='left',fontweight='bold')
     ax=fig.add_subplot(gs[1,1]);cr=corr[corr.K==16].set_index('source').reindex(['observed','shuffled'])
     v=cr.mean_same_class_fraction.to_numpy();ax.bar([0,1],v,color=['#146589','#999999'],width=.55)
     ax.vlines([0,1],cr.q025.to_numpy(),cr.q975.to_numpy(),color='black',lw=.7)
-    ax.set_xticks([0,1],['Observed','Shuffled']);ax.set_ylabel('Same broad class: fraction of 175 targets');ax.set_ylim(0,max(.3,cr.q975.max()+.04));ax.set_title('c  Class correspondence after balancing',loc='left')
+    ax.set_xticks([0,1],['Observed','Shuffled']);ax.set_ylabel('Same broad class: fraction of 175 targets');ax.set_ylim(0,max(.3,cr.q975.max()+.04));ax.set_title('c',loc='left',fontweight='bold')
     fig.supxlabel('Panel c: K=16; ranges reflect donor subsampling only. Neither shuffle nor output availability supplies a formal enrichment P value.',fontsize=6)
     save(fig,'Figure_S3_winners_specificity')
     provenance={'source':str(a.source.resolve()),'font':str(font),'font_sha256':sha(font),'matplotlib':matplotlib.__version__,'script_sha256':sha(Path(__file__)),'tables':{str(p):sha(p) for p in a.source.glob('*.tsv')}}

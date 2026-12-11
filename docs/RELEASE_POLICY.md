@@ -1,14 +1,19 @@
 # Releases
 
-Use `dev → main → versioned release`. The November 19 preparation was integrated through
-PR #1: main `8c3447b28e6fc0255f447f1063caf7e338626853` has the same tree as
-dev `a8e30132db24bce6007d45b166f17f3f0fd5bcf0`. Do not repeat that integration.
-Future preparation belongs on `dev`; no permanent release branch is needed.
-Keep `Scrumpis/phytoformer-private-archive` private and read-only.
+Use `dev → main` for reviewed changes. A versioned release is a separate, intentional step.
+Obtain project-owner approval before merging new changes into main, creating a version tag or
+publishing versioned artifacts.
+Use Git commits, pull requests and release notes for development history. Keep temporary release
+checklists, validation receipts and account-setting records outside tracked source.
 
-The [release checklist](RELEASE_CHECKLIST.md) records the December 9 public-access verification,
-completed CI evidence and remaining owner settings/approvals. Obtain owner approval before merging
-new changes into main, creating the tag or publishing versioned artifacts.
+The default branch is a living repository. Routine README, documentation, badge, link and citation
+metadata updates use normal review and source checks. They do not require a software version
+increment, container rebuild, GitHub release or new Zenodo deposit. The version being cited and
+existing container/artifact identities stay unchanged during documentation-only maintenance.
+
+Published Git tags, versioned containers and archived scientific artifacts remain immutable.
+A future peer-reviewed manuscript may intentionally accompany a new software version; updating
+its journal citation alone does not require one.
 
 ## Software and containers
 
@@ -34,7 +39,7 @@ verify anonymous source, image and data access. Preserve original scientific art
 
 The public checkpoint/dataset record is [10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787).
 Its six files, extraction paths and scientific identities are documented in
-[installation](INSTALLATION.md#arabidopsis-model-and-dataset) and the
+[installation](DATA_DISTRIBUTION.md#download-and-run-the-arabidopsis-model) and the
 [versioned deposit manifest](../reproducibility/manifests/zenodo-v0.2.0.json).
 The public checkpoint is `athaliana_176.pth`; internal compatibility paths remain unchanged.
 Software is Apache-2.0; project-controlled checkpoint/data contributions are scoped CC BY 4.0,
@@ -46,9 +51,13 @@ GitHub release. Keep the private archive integration off. A tag or draft release
 establish a software deposit. Verify the generated software version, creators, snapshot and DOI,
 then cross-link the two records without inventing a software DOI.
 
-`CITATION.cff` contains software metadata. Update the live default-branch README/CFF with the actual
-software, bioRxiv and journal identifiers when available; citation/link updates do not require a new
-scientific software release or moving the v0.2.0 tag. Version changes to software/containers require
+The manuscript is the [bioRxiv version 1 preprint](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1),
+posted December 10, 2026, DOI `10.64898/2026.12.09.772491`. Its DOI is separate from both software
+and model/data identifiers. `CITATION.cff` retains software metadata at the top level and records the
+manuscript and model/data deposit as separate typed references.
+
+After software archival, add the assigned software DOI to the live README/CFF. Add any subsequent
+journal identifier when available. Intentional version changes to software/containers require
 corresponding source/citation metadata updates and fresh appropriate validation.
 
 [Zenodo GitHub setup](https://help.zenodo.org/docs/vcs/enable-repository/),

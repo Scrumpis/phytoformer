@@ -1,4 +1,4 @@
-# Release archive exclusions; existing scientific artwork remains unchanged in Git.
+# Release archives exclude standalone font programs.
 *.ttf export-ignore
 *.otf export-ignore
 *.woff export-ignore

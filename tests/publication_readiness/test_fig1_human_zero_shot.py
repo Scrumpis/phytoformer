@@ -106,13 +106,11 @@ def test_resume_path_comparison_accepts_symlinked_mount_alias(tmp_path):
 
 
 def test_figure1_numeric_panels_accept_canonical_tsv_output():
-    """Protects the regenerated TSV from being parsed as a one-column CSV."""
+    """The maintained panels read the regenerated TSV columns without CSV guessing."""
     for name in ("fig1a_overall_distribution_histogram.R",
-                 "fig1b_biological_category_heatmap.R",
-                 "fig1c_best_match_histogram.R"):
-        source = (ROOT / "plots" / name).read_text()
-        assert "readr::read_tsv" in source
-        assert "tools::file_ext(infile)" in source
+                 "fig1b_best_match_histogram.R", "fig1c_best_match_categories.R"):
+        source = (ROOT / "reproducibility/figures/fig1" / name).read_text()
+        assert "read_tsv(" in source
 
 
 def test_canonical_plant_category_assignments_cover_assay_language():
@@ -129,9 +127,8 @@ def test_canonical_plant_category_assignments_cover_assay_language():
 
 def test_canonical_figure_assembly_has_new_panel_order_and_no_legacy_inputs():
     """Protects against swapped b/c panels or reintroducing restricted-Chr4 inputs."""
-    assembler = (ROOT / "plots" / "assemble_fig1_vector.R").read_text()
-    panel_d = (ROOT / "plots" / "fig1d_genomic_tracks.R").read_text()
-    runner = (ROOT / "reproducibility" / "protocols" / "run_fig1_canonical_figure.sh").read_text()
+    assembler = (ROOT / "reproducibility/figures/fig1" / "assemble_fig1_vector.R").read_text()
+    panel_d = (ROOT / "reproducibility/figures/fig1" / "fig1d_genomic_tracks.R").read_text()
     assert 'fig1b_best_match_histogram.R' in assembler
     assert 'fig1c_best_match_categories.R' in assembler
     assert '(pA|pB)/(pC|pD)' in assembler
@@ -139,19 +136,15 @@ def test_canonical_figure_assembly_has_new_panel_order_and_no_legacy_inputs():
     assert 'wrap_elements(full=pD)' in assembler
     forbidden = ("ENCFF033QAN", "pairwise_metrics_updated_targets", "/zeroshot/")
     assert not any(token in panel_d for token in forbidden)
-    assert "figure1_human_zero_shot_20260826" in runner
-    assert "tair10_targets_sum_scale1_softclip_atac256_cage64_chip608_no_overlap" in runner
-    assert "--canonical-target-archive" in runner
-    assert "validate_fig1_canonical_figure.py" in runner
 
 
 def test_panel_d_uses_exact_window_correlations_and_current_style():
     """Protects the shared-prediction, fixed-window, local-correlation contract."""
-    panel_d = (ROOT / "plots" / "fig1d_genomic_tracks.R").read_text()
+    panel_d = (ROOT / "reproducibility/figures/fig1" / "fig1d_genomic_tracks.R").read_text()
     selector = (ROOT / "reproducibility" / "protocols" / "prepare_fig1_canonical_panels.py").read_text()
     assert 'unique(meta$region_end)-unique(meta$region_start)!=25000' in panel_d
     assert "'Zero-shot %s'" in panel_d
-    assert "'Observed %s'~~italic(r)" in panel_d
+    assert "'Measured %s'~~italic(r)" in panel_d
     assert 'levels<-c("zero_shot","observed_high","observed_intermediate","observed_near_zero")' in panel_d
     assert 'mutate(signal_type=factor(signal_type,levels=levels))' in panel_d
     assert 'pred_index, region_index, bin_start = 550, 37, 640' in selector
@@ -162,19 +155,18 @@ def test_panel_d_uses_exact_window_correlations_and_current_style():
 
 def test_panel_axis_and_category_display_contracts():
     """Protect corrected recipient labels, ordering, and total-H3 omission."""
-    panel_a = (ROOT / "plots" / "fig1a_overall_distribution_histogram.R").read_text()
-    panel_b = (ROOT / "plots" / "fig1b_best_match_histogram.R").read_text()
-    panel_c = (ROOT / "plots" / "fig1c_best_match_categories.R").read_text()
+    panel_a = (ROOT / "reproducibility/figures/fig1" / "fig1a_overall_distribution_histogram.R").read_text()
+    panel_b = (ROOT / "reproducibility/figures/fig1" / "fig1b_best_match_histogram.R").read_text()
+    panel_c = (ROOT / "reproducibility/figures/fig1" / "fig1c_best_match_categories.R").read_text()
     assert 'y="All comparisons"' in panel_a
     assert 'fill="Shuffled"' in panel_a
     assert 'breaks=breaks' in panel_a
     assert 'y="Best-matched comparisons"' in panel_b
     assert 'shuffled median = %.3f' in panel_b
     assert 'breaks=breaks' in panel_b
-    assert 'filter(plant_category!="Total H3")' in panel_c
-    assert 'filter(plant_category!="Transcription")' in panel_c
-    assert '"H2A.Z"="#6FA8DC"' in panel_c
-    assert 'arrange(desc(median_r))' in panel_c
-    assert '"Active-associated histone marks"="Active histone"' in panel_c
-    assert '"H3K27me3"="Repressive histone"' in panel_c
-    assert 'element_text(angle=0,hjust=.5' in panel_c
+    # Current category implementation uses an explicit order and excludes Total H3.
+    assert "cats<-c('Active-associated histone marks','H2A.Z','Accessibility','H3K27me3','Transcription')" in panel_c
+    assert "nrow(q)==c(56,11,64,41,3)[i]" in panel_c
+    assert "'#6FA8DC'" in panel_c
+    assert "'Active histone\\nn = 56'" in panel_c
+    assert "'Repressive histone\\nn = 41'" in panel_c

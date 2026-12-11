@@ -129,7 +129,7 @@ def main():
 
     xlabel_suffix = f" (multiplier={args.track_multiplier})" if args.track_multiplier != 1 else ""
     plt.xlabel("Track count" + xlabel_suffix)
-    plt.ylabel("Mean Pearson r (± SE across reps)")
+    plt.ylabel("Mean Pearson $r$ (± SE across reps)")
     title = "Linear probe vs. Fine-tuned across subset sizes"
     if args.eval_split:
         title += f" [{args.eval_split}]"

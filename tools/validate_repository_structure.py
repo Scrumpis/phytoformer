@@ -1,4 +1,6 @@
-"""Validate the current reproducibility dependency closure and immutable reference identities.
+"""Validate the current reproducibility dependency closure and current reference identities.
+
+Refresh the checksum contract deliberately after authorized canonical maintenance.
 
 Source/identity validation only: this does not render figures or recompute metrics.
 External scientific inputs are declared and checked for valid identities, not treated

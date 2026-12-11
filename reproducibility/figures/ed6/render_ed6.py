@@ -6,15 +6,15 @@ from pathlib import Path
 import argparse,json
 import pandas as pd
 import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'ed234'))
-from formatting import export
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from matplotlib_style import export
 REPO=next(p for p in Path(__file__).resolve().parents if (p/'plots/fig1_theme.R').is_file())
 
 def main(source,out):
     out.mkdir(parents=True,exist_ok=False)
     runs=json.loads((source/'replicates.json').read_text())
-    metrics=pd.read_csv(REPO/'reproducibility/records/20261022/h2az/cross_species_metrics.tsv',sep='\t')
-    enrichment=pd.read_csv(REPO/'reproducibility/records/20261022/h2az/chromatin_context_enrichment.tsv',sep='\t')
+    metrics=pd.read_csv(REPO/'reproducibility/results/h2az/cross_species_metrics.tsv',sep='\t')
+    enrichment=pd.read_csv(REPO/'reproducibility/results/h2az/chromatin_context_enrichment.tsv',sep='\t')
     loci=[pd.read_csv(source/r['locus'],sep='\t') for r in runs]
     primary=runs[0]['primary_mark_fraction']
     assert all(r['primary_mark_fraction']==primary for r in runs)
@@ -39,7 +39,7 @@ def main(source,out):
             a.plot([x, x], [ref, y], color=colors[i], lw=.5)
             a.scatter([x], [y], color=colors[i], s=16, label=f'Track {i+1}' if j == 0 else None)
             a.scatter([x], [ref], edgecolor=colors[i], facecolor='white', s=16, zorder=3)
-    a.set(xticks=[0, 1], xticklabels=['H3K4me3', 'H3K27me3'], ylabel='Pearson r (cross-feature)', title='Three single-track adaptations')
+    a.set(xticks=[0, 1], xticklabels=['H3K4me3', 'H3K27me3'], ylabel='Pearson $r$ (cross-feature)', title='Three single-track adaptations')
     a.tick_params(axis='x', rotation=25); a.axhline(0, color='black', lw=.4)
     a.legend(frameon=False, fontsize=5)
     cats = ['H3K4me3 only', 'H3K27me3 only', 'Both']
@@ -66,8 +66,11 @@ def main(source,out):
         ax.tick_params(labelsize=5, labelbottom=j == 3)
         ax.set_ylim(bottom=0)
         if j == 3: ax.set_xlabel('scaffold_4 position (Mb); illustrative')
-        if j == 0: ax.text(-.22, 1.5, 'c', transform=ax.transAxes, fontsize=8, weight='bold')
-    for ax, label in [(a, 'a'), (b, 'b')]: ax.text(-.25, 1.08, label, transform=ax.transAxes, fontsize=8, weight='bold')
+        if j == 0: c_top = ax
+    tag_y = a.get_position().y0 + 1.08 * a.get_position().height
+    for ax, label, offset in [(a, 'a', .25), (b, 'b', .25), (c_top, 'c', .22)]:
+        bounds = ax.get_position()
+        fig.text(bounds.x0 - offset * bounds.width, tag_y, label, fontsize=8, weight='bold')
     fig.text(.04, -.02, 'Filled: H2A.Z-only model; open: corresponding output of the multi-assay model. Colors identify the three disjoint source datasets.', fontsize=5)
     export(fig,out,6,dpi=300)
 

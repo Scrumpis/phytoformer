@@ -50,13 +50,13 @@ def main():
  # validated by searching for literal text. Validate the SVG document and the
  # exact lowercase-tag contract in the canonical assembler instead.
  ET.parse(root/"Fig1.svg")
- assembler=(Path(__file__).resolve().parents[2]/"plots/assemble_fig1_vector.R").read_text()
+ assembler=(Path(__file__).resolve().parents[2]/"reproducibility/figures/fig1/assemble_fig1_vector.R").read_text()
  if 'plot_annotation(tag_levels="a")' not in assembler:raise ValueError("Canonical lowercase panel-tag contract is absent")
  legacy_tokens=("/zeroshot/","ENCFF033QAN.pred.bin128.fixed.bw","pairwise_metrics_updated_targets")
  source_text="\n".join((root/"source_data"/x).read_text(errors="replace") for x in ("figure1_source_manifest.json","fig1d_selection.tsv"))
  if any(token in source_text for token in legacy_tokens):raise ValueError("Legacy Figure 1 contamination detected")
  svg=(root/"Fig1.svg").read_text()
- if "font-style: italic" not in svg or re.search(r"Pearson(?:'s)?\s+R|\bR\s*=",svg):raise ValueError("Pearson r typography contract failed")
+ if "data-pearson-italic" not in svg or re.search(r"Pearson(?:'s)?\s+R|\bR\s*=",svg):raise ValueError("Pearson r typography contract failed")
  result={"status":"passed","canonical_only":True,"dataset_id":manifest["dataset_id"],"panel_a_median":float(np.median(pair)),"panel_a_shuffled_median":float(np.median(null_values)),"panel_b_median":float(np.median([float(x["best_pearson"]) for x in best])),"panel_b_shuffled_median":float(np.median(null_best)),"panel_c_category_counts":expected_categories,"panel_d_display_pearson":displayed,"outputs":outputs}
  (root/"figure1_validation.json").write_text(json.dumps(result,indent=2)+"\n")
  checksum=[]
