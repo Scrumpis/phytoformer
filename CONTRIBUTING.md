@@ -1,6 +1,6 @@
 # Contributing
 
-Develop on `dev`; propose reviewed, tested changes to `main` for validated releases.
+Develop on `dev`; propose reviewed, tested changes to `main`.
 Read [AGENTS](AGENTS.md), [the repository map](docs/REPOSITORY_MAP.md) and the owning stage README.
 
 Shared software lives in the stage directories. Current paper-specific settings and producers live

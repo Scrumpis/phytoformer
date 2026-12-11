@@ -1,9 +1,19 @@
 # Releases
 
-Use `dev → main → versioned release`. Prepare and test changes on dev; obtain project-owner approval
-before merging new changes into main, creating a version tag or publishing versioned artifacts.
+Use `dev → main` for reviewed changes. A versioned release is a separate, intentional step.
+Obtain project-owner approval before merging new changes into main, creating a version tag or
+publishing versioned artifacts.
 Use Git commits, pull requests and release notes for development history. Keep temporary release
 checklists, validation receipts and account-setting records outside tracked source.
+
+The default branch is a living repository. Routine README, documentation, badge, link and citation
+metadata updates use normal review and source checks. They do not require a software version
+increment, container rebuild, GitHub release or new Zenodo deposit. The version being cited and
+existing container/artifact identities stay unchanged during documentation-only maintenance.
+
+Published Git tags, versioned containers and archived scientific artifacts remain immutable.
+A future peer-reviewed manuscript may intentionally accompany a new software version; updating
+its journal citation alone does not require one.
 
 ## Software and containers
 
@@ -47,9 +57,8 @@ and model/data identifiers. `CITATION.cff` retains software metadata at the top 
 manuscript and model/data deposit as separate typed references.
 
 After software archival, add the assigned software DOI to the live README/CFF. Add any subsequent
-journal identifier when available; citation/link updates do not require a new scientific software
-release or moving the v0.2.0 tag. Version changes to software/containers require corresponding
-source/citation metadata updates and fresh appropriate validation.
+journal identifier when available. Intentional version changes to software/containers require
+corresponding source/citation metadata updates and fresh appropriate validation.
 
 [Zenodo GitHub setup](https://help.zenodo.org/docs/vcs/enable-repository/),
 [CFF metadata](https://help.zenodo.org/docs/vcs/describe-software/citation-file/) and
