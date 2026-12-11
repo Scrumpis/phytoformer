@@ -143,7 +143,7 @@ escaping paths and refuses to overwrite mismatched files. The broader inventory 
 plant-deposit file URLs; use record-provided downloads and the extraction instructions instead of
 inventing URLs. This downloader does not extract archives.
 
-The software archive and research-data record are separate citations. Do not assign the data DOI to
-the software or create duplicate data records. Maintain version-specific identifiers and any concept
-DOI distinctly. [Licensing](LICENSING.md) describes attribution boundaries; owner-controlled release
+Cite the [software v0.2.0 archive](https://doi.org/10.5281/zenodo.25078369) separately from the
+[model/data record](https://doi.org/10.5281/zenodo.20388787). Maintain version-specific identifiers
+and any all-versions concept DOI distinctly. [Licensing](LICENSING.md) describes attribution boundaries; owner-controlled release
 approvals and the GitHub-Zenodo procedure belong in the [maintainer release policy](RELEASE_POLICY.md).

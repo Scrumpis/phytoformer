@@ -100,8 +100,9 @@ release events never publish containers. Existing identical version contents are
 immutable versions are rejected. Inspect actual registry state after failures; never delete or
 overwrite a published version to recover.
 
-Publish the GitHub release for the existing approved tag only after all required checks pass and
-include all four manifest digests. The configured GitHub–Zenodo integration then archives the
-software separately from the existing model/data deposit. Add the assigned software DOI to the
-living README/CFF through ordinary documentation review; no new software version or container
-build is needed for that citation update. See [release policy](../docs/RELEASE_POLICY.md).
+The `v0.2.0` [GitHub release](https://github.com/Scrumpis/phytoformer/releases/tag/v0.2.0) and
+[Zenodo software archive](https://doi.org/10.5281/zenodo.25078369) identify the existing approved tag.
+For future approved releases, include all four manifest digests and verify the separate software
+archival. Keep software citations current in the living README/CFF through ordinary documentation
+review; citation updates need no software version increment or container build.
+See [release policy](../docs/RELEASE_POLICY.md).
