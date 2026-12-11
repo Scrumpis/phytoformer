@@ -10,7 +10,8 @@ use [matplotlib_style.py](../reproducibility/figures/matplotlib_style.py) for th
 Run the maintained builders directly; no correction wrapper or historical revision sequence is needed.
 
 Use [phytoformer-plots](../containers/README.md) for R figures and the model image for Python figures.
-Exact manuscript typography requires the external licensed fonts and R libraries described in the
+The published plotting image includes the pinned R additions. Exact manuscript typography requires
+the external licensed fonts described in the
 [reproduction guide](../reproducibility/README.md#fonts-and-rendering-dependencies). General evaluation
 plots use Matplotlib’s bundled DejaVu Sans by default, or an explicit installed `PHYTOFORMER_PLOT_FONT`.
 

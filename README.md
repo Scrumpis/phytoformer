@@ -82,10 +82,10 @@ Apptainer/Singularity use the same registry sources.
 | [enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | Prediction, fine-tuning, evaluation and Python figures | `scrumpis/enformer-pytorch:v0.2.0` |
 | [basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | Read alignment, signal tracks and TFRecord generation | `scrumpis/basenji-preprocess:v0.2.0` |
 | [geoquery](https://hub.docker.com/r/scrumpis/geoquery) | Optional GEO metadata retrieval | `scrumpis/geoquery:v0.2.0` |
-| [phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | R manuscript figures and genomic-track plotting | `scrumpis/phytoformer-plots:0.0.1` (historical; `v0.2.0` pending validation) |
+| [phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | R manuscript figures and genomic-track plotting | `scrumpis/phytoformer-plots:v0.2.0` |
 
 [Container guide](containers/README.md): immutable image references, HPC mounts, build recipes,
-and the font/R-library requirements for manuscript plotting. Prediction does not require the
+and the external font requirements for manuscript plotting. Prediction does not require the
 preprocessing, metadata or R plotting images.
 
 ## Reproduce the manuscript
@@ -113,4 +113,4 @@ Phil Wang's [enformer-pytorch](https://github.com/lucidrains/enformer-pytorch), 
 Original software is [Apache-2.0](LICENSE); component-specific attribution and model/data terms are
 in [NOTICE](NOTICE) and [licensing](docs/LICENSING.md).
 
-[Contributing](CONTRIBUTING.md) · [Testing](docs/TESTING.md) · [Repository map](docs/REPOSITORY_MAP.md)
+[Contributing](CONTRIBUTING.md) · [Testing](docs/TESTING.md) · [Repository map](docs/REPOSITORY_MAP.md) · [Agent guide](docs/AGENT_GUIDE.md)

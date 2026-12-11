@@ -11,7 +11,7 @@
 | Reviewed supporting numerical records | [reproducibility/results](../reproducibility/results/RECORD_MANIFEST.json) |
 | Training/evaluation protocols and scientific controls | [reproducibility/protocols](../reproducibility/protocols/README.md) |
 | Additional reproducible experiments | [reproducibility/experiments](../reproducibility/experiments) |
-| Image build candidates | [containers](../containers/README.md) |
+| Published environments and build workflows | [containers](../containers/README.md) |
 | Tests and developer rules | [testing](TESTING.md), [AGENTS](../AGENTS.md) |
 
 Canonical figure packages have one owner under `reproducibility/figures/`; `reference/` files are

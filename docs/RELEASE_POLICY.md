@@ -21,8 +21,8 @@ Tag the exact approved main-branch commit as `v0.2.0`; never move a published ta
 [Docker workflow](../.github/workflows/dockerhub-release.yml) builds, tests and publishes the three
 versioned Docker Hub images on one runner. It uses the existing pinned recipes, preserves tested
 images until all checks pass, and requires only the two Docker Hub repository Secrets described in
-[the container guide](../containers/README.md#publish-a-version). No private registry or approval
-variables are required. Ordinary pushes and GitHub release events cannot publish images.
+[the container guide](../containers/README.md#publish-a-version). Ordinary pushes and GitHub release
+events cannot publish images.
 
 Docker Hub version tags must be immutable and `latest` mutable; the helper verifies registry policy,
 rejects conflicting existing versions, and records final manifest/configuration digests. Update
@@ -30,15 +30,16 @@ rejects conflicting existing versions, and records final manifest/configuration 
 images: inspect actual state and the job summary before retrying. Do not automatically delete, roll
 back, overwrite, or rebuild an existing published version to recover.
 
-The initial three computational `v0.2.0` images are published. The missing plotting environment may be
-published independently from the **unchanged existing tag** using the manual
-[plotting workflow](../.github/workflows/plotting-release.yml) and the exact-image HPCC validation
-[procedure](../containers/README.md#publish-the-plotting-environment-independently). This adds its first
-version tag without rebuilding the other images or moving the Git tag; it is not an image correction.
-Changing a published image's recipe, dependencies or scientific implementation requires a new version.
+All four `v0.2.0` environments are published and their verified identities are recorded in
+[release-images.json](../containers/release-images.json). Plotting publication uses the manual
+[plotting workflow](../.github/workflows/plotting-release.yml) and exact-image HPCC validation
+[procedure](../containers/README.md#publish-a-version); it promotes the validated manifest without
+rebuilding the other images or moving the approved Git tag. Preserve validation receipts and their
+referenced outputs in persistent storage outside Git. Changing a published image's recipe,
+dependencies or scientific implementation requires a new version.
 
-After all four environments pass their required validation/publication, publish the GitHub release for
-that exact tag and include all four image digests. Repository visibility changes, releases and registry writes require project-owner authority;
+Publish the GitHub release for that exact existing tag and include all four image digests. Repository
+visibility changes, releases and registry writes require project-owner authority;
 no workflow changes visibility or creates GitHub releases automatically. Before announcing the release,
 verify anonymous source, image and data access. Preserve original scientific artifacts and checkpoints.
 
