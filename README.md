@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Scrumpis/phytoformer/actions/workflows/source-checks.yml/badge.svg?branch=main)](https://github.com/Scrumpis/phytoformer/actions/workflows/source-checks.yml) [![bioRxiv preprint](https://img.shields.io/badge/bioRxiv-preprint-b31b1b.svg)](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1) [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-315c88.svg)](LICENSE) [![Releases](https://img.shields.io/badge/Releases-GitHub-526173.svg)](https://github.com/Scrumpis/phytoformer/releases)
 
-[![Software DOI: pending archival](https://img.shields.io/badge/Software_DOI-pending_archival-lightgrey)](#citation-and-acknowledgments) [![Model/data DOI: 10.5281/zenodo.20388787](https://img.shields.io/badge/Model%2Fdata_DOI-10.5281%2Fzenodo.20388787-blue)](https://doi.org/10.5281/zenodo.20388787)
+[![Software DOI: 10.5281/zenodo.25078369](https://img.shields.io/badge/Software_DOI-10.5281%2Fzenodo.25078369-blue)](https://doi.org/10.5281/zenodo.25078369) [![Model/data DOI: 10.5281/zenodo.20388787](https://img.shields.io/badge/Model%2Fdata_DOI-10.5281%2Fzenodo.20388787-blue)](https://doi.org/10.5281/zenodo.20388787)
 
 **[Quick start](#quick-start)** · **[Installation](docs/INSTALLATION.md)** · **[Workflows](#workflows)** · **[Reproduce the manuscript](reproducibility/README.md)**
 
@@ -99,8 +99,10 @@ numerical validations accompany the scientific protocols.
 
 **Manuscript:** Johnson, N. A., Bernhofer, M., Islamovic, E., VanBuren, R., Conner, J. K., Jiang, N., Murphy, B. P., & Patterson, E. L. (2026). [*Mammalian gene regulatory information transfers to plants through deep learning*](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1). bioRxiv, version 1 (posted December 10, 2026). [doi:10.64898/2026.12.09.772491](https://doi.org/10.64898/2026.12.09.772491).
 
-**Software DOI:** pending Zenodo archival of the first GitHub release. Cite the exact Phytoformer
-release version using [CITATION.cff](CITATION.cff).
+**Software DOI:** Johnson, N. A. (2026). *Phytoformer* (v0.2.0) [Computer software]. Zenodo.
+[10.5281/zenodo.25078369](https://doi.org/10.5281/zenodo.25078369). Machine-readable citation: [CITATION.cff](CITATION.cff).
+The [concept DOI, 10.5281/zenodo.25078368](https://doi.org/10.5281/zenodo.25078368), identifies all
+software versions; use the version-specific DOI above to cite v0.2.0.
 
 **Model/data DOI:** cite [10.5281/zenodo.20388787](https://doi.org/10.5281/zenodo.20388787)
 when using the deposited checkpoint or processed dataset. This record is distinct from the manuscript

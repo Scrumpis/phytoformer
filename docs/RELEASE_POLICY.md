@@ -53,20 +53,23 @@ The public checkpoint is `athaliana_176.pth`; internal compatibility paths remai
 Software is Apache-2.0; project-controlled checkpoint/data contributions are scoped CC BY 4.0,
 with third-party conditions retained. See [licensing](LICENSING.md).
 
-The software DOI is separate from the data DOI. If using GitHub–Zenodo software archiving, enable it
-for **Scrumpis/phytoformer only**, after making that repository public and before publishing its first
-GitHub release. Keep the private archive integration off. A tag or draft release alone does not
-establish a software deposit. Verify the generated software version, creators, snapshot and DOI,
-then cross-link the two records without inventing a software DOI.
+The `v0.2.0` software archive is [10.5281/zenodo.25078369](https://doi.org/10.5281/zenodo.25078369).
+Its all-versions concept DOI is [10.5281/zenodo.25078368](https://doi.org/10.5281/zenodo.25078368);
+cite the version DOI when identifying this exact release. The archive preserves the immutable
+tagged commit `99cd19c3a5f764dd6cef16ec10862b2439a0ef8b`.
+The GitHub–Zenodo integration applies to **Scrumpis/phytoformer only**; keep the private archive
+integration off. For future approved releases, verify the generated software version, creators,
+snapshot and DOI. Software and model/data records remain separate citations.
 
 The manuscript is the [bioRxiv version 1 preprint](https://www.biorxiv.org/content/10.64898/2026.12.09.772491v1),
 posted December 10, 2026, DOI `10.64898/2026.12.09.772491`. Its DOI is separate from both software
 and model/data identifiers. `CITATION.cff` retains software metadata at the top level and records the
 manuscript and model/data deposit as separate typed references.
 
-After software archival, add the assigned software DOI to the live README/CFF. Add any subsequent
-journal identifier when available. Intentional version changes to software/containers require
-corresponding source/citation metadata updates and fresh appropriate validation.
+Keep version-specific software citations current in the live README/CFF, and add any subsequent
+journal identifier when available. These citation updates do not alter the tagged archive or require
+a new release. Intentional version changes to software/containers require corresponding source/citation
+metadata updates and fresh appropriate validation.
 
 [Zenodo GitHub setup](https://help.zenodo.org/docs/vcs/enable-repository/),
 [CFF metadata](https://help.zenodo.org/docs/vcs/describe-software/citation-file/) and
