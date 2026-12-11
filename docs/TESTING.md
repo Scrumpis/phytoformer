@@ -48,3 +48,10 @@ are distinct checks; none implies that all the others ran.
 Figure generation and saved-result commands are in the [reproduction guide](../reproducibility/README.md).
 `reproducibility/results/verify_record.py --check-originals --original-root ORIGINAL_CHECKOUT` additionally
 checks recorded original execution paths without restoring historical root aliases.
+
+
+The independent [plotting publication procedure](../containers/README.md#publish-the-plotting-environment-independently)
+requires real Fig1/Fig2/ED5 rendering from the exact candidate OCI digest on HPCC, with externally
+mounted licensed fonts and native Cairo/librsvg export. Its offline release tests cover mismatched
+receipts, altered scientific SVG geometry/labels, immutable-tag conflicts and plotting-only promotion;
+those simulations do not establish an actual image/render validation pass.

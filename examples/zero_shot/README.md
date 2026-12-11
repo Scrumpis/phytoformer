@@ -23,7 +23,7 @@ From the repository root, with Python 3 and Docker installed:
 
 ```bash
 export DEMO="$PWD/../phytoformer-demo"
-export IMAGE='docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6'
+export IMAGE='docker.io/scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810'
 mkdir -p "$DEMO"
 python3 examples/zero_shot/example.py --download-model "$DEMO/model"
 docker pull "$IMAGE"

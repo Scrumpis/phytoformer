@@ -5,19 +5,39 @@
       "target_repository": "scrumpis/basenji-preprocess",
       "recipe": "preprocess/docker/basenji-preprocess/Dockerfile",
       "base_ref": "docker.io/scrumpis/basenji-preprocess@sha256:15db167697a4473f305e80e0e974e20504f7c064da07a899893c4a9074d29508",
-      "build_context": "."
+      "build_context": ".",
+      "published_digest": "sha256:a7a129ba96b411fb1f198a724436b6d50b8d9091db00793549b3091658a46da5",
+      "published_config_digest": "sha256:5c669d753e55cfdd58d58c6efcc616950f6d071a40dae579d91fdc603f5b3088",
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
     },
     "metadata": {
       "target_repository": "scrumpis/geoquery",
       "recipe": "preprocess/docker/geoquery/Dockerfile",
       "base_ref": "docker.io/scrumpis/geoquery@sha256:13c0dff1d95660a057984db225640d36781393edb632eb0c8024efe77f30b33a",
-      "build_context": "."
+      "build_context": ".",
+      "published_digest": "sha256:a27d1cba14c637d9d64c9e26f5c1f5cf17491491e655c24184e6234cdf9105a8",
+      "published_config_digest": "sha256:fd59ce48e68679ac25f33f016aff992b1082926f1c51b4a3228d930e9c9d9d83",
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
     },
     "model": {
       "target_repository": "scrumpis/enformer-pytorch",
       "recipe": "zero_shot/docker/Dockerfile.release",
       "base_ref": "docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6",
-      "build_context": "."
+      "build_context": ".",
+      "published_digest": "sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810",
+      "published_config_digest": "sha256:8c52c3355b23d2b4ae2ec0369c94f9ffa294425e5f0fdebfb6e43ba26b1613f2",
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b"
+    }
+  },
+  "supplemental_images": {
+    "plots": {
+      "target_repository": "scrumpis/phytoformer-plots",
+      "recipe": "plots/Dockerfile",
+      "build_context": "plots",
+      "base_ref": "docker.io/scrumpis/phytoformer-plots@sha256:8431fab75520d48c759da4633afc751daf5d84eacc1f72dd56069bc96853fc60",
+      "source_commit": "99cd19c3a5f764dd6cef16ec10862b2439a0ef8b",
+      "source_tag_object": "9b4b4deb0c2f9692692efbd0f3604bdc2605040a",
+      "published_digest": null
     }
   }
 }

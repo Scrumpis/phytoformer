@@ -22,12 +22,12 @@ Do not substitute an unrelated host environment for a provenance-matched scienti
 
 ## Docker on a workstation
 
-The [container guide](../containers/README.md) lists the published images and their immutable identities. Use `scrumpis/enformer-pytorch:0.2` for inference/fine-tuning;
+The [container guide](../containers/README.md) lists the published images and their immutable identities. Use `scrumpis/enformer-pytorch:v0.2.0` for inference/fine-tuning;
 preprocessing and optional GEO metadata acquisition have separate images. Linux amd64 is the supported
 platform; Apple Silicon/ARM64 execution is unverified. Docker needs no local Python environment.
 
 ```bash
-export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6
+export PHYTOFORMER_MODEL_IMAGE=docker.io/scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810
 docker pull --platform linux/amd64 "$PHYTOFORMER_MODEL_IMAGE"
 docker run --rm --network none --entrypoint python -v "$PWD:/repo:ro" -w /repo \
   "$PHYTOFORMER_MODEL_IMAGE" -B zero_shot/run_zero_shot.py --help

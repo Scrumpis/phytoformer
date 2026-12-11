@@ -83,3 +83,12 @@ The optional candidate-workflow plots job checks exact versions and genomic-pack
 Exact artwork still needs external licensed Arial; the [reproduction guide](../reproducibility/README.md)
 also documents a fresh-library build in the historical SIF. A SIF/library pass is distinct from
 validation of a newly built Docker image. No new plots image is published by these commands.
+
+
+For independent plotting publication from the approved tag, use the
+[plotting-only workflow and HPCC validation](README.md#publish-the-plotting-environment-independently).
+Its build uses this exact Dockerfile and restricted context; HPCC validates the resulting OCI digest,
+not the historical SIF. Licensed fonts are mounted externally. The R additions are baked into that
+candidate, so do not mount the historical external R library when validating it. Native SVG export
+remains the explicitly documented HPCC Cairo/librsvg stage. Publishing promotes the validated manifest
+without another build; the three computational images and the existing Git tag remain unchanged.

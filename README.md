@@ -30,7 +30,7 @@ human DNase outputs on a plant sequence: no training and no manuscript dataset r
 git clone https://github.com/Scrumpis/phytoformer.git
 cd phytoformer
 export DEMO="$PWD/../phytoformer-demo"
-export IMAGE='scrumpis/enformer-pytorch@sha256:86029f217ca116d7d8ffad804894da9cc17182ab76123b35831217a4457313d6'
+export IMAGE='scrumpis/enformer-pytorch@sha256:3a3760c9db97b821bc1c12f19846339df787e6863c7cb8d01a81ff529c56a810'
 mkdir -p "$DEMO"
 python3 examples/zero_shot/example.py --download-model "$DEMO/model"
 docker run --rm --network none --entrypoint python \
@@ -77,10 +77,10 @@ Apptainer/Singularity use the same registry sources.
 
 | Container | Use it for | Published image |
 |---|---|---|
-| [enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | Prediction, fine-tuning, evaluation and Python figures | `scrumpis/enformer-pytorch:0.2` |
-| [basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | Read alignment, signal tracks and TFRecord generation | `scrumpis/basenji-preprocess` — use its recorded digest |
-| [geoquery](https://hub.docker.com/r/scrumpis/geoquery) | Optional GEO metadata retrieval | `scrumpis/geoquery:1.0` |
-| [phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | R manuscript figures and genomic-track plotting | `scrumpis/phytoformer-plots:0.0.1` |
+| [enformer-pytorch](https://hub.docker.com/r/scrumpis/enformer-pytorch) | Prediction, fine-tuning, evaluation and Python figures | `scrumpis/enformer-pytorch:v0.2.0` |
+| [basenji-preprocess](https://hub.docker.com/r/scrumpis/basenji-preprocess) | Read alignment, signal tracks and TFRecord generation | `scrumpis/basenji-preprocess:v0.2.0` |
+| [geoquery](https://hub.docker.com/r/scrumpis/geoquery) | Optional GEO metadata retrieval | `scrumpis/geoquery:v0.2.0` |
+| [phytoformer-plots](https://hub.docker.com/r/scrumpis/phytoformer-plots) | R manuscript figures and genomic-track plotting | `scrumpis/phytoformer-plots:0.0.1` (historical; `v0.2.0` pending validation) |
 
 [Container guide](containers/README.md): immutable image references, HPC mounts, build recipes,
 and the font/R-library requirements for manuscript plotting. Prediction does not require the

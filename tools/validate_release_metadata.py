@@ -31,6 +31,17 @@ def validate(root):
             for step in steps[:publication]:
                 assert "docker push" not in step.get("run", "")
                 assert "DOCKERHUB_TOKEN" not in step.get("env", {})
+        if path.name == "plotting-release.yml":
+            assert set(doc["on"]) == {"workflow_dispatch"}, "Plotting publication is manual only"
+            inputs = doc["on"]["workflow_dispatch"]["inputs"]
+            assert inputs["stage"]["default"] == "build"
+            assert inputs["stage"]["options"] == ["build", "publish"]
+            assert set(doc["jobs"]) == {"plots"}, "Plotting must not rebuild computational images"
+            steps = doc["jobs"]["plots"]["steps"]
+            assert any(s.get("with", {}).get("ref") == "v0.2.0" for s in steps)
+            publication = next(s for s in steps if "plotting_release.py promote" in s.get("run", ""))
+            assert publication["if"] == "${{ inputs.stage == 'publish' }}"
+            assert publication["env"]["PLOTS_VALIDATION_JSON"] == "${{ inputs.validation_receipt }}"
         if path.name == "container-candidates.yml":
             assert set(doc["on"]["workflow_dispatch"]["inputs"]) == {"build_model", "model_runtime_image", "build_plots"}
         if path.name == "source-checks.yml":
